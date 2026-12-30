@@ -1,0 +1,13 @@
+{
+  "name": "academia-italiana-a0-b1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Academia personal de italiano para hispanohablantes, de A0 a B1",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "validate": "node tests/validate.mjs",
+    "test": "node tests/engine.test.mjs",
+    "e2e": "python3 tests/e2e.py"
+  }
+}

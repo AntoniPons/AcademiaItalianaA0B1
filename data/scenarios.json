@@ -1,0 +1,10 @@
+{
+  "scenarios": [
+    {"id": "s-presentarsi", "level": "A0", "after": "a0-saluti", "title": "Conoces a tu compañero de piso", "goal": "Preséntate, di de dónde eres y qué estudias, y pregúntale lo mismo.", "role": "Matteo, 22 anni, studente di ingegneria a Bologna, simpatico e paziente. Il tuo nuovo coinquilino spagnolo è appena arrivato.", "situation": "Primo incontro nell'appartamento condiviso."},
+    {"id": "s-bar", "level": "A0", "after": "a0-pron", "title": "Desayuno en un bar de Roma", "goal": "Saluda, pide un café y algo de comer, pregunta el precio y despídete.", "role": "Un barista romano gentile ma veloce, in un bar del centro alle otto di mattina.", "situation": "Il cliente è al bancone e vuole fare colazione."},
+    {"id": "s-erasmus", "level": "A1", "after": "a1-essere", "title": "Primer día en la universidad", "goal": "Habla con una compañera: nacionalidad, ciudad, cómo estás, qué hay cerca de la facultad.", "role": "Giulia, 21 anni, studentessa di economia all'Università di Bologna, curiosa e chiacchierona.", "situation": "Pausa tra due lezioni, davanti all'aula."},
+    {"id": "s-casa", "level": "A1", "after": "a1-avere", "title": "Planes para la cena", "goal": "Di si tienes hambre, sueño o ganas de salir, y poneos de acuerdo sobre qué hacer.", "role": "Chiara, coinquilina italiana, un po' stanca ma con voglia di pizza.", "situation": "È sera, nell'appartamento condiviso."},
+    {"id": "s-stanza", "level": "A1", "after": "a1-artdet", "title": "Describe tu habitación", "goal": "Describe tu habitación nueva: qué hay y dónde está cada cosa.", "role": "Anna, un'amica italiana che vuole sapere tutto della tua nuova casa a Bologna.", "situation": "Videochiamata la sera."},
+    {"id": "s-mercato", "level": "A1", "after": "a1-artind", "title": "Compras en el mercado", "goal": "Compra fruta y verdura: cantidades, precios y cortesía.", "role": "Una venditrice al mercato di Testaccio, a Roma, cordiale e pratica.", "situation": "Banco di frutta e verdura, a metà mattina."}
+  ]
+}

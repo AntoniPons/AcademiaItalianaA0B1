@@ -1,0 +1,113 @@
+{
+  "id": "l-a1-essere",
+  "module": "a1-essere",
+  "level": "A1",
+  "competences": ["grammar"],
+  "title": "Pronombres sujeto y ESSERE",
+  "it": "Pronomi soggetto ed essere",
+  "intro": {
+    "what": "Los pronombres personales sujeto, el presente de essere (ser y estar), las nacionalidades y c'è / ci sono (hay).",
+    "why": "Essere es el verbo más frecuente del italiano: lo necesitas para decir quién eres, de dónde eres, cómo estás y dónde está algo. Además, cubre a la vez «ser» y «estar», y eso exige atención.",
+    "prior": "Saludos y presentaciones.",
+    "minutes": 40
+  },
+  "objectives": [
+    "Conjugar essere en presente",
+    "Decir nacionalidad y origen con la concordancia correcta",
+    "Expresar «hay» con c'è / ci sono"
+  ],
+  "theory": [
+    {"t": "table", "caption": "Presente de ESSERE", "head": ["Persona", "Pronombre", "Essere", "Español"], "rows": [
+      ["1.ª sing.", "io", "sono", "soy / estoy"],
+      ["2.ª sing.", "tu", "sei", "eres / estás"],
+      ["3.ª sing.", "lui, lei, Lei", "è", "es / está"],
+      ["1.ª pl.", "noi", "siamo", "somos / estamos"],
+      ["2.ª pl.", "voi", "siete", "sois / estáis"],
+      ["3.ª pl.", "loro", "sono", "son / están"]
+    ]},
+    {"t": "rule", "title": "El pronombre se omite", "text": "Como en español, el pronombre sujeto suele omitirse porque el verbo ya indica la persona: *Sono stanco* (Estoy cansado). Se usa para **contrastar o insistir**: *Io sono spagnolo, lui è italiano.* «Sono» vale para io y para loro: el contexto lo aclara."},
+    {"t": "rule", "title": "Ser y estar con un solo verbo", "text": "Essere traduce **ser** (*Sono italiano*) y **estar** con adjetivos y lugares (*Sono stanco*, *Il libro è sul tavolo*, *Dove sei?*). Pero para la salud y el estado general se usa **stare**: *Come stai? — Sto bene.* Nunca «sono bene»."},
+    {"t": "table", "caption": "Nacionalidades", "head": ["País", "Masculino", "Femenino", "Plural m. / f."], "rows": [
+      ["Spagna", "spagnolo", "spagnola", "spagnoli / spagnole"],
+      ["Italia", "italiano", "italiana", "italiani / italiane"],
+      ["Germania", "tedesco", "tedesca", "tedeschi / tedesche"],
+      ["Francia", "francese", "francese", "francesi"],
+      ["Inghilterra", "inglese", "inglese", "inglesi"],
+      ["Portogallo", "portoghese", "portoghese", "portoghesi"]
+    ]},
+    {"t": "rule", "title": "Concordancia de los adjetivos", "text": "Los adjetivos en **-o** tienen cuatro formas (*-o, -a, -i, -e*): *spagnolo, spagnola, spagnoli, spagnole*. Los adjetivos en **-e** tienen dos (*-e, -i*): *francese, francesi*. Si el adjetivo termina en **-co / -ca**, a veces se añade una h para conservar el sonido /k/: *stanco → stanchi, stanca → stanche*. Nacionalidades e idiomas van en minúscula: *sono italiano, parlo spagnolo*."},
+    {"t": "rule", "title": "«Hay» = c'è / ci sono", "text": "«Hay» se construye con essere: **c'è** + singular, **ci sono** + plural. *C'è un bar qui vicino?* (¿Hay un bar aquí cerca?) · *Ci sono venti studenti* (Hay veinte estudiantes). Nunca se usa avere para «hay»."},
+    {"t": "compare", "title": "Comparación con el español", "items": [
+      "Un solo verbo para **ser** y **estar**, salvo para la salud: *sto bene / sto male*.",
+      "«Hay» no es *ha*: es **c'è / ci sono**, y concuerda en número con lo que sigue.",
+      "*Lei* (usted) va con **è**: *Lei è italiano?* También con hombres.",
+      "«Alemán» se dice **tedesco**: Germania, pero *tedesco*."
+    ]}
+  ],
+  "examples": [
+    {"it": "Io sono spagnolo, lei è italiana.", "es": "Yo soy español, ella es italiana.", "how": "Pronombres expresos porque hay contraste.", "when": "Presentándote junto a otra persona."},
+    {"it": "Siamo studenti di economia.", "es": "Somos estudiantes de economía.", "how": "siamo = somos; «studenti» es el plural de «studente».", "when": "Hablando de ti y de tus compañeros."},
+    {"it": "Sei stanco? — Sì, un po'.", "es": "¿Estás cansado? — Sí, un poco.", "how": "essere + adjetivo de estado; «un po'» lleva apóstrofo.", "when": "Entre amigos."},
+    {"it": "Dove siete? — Siamo al bar.", "es": "¿Dónde estáis? — Estamos en el bar.", "how": "essere para la ubicación; «al» = a + il.", "when": "Por teléfono o por mensaje."},
+    {"it": "Marco e Anna sono di Torino.", "es": "Marco y Anna son de Turín.", "how": "loro → sono; origen con «di».", "when": "Hablando de otras personas."},
+    {"it": "Lei è la professoressa Bianchi?", "es": "¿Usted es la profesora Bianchi?", "how": "Lei formal + è.", "when": "Al dirigirte a una profesora."},
+    {"it": "C'è un bancomat qui vicino?", "es": "¿Hay un cajero por aquí cerca?", "how": "c'è + singular.", "when": "Preguntando por la calle."},
+    {"it": "Nella mia classe ci sono venti studenti.", "es": "En mi clase hay veinte estudiantes.", "how": "ci sono + plural; «nella» = in + la.", "when": "Describiendo tu clase."}
+  ],
+  "vocab": ["stanco", "contento", "studente", "studentessa", "spagnolo", "italiano", "francese", "inglese", "tedesco", "dove", "qui", "vicino", "bancomat", "classe"],
+  "guided": [
+    {"id": "g1", "type": "fill", "prompt": "Io ___ spagnola.", "answer": ["sono"], "hint": "1.ª persona del singular.", "explain": "io → sono.", "tag": "essere-presente"},
+    {"id": "g2", "type": "fill", "prompt": "Tu ___ italiano?", "answer": ["sei"], "hint": "2.ª persona del singular.", "explain": "tu → sei.", "tag": "essere-presente"},
+    {"id": "g3", "type": "fill", "prompt": "Noi ___ a Roma.", "answer": ["siamo"], "hint": "Mira la tabla: noi…", "explain": "noi → siamo.", "tag": "essere-presente"},
+    {"id": "g4", "type": "fill", "prompt": "Voi ___ studenti?", "answer": ["siete"], "hint": "2.ª persona del plural.", "explain": "voi → siete.", "tag": "essere-presente"},
+    {"id": "g5", "type": "mc", "prompt": "Marco ___ stanco.", "options": ["e", "ha", "è"], "answer": 2, "hint": "¿Con o sin tilde?", "explain": "«è» con tilde = está. «e» sin tilde = y.", "tag": "ortografia-acento"},
+    {"id": "g6", "type": "mc", "prompt": "«Sono» puede significar…", "options": ["solo «(yo) soy»", "«(yo) soy» y «(ellos) son»", "solo «(ellos) son»"], "answer": 1, "hint": "Busca «sono» dos veces en la tabla.", "explain": "«Sono» es la forma de io y de loro; el contexto decide.", "tag": "essere-presente"}
+  ],
+  "autonomous": [
+    {"id": "a1", "type": "fill", "prompt": "Anna e Paolo ___ di Napoli.", "answer": ["sono"], "explain": "Dos personas = loro → sono.", "tag": "essere-presente"},
+    {"id": "a2", "type": "fill", "prompt": "Lei, signora, ___ francese?", "answer": ["è"], "explain": "Lei (usted) → è, con tilde.", "tag": "essere-presente"},
+    {"id": "a3", "type": "mc", "prompt": "Ella es alemana:", "options": ["Lei è tedesco.", "Lei è tedesca.", "Lei e tedesca."], "answer": 1, "explain": "Femenino: tedesca. Y «è» con tilde.", "tag": "concordanza"},
+    {"id": "a4", "type": "translate", "prompt": "Estamos cansados.", "answer": ["Siamo stanchi.", "Noi siamo stanchi."], "explain": "stanco → stanchi: se añade h para conservar el sonido /k/.", "tag": "concordanza"},
+    {"id": "a5", "type": "translate", "prompt": "¿Hay un bar aquí?", "answer": ["C'è un bar qui?", "Qui c'è un bar?", "C'è un bar qua?", "C'è un bar qui vicino?"], "explain": "«Hay» + singular = c'è.", "tag": "c-e"},
+    {"id": "a6", "type": "error", "prompt": "Toca la palabra incorrecta.", "sentence": "Io sono bene, grazie.", "answer": 1, "wrong": "sono", "fix": "sto", "explain": "Para la salud y el estado general se usa stare: «Sto bene».", "tag": "essere-stare"},
+    {"id": "a7", "type": "mc", "prompt": "En mi ciudad hay muchos museos:", "options": ["Nella mia città ha molti musei.", "Nella mia città c'è molti musei.", "Nella mia città ci sono molti musei."], "answer": 2, "explain": "Plural → ci sono. Nunca «ha» para «hay».", "tag": "c-e"}
+  ],
+  "consolidation": {"threshold": 0.8, "items": [
+    {"id": "c1", "type": "fill", "prompt": "Loro ___ inglesi.", "answer": ["sono"], "explain": "loro → sono.", "tag": "essere-presente"},
+    {"id": "c2", "type": "fill", "prompt": "(tu) Di dove ___?", "answer": ["sei"], "explain": "tu → sei.", "tag": "essere-presente"},
+    {"id": "c3", "type": "mc", "prompt": "Somos españolas (dos chicas):", "options": ["Siamo spagnole.", "Siamo spagnoli.", "Siamo spagnola."], "answer": 0, "explain": "Femenino plural: spagnole.", "tag": "concordanza"},
+    {"id": "c4", "type": "mc", "prompt": "Respondes a «Come stai?»:", "options": ["Sono bene, grazie.", "Sto bene, grazie."], "answer": 1, "explain": "Salud y estado general: stare.", "tag": "essere-stare"},
+    {"id": "c5", "type": "translate", "prompt": "Marco está en casa.", "answer": ["Marco è a casa.", "Marco è in casa."], "explain": "essere para la ubicación; «a casa» o «in casa».", "tag": "essere-presente"},
+    {"id": "c6", "type": "fill", "prompt": "In classe ___ trenta studenti.", "answer": ["ci sono"], "explain": "«Hay» + plural = ci sono.", "tag": "c-e"},
+    {"id": "c7", "type": "mc", "prompt": "Usted es italiano, ¿verdad?", "options": ["Tu sei italiano, vero?", "Lei è italiano, vero?", "Lei sei italiano, vero?"], "answer": 1, "explain": "Lei + 3.ª persona: è.", "tag": "registro-tu-lei"}
+  ]},
+  "listening": {
+    "title": "In fila",
+    "context": "Dos estudiantes esperan en la cola de la secretaría de la universidad para hacer la matrícula.",
+    "lines": [
+      {"who": "Sofia", "voice": "airy", "text": "Scusa, sei anche tu in fila per l'iscrizione?"},
+      {"who": "Tom", "voice": "glassy", "text": "Sì. Sono Tom, sono inglese, di Manchester."},
+      {"who": "Sofia", "voice": "airy", "text": "Piacere, Sofia. Io sono italiana, ma i miei genitori sono argentini."},
+      {"who": "Tom", "voice": "glassy", "text": "Ah, allora parli anche spagnolo!"},
+      {"who": "Sofia", "voice": "airy", "text": "Sì, un po'. Senti, c'è un bar qui vicino? Sono stanchissima."},
+      {"who": "Tom", "voice": "glassy", "text": "Sì, c'è un bar proprio davanti all'università."}
+    ],
+    "questions": [
+      {"id": "q1", "type": "mc", "prompt": "¿De dónde es Tom?", "options": ["De Londres", "De Mánchester", "De Argentina"], "answer": 1, "explain": "«Sono inglese, di Manchester.»", "tag": "otro"},
+      {"id": "q2", "type": "mc", "prompt": "¿Por qué habla Sofia algo de español?", "options": ["Ha vivido en España", "Lo estudia en la universidad", "Sus padres son argentinos"], "answer": 2, "explain": "«I miei genitori sono argentini.» Ojo: «genitori» = padres.", "tag": "otro"},
+      {"id": "q3", "type": "mc", "prompt": "¿Dónde está el bar?", "options": ["Justo delante de la universidad", "Lejos del centro", "Dentro de la secretaría"], "answer": 0, "explain": "«Proprio davanti all'università» = justo delante de la universidad.", "tag": "otro"}
+    ],
+    "vocab": ["fila", "iscrizione", "genitori"]
+  },
+  "production": {
+    "prompt": "Describe en 4 o 5 frases a tres personas que conoces: quiénes son, de dónde son y cómo están hoy. Usa essere, stare bene / male y c'è o ci sono al menos una vez.",
+    "min": 4
+  },
+  "summary": [
+    "sono, sei, è, siamo, siete, sono",
+    "Essere = ser y estar; para la salud: sto bene / sto male",
+    "Adjetivos en -o: 4 formas; en -e: 2 formas (stanco → stanchi)",
+    "Hay = c'è + singular / ci sono + plural",
+    "Lei (usted) + è"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "l-a1-artdet",
+  "module": "a1-artdet",
+  "level": "A1",
+  "competences": ["grammar"],
+  "title": "Artículos determinados y género",
+  "it": "Articoli determinativi",
+  "intro": {
+    "what": "El género de los sustantivos y los siete artículos determinados: il, lo, l', la, i, gli, le.",
+    "why": "En italiano el artículo no depende solo del género: depende de cómo empieza la palabra que lo sigue. Es uno de los errores más visibles de los hispanohablantes («il studente»).",
+    "prior": "Pronunciación y alfabeto.",
+    "minutes": 40
+  },
+  "objectives": [
+    "Elegir entre il, lo y l' (y sus plurales i, gli)",
+    "Reconocer el género de los sustantivos y sus excepciones",
+    "Formar el plural regular con su artículo"
+  ],
+  "theory": [
+    {"t": "rule", "title": "El género", "text": "Los sustantivos en **-o** suelen ser masculinos (*il libro*), los en **-a**, femeninos (*la casa*), y los en **-e** pueden ser de los dos (*il pane, la notte*). Por eso conviene aprender cada palabra **con su artículo**. Excepciones frecuentes: *la mano*; *la foto, la moto, la radio* (abreviaturas de fotografia, motocicletta, radiotelefonia); y *il problema, il programma, il sistema, il tema* (masculinos en -a, de origen griego)."},
+    {"t": "table", "caption": "Masculino", "head": ["Singular", "Plural", "Delante de", "Ejemplos"], "rows": [
+      ["il", "i", "consonante", "il libro → i libri"],
+      ["lo", "gli", "s + consonante, z, gn, ps, x, y", "lo studente → gli studenti · lo zaino → gli zaini · lo psicologo → gli psicologi"],
+      ["l'", "gli", "vocal", "l'amico → gli amici · l'esame → gli esami"]
+    ]},
+    {"t": "table", "caption": "Femenino", "head": ["Singular", "Plural", "Delante de", "Ejemplos"], "rows": [
+      ["la", "le", "consonante", "la casa → le case"],
+      ["l'", "le", "vocal", "l'amica → le amiche · l'aula → le aule"]
+    ]},
+    {"t": "rule", "title": "Manda la palabra siguiente", "text": "El artículo se elige por la palabra que va **justo detrás**, aunque sea un adjetivo: *lo studente* pero *il nuovo studente*; *l'amico* pero *il caro amico*. En plural femenino no se apostrofa: *le amiche*, no «l'amiche»."},
+    {"t": "rule", "title": "Plural regular", "text": "**-o → -i** (*il libro → i libri*), **-a → -e** (*la casa → le case*), **-e → -i** (*il pane → i pani*, *la notte → le notti*). Los masculinos en -a hacen **-i**: *il problema → i problemi*."},
+    {"t": "table", "caption": "Cambios de género respecto al español", "head": ["Italiano", "Español"], "rows": [
+      ["il latte", "la leche"],
+      ["il fiore", "la flor"],
+      ["il sale", "la sal"],
+      ["il sangue", "la sangre"],
+      ["il tavolo", "la mesa"],
+      ["lo zaino", "la mochila"],
+      ["la fine", "el fin"],
+      ["l'origine (f.)", "el origen"]
+    ]},
+    {"t": "compare", "title": "Comparación con el español", "items": [
+      "El español tiene «el / la / los / las»; el italiano añade **lo / gli** y **l'** según el sonido inicial.",
+      "«El agua» = **l'acqua**: en italiano es femenino y se apostrofa; no hay un «el» delante de femeninos.",
+      "Los posesivos llevan artículo: **il mio libro** (mi libro). Excepción: familiares en singular, *mia madre*. Lo verás más adelante."
+    ]}
+  ],
+  "examples": [
+    {"it": "Il libro è sul tavolo.", "es": "El libro está sobre la mesa.", "how": "il + consonante; «sul» = su + il.", "when": "Indicando dónde está algo."},
+    {"it": "Lo zaino di Marco è nuovo.", "es": "La mochila de Marco es nueva.", "how": "lo + z; «zaino» es masculino aunque «mochila» sea femenino.", "when": "Describiendo objetos."},
+    {"it": "L'esame è domani.", "es": "El examen es mañana.", "how": "l' + vocal.", "when": "Hablando de la universidad."},
+    {"it": "Gli studenti sono in aula.", "es": "Los estudiantes están en el aula.", "how": "gli = plural de lo.", "when": "En clase."},
+    {"it": "Le lezioni cominciano alle nove.", "es": "Las clases empiezan a las nueve.", "how": "«lezione» (f., en -e) → «lezioni»; artículo le.", "when": "Explicando un horario."},
+    {"it": "Il problema è il prezzo.", "es": "El problema es el precio.", "how": "«problema» es masculino aunque termine en -a.", "when": "Comentando una compra."},
+    {"it": "Ho la mano fredda.", "es": "Tengo la mano fría.", "how": "«mano» es femenino aunque termine en -o.", "when": "En invierno."},
+    {"it": "Gli amici di Sara sono simpatici.", "es": "Los amigos de Sara son simpáticos.", "how": "gli + vocal en plural; «amici» y «simpatici» suenan /tʃi/.", "when": "Hablando de otras personas."}
+  ],
+  "vocab": ["libro", "tavolo", "zaino", "esame", "aula", "lezione", "problema", "prezzo", "mano", "specchio", "zucchero", "notte", "pane", "acqua"],
+  "guided": [
+    {"id": "g1", "type": "mc", "prompt": "___ libro", "options": ["il", "lo", "l'"], "answer": 0, "hint": "¿Por qué letra empieza «libro»?", "explain": "Masculino + consonante simple → il.", "tag": "art-det"},
+    {"id": "g2", "type": "mc", "prompt": "___ studente", "options": ["il", "l'", "lo"], "answer": 2, "hint": "s + consonante…", "explain": "s + consonante → lo: «lo studente».", "tag": "art-det-lo"},
+    {"id": "g3", "type": "mc", "prompt": "___ amica", "options": ["l'", "la", "lo"], "answer": 0, "hint": "Empieza por vocal.", "explain": "Femenino + vocal → l': «l'amica».", "tag": "art-det-elision"},
+    {"id": "g4", "type": "mc", "prompt": "___ zaini", "options": ["i", "gli", "le"], "answer": 1, "hint": "Singular: lo zaino.", "explain": "El plural de lo es gli: «gli zaini».", "tag": "art-det-lo"},
+    {"id": "g5", "type": "fill", "prompt": "___ case", "answer": ["le"], "hint": "Femenino plural.", "explain": "la casa → le case.", "tag": "art-det"},
+    {"id": "g6", "type": "mc", "prompt": "___ problema", "options": ["la", "lo", "il"], "answer": 2, "hint": "Es una de las excepciones de género.", "explain": "«problema» es masculino: «il problema».", "tag": "genero"}
+  ],
+  "autonomous": [
+    {"id": "a1", "type": "fill", "prompt": "___ zucchero", "answer": ["lo"], "explain": "Masculino + z → lo.", "tag": "art-det-lo"},
+    {"id": "a2", "type": "fill", "prompt": "___ esame", "answer": ["l'"], "explain": "Masculino + vocal → l'.", "tag": "art-det-elision"},
+    {"id": "a3", "type": "fill", "prompt": "___ specchi", "answer": ["gli"], "explain": "lo specchio → gli specchi.", "tag": "art-det-lo"},
+    {"id": "a4", "type": "fill", "prompt": "___ notte", "answer": ["la"], "explain": "«notte» es femenino: la notte.", "tag": "genero"},
+    {"id": "a5", "type": "fill", "prompt": "___ mano", "answer": ["la"], "explain": "«mano» es femenino aunque termine en -o.", "tag": "genero"},
+    {"id": "a6", "type": "error", "prompt": "Toca la palabra incorrecta.", "sentence": "Il studente spagnolo è simpatico.", "answer": 0, "wrong": "Il", "fix": "Lo", "explain": "s + consonante → lo: «Lo studente spagnolo».", "tag": "art-det-lo"},
+    {"id": "a7", "type": "translate", "prompt": "Los amigos de Paolo", "answer": ["Gli amici di Paolo"], "explain": "Plural masculino + vocal → gli.", "tag": "art-det-lo"},
+    {"id": "a8", "type": "mc", "prompt": "El nuevo estudiante:", "options": ["Lo nuovo studente", "Il nuovo studente", "L'nuovo studente"], "answer": 1, "explain": "Manda la palabra siguiente: «nuovo» empieza por n → il.", "tag": "art-det-lo"}
+  ],
+  "consolidation": {"threshold": 0.8, "items": [
+    {"id": "c1", "type": "fill", "prompt": "___ psicologo", "answer": ["lo"], "explain": "ps → lo.", "tag": "art-det-lo"},
+    {"id": "c2", "type": "fill", "prompt": "___ ospedale", "answer": ["l'"], "explain": "Masculino + vocal → l'.", "tag": "art-det-elision"},
+    {"id": "c3", "type": "fill", "prompt": "___ ragazzi", "answer": ["i"], "explain": "il ragazzo → i ragazzi.", "tag": "art-det"},
+    {"id": "c4", "type": "fill", "prompt": "___ amiche", "answer": ["le"], "explain": "Femenino plural: le, sin apóstrofo.", "tag": "art-det"},
+    {"id": "c5", "type": "mc", "prompt": "El sistema:", "options": ["il sistema", "la sistema", "lo sistema"], "answer": 0, "explain": "Masculino en -a, como «il problema».", "tag": "genero"},
+    {"id": "c6", "type": "translate", "prompt": "El pan y el agua", "answer": ["Il pane e l'acqua"], "explain": "«pane» masculino; «acqua» femenino con apóstrofo.", "tag": "art-det-elision"},
+    {"id": "c7", "type": "error", "prompt": "Toca la palabra incorrecta.", "sentence": "La problema è difficile.", "answer": 0, "wrong": "La", "fix": "Il", "explain": "«problema» es masculino: «Il problema è difficile».", "tag": "genero"},
+    {"id": "c8", "type": "mc", "prompt": "___ gnocchi", "options": ["i", "le", "gli"], "answer": 2, "explain": "gn → lo / gli: «gli gnocchi».", "tag": "art-det-lo"}
+  ]},
+  "listening": {
+    "title": "Dov'è lo zaino?",
+    "context": "Por la mañana, antes de clase. Marco no encuentra sus cosas y pregunta a su madre.",
+    "lines": [
+      {"who": "Marco", "voice": "rounded", "text": "Mamma, dov'è lo zaino?"},
+      {"who": "Mamma", "voice": "glassy", "text": "Lo zaino è in camera, sotto il letto."},
+      {"who": "Marco", "voice": "rounded", "text": "E le chiavi? Non trovo le chiavi!"},
+      {"who": "Mamma", "voice": "glassy", "text": "Le chiavi sono sul tavolo, vicino al telefono."},
+      {"who": "Marco", "voice": "rounded", "text": "Ah, sì. E gli occhiali?"},
+      {"who": "Mamma", "voice": "glassy", "text": "Gli occhiali… sono sulla tua testa, Marco!"}
+    ],
+    "questions": [
+      {"id": "q1", "type": "mc", "prompt": "¿Dónde está la mochila?", "options": ["En la cocina", "Debajo de la cama", "Sobre la mesa"], "answer": 1, "explain": "«In camera, sotto il letto.» Ojo: «camera» = habitación.", "tag": "otro"},
+      {"id": "q2", "type": "mc", "prompt": "¿Dónde están las llaves?", "options": ["Sobre la mesa, junto al teléfono", "En la mochila", "En la habitación"], "answer": 0, "explain": "«Sul tavolo, vicino al telefono.»", "tag": "otro"},
+      {"id": "q3", "type": "mc", "prompt": "¿Dónde están las gafas?", "options": ["Junto al teléfono", "En el baño", "En la cabeza de Marco"], "answer": 2, "explain": "«Sono sulla tua testa!»", "tag": "otro"}
+    ],
+    "vocab": ["camera", "letto", "chiave", "occhiali", "testa", "sotto"]
+  },
+  "production": {
+    "prompt": "Describe tu habitación en 4 o 5 frases: qué hay y dónde está cada cosa. Usa artículos determinados y c'è / ci sono.",
+    "min": 4
+  },
+  "summary": [
+    "il / i ante consonante · lo / gli ante s+consonante, z, gn, ps · l' / gli ante vocal",
+    "la / le ante consonante · l' / le ante vocal",
+    "El artículo lo decide la palabra que va justo detrás",
+    "Aprende cada sustantivo con su artículo: la mano, il problema, la foto",
+    "Plural: -o → -i, -a → -e, -e → -i"
+  ]
+}

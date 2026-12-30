@@ -1,0 +1,117 @@
+{
+  "id": "l-a1-artind",
+  "module": "a1-artind",
+  "level": "A1",
+  "competences": ["grammar"],
+  "title": "Indeterminados y plural",
+  "it": "Articoli indeterminativi e plurale",
+  "intro": {
+    "what": "Los artículos indeterminados un, uno, una, un' y la formación del plural: regular, invariable, en -ca/-co/-ga/-go e irregular.",
+    "why": "Necesitas el indeterminado para hablar de algo por primera vez («tengo un hermano») y el plural para casi cualquier frase. Las excepciones (le città, gli uomini, le uova) son de uso diario.",
+    "prior": "Artículos determinados y género.",
+    "minutes": 40
+  },
+  "objectives": [
+    "Elegir entre un, uno, una y un'",
+    "Formar el plural regular y reconocer los invariables",
+    "Escribir bien los plurales en -che, -chi, -ci, -ghi"
+  ],
+  "theory": [
+    {"t": "table", "caption": "Artículos indeterminados", "head": ["Artículo", "Uso", "Ejemplos"], "rows": [
+      ["un", "masculino ante vocal o consonante", "un libro, un amico"],
+      ["uno", "masculino ante s + consonante, z, gn, ps, x, y", "uno studente, uno zaino, uno psicologo"],
+      ["una", "femenino ante consonante", "una casa, una studentessa"],
+      ["un'", "femenino ante vocal", "un'amica, un'ora"]
+    ]},
+    {"t": "rule", "title": "un amico / un'amica", "text": "En masculino **nunca** hay apóstrofo: *un amico*. En femenino ante vocal, **sí**: *un'amica*. Se pronuncian igual, así que es un error típico de escritura, también entre italianos. Truco: si con *una* tendría sentido, apostrofa (*una amica → un'amica*)."},
+    {"t": "rule", "title": "«Unos, unas»", "text": "En plural no hay un artículo indeterminado propio. Se usa *dei, degli, delle* (*dei libri*, unos libros), *alcuni / alcune* (*alcuni amici*) o nada: *Compro libri*. Por ahora basta con reconocerlo."},
+    {"t": "table", "caption": "Plural regular", "head": ["Singular", "Plural", "Ejemplo"], "rows": [
+      ["-o (m.)", "-i", "il libro → i libri"],
+      ["-a (f.)", "-e", "la casa → le case"],
+      ["-e (m. y f.)", "-i", "il fiore → i fiori · la chiave → le chiavi"],
+      ["-a (m.)", "-i", "il problema → i problemi"]
+    ]},
+    {"t": "rule", "title": "Plurales invariables", "text": "No cambian en plural (solo el artículo): palabras con **acento final** (*la città → le città, il caffè → i caffè*), **monosílabos** (*il re → i re*), palabras **extranjeras** acabadas en consonante (*il bar → i bar, lo sport → gli sport, il film → i film*) y **abreviaturas** (*la foto → le foto, la moto → le moto*)."},
+    {"t": "rule", "title": "-ca, -ga, -co, -go", "text": "**-ca → -che** y **-ga → -ghe**, siempre: *l'amica → le amiche, la riga → le righe*. **-co** tiene dos plurales: *-chi* (*il gioco → i giochi, il parco → i parchi, tedesco → tedeschi*) o *-ci* (*il medico → i medici, l'amico → gli amici, simpatico → simpatici*). Tendencia: si el acento cae en la penúltima sílaba, *-chi*; si cae antes, *-ci*; pero hay excepciones (*amico → amici*), así que memoriza los frecuentes. **-go** suele dar *-ghi* (*il lago → i laghi*), salvo las profesiones en *-ologo* (*psicologo → psicologi*)."},
+    {"t": "table", "caption": "Plurales irregulares frecuentes", "head": ["Singular", "Plural"], "rows": [
+      ["l'uomo", "gli uomini"],
+      ["la mano", "le mani"],
+      ["l'uovo (m.)", "le uova (f.)"],
+      ["il braccio (m.)", "le braccia (f.)"]
+    ]},
+    {"t": "compare", "title": "Comparación con el español", "items": [
+      "«Uno» existe como artículo: **uno studente**, donde el español solo tiene «un».",
+      "Muchas palabras **no cambian** en plural: *due caffè, le città, i film*. En español sí cambian (dos cafés).",
+      "*aspettare* no lleva «a» personal: *Aspetto un'amica* (Espero a una amiga)."
+    ]}
+  ],
+  "examples": [
+    {"it": "Ho un fratello e una sorella.", "es": "Tengo un hermano y una hermana.", "how": "un + consonante (m.); una + consonante (f.).", "when": "Hablando de tu familia."},
+    {"it": "C'è uno studente nuovo in classe.", "es": "Hay un estudiante nuevo en clase.", "how": "uno + s + consonante.", "when": "En la universidad."},
+    {"it": "Aspetto un'amica.", "es": "Espero a una amiga.", "how": "un' + vocal (f.); sin «a» personal.", "when": "Explicando por qué esperas."},
+    {"it": "Prendiamo due caffè.", "es": "Tomamos dos cafés.", "how": "«caffè» es invariable.", "when": "En el bar."},
+    {"it": "Le città italiane sono bellissime.", "es": "Las ciudades italianas son preciosas.", "how": "«città» invariable; «italiane» femenino plural.", "when": "Hablando de viajes."},
+    {"it": "I miei amici sono medici.", "es": "Mis amigos son médicos.", "how": "amico → amici, medico → medici (-ci).", "when": "Hablando de profesiones."},
+    {"it": "Nel parco ci sono molti giochi per bambini.", "es": "En el parque hay muchos juegos para niños.", "how": "gioco → giochi (-chi).", "when": "Describiendo un lugar."},
+    {"it": "Compro sei uova.", "es": "Compro seis huevos.", "how": "l'uovo (m.) → le uova (f.), plural irregular.", "when": "En el mercado."},
+    {"it": "Ho le mani fredde.", "es": "Tengo las manos frías.", "how": "la mano → le mani.", "when": "En invierno."}
+  ],
+  "vocab": ["fratello", "sorella", "ora", "fiore", "medico", "parco", "gioco", "bambino", "uomo", "uovo", "sport", "foto", "moto", "aspettare"],
+  "guided": [
+    {"id": "g1", "type": "mc", "prompt": "___ libro", "options": ["uno", "un", "una"], "answer": 1, "hint": "Masculino + consonante simple.", "explain": "un + consonante: «un libro».", "tag": "art-ind"},
+    {"id": "g2", "type": "mc", "prompt": "___ zaino", "options": ["uno", "un", "un'"], "answer": 0, "hint": "Mismo caso que «lo zaino».", "explain": "z → uno: «uno zaino».", "tag": "art-ind-uno"},
+    {"id": "g3", "type": "mc", "prompt": "___ amica", "options": ["una", "un'", "un"], "answer": 1, "hint": "Femenino + vocal.", "explain": "Femenino ante vocal → un': «un'amica».", "tag": "art-ind-elision"},
+    {"id": "g4", "type": "mc", "prompt": "___ amico", "options": ["un'", "uno", "un"], "answer": 2, "hint": "En masculino nunca hay apóstrofo.", "explain": "Masculino ante vocal → un, sin apóstrofo.", "tag": "art-ind-elision"},
+    {"id": "g5", "type": "fill", "prompt": "il libro → i ___", "answer": ["libri"], "hint": "-o → ?", "explain": "-o → -i.", "tag": "plurale"},
+    {"id": "g6", "type": "fill", "prompt": "la casa → le ___", "answer": ["case"], "hint": "-a → ?", "explain": "-a → -e.", "tag": "plurale"}
+  ],
+  "autonomous": [
+    {"id": "a1", "type": "fill", "prompt": "la chiave → le ___", "answer": ["chiavi"], "explain": "-e → -i.", "tag": "plurale"},
+    {"id": "a2", "type": "fill", "prompt": "la città → le ___", "answer": ["città"], "explain": "Acento final: invariable.", "tag": "plurale-invariabile"},
+    {"id": "a3", "type": "fill", "prompt": "l'amica → le ___", "answer": ["amiche"], "explain": "-ca → -che siempre.", "tag": "plurale-ca-co"},
+    {"id": "a4", "type": "fill", "prompt": "il medico → i ___", "answer": ["medici"], "explain": "Acento en la antepenúltima (médico) → -ci.", "tag": "plurale-ca-co"},
+    {"id": "a5", "type": "fill", "prompt": "l'uomo → gli ___", "answer": ["uomini"], "explain": "Plural irregular: uomini.", "tag": "plurale-irregolare"},
+    {"id": "a6", "type": "mc", "prompt": "Un estudiante:", "options": ["un studente", "una studente", "uno studente"], "answer": 2, "explain": "s + consonante → uno.", "tag": "art-ind-uno"},
+    {"id": "a7", "type": "error", "prompt": "Toca la palabra incorrecta.", "sentence": "Stasera vedo un'amico di Luca.", "answer": 2, "wrong": "un'amico", "fix": "un amico", "explain": "En masculino no hay apóstrofo: «un amico».", "tag": "art-ind-elision"},
+    {"id": "a8", "type": "translate", "prompt": "Dos cafés, por favor.", "answer": ["Due caffè, per favore."], "explain": "«caffè» no cambia en plural.", "tag": "plurale-invariabile"}
+  ],
+  "consolidation": {"threshold": 0.8, "items": [
+    {"id": "c1", "type": "fill", "prompt": "(indeterminado) ___ ora", "answer": ["un'"], "explain": "«ora» es femenino y empieza por vocal: un'ora.", "tag": "art-ind-elision"},
+    {"id": "c2", "type": "fill", "prompt": "(indeterminado) ___ psicologo", "answer": ["uno"], "explain": "ps → uno.", "tag": "art-ind-uno"},
+    {"id": "c3", "type": "fill", "prompt": "il parco → i ___", "answer": ["parchi"], "explain": "parco → parchi (-chi).", "tag": "plurale-ca-co"},
+    {"id": "c4", "type": "fill", "prompt": "lo sport → gli ___", "answer": ["sport"], "explain": "Palabra extranjera acabada en consonante: invariable.", "tag": "plurale-invariabile"},
+    {"id": "c5", "type": "fill", "prompt": "la foto → le ___", "answer": ["foto"], "explain": "Abreviatura (fotografia): invariable.", "tag": "plurale-invariabile"},
+    {"id": "c6", "type": "mc", "prompt": "Huevos:", "options": ["le uove", "gli uovi", "le uova"], "answer": 2, "explain": "l'uovo → le uova (cambia a femenino).", "tag": "plurale-irregolare"},
+    {"id": "c7", "type": "mc", "prompt": "Tengo una hermana y dos hermanos:", "options": ["Ho un sorella e due fratelli.", "Ho una sorella e due fratelli.", "Ho una sorella e due fratellos."], "answer": 1, "explain": "una sorella (f.); fratello → fratelli.", "tag": "art-ind"},
+    {"id": "c8", "type": "error", "prompt": "Toca la palabra incorrecta.", "sentence": "Le amice di Giulia sono spagnole.", "answer": 1, "wrong": "amice", "fix": "amiche", "explain": "-ca → -che: «le amiche».", "tag": "plurale-ca-co"}
+  ]},
+  "listening": {
+    "title": "Al mercato",
+    "context": "En un puesto de fruta y verdura de un mercado de barrio, a media mañana.",
+    "lines": [
+      {"who": "Venditrice", "voice": "glassy", "text": "Buongiorno! Che cosa le serve?"},
+      {"who": "Cliente", "voice": "rounded", "text": "Buongiorno. Vorrei sei uova e un chilo di pomodori."},
+      {"who": "Venditrice", "voice": "glassy", "text": "Ecco. Altro?"},
+      {"who": "Cliente", "voice": "rounded", "text": "Sì, anche due limoni e un'insalata."},
+      {"who": "Venditrice", "voice": "glassy", "text": "Allora… sono sette euro e venti."},
+      {"who": "Cliente", "voice": "rounded", "text": "Ecco a lei. Buona giornata!"}
+    ],
+    "questions": [
+      {"id": "q1", "type": "mc", "prompt": "¿Cuántos huevos compra?", "options": ["Doce", "Seis", "Dos"], "answer": 1, "explain": "«Sei uova» = seis huevos.", "tag": "otro"},
+      {"id": "q2", "type": "mc", "prompt": "Además de huevos y tomates, ¿qué compra?", "options": ["Dos limones y una lechuga", "Un kilo de limones", "Cebollas y patatas"], "answer": 0, "explain": "«Due limoni e un'insalata.»", "tag": "otro"},
+      {"id": "q3", "type": "mc", "prompt": "¿Cuánto paga?", "options": ["6,20 €", "7,02 €", "7,20 €"], "answer": 2, "explain": "«Sette euro e venti» = 7,20 €.", "tag": "otro"}
+    ],
+    "vocab": ["vorrei", "chilo", "pomodoro", "limone", "insalata", "buona-giornata"]
+  },
+  "production": {
+    "prompt": "Escribe tu lista de la compra comentada en 4 o 5 frases: qué necesitas y cuánto. Ejemplo: «Ho bisogno di sei uova e di un chilo di pomodori.» Usa indeterminados y plurales.",
+    "min": 4
+  },
+  "summary": [
+    "un (m.) · uno (m. ante s+consonante, z, gn, ps) · una (f.) · un' (f. ante vocal)",
+    "un amico sin apóstrofo; un'amica con apóstrofo",
+    "Invariables: città, caffè, bar, sport, film, foto, moto",
+    "-ca → -che siempre; -co → -chi o -ci (amici, medici, giochi, parchi)",
+    "Irregulares: uomo → uomini, mano → mani, uovo → uova"
+  ]
+}

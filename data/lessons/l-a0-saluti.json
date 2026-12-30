@@ -1,0 +1,114 @@
+{
+  "id": "l-a0-saluti",
+  "module": "a0-saluti",
+  "level": "A0",
+  "competences": ["grammar", "speaking"],
+  "title": "Saludos y presentaciones",
+  "it": "Saluti e presentazioni",
+  "intro": {
+    "what": "Saludar y despedirte según la hora y la persona, presentarte, preguntar cómo está alguien y elegir entre tu (tú) y Lei (usted).",
+    "why": "Es lo primero que harás en cualquier conversación. Elegir mal el registro (un «ciao» al profesor, un «come sta?» a un compañero) suena raro o descortés.",
+    "prior": "Pronunciación y alfabeto.",
+    "minutes": 40
+  },
+  "objectives": [
+    "Saludar y despedirte con la fórmula adecuada",
+    "Presentarte y preguntar el nombre y el origen",
+    "Usar tu y Lei correctamente"
+  ],
+  "theory": [
+    {"t": "table", "caption": "Saludos y despedidas", "head": ["Italiano", "Significa", "Cuándo y con quién"], "rows": [
+      ["Ciao", "hola / adiós", "informal: amigos, familia, compañeros"],
+      ["Salve", "hola", "neutro; útil cuando dudas entre tu y Lei"],
+      ["Buongiorno", "buenos días", "por la mañana y hasta media tarde; formal y neutro"],
+      ["Buonasera", "buenas tardes / buenas noches", "desde media tarde, al llegar o al saludar"],
+      ["Buonanotte", "buenas noches", "solo al despedirte para ir a dormir"],
+      ["Arrivederci", "adiós", "neutro y formal"],
+      ["ArrivederLa", "adiós", "muy formal, a una sola persona tratada de Lei"],
+      ["A presto / A domani / Ci vediamo", "hasta pronto / hasta mañana / nos vemos", "informal"]
+    ]},
+    {"t": "rule", "title": "Tu y Lei", "text": "Para el trato formal se usa **Lei**, el equivalente de «usted». Va con el verbo en **3.ª persona del singular**, como «usted»: *Come sta?* (¿Cómo está?), *Come si chiama?* (¿Cómo se llama?). Por escrito se suele poner con mayúscula para distinguirlo de *lei* (ella). Se usa **Lei también con hombres**: *Lei è spagnolo?*"},
+    {"t": "table", "caption": "Presentarse", "head": ["Para…", "Informal (tu)", "Formal (Lei)"], "rows": [
+      ["preguntar el nombre", "Come ti chiami?", "Come si chiama?"],
+      ["decir tu nombre", "Mi chiamo Luca. / Sono Luca.", "igual"],
+      ["preguntar el origen", "Di dove sei?", "Di dov'è?"],
+      ["responder", "Sono di Madrid. / Sono spagnolo.", "igual"],
+      ["preguntar cómo está", "Come stai?", "Come sta?"],
+      ["responder y devolver", "Bene, grazie. E tu?", "Bene, grazie. E Lei?"],
+      ["al conocer a alguien", "Piacere!", "Piacere! / Molto lieto (lieta)."]
+    ]},
+    {"t": "compare", "title": "Comparación con el español", "items": [
+      "«Me llamo» = **mi chiamo**: la estructura es la misma.",
+      "El origen con *essere* va con **di**: *Sono di Madrid* (no «sono da Madrid»). Con *venire* se usa **da**: *Vengo da Madrid*.",
+      "«¿Cómo estás?» se dice con **stare**: *Come stai?* «Come sei?» significa «¿cómo eres?».",
+      "*Prego* responde a *grazie* («de nada»), pero también significa «adelante», «pase» o «¿qué desea?»."
+    ]},
+    {"t": "warn", "title": "Cuidado con «ciao»", "text": "«Ciao» sirve para saludar y para despedirse, pero solo con gente a la que tuteas. Con un profesor, un médico o un dependiente al que no conoces, usa *buongiorno / buonasera* y *arrivederci*."}
+  ],
+  "examples": [
+    {"it": "Ciao, sono Marta. E tu come ti chiami?", "es": "Hola, soy Marta. ¿Y tú cómo te llamas?", "how": "«sono» = soy; «ti chiami» = te llamas (tu).", "when": "Entre estudiantes o gente joven."},
+    {"it": "Buongiorno, professoressa. Come sta?", "es": "Buenos días, profesora. ¿Cómo está?", "how": "«sta» es 3.ª persona: tratamiento de Lei.", "when": "Con una profesora, por la mañana."},
+    {"it": "Piacere, mi chiamo Andrea.", "es": "Encantado, me llamo Andrea.", "how": "«Piacere» al conocer a alguien. En Italia, Andrea es casi siempre nombre de hombre.", "when": "Al presentarte."},
+    {"it": "Di dove sei? — Sono di Valencia, ma abito a Bologna.", "es": "¿De dónde eres? — Soy de Valencia, pero vivo en Bolonia.", "how": "Origen: «sono di» + ciudad. Residencia: «abito a» + ciudad.", "when": "Conociendo a alguien."},
+    {"it": "Bene, grazie. E Lei?", "es": "Bien, gracias. ¿Y usted?", "how": "Devuelves la pregunta en el mismo registro.", "when": "Con alguien a quien tratas de usted."},
+    {"it": "Buonasera! Un tavolo per due, per favore.", "es": "¡Buenas noches! Una mesa para dos, por favor.", "how": "«Buonasera» al llegar por la tarde-noche.", "when": "Al entrar en un restaurante."},
+    {"it": "Ci vediamo domani. Ciao!", "es": "Nos vemos mañana. ¡Adiós!", "how": "«Ciao» también sirve para despedirse.", "when": "Despidiéndote de un amigo."},
+    {"it": "Grazie e arrivederci!", "es": "¡Gracias y adiós!", "how": "«Arrivederci» es la despedida neutra más segura.", "when": "Al salir de una tienda."}
+  ],
+  "vocab": ["salve", "buongiorno", "buonasera", "buonanotte", "arrivederci", "a-presto", "piacere", "grazie", "prego", "per-favore", "scusa", "come-stai", "bene", "male"],
+  "guided": [
+    {"id": "g1", "type": "mc", "prompt": "Entras en una tienda a las 10:00. Saludas al dependiente:", "options": ["Buonanotte!", "Buongiorno!", "Ciao!"], "answer": 1, "hint": "¿Lo conoces? ¿Qué hora es?", "explain": "Por la mañana y con alguien que no conoces: «Buongiorno». «Ciao» es solo para gente a la que tuteas.", "tag": "registro"},
+    {"id": "g2", "type": "mc", "prompt": "Preguntas su nombre a un compañero de Erasmus:", "options": ["Come ti chiami?", "Come si chiama?", "Come chiami?"], "answer": 0, "hint": "Entre estudiantes, ¿tu o Lei?", "explain": "Entre estudiantes se tutea: «Come ti chiami?». «Come si chiama?» es la forma de Lei.", "tag": "registro-tu-lei"},
+    {"id": "g3", "type": "fill", "prompt": "Mi ___ Laura.", "answer": ["chiamo"], "hint": "Como «me llamo».", "explain": "«Mi chiamo» = me llamo.", "tag": "presentarse"},
+    {"id": "g4", "type": "mc", "prompt": "¿Qué significa «Come sta?»?", "options": ["¿Cómo estás?", "¿Dónde está?", "¿Cómo está (usted)?"], "answer": 2, "hint": "«sta» es 3.ª persona.", "explain": "«Come sta?» es la forma de Lei; con tu sería «Come stai?».", "tag": "registro-tu-lei"},
+    {"id": "g5", "type": "fill", "prompt": "— Come stai? — Bene, grazie. E ___?", "answer": ["tu"], "hint": "Mantén el mismo registro que la pregunta.", "explain": "Devuelves la pregunta en el mismo registro: «E tu?» (informal) o «E Lei?» (formal).", "tag": "registro-tu-lei"},
+    {"id": "g6", "type": "order", "prompt": "Ordena: «Soy de Madrid».", "words": ["di", "Madrid", "Sono"], "answer": ["Sono di Madrid"], "hint": "Verbo + preposición + ciudad.", "explain": "Origen con essere: «sono di» + ciudad.", "tag": "preposizioni-origen"}
+  ],
+  "autonomous": [
+    {"id": "a1", "type": "translate", "prompt": "¿Cómo te llamas?", "answer": ["Come ti chiami?", "Tu come ti chiami?"], "explain": "Informal: «Come ti chiami?».", "tag": "presentarse"},
+    {"id": "a2", "type": "translate", "prompt": "Buenas tardes, ¿cómo está usted? (son las 19:00)", "answer": ["Buonasera, come sta?", "Buonasera, come sta Lei?", "Buona sera, come sta?", "Buonasera, Lei come sta?"], "explain": "A esa hora, «buonasera»; con usted, «come sta?».", "tag": "registro"},
+    {"id": "a3", "type": "mc", "prompt": "Al terminar una entrevista de trabajo te despides:", "options": ["Ciao!", "Arrivederci!", "Ci vediamo!"], "answer": 1, "explain": "En un contexto formal, «Arrivederci» (o «ArrivederLa»).", "tag": "registro"},
+    {"id": "a4", "type": "error", "prompt": "Toca la palabra incorrecta.", "sentence": "Sono da Madrid, e tu?", "answer": 1, "wrong": "da", "fix": "di", "explain": "Con essere el origen va con «di»: «Sono di Madrid». Con venire se usa «da»: «Vengo da Madrid».", "tag": "preposizioni-origen"},
+    {"id": "a5", "type": "translate", "prompt": "Encantada, me llamo Sara.", "answer": ["Piacere, mi chiamo Sara.", "Piacere, sono Sara.", "Molto lieta, mi chiamo Sara.", "Piacere, io mi chiamo Sara."], "explain": "«Piacere» al presentarte, y «mi chiamo» o «sono» + nombre.", "tag": "presentarse"},
+    {"id": "a6", "type": "mc", "prompt": "Alguien te dice «Grazie!». Respondes:", "options": ["Piacere!", "Scusa!", "Prego!"], "answer": 2, "explain": "«Prego» = de nada.", "tag": "formule"},
+    {"id": "a7", "type": "fill", "prompt": "— Di dove sei? — Sono ___ Bologna.", "answer": ["di"], "explain": "«Sono di» + ciudad de origen.", "tag": "preposizioni-origen"}
+  ],
+  "consolidation": {"threshold": 0.8, "items": [
+    {"id": "c1", "type": "mc", "prompt": "A las 21:00 entras en un restaurante:", "options": ["Buonasera!", "Buongiorno!", "Buonanotte!"], "answer": 0, "explain": "«Buonanotte» solo al despedirte para ir a dormir; al llegar, «buonasera».", "tag": "registro"},
+    {"id": "c2", "type": "mc", "prompt": "Preguntas a un señor mayor de dónde es:", "options": ["Di dove sei?", "Da dove sei?", "Di dov'è?"], "answer": 2, "explain": "Con Lei: «Di dov'è?» (dove + è).", "tag": "registro-tu-lei"},
+    {"id": "c3", "type": "fill", "prompt": "Piacere, ___ chiamo Marco.", "answer": ["mi"], "explain": "«Mi chiamo» = me llamo.", "tag": "presentarse"},
+    {"id": "c4", "type": "translate", "prompt": "¿Y tú?", "answer": ["E tu?"], "explain": "«E tu?»: e (y) sin tilde.", "tag": "registro-tu-lei"},
+    {"id": "c5", "type": "mc", "prompt": "«Ciao» significa…", "options": ["solo «hola»", "«hola» y «adiós»", "solo «adiós»"], "answer": 1, "explain": "Sirve para saludar y despedirse, siempre en registro informal.", "tag": "registro"},
+    {"id": "c6", "type": "error", "prompt": "Toca la palabra incorrecta.", "sentence": "Buongiorno signora, come stai?", "answer": 3, "wrong": "stai", "fix": "sta", "explain": "Con «signora» usas Lei, que va en 3.ª persona: «come sta?».", "tag": "registro-tu-lei"},
+    {"id": "c7", "type": "order", "prompt": "Ordena: «¿Cómo te llamas?».", "words": ["chiami?", "Come", "ti"], "answer": ["Come ti chiami?"], "explain": "Pronombre «ti» delante del verbo, como en español.", "tag": "presentarse"}
+  ]},
+  "listening": {
+    "title": "Il primo giorno",
+    "context": "Primer día de clase en la Universidad de Bolonia. Giulia se acerca a un estudiante nuevo.",
+    "lines": [
+      {"who": "Giulia", "voice": "airy", "text": "Ciao! Sei nuovo? Io sono Giulia."},
+      {"who": "Pablo", "voice": "rounded", "text": "Ciao, piacere! Mi chiamo Pablo. Sì, sono nuovo: sono spagnolo, di Siviglia."},
+      {"who": "Giulia", "voice": "airy", "text": "Di Siviglia? Che bello! Io sono di Bologna. Che cosa studi?"},
+      {"who": "Pablo", "voice": "rounded", "text": "Studio economia. E tu?"},
+      {"who": "Giulia", "voice": "airy", "text": "Anch'io! Allora ci vediamo a lezione."},
+      {"who": "Pablo", "voice": "rounded", "text": "Perfetto. A domani!"}
+    ],
+    "questions": [
+      {"id": "q1", "type": "mc", "prompt": "¿De dónde es Pablo?", "options": ["De Bolonia", "De Valencia", "De Sevilla"], "answer": 2, "explain": "«Sono spagnolo, di Siviglia.»", "tag": "otro"},
+      {"id": "q2", "type": "mc", "prompt": "¿Qué estudia Giulia?", "options": ["Economía", "Derecho", "No lo dice"], "answer": 0, "explain": "«Anch'io» = yo también: ella también estudia economía.", "tag": "otro"},
+      {"id": "q3", "type": "mc", "prompt": "¿Cuándo se vuelven a ver?", "options": ["Esta noche", "Mañana", "El lunes"], "answer": 1, "explain": "«A domani!» = ¡hasta mañana!", "tag": "otro"}
+    ],
+    "vocab": ["nuovo", "anch-io", "che-bello"]
+  },
+  "production": {
+    "prompt": "Preséntate por escrito a un compañero de clase italiano en 4 o 5 frases: saludo, nombre, de dónde eres, qué estudias y despedida. Registro informal (tu).",
+    "min": 4
+  },
+  "summary": [
+    "Informal: ciao, come stai?, come ti chiami? · Formal (Lei): buongiorno / buonasera, come sta?, come si chiama?",
+    "Buongiorno hasta media tarde; buonasera después; buonanotte solo al irse a dormir",
+    "Origen: sono di + ciudad (o vengo da + ciudad)",
+    "Lei = usted: verbo en 3.ª persona del singular, también con hombres",
+    "Piacere al conocer a alguien; prego para responder a grazie"
+  ]
+}

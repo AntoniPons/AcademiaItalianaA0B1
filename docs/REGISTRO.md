@@ -1,0 +1,46 @@
+# Italiano B1 — Registro de desarrollo
+
+Versión 1 · 30 dic 2026. Se ejecuta como artefacto de Claude (ver README).
+
+## Decisión de arquitectura
+
+- **Plataforma**: artefacto de Claude (HTML + módulos ES), no Next.js + Supabase. Motivo: funciona desde el primer día en el móvil sin desplegar nada, ofrece persistencia real por usuario (base de datos del artefacto, espacio privado `data/users/<id>/`), IA integrada (corrección y conversación) y voz (TTS) sin claves de API. El modelo de datos y el contenido JSON se pueden portar después a Next.js + Supabase si hiciera falta.
+- **Separación por capas**: `data/` (contenido educativo en JSON) · `js/engine.js` (lógica pura: corrección, repetición espaciada, estados de módulo, planificador, previsión, diagnóstico) · `js/store.js` (persistencia) · `js/ai.js` (IA y voz) · `js/app.js` (interfaz).
+- **Añadir lecciones** no exige tocar código: crear `data/lessons/<id>.json` con el mismo esquema y añadir su id a `lessons` del módulo en `data/curriculum.json`.
+
+## Implementado (v1)
+
+- Prueba de nivel: 50 ítems (A0-A1, A2, B1 y lectura B1) y redacción opcional corregida por IA. Fija el punto de partida y da por superados los módulos cuyos ítems se aciertan todos (con un mínimo del 70 % en el bloque). Esos módulos se confirman con un repaso a los 7 días. Se puede repetir.
+- Currículo completo A0→B1: 43 módulos con prerrequisitos y horas estimadas (A1 ≈ 69 h, A2 ≈ 143 h y B1 ≈ 248 h acumuladas; estimación propia).
+- Contenido completo de 6 módulos: Pronunciación, Saludos, ESSERE, AVERE, Artículos determinados, Indeterminados y plural. Cada uno con 7 fases (intro, teoría, ejemplos, vocabulario, práctica guiada, práctica autónoma, consolidación ≥ 80 %), escucha con TTS y producción escrita.
+- 110 palabras con artículo, plural, pronunciación, ejemplo, categoría y nivel; tarjetas con repetición espaciada (tipo SM-2, recuerdo inverso a partir de la 2.ª repetición).
+- Plan semanal de 4 sesiones (2 h por defecto), con reparto dinámico según los resultados (la gramática < 70 % y la escucha < 70 % reciben más tiempo). Las sesiones no hechas se recolocan dentro de la semana, sin arrastrarlas.
+- Repaso espaciado de gramática (3, 7, 21, 60 y 120 días). Si se falla, el módulo pasa a «Necesita repaso» y bloquea los que dependen de él.
+- Seguimiento de errores por etiqueta, con puntos débiles, teoría vinculada y ejercicios específicos. Tres aciertos seguidos lo resuelven y se vuelve a comprobar a los 7 días.
+- Conversación con interlocutor IA (6 escenarios A0-A1), con correcciones agrupadas al final y valoración de comunicación, corrección y fluidez.
+- Dashboard, ruta, progreso, diccionario personal, previsión por nivel recalculada con el ritmo real y tiempo de estudio activo real (sin contar inactividad de más de 5 minutos).
+
+## Pendiente (orden previsto)
+
+1. Contenido A1 restante: verbos en -ARE, -ERE/-IRE, irregulares, adjetivos, reflexivos, modales, preposiciones simples y articuladas, preguntas y negación.
+2. Examen A1 de cinco competencias, con lectura, escucha, escritura y conversación.
+3. Lecturas graduadas propias (la lectura hoy solo se mide en el diagnóstico y en el modo sin audio).
+4. Libreta personal: expresiones, reglas y frases propias convertibles en tarjetas.
+5. Expresión oral por voz (dictado) y, si es viable, evaluación de la pronunciación.
+6. Contenido A2 y B1, y sus exámenes.
+7. Persistencia e IA propias para poder usar la app fuera de Claude (por ejemplo en GitHub Pages).
+8. Accesibilidad (revisión con lector de pantalla) y rendimiento.
+
+## Problemas detectados y limitaciones conocidas
+
+- Si el estudiante supera en la prueba todos los módulos con contenido publicado, la ruta muestra «En preparación» hasta que se añadan los siguientes.
+- La IA, la voz y el guardado del progreso solo funcionan dentro de Claude. Fuera de Claude la app funciona en modo memoria: la escucha pasa a ser lectura, se ocultan la conversación y la escritura, y el progreso se pierde al cerrar.
+- La conversación es escrita: la expresión oral real aún no se evalúa.
+- El calendario semanal se basa en semanas ISO (lunes a domingo).
+- Corregido antes de la v1: las barras de competencias se dibujaban a un tercio de su tamaño (selector CSS); las estadísticas se podían perder si la página se cerraba justo tras una prueba (ahora se guardan al ocultar la página); un usuario nuevo veía sesiones «atrasadas» de días anteriores a su alta.
+
+## Verificación
+
+- Validador de contenido: 6 lecciones, 110 palabras, 50 ítems de diagnóstico, 0 errores de coherencia (respuestas, etiquetas, vocabulario y prerrequisitos).
+- Tests del motor: fechas ISO, corrección (tildes y apóstrofos), SRS, estados, plan, reparto dinámico, previsión y diagnóstico.
+- Prueba de extremo a extremo en Chrome (móvil 390 px y escritorio 1280 px, modo claro y oscuro): onboarding, diagnóstico, lección completa, recarga con persistencia, tarjetas, escucha, escritura, conversación, plan, sesión y progreso, sin errores de JavaScript.

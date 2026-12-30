@@ -1,0 +1,114 @@
+{
+  "id": "l-a1-avere",
+  "module": "a1-avere",
+  "level": "A1",
+  "competences": ["grammar"],
+  "title": "AVERE y sus expresiones",
+  "it": "Il verbo avere",
+  "intro": {
+    "what": "El presente de avere (tener), la edad y las expresiones con avere: avere fame, sete, sonno, fretta, paura, ragione, bisogno di, voglia di.",
+    "why": "Avere es el segundo verbo más frecuente y, más adelante, formará casi todos los tiempos compuestos (ho mangiato, he comido). Sus expresiones se parecen al español, pero hay trampas: «hay», «tener que» y el tiempo atmosférico.",
+    "prior": "Pronombres sujeto y essere.",
+    "minutes": 40
+  },
+  "objectives": [
+    "Conjugar avere en presente sin errores de ortografía (ho, hai, ha, hanno)",
+    "Decir la edad y estados físicos con avere",
+    "Evitar los calcos «ha» = hay y «avere che» = tener que"
+  ],
+  "theory": [
+    {"t": "table", "caption": "Presente de AVERE", "head": ["Pronombre", "Avere", "Español"], "rows": [
+      ["io", "ho", "tengo"],
+      ["tu", "hai", "tienes"],
+      ["lui, lei, Lei", "ha", "tiene"],
+      ["noi", "abbiamo", "tenemos"],
+      ["voi", "avete", "tenéis"],
+      ["loro", "hanno", "tienen"]
+    ]},
+    {"t": "rule", "title": "La h de avere", "text": "La h de **ho, hai, ha, hanno** no se pronuncia: solo distingue estas formas de otras palabras que suenan igual: *ho* (tengo) / *o* (o), *ha* (tiene) / *a* (a), *hai* (tienes) / *ai* (a los), *hanno* (tienen) / *anno* (año)."},
+    {"t": "table", "caption": "Expresiones con AVERE", "head": ["Italiano", "Español"], "rows": [
+      ["avere fame / sete", "tener hambre / sed"],
+      ["avere sonno", "tener sueño"],
+      ["avere freddo / caldo", "tener frío / calor"],
+      ["avere fretta", "tener prisa"],
+      ["avere paura (di)", "tener miedo (de)"],
+      ["avere ragione / torto", "tener razón / no tenerla"],
+      ["avere bisogno di", "necesitar"],
+      ["avere voglia di", "tener ganas de"],
+      ["avere … anni", "tener … años"]
+    ]},
+    {"t": "rule", "title": "La edad", "text": "Como en español, la edad se dice con avere: *Ho vent'anni* (o *venti anni*). Para preguntar: *Quanti anni hai?* (tu) / *Quanti anni ha?* (Lei). Nunca «sono vent'anni»."},
+    {"t": "compare", "title": "Comparación con el español", "items": [
+      "«Hay» no es *ha*: se dice **c'è / ci sono**.",
+      "«Tener que» + infinitivo no es «avere che»: se dice **dovere**: *Devo studiare* (lo verás con los verbos modales).",
+      "El tiempo atmosférico va con **fare**: *fa freddo* (hace frío). La persona, con avere: *ho freddo* (tengo frío).",
+      "«Necesitar» se dice casi siempre **avere bisogno di**: *Ho bisogno di aiuto*. *Necessitare* existe, pero es formal y poco frecuente."
+    ]}
+  ],
+  "examples": [
+    {"it": "Quanti anni hai? — Ho diciannove anni.", "es": "¿Cuántos años tienes? — Tengo diecinueve años.", "how": "Edad con avere; «diciannove» = 19.", "when": "Conociendo a alguien de tu edad."},
+    {"it": "Abbiamo fame: andiamo a mangiare?", "es": "Tenemos hambre: ¿vamos a comer?", "how": "avere fame = tener hambre.", "when": "Con amigos."},
+    {"it": "Scusi, ha un minuto?", "es": "Disculpe, ¿tiene un minuto?", "how": "Lei + ha; «scusi» es la forma formal de «scusa».", "when": "Dirigiéndote a un desconocido."},
+    {"it": "Hai ragione, è tardi.", "es": "Tienes razón, es tarde.", "how": "avere ragione = tener razón.", "when": "Dando la razón a alguien."},
+    {"it": "I miei amici hanno una casa al mare.", "es": "Mis amigos tienen una casa en la playa.", "how": "loro → hanno; «al mare» = en la costa, en la playa.", "when": "Hablando de planes de verano."},
+    {"it": "Ho bisogno di un caffè.", "es": "Necesito un café.", "how": "avere bisogno di + sustantivo.", "when": "Por la mañana."},
+    {"it": "Non ho voglia di uscire stasera.", "es": "No tengo ganas de salir esta noche.", "how": "negación: non + verbo; «uscire» = salir (no «salire», que es subir).", "when": "Rechazando un plan."},
+    {"it": "Oggi fa freddo, e io ho freddo!", "es": "Hoy hace frío, ¡y yo tengo frío!", "how": "El tiempo con fare; la persona con avere.", "when": "En invierno."}
+  ],
+  "vocab": ["fame", "sete", "sonno", "fretta", "paura", "ragione", "bisogno", "voglia", "anno", "amico", "mare", "oggi", "stasera", "tardi"],
+  "guided": [
+    {"id": "g1", "type": "fill", "prompt": "Io ___ fame.", "answer": ["ho"], "hint": "Lleva una h que no se pronuncia.", "explain": "io → ho.", "tag": "avere-presente"},
+    {"id": "g2", "type": "fill", "prompt": "Tu ___ un fratello?", "answer": ["hai"], "hint": "2.ª persona del singular.", "explain": "tu → hai.", "tag": "avere-presente"},
+    {"id": "g3", "type": "fill", "prompt": "Noi ___ sete.", "answer": ["abbiamo"], "hint": "Doble b.", "explain": "noi → abbiamo.", "tag": "avere-presente"},
+    {"id": "g4", "type": "fill", "prompt": "Loro ___ una casa a Roma.", "answer": ["hanno"], "hint": "No confundas con «anno» (año).", "explain": "loro → hanno.", "tag": "avere-presente"},
+    {"id": "g5", "type": "mc", "prompt": "Marco ___ vent'anni.", "options": ["è", "a", "ha"], "answer": 2, "hint": "La edad va con avere.", "explain": "«Marco ha vent'anni»: avere, con h.", "tag": "avere-eta"},
+    {"id": "g6", "type": "mc", "prompt": "Tengo prisa:", "options": ["Ho fretta.", "Sono fretta.", "Ho prisa."], "answer": 0, "hint": "Mira la tabla de expresiones.", "explain": "avere fretta = tener prisa.", "tag": "avere-espressioni"}
+  ],
+  "autonomous": [
+    {"id": "a1", "type": "translate", "prompt": "Tengo veinte años.", "answer": ["Ho vent'anni.", "Ho venti anni.", "Io ho vent'anni.", "Io ho venti anni."], "explain": "Edad con avere: «Ho vent'anni».", "tag": "avere-eta"},
+    {"id": "a2", "type": "translate", "prompt": "¿Tienes frío?", "answer": ["Hai freddo?", "Tu hai freddo?"], "explain": "La persona tiene frío: avere freddo.", "tag": "avere-espressioni"},
+    {"id": "a3", "type": "fill", "prompt": "Voi ___ ragione.", "answer": ["avete"], "explain": "voi → avete.", "tag": "avere-presente"},
+    {"id": "a4", "type": "error", "prompt": "Toca la palabra incorrecta.", "sentence": "Nel mio quartiere ha due supermercati.", "answer": 3, "wrong": "ha", "fix": "ci sono", "explain": "«Hay» no se dice con avere: «Nel mio quartiere ci sono due supermercati».", "tag": "c-e"},
+    {"id": "a5", "type": "mc", "prompt": "Necesito un ordenador:", "options": ["Ho bisogno un computer.", "Ho bisogno di un computer.", "Necessito un computer."], "answer": 1, "explain": "«Avere bisogno di» + sustantivo; no olvides el «di».", "tag": "avere-espressioni"},
+    {"id": "a6", "type": "mc", "prompt": "Hoy hace calor:", "options": ["Oggi fa caldo.", "Oggi ha caldo.", "Oggi tiene caldo."], "answer": 0, "explain": "El tiempo atmosférico va con fare: «fa caldo».", "tag": "fare-tempo"},
+    {"id": "a7", "type": "fill", "prompt": "Quanti anni ___, signor Rossi?", "answer": ["ha"], "explain": "Lei (usted) → ha.", "tag": "registro-tu-lei"}
+  ],
+  "consolidation": {"threshold": 0.8, "items": [
+    {"id": "c1", "type": "fill", "prompt": "Lei ___ paura dei cani.", "answer": ["ha"], "explain": "lei → ha.", "tag": "avere-presente"},
+    {"id": "c2", "type": "mc", "prompt": "«Hanno» (tienen) y «anno» (año) se pronuncian…", "options": ["distinto: la h se oye", "igual: la h no se pronuncia"], "answer": 1, "explain": "La h no suena: solo diferencia la escritura.", "tag": "pron-h"},
+    {"id": "c3", "type": "translate", "prompt": "Tenemos sueño.", "answer": ["Abbiamo sonno.", "Noi abbiamo sonno."], "explain": "avere sonno = tener sueño.", "tag": "avere-espressioni"},
+    {"id": "c4", "type": "mc", "prompt": "Tengo que estudiar:", "options": ["Ho che studiare.", "Ho di studiare.", "Devo studiare."], "answer": 2, "explain": "«Tener que» = dovere: «Devo studiare».", "tag": "dovere"},
+    {"id": "c5", "type": "fill", "prompt": "(io) Non ___ voglia di studiare oggi.", "answer": ["ho"], "explain": "avere voglia di = tener ganas de.", "tag": "avere-espressioni"},
+    {"id": "c6", "type": "mc", "prompt": "Necesitamos ayuda:", "options": ["Abbiamo bisogno di aiuto.", "Siamo bisogno di aiuto.", "Abbiamo bisogno aiuto."], "answer": 0, "explain": "avere bisogno di + sustantivo.", "tag": "avere-espressioni"},
+    {"id": "c7", "type": "error", "prompt": "Toca la palabra incorrecta.", "sentence": "Io sono diciotto anni.", "answer": 1, "wrong": "sono", "fix": "ho", "explain": "La edad va con avere: «Ho diciotto anni».", "tag": "avere-eta"}
+  ]},
+  "listening": {
+    "title": "Una fame da lupi",
+    "context": "En un piso compartido, a la hora de cenar. Luca propone a sus compañeros de piso pedir pizza; le contesta Chiara.",
+    "lines": [
+      {"who": "Luca", "voice": "rounded", "text": "Ragazzi, ho una fame da lupi. Avete voglia di una pizza?"},
+      {"who": "Chiara", "voice": "airy", "text": "Io sì, ma ho anche sonno… domani ho un esame alle nove."},
+      {"who": "Luca", "voice": "rounded", "text": "Dai, è presto! Sono solo le otto."},
+      {"who": "Chiara", "voice": "airy", "text": "Hai ragione. Ma prima ho bisogno di una doccia."},
+      {"who": "Luca", "voice": "rounded", "text": "Perfetto. Allora ordino due margherite?"},
+      {"who": "Chiara", "voice": "airy", "text": "Sì, grazie!"}
+    ],
+    "questions": [
+      {"id": "q1", "type": "mc", "prompt": "¿Qué tiene Chiara mañana a las nueve?", "options": ["Una clase", "Un examen", "Una entrevista"], "answer": 1, "explain": "«Domani ho un esame alle nove.»", "tag": "otro"},
+      {"id": "q2", "type": "mc", "prompt": "¿Qué hora es ahora?", "options": ["Las ocho", "Las nueve", "Las diez"], "answer": 0, "explain": "«Sono solo le otto» = son solo las ocho.", "tag": "otro"},
+      {"id": "q3", "type": "mc", "prompt": "¿Qué necesita Chiara antes de cenar?", "options": ["Dormir un poco", "Estudiar", "Darse una ducha"], "answer": 2, "explain": "«Ho bisogno di una doccia.»", "tag": "otro"}
+    ],
+    "vocab": ["presto", "doccia", "ordinare", "dai"]
+  },
+  "production": {
+    "prompt": "Escribe 4 o 5 frases sobre ti y tu entorno con avere: tu edad, qué tienes (hermanos, mascotas, cosas), qué necesitas esta semana y de qué tienes ganas.",
+    "min": 4
+  },
+  "summary": [
+    "ho, hai, ha, abbiamo, avete, hanno (la h no suena)",
+    "Edad: ho vent'anni · Quanti anni hai?",
+    "avere fame, sete, sonno, fretta, paura, ragione, bisogno di, voglia di",
+    "Hay = c'è / ci sono · Tener que = dovere",
+    "Tiempo atmosférico con fare: fa freddo; la persona con avere: ho freddo"
+  ]
+}

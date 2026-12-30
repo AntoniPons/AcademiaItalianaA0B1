@@ -1,0 +1,118 @@
+{
+  "id": "l-a0-pron",
+  "module": "a0-pron",
+  "level": "A0",
+  "competences": ["grammar", "listening"],
+  "title": "Pronunciación y alfabeto",
+  "it": "Pronuncia e alfabeto",
+  "intro": {
+    "what": "Cómo se leen los grupos de letras que en italiano suenan distinto que en español: c y g, ch y gh, gli, gn, sc, z, la h, las consonantes dobles y las tildes.",
+    "why": "El italiano se lee casi como se escribe, pero si lees «chiesa» o «gelato» con reglas españolas no te entenderán. Con diez reglas podrás leer en voz alta cualquier palabra.",
+    "prior": "Ninguno.",
+    "minutes": 35
+  },
+  "objectives": [
+    "Leer correctamente c, g, ch, gh, gli, gn y sc",
+    "Distinguir consonantes simples y dobles",
+    "Saber cuándo una palabra lleva tilde"
+  ],
+  "theory": [
+    {"t": "p", "text": "El italiano tiene las mismas cinco vocales que el español y casi todas las consonantes suenan igual. Las diferencias se concentran en unos pocos **grupos de letras**. Apréndelos como reglas fijas: la ortografía italiana es muy regular."},
+    {"t": "table", "caption": "C y G: dependen de la vocal que sigue", "head": ["Se escribe", "Suena", "Parecido a", "Ejemplos"], "rows": [
+      ["ca, co, cu", "/k/", "casa", "casa, come, cuore"],
+      ["ce, ci", "/tʃ/", "la «ch» de «chico»", "cena, ciao"],
+      ["che, chi", "/k/", "«que», «qui»", "che, chiesa, anche"],
+      ["ga, go, gu", "/g/", "gato", "gatto, gonna"],
+      ["ge, gi", "/dʒ/", "la «j» inglesa de «John»", "gelato, giorno"],
+      ["ghe, ghi", "/g/", "«gue», «gui»", "spaghetti, ghiaccio"]
+    ]},
+    {"t": "rule", "title": "La «i» que no suena", "text": "En **cia, cio, ciu, gia, gio, giu** la i solo indica que la c o la g son suaves y normalmente no se pronuncia: *ciao* = «chao», *giorno* = «dʒórno». Excepción: cuando la i lleva el acento, sí suena: *farmacia* = «farmachía»."},
+    {"t": "table", "caption": "Otros grupos", "head": ["Se escribe", "Suena", "Parecido a", "Ejemplos"], "rows": [
+      ["gli", "/ʎ/", "la «ll» de quien distingue «pollo» y «poyo»", "figlio, famiglia"],
+      ["gn", "/ɲ/", "ñ", "gnocchi, bagno, signora"],
+      ["sce, sci", "/ʃ/", "la «sh» inglesa", "scena, pesce, sciarpa"],
+      ["sca, sco, scu, sche, schi", "/sk/", "«esc» de «escuela»", "scuola, schiena"],
+      ["z, zz", "/ts/ o /dz/", "la «ts» de «tsunami»", "pizza, zero"],
+      ["h", "no suena", "—", "ho, hai, ha, hanno"]
+    ]},
+    {"t": "rule", "title": "Consonantes dobles", "text": "Las dobles se pronuncian **más largas**, con una pequeña pausa, y cambian el significado: *nono* (noveno) / *nonno* (abuelo), *sete* (sed) / *sette* (siete), *capello* (pelo) / *cappello* (sombrero), *caro* (caro) / *carro* (carro)."},
+    {"t": "rule", "title": "Acento y tilde", "text": "La mayoría de palabras llevan el acento en la penúltima sílaba (*amíco*, *studénte*), pero **no se escribe**. La tilde solo es obligatoria cuando el acento cae en la **última vocal**: *città, università, più, caffè, perché*. Casi siempre es grave (à è ì ò ù); la aguda (é) aparece sobre todo en *perché, benché, né*. La tilde también distingue monosílabos: **è** (es) / **e** (y), **sì** (sí) / **si** (se), **là** (allí) / **la** (la)."},
+    {"t": "compare", "title": "Comparación con el español", "items": [
+      "**ch** es lo contrario que en español: en italiano suena /k/ (*che* = «que»).",
+      "El italiano no tiene el sonido de la **jota** ni el de la **z** española (/θ/): *gelato* no es «jelato» y *pizza* no es «piθa».",
+      "**gn** = ñ y **gli** ≈ ll: *bagno* = «baño», *figlio* = «fíʎo».",
+      "La **h** nunca suena, como en español, pero sirve para distinguir palabras: *ho* (tengo) / *o* (o), *ha* (tiene) / *a* (a)."
+    ]},
+    {"t": "warn", "title": "Vocales abiertas y cerradas", "text": "En italiano estándar la e y la o tónicas pueden ser abiertas o cerradas (*pèsca*, melocotón / *pésca*, pesca). La distinción varía mucho según la región y casi nunca impide entenderse: de momento, no te preocupes por ella."},
+    {"t": "table", "caption": "El alfabeto", "head": ["Letras italianas (21)", "Letras de palabras extranjeras"], "rows": [
+      ["a, bi, ci, di, e, effe, gi, acca, i, elle, emme, enne, o, pi, cu, erre, esse, ti, u, vu (o vi), zeta", "j (i lunga), k (cappa), w (doppia vu), x (ics), y (ipsilon o i greca)"]
+    ]}
+  ],
+  "examples": [
+    {"it": "Ciao, che cosa mangi?", "es": "Hola, ¿qué comes?", "how": "«ci» suena /tʃ/ y la i no se pronuncia; «che» suena /ke/.", "when": "Informal, con amigos o familia."},
+    {"it": "Gli gnocchi sono buonissimi.", "es": "Los ñoquis están buenísimos.", "how": "«gli» ≈ /ʎi/, «gn» = ñ y «cch» es una /k/ doble, larga.", "when": "Comentando la comida."},
+    {"it": "La chiesa è vicino alla scuola.", "es": "La iglesia está cerca de la escuela.", "how": "«chi» = /ki/, «scu» = /sku/, «è» con tilde = está.", "when": "Explicando dónde está algo."},
+    {"it": "Mio figlio ha sette anni.", "es": "Mi hijo tiene siete años.", "how": "«gli» ≈ ll; la h de «ha» no suena; «tt» se alarga.", "when": "Hablando de la familia."},
+    {"it": "Un caffè e un cornetto, per favore.", "es": "Un café y un cruasán, por favor.", "how": "«caffè» lleva tilde porque el acento cae en la última vocal; «e» sin tilde = y.", "when": "En la barra de un bar por la mañana."},
+    {"it": "Il pesce è fresco.", "es": "El pescado está fresco.", "how": "«sce» = /ʃe/ (sh); «sco» = /sko/.", "when": "En el mercado o en un restaurante."},
+    {"it": "Buongiorno, signora!", "es": "¡Buenos días, señora!", "how": "«gio» = /dʒo/ con la i muda; «gn» = ñ.", "when": "Saludo formal por la mañana."},
+    {"it": "Una pizza e una birra.", "es": "Una pizza y una cerveza.", "how": "«zz» = /tts/, larga: «pít-tsa».", "when": "Pidiendo en una pizzería."}
+  ],
+  "vocab": ["ciao", "chiesa", "gelato", "giorno", "figlio", "famiglia", "nonno", "bagno", "signora", "scuola", "pesce", "caffe", "citta", "perche"],
+  "guided": [
+    {"id": "g1", "type": "mc", "prompt": "¿Cómo suena la «c» de «cena»?", "options": ["/k/, como en «casa»", "/tʃ/, como la «ch» de «chico»", "/θ/, como la «z» de «zapato»"], "answer": 1, "hint": "Mira la primera tabla: ¿qué vocal va detrás de la c?", "explain": "Delante de e o i, la c suena /tʃ/: «cena» se pronuncia «chéna».", "tag": "pron-c-g"},
+    {"id": "g2", "type": "mc", "prompt": "¿Cómo suena «chi» en «chiave» (llave)?", "options": ["/ki/, como «qui» en «quiso»", "/tʃi/, como «chi» en «chico»"], "answer": 0, "hint": "En italiano, ch funciona al revés que en español.", "explain": "ch + e/i = /k/. «Chiave» se pronuncia «kiáve».", "tag": "pron-ch"},
+    {"id": "g3", "type": "mc", "prompt": "¿Qué palabra tiene el sonido de la «ñ»?", "options": ["gioco", "ghiaccio", "gnocchi"], "answer": 2, "hint": "Busca el grupo gn.", "explain": "gn = ñ: «gnocchi» = «ñókki». «Gioco» tiene /dʒ/ y «ghiaccio», /g/.", "tag": "pron-gn"},
+    {"id": "g4", "type": "mc", "prompt": "¿Qué grupo se pronuncia parecido a la «ll» tradicional?", "options": ["gn", "gli", "sci"], "answer": 1, "hint": "Piensa en «famiglia».", "explain": "gli ≈ /ʎ/: «figlio» = «fíʎo». Si eres yeísta, acércate a una «li» muy unida.", "tag": "pron-gli"},
+    {"id": "g5", "type": "mc", "prompt": "¿Cuál significa «abuelo»?", "options": ["nonno", "nono"], "answer": 0, "hint": "Una de las dos tiene consonante doble.", "explain": "«nonno» (doble n, larga) = abuelo; «nono» = noveno.", "tag": "doppie"},
+    {"id": "g6", "type": "fill", "prompt": "Para el sonido /k/ delante de e o i se escribe: ___", "answer": ["ch"], "hint": "Piensa en «che» (qué).", "explain": "ch + e/i = /k/: che, chi, chiesa, anche.", "tag": "pron-ch"}
+  ],
+  "autonomous": [
+    {"id": "a1", "type": "mc", "prompt": "¿Cuál de estas palabras tiene el sonido /k/?", "options": ["cena", "cielo", "ciao", "chiesa"], "answer": 3, "explain": "«chiesa» = «kiésa». Las otras empiezan por /tʃ/ (ce, ci).", "tag": "pron-ch"},
+    {"id": "a2", "type": "mc", "prompt": "«Giorno» se pronuncia…", "options": ["«guiórno», con la g de «gato»", "«dʒórno», con la «j» inglesa de «John» y la i muda", "«jórno», con jota española"], "answer": 1, "explain": "gi + vocal = /dʒ/ y la i solo marca el sonido suave. El italiano no tiene jota.", "tag": "pron-c-g"},
+    {"id": "a3", "type": "mc", "prompt": "¿Qué palabra significa «sombrero»?", "options": ["capello", "cappello"], "answer": 1, "explain": "«cappello» (doble p) = sombrero; «capello» = un pelo de la cabeza.", "tag": "doppie"},
+    {"id": "a4", "type": "mc", "prompt": "¿Cómo se escribe «ciudad»?", "options": ["cittá", "citta", "città"], "answer": 2, "explain": "Acento en la última vocal → tilde, y sobre la a es grave: città (como università, più).", "tag": "ortografia-acento"},
+    {"id": "a5", "type": "mc", "prompt": "Marco ___ spagnolo. (= es)", "options": ["e", "è"], "answer": 1, "explain": "è (con tilde) = es / está; e (sin tilde) = y.", "tag": "ortografia-acento"},
+    {"id": "a6", "type": "mc", "prompt": "¿Cómo suena la «zz» de «pizza»?", "options": ["Como la z española de «zapato»", "/tts/, como la «ts» de «tsunami», alargada", "Como una s"], "answer": 1, "explain": "La z italiana es /ts/ o /dz/, nunca /θ/. En «pizza» es doble: «pít-tsa».", "tag": "pron-z"},
+    {"id": "a7", "type": "mc", "prompt": "¿Cuál está bien escrita? (= espaguetis)", "options": ["spageti", "spaghetti", "spagheti"], "answer": 1, "explain": "gh mantiene el sonido /g/ ante e/i, y la t es doble: spaghetti.", "tag": "pron-gh"}
+  ],
+  "consolidation": {"threshold": 0.8, "items": [
+    {"id": "c1", "type": "mc", "prompt": "¿Qué palabra tiene el sonido /ʃ/ (la «sh» inglesa)?", "options": ["scuola", "schiena", "pesce"], "answer": 2, "explain": "sce = /ʃe/: «pesce» = «péshe». En «scuola» y «schiena» suena /sk/.", "tag": "pron-sc"},
+    {"id": "c2", "type": "mc", "prompt": "¿Qué palabra se pronuncia con «ñ»?", "options": ["lavagna", "giallo", "ghiaccio"], "answer": 0, "explain": "«lavagna» (pizarra) = «laváña».", "tag": "pron-gn"},
+    {"id": "c3", "type": "mc", "prompt": "«Che» (qué) se pronuncia…", "options": ["como «che» en «chelo»", "como «que» en «queso»"], "answer": 1, "explain": "ch + e = /ke/.", "tag": "pron-ch"},
+    {"id": "c4", "type": "mc", "prompt": "¿Cuál significa «siete»?", "options": ["sete", "sette"], "answer": 1, "explain": "«sette» = 7; «sete» = sed.", "tag": "doppie"},
+    {"id": "c5", "type": "mc", "prompt": "La «h» de «ho» (tengo)…", "options": ["se aspira, como una jota suave", "no se pronuncia", "suena como una g"], "answer": 1, "explain": "La h italiana nunca suena; «ho» se pronuncia «o».", "tag": "pron-h"},
+    {"id": "c6", "type": "mc", "prompt": "¿Cuál está bien escrita? (= porque)", "options": ["perché", "perche", "perchè"], "answer": 0, "explain": "«perché» lleva tilde aguda (é cerrada). «Perchè» es un error frecuente, también entre italianos.", "tag": "ortografia-acento"},
+    {"id": "c7", "type": "mc", "prompt": "Para que la g suene como en «gato» delante de e, se escribe:", "options": ["gue", "ge", "ghe"], "answer": 2, "explain": "ghe, ghi = /ge/, /gi/: spaghetti, ghiaccio. «ge» sonaría /dʒe/.", "tag": "pron-gh"},
+    {"id": "c8", "type": "mc", "prompt": "¿Cómo se pronuncia «famiglia»?", "options": ["«famíglia», con la g de «gato»", "«famíʎa», con «gli» ≈ ll", "«famígia», con la g de «gente»"], "answer": 1, "explain": "gli ≈ /ʎ/ y la i siguiente no suena aparte: «famíʎa».", "tag": "pron-gli"}
+  ]},
+  "listening": {
+    "title": "Al bar",
+    "context": "En una cafetería de Bolonia, por la mañana. Un cliente pide el desayuno en la barra.",
+    "lines": [
+      {"who": "Barista", "voice": "glassy", "text": "Buongiorno! Che cosa prende?"},
+      {"who": "Cliente", "voice": "rounded", "text": "Buongiorno. Un caffè e un cornetto, per favore."},
+      {"who": "Barista", "voice": "glassy", "text": "Al cioccolato o alla crema?"},
+      {"who": "Cliente", "voice": "rounded", "text": "Alla crema, grazie. Quanto costa?"},
+      {"who": "Barista", "voice": "glassy", "text": "Due euro e cinquanta."},
+      {"who": "Cliente", "voice": "rounded", "text": "Ecco a lei. Grazie mille!"}
+    ],
+    "questions": [
+      {"id": "q1", "type": "mc", "prompt": "¿Qué pide el cliente?", "options": ["Un café con leche", "Un café y un cruasán", "Un té y un pastel"], "answer": 1, "explain": "«Un caffè e un cornetto»: el cornetto es el cruasán del desayuno italiano.", "tag": "otro"},
+      {"id": "q2", "type": "mc", "prompt": "¿De qué es el cornetto?", "options": ["De crema", "De chocolate", "No lleva relleno"], "answer": 0, "explain": "«Alla crema, grazie.»", "tag": "otro"},
+      {"id": "q3", "type": "mc", "prompt": "¿Cuánto paga?", "options": ["1,50 €", "2,15 €", "2,50 €"], "answer": 2, "explain": "«Due euro e cinquanta» = 2,50 €.", "tag": "otro"}
+    ],
+    "vocab": ["prendere", "cornetto", "quanto-costa", "ecco"]
+  },
+  "production": {
+    "prompt": "Escribe 3 o 4 frases cortas en italiano con palabras de esta lección (por ejemplo: «La chiesa è in piazza.»). Incluye al menos una palabra con «gli», otra con «gn» y otra con «ch».",
+    "min": 3
+  },
+  "summary": [
+    "ce, ci = /tʃ/ · che, chi = /k/ · ge, gi = /dʒ/ · ghe, ghi = /g/",
+    "gli ≈ ll · gn = ñ · sce, sci = /ʃ/ · sca, sco, scu, schi = /sk/",
+    "La h no suena; la z es /ts/ o /dz/, nunca /θ/",
+    "Las dobles se alargan y cambian el significado (nonno / nono)",
+    "Tilde solo si el acento cae en la última vocal: città, perché, caffè"
+  ]
+}

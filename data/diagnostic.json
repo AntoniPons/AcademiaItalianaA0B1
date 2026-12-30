@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "minutes": 20,
+  "blocks": [
+    {
+      "id": "A1",
+      "title": "Bloque 1 · Fundamentos y A1",
+      "items": [
+        {"id": "d1", "type": "mc", "prompt": "«Buongiorno» se usa…", "options": ["solo por la noche", "por la mañana y hasta media tarde", "para despedirse al ir a dormir"], "answer": 1, "module": "a0-saluti", "explain": "Buongiorno: por la mañana y hasta media tarde."},
+        {"id": "d2", "type": "fill", "prompt": "Mi ___ Paolo.", "answer": ["chiamo"], "module": "a0-saluti", "explain": "Mi chiamo = me llamo."},
+        {"id": "d3", "type": "mc", "prompt": "«Chiesa» se pronuncia…", "options": ["«chiésa», con la ch de «chico»", "«kiésa»", "«shiésa»"], "answer": 1, "module": "a0-pron", "explain": "ch + i = /ki/."},
+        {"id": "d4", "type": "mc", "prompt": "¿Qué palabra tiene el sonido de la «ñ»?", "options": ["bagno", "giallo", "ghiaccio"], "answer": 0, "module": "a0-pron", "explain": "gn = ñ: bagno."},
+        {"id": "d5", "type": "fill", "prompt": "Io ___ spagnolo.", "answer": ["sono"], "module": "a1-essere", "explain": "io → sono."},
+        {"id": "d6", "type": "mc", "prompt": "En mi calle hay dos bares:", "options": ["Nella mia strada ha due bar.", "Nella mia strada ci sono due bar.", "Nella mia strada c'è due bar."], "answer": 1, "module": "a1-essere", "explain": "Hay + plural = ci sono."},
+        {"id": "d7", "type": "fill", "prompt": "Noi ___ fame.", "answer": ["abbiamo"], "module": "a1-avere", "explain": "avere fame: noi abbiamo."},
+        {"id": "d8", "type": "mc", "prompt": "___ studente", "options": ["il", "lo", "la"], "answer": 1, "module": "a1-artdet", "explain": "s + consonante → lo."},
+        {"id": "d9", "type": "mc", "prompt": "(indeterminado) ___ amica", "options": ["un", "una", "un'"], "answer": 2, "module": "a1-artind", "explain": "Femenino ante vocal → un'."},
+        {"id": "d10", "type": "fill", "prompt": "la città → le ___", "answer": ["città"], "module": "a1-artind", "explain": "Acento final: invariable."},
+        {"id": "d11", "type": "fill", "prompt": "Loro ___ (parlare) italiano.", "answer": ["parlano"], "module": "a1-are", "explain": "parlare → loro parlano."},
+        {"id": "d12", "type": "fill", "prompt": "Tu ___ (finire) alle sei.", "answer": ["finisci"], "module": "a1-ere-ire", "explain": "finire es de los verbos en -isc-: tu finisci."},
+        {"id": "d13", "type": "fill", "prompt": "Voi che cosa ___ (fare) stasera?", "answer": ["fate"], "module": "a1-irregolari", "explain": "fare es irregular: voi fate."},
+        {"id": "d14", "type": "mc", "prompt": "Ella es simpática:", "options": ["Lei è simpatico.", "Lei è simpatica.", "Lei ha simpatica."], "answer": 1, "module": "a1-aggettivi", "explain": "Concordancia femenina: simpatica."},
+        {"id": "d15", "type": "mc", "prompt": "Me levanto a las siete:", "options": ["Alzo alle sette.", "Mi alzo a le sette.", "Mi alzo alle sette."], "answer": 2, "module": "a1-riflessivi", "explain": "Reflexivo «mi alzo» y preposición articulada «alle»."},
+        {"id": "d16", "type": "fill", "prompt": "(io) Non ___ (potere) venire.", "answer": ["posso"], "module": "a1-modali", "explain": "potere: io posso."},
+        {"id": "d17", "type": "mc", "prompt": "Vado ___ Milano e poi ___ Francia.", "options": ["in / a", "a / in", "a / a"], "answer": 1, "module": "a1-prep", "explain": "a + ciudad, in + país."},
+        {"id": "d18", "type": "mc", "prompt": "Esta noche ceno en casa de Luca:", "options": ["Stasera ceno in Luca.", "Stasera ceno da Luca.", "Stasera ceno a Luca."], "answer": 1, "module": "a1-prep", "explain": "En casa de alguien = da + persona."},
+        {"id": "d19", "type": "mc", "prompt": "El libro está sobre la mesa:", "options": ["Il libro è su il tavolo.", "Il libro è sul tavolo.", "Il libro è nel tavolo."], "answer": 1, "module": "a1-prepart", "explain": "su + il = sul."},
+        {"id": "d20", "type": "mc", "prompt": "Nunca bebo café:", "options": ["Non bevo mai caffè.", "Mai non bevo caffè.", "Non bevo nunca caffè."], "answer": 0, "module": "a1-domande", "explain": "non + verbo + mai."}
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Bloque 2 · A2",
+      "items": [
+        {"id": "d21", "type": "fill", "prompt": "Ieri (io) ___ (mangiare) una pizza.", "answer": ["ho mangiato"], "module": "a2-pp", "explain": "Passato prossimo con avere: ho mangiato."},
+        {"id": "d22", "type": "fill", "prompt": "Ieri Giulia ___ (andare) al mare.", "answer": ["è andata"], "module": "a2-pp-essere", "explain": "andare va con essere y el participio concuerda: è andata."},
+        {"id": "d23", "type": "fill", "prompt": "Da piccolo (io) ___ (giocare) sempre a calcio.", "answer": ["giocavo"], "module": "a2-imperfetto", "explain": "Hábito en el pasado: imperfetto, giocavo."},
+        {"id": "d24", "type": "mc", "prompt": "Mentre ___ la TV, è suonato il telefono.", "options": ["ho guardato", "guardavo", "guardo"], "answer": 1, "module": "a2-pp-imp", "explain": "Acción en curso interrumpida: imperfetto."},
+        {"id": "d25", "type": "fill", "prompt": "L'anno prossimo (io) ___ (finire, futuro) l'università.", "answer": ["finirò"], "module": "a2-futuro", "explain": "Futuro semplice: finirò."},
+        {"id": "d26", "type": "fill", "prompt": "(io) ___ (volere, condicional) un caffè, per favore.", "answer": ["vorrei"], "module": "a2-condizionale", "explain": "Condicional de volere: vorrei."},
+        {"id": "d27", "type": "mc", "prompt": "Hai visto Marco? — Sì, ___ visto ieri.", "options": ["gli ho", "l'ho", "ne ho"], "answer": 1, "module": "a2-pron-dir", "explain": "Complemento directo: lo + ho → l'ho."},
+        {"id": "d28", "type": "mc", "prompt": "(A ellos) ___ piace viaggiare.", "options": ["Gli", "Li", "Loro"], "answer": 0, "module": "a2-pron-ind", "explain": "Indirecto plural: gli (o, más formal, «piace loro»)."},
+        {"id": "d29", "type": "mc", "prompt": "Quanti caffè bevi al giorno? — ___ bevo due.", "options": ["Ci", "Ne", "Li"], "answer": 1, "module": "a2-ci-ne", "explain": "Ne para la cantidad: ne bevo due."},
+        {"id": "d30", "type": "mc", "prompt": "Roma è ___ grande di Firenze.", "options": ["più", "molto", "tanto"], "answer": 0, "module": "a2-comparativi", "explain": "Comparativo: più … di."},
+        {"id": "d31", "type": "mc", "prompt": "(tú) ¡Abre la ventana, por favor!", "options": ["Apri la finestra, per favore!", "Apre la finestra, per favore!", "Aprire la finestra, per favore!"], "answer": 0, "module": "a2-imperativo", "explain": "Imperativo de tu: apri."},
+        {"id": "d32", "type": "mc", "prompt": "Non sono uscito ___ pioveva.", "options": ["però", "perché", "quindi"], "answer": 1, "module": "a2-connettivi", "explain": "Causa: perché."},
+        {"id": "d33", "type": "mc", "prompt": "Ho conosciuto ___ Maria l'anno scorso.", "options": ["a", "da", "nada: «ho conosciuto Maria»"], "answer": 2, "module": null, "explain": "En italiano no hay «a» personal ante el complemento directo."}
+      ]
+    },
+    {
+      "id": "B1",
+      "title": "Bloque 3 · B1",
+      "items": [
+        {"id": "d34", "type": "mc", "prompt": "Quando sono arrivato alla stazione, il treno ___ già partito.", "options": ["è", "era", "aveva"], "answer": 1, "module": "b1-trapassato", "explain": "Pasado anterior a otro pasado: trapassato, era partito."},
+        {"id": "d35", "type": "mc", "prompt": "Dopo che ___ gli esami, partirò per l'Erasmus.", "options": ["avrò finito", "finirei", "finissi"], "answer": 0, "module": "b1-futuro-ant", "explain": "Acción futura anterior a otra: futuro anteriore."},
+        {"id": "d36", "type": "mc", "prompt": "Mi ha detto che ___ il giorno dopo.", "options": ["arriverebbe", "sarebbe arrivato", "arrivasse"], "answer": 1, "module": "b1-cond-passato", "explain": "Futuro en el pasado: condizionale passato."},
+        {"id": "d37", "type": "fill", "prompt": "Penso che Marco ___ (avere) ragione.", "answer": ["abbia"], "module": "b1-cong-pres", "explain": "Opinión con pensare che → congiuntivo: abbia."},
+        {"id": "d38", "type": "mc", "prompt": "Voglio che voi ___ alla festa.", "options": ["venite", "verrete", "veniate"], "answer": 2, "module": "b1-cong-pres", "explain": "Volere che → congiuntivo: veniate."},
+        {"id": "d39", "type": "mc", "prompt": "Credo che Luca ___ già partito.", "options": ["è", "sia", "fosse"], "answer": 1, "module": "b1-cong-pass", "explain": "Congiuntivo passato: sia partito."},
+        {"id": "d40", "type": "mc", "prompt": "Se ___ più tempo, studierei il cinese.", "options": ["avrei", "avessi", "avevo"], "answer": 1, "module": "b1-ipotetico", "explain": "Periodo ipotetico de 2.º tipo: se + congiuntivo imperfetto."},
+        {"id": "d41", "type": "mc", "prompt": "Hai dato il libro a Sara? — Sì, ___ ho dato ieri.", "options": ["le l'", "gliel'", "lo le"], "answer": 1, "module": "b1-combinati", "explain": "le + lo → glielo; ante ho: gliel'ho."},
+        {"id": "d42", "type": "mc", "prompt": "La ragazza ___ ti ho parlato è spagnola.", "options": ["che", "di cui", "cui"], "answer": 1, "module": "b1-relativi", "explain": "Parlare di qualcuno → di cui."},
+        {"id": "d43", "type": "mc", "prompt": "«Il ponte è stato costruito nel 1950.» Es una frase…", "options": ["activa", "pasiva", "reflexiva"], "answer": 1, "module": "b1-passiva", "explain": "essere + participio: pasiva."},
+        {"id": "d44", "type": "fill", "prompt": "In questo momento (io) ___ (studiare, stare + gerundio).", "answer": ["sto studiando"], "module": "b1-gerundio", "explain": "stare + gerundio: sto studiando."},
+        {"id": "d45", "type": "mc", "prompt": "Marco dice: «Sono stanco». → Marco dice che ___ stanco.", "options": ["è", "sono", "sia"], "answer": 0, "module": "b1-indiretto", "explain": "Con «dice» en presente solo cambia la persona: è."},
+        {"id": "d46", "type": "mc", "prompt": "In Italia ___ cena più tardi che in Germania.", "options": ["si", "ci", "ne"], "answer": 0, "module": "b1-impersonali", "explain": "Si impersonale: si cena."},
+        {"id": "d47", "type": "mc", "prompt": "___ sia utile, il progetto è troppo costoso.", "options": ["Perché", "Benché", "Quindi"], "answer": 1, "module": "b1-argomentare", "explain": "Concesión con benché + congiuntivo."}
+      ]
+    },
+    {
+      "id": "R",
+      "title": "Bloque 4 · Lectura (B1)",
+      "passage": "Da quando si è trasferita a Bologna per l'Erasmus, Lucía ha dovuto abituarsi a ritmi diversi. All'inizio le sembrava strano cenare così presto, ma ormai ci ha fatto l'abitudine. Il vero problema è stato trovare casa: gli affitti sono altissimi e molti proprietari chiedono un contratto di almeno un anno. Alla fine ha trovato una stanza in un appartamento con altre tre studentesse. Se avesse saputo quanto era difficile, avrebbe cominciato a cercare molto prima.",
+      "items": [
+        {"id": "r1", "type": "mc", "prompt": "¿Qué le extrañó a Lucía al principio?", "options": ["El clima", "Cenar tan pronto", "El acento de Bolonia"], "answer": 1, "module": null, "explain": "«Le sembrava strano cenare così presto.»"},
+        {"id": "r2", "type": "mc", "prompt": "¿Por qué le costó encontrar casa?", "options": ["No había pisos en el centro", "Alquileres muy altos y contratos de al menos un año", "No hablaba italiano"], "answer": 1, "module": null, "explain": "«Gli affitti sono altissimi e molti proprietari chiedono un contratto di almeno un anno.»"},
+        {"id": "r3", "type": "mc", "prompt": "¿Qué habría hecho de otra manera?", "options": ["Empezar a buscar mucho antes", "Irse a otra ciudad", "Vivir sola"], "answer": 0, "module": null, "explain": "«Avrebbe cominciato a cercare molto prima.»"}
+      ]
+    }
+  ],
+  "production": {
+    "prompt": "Secondo te, è meglio vivere in una grande città o in un piccolo paese? Perché?",
+    "es": "En tu opinión, ¿es mejor vivir en una gran ciudad o en un pueblo? ¿Por qué? Escribe entre 4 y 8 frases en italiano, con al menos un argumento a favor y otro en contra. Si aún no puedes, escribe lo que sepas o déjalo en blanco.",
+    "min": 2
+  }
+}
