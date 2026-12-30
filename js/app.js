@@ -3,9 +3,11 @@ import * as E from './engine.js';
 import { S, status, init, load, save, canSave, onStatus, resetAll, replaceAll } from './store.js';
 import * as AI from './ai.js';
 import { encodeProgress, decodeProgress } from './code.js';
+import { mountWorld } from './world.js';
+import { THEMES, LEVELS } from './pixel.js';
 
 const C = { modules: [], mod: {}, lessons: {}, tags: {}, levels: [], comp: {}, words: {}, cats: {}, diag: null, scenarios: [], byTag: {} };
-const ui = { inClaude: !!window.claude?.use, reg: {}, ex: {}, step: {}, quiz: {}, listen: {}, write: {}, drafts: {}, aiOK: false, ttsOK: false, session: null, chat: null, srs: null, diag: null, dict: { cat: '', q: '' } };
+const ui = { world: null, wpos: {}, inClaude: !!window.claude?.use, reg: {}, ex: {}, step: {}, quiz: {}, listen: {}, write: {}, drafts: {}, aiOK: false, ttsOK: false, session: null, chat: null, srs: null, diag: null, dict: { cat: '', q: '' } };
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
@@ -203,7 +205,10 @@ const known = () => { const st = E.moduleStatuses(C, S.progress); return C.modul
 const EVAL = { consolidation: 'Consolidación', review: 'Repaso', listening: 'Escucha', writing: 'Escritura', conversation: 'Conversación', vocab: 'Tarjetas', diag: 'Prueba de nivel' };
 const evalRef = e => C.mod[e.ref]?.title || C.scenarios.find(s => s.id === e.ref)?.title || '';
 const actHref = a => ({ lesson: `#leccion-${a.ref}`, consolidation: `#leccion-${a.ref}`, srs: '#tarjetas', listening: `#escucha-${a.ref}`, conversation: `#conversacion-${a.ref}`, writing: `#escritura-${a.ref}`, reviews: '#repaso', errors: '#errores' }[a.kind] || '#inicio');
-const backLink = (href, label) => `<p style="margin:16px 0 0"><a href="${href}" class="small">← ${esc(label)}</a></p>`;
+const backLink = (href, label) => `<p style="margin:16px 0 0"><a href="${href}" class="btn sm back">◀ ${esc(label)}</a></p>`;
+function curLevel() { const m = E.currentModule(C, S.progress); if (m) return m.level; const st = E.moduleStatuses(C, S.progress); return (C.modules.find(x => !['done', 'review'].includes(st[x.id])) || C.modules[C.modules.length - 1]).level; }
+const worldHref = lv => `#mundo-${(lv || ui.world || curLevel()).toLowerCase()}`;
+const gymHref = lv => `#palestra-${(lv || ui.world || curLevel()).toLowerCase()}`;
 
 /* ======================= Vistas ======================= */
 function viewWelcome() {
@@ -420,7 +425,7 @@ function lessonFoot(mid) {
 function viewLesson(mid) {
   const m = C.mod[mid]; if (!m || !m.lessons.length || !C.lessons[m.lessons[0]]) return viewNotFound();
   const st = E.moduleStatuses(C, S.progress)[mid];
-  if (st === 'locked') return `${backLink('#ruta', 'Ruta')}<section class="sec card"><h2>${esc(m.title)}</h2><p>Este módulo se desbloquea al completar: ${esc(m.prereq.filter(id => E.moduleStatuses(C, S.progress)[id] !== 'done').map(id => C.mod[id].title).join(', '))}.</p><a class="btn" href="#ruta">Volver a la ruta</a></section>`;
+  if (st === 'locked') return `${backLink(worldHref(m.level), 'Volver al mundo')}<section class="sec card"><h2>${esc(m.title)}</h2><p>Este módulo se desbloquea al completar: ${esc(m.prereq.filter(id => E.moduleStatuses(C, S.progress)[id] !== 'done').map(id => C.mod[id].title).join(', '))}.</p><a class="btn" href="#ruta">Ver todas las casetas</a></section>`;
   const L = C.lessons[m.lessons[0]], ls = lst(mid, L.id) || { phase: 0, guided: {}, autonomous: {} };
   const step = ui.step[mid] ?? Math.min(ls.phase || 0, 6);
   const reached = Math.max(ls.phase || 0, step);
@@ -434,7 +439,7 @@ function viewLesson(mid) {
   if (step === 5) body = `<div class="practice"><span class="tag-pr">Práctica autónoma</span><p class="small mut" style="margin:0 0 10px">Sin pistas: demuestra que puedes aplicarlo solo.</p>${L.autonomous.map((e, i) => exHTML(e, 'a:' + mid, { num: i + 1 })).join('')}</div>`;
   if (step === 6) body = consolHTML(mid, L, ls);
   const steps = E.PHASES.map((ph, i) => `<button class="${i < reached || (i <= reached && ls.phase >= 7) ? 'on' : i === step ? 'cur' : ''}" data-act="step" data-m="${mid}" data-s="${i}" ${i > reached ? 'disabled' : ''} aria-label="${ph}" title="${ph}"></button>`).join('');
-  return `<div class="lesson">${backLink('#ruta', 'Ruta')}<div class="lhead"><span class="chip">${m.level}</span> ${chip(st)}<h1 style="margin-top:10px">${esc(L.title)}</h1><p class="mut" style="margin:0">${esc(L.it)}</p>
+  return `<div class="lesson">${backLink(worldHref(m.level), 'Volver al mundo')}<div class="lhead"><span class="chip">${m.level}</span> ${chip(st)}<h1 style="margin-top:10px">${esc(L.title)}</h1><p class="mut" style="margin:0">${esc(L.it)}</p>
     <div class="steps">${steps}</div><div class="stepname">Paso ${step + 1} de 7 · ${E.PHASES[step]}</div></div>${body}${step < 6 ? lessonFoot(mid) : backNav(mid)}</div>`;
 }
 const backNav = mid => `<div class="lnav"><button class="btn" data-act="step" data-m="${mid}" data-s="5">Anterior</button><span></span></div>`;
@@ -448,7 +453,7 @@ function consolHTML(mid, L, ls) {
     res = `<div class="score"><b>${pct(q.result.score)}</b><span>${pass ? 'Superada. El módulo queda completado y se programa un primer repaso en 3 días.' : `Por debajo del ${pct(L.consolidation.threshold)}: el módulo no se da por superado. Repasa la teoría y los ejemplos y vuelve a intentarlo.`}</span></div>
       <div class="row">${pass ? '' : `<button class="btn pri" data-act="retry" data-m="${mid}">Intentarlo de nuevo</button><button class="btn" data-act="step" data-m="${mid}" data-s="1">Repasar la teoría</button>`}</div>
       ${pass ? `<div class="card" style="margin-top:12px"><h3>Resumen</h3><ul style="padding-left:1.2em">${L.summary.map(s => `<li>${md(s)}</li>`).join('')}</ul><h3>Para completar el módulo</h3>
-        <div class="row"><a class="btn" href="#escucha-${mid}">Escucha: ${esc(L.listening.title)}</a>${ui.aiOK ? `<a class="btn" href="#escritura-${mid}">Producción escrita</a>` : ''}${nextModuleBtn()}</div></div>${codeCard('Nuevo código de progreso')}` : ''}`;
+        <div class="row"><a class="btn" href="#escucha-${mid}">Escucha: ${esc(L.listening.title)}</a>${ui.aiOK ? `<a class="btn" href="#escritura-${mid}">Producción escrita</a>` : ''}<a class="btn pri" href="${worldHref(C.mod[mid].level)}">Volver al mundo</a></div></div>${codeCard('Nuevo código de progreso')}` : ''}`;
   }
   return `<div class="practice"><span class="tag-pr">Consolidación</span><p class="small mut" style="margin:0 0 10px">Prueba final del módulo: ${items.length} preguntas, sin corrección hasta el final. Necesitas un ${pct(L.consolidation.threshold)}.${done && !q.result ? ' Ya la superaste; puedes repetirla para practicar.' : ''}</p>
     ${items.map((e, i) => exHTML(e, ctx, { deferred: true, shuffle: true, num: i + 1 })).join('')}
@@ -505,7 +510,7 @@ function viewListen(mid) {
   const L = C.lessons[m.lessons[0]], LS = L.listening, st = ui.listen[mid] || (ui.listen[mid] = { plays: 0 });
   const ctx = 'l:' + mid, prev = lst(mid, L.id)?.listening;
   const unlocked = st.finished || prev || !ui.ttsOK || LS.questions.every(q => ui.ex[`${ctx}|${q.id}`]?.done);
-  return `<div class="lesson">${backLink('#practica', 'Práctica')}<section class="sec"><span class="chip">${m.level} · ${esc(m.title)}</span><h1 style="margin-top:10px">${esc(LS.title)}</h1><p><strong>Contexto:</strong> ${esc(LS.context)}</p>
+  return `<div class="lesson">${backLink(gymHref(), 'Volver a la palestra')}<section class="sec"><span class="chip">${m.level} · ${esc(m.title)}</span><h1 style="margin-top:10px">${esc(LS.title)}</h1><p><strong>Contexto:</strong> ${esc(LS.context)}</p>
     ${ui.ttsOK ? `<div class="row"><button class="btn pri" data-act="play" data-m="${mid}" data-r="1">${st.playing ? 'Reproduciendo…' : 'Escuchar'}</button><button class="btn" data-act="play" data-m="${mid}" data-r="0.8">Más despacio</button><button class="btn" data-act="stop">Parar</button></div><p class="tiny mut">Puedes escucharlo tantas veces como quieras${st.plays ? ` (llevas ${st.plays})` : ''}. Voces sintéticas de Claude.</p>`
     : `<p class="notice">${ui.inClaude ? 'El audio no está disponible en esta vista.' : 'Esta versión no tiene audio (solo funciona al abrir la academia desde Claude).'} Haz la actividad como lectura: el diálogo está debajo y cuenta como comprensión lectora.</p>`}
     ${prev ? `<p class="small mut">Última vez: ${pct(prev.score)} el ${E.human(prev.at)}.</p>` : ''}</section>
@@ -530,7 +535,7 @@ function srsQueue() {
 function viewCards() {
   const s = ui.srs;
   const all = Object.values(S.vocab), counts = { new: all.filter(c => c.state === 'new').length, learning: all.filter(c => c.state === 'learning').length, mastered: all.filter(c => c.state === 'mastered').length };
-  const head = `${backLink('#practica', 'Práctica')}<section class="sec"><h1>Tarjetas</h1><p class="mut">Intenta recordar antes de girar la tarjeta. El sistema programa el siguiente repaso según lo bien que la recuerdes.</p>
+  const head = `${backLink(gymHref(), 'Volver a la palestra')}<section class="sec"><h1>Tarjetas</h1><p class="mut">Intenta recordar antes de girar la tarjeta. El sistema programa el siguiente repaso según lo bien que la recuerdes.</p>
     <p class="small">${counts.new} nuevas · ${counts.learning} en aprendizaje · ${counts.mastered} dominadas</p></section>`;
   if (!s || s.i >= s.queue.length) {
     const q = srsQueue(), fin = s && s.queue.length;
@@ -563,7 +568,7 @@ function grade(g) {
 function viewDict() {
   const ids = Object.keys(S.vocab).filter(id => C.words[id]);
   const label = { new: 'Nueva', learning: 'En aprendizaje', mastered: 'Dominada' };
-  return `${backLink('#practica', 'Práctica')}<section class="sec"><h1>Diccionario personal</h1><p class="mut">${ids.length} de ${Object.keys(C.words).length} palabras del curso incorporadas.</p>
+  return `${backLink(gymHref(), 'Volver a la palestra')}<section class="sec"><h1>Diccionario personal</h1><p class="mut">${ids.length} de ${Object.keys(C.words).length} palabras del curso incorporadas.</p>
     <div class="row"><select id="dcat" data-set="dcat" style="max-width:280px"><option value="">Todas las categorías</option>${Object.entries(C.cats).map(([k, v]) => `<option value="${k}" ${ui.dict.cat === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select><input type="text" id="dq" placeholder="Buscar en italiano o español" value="${esc(ui.dict.q)}" style="max-width:320px" aria-label="Buscar"></div></section>
     <section class="sec">${ids.length ? `<div class="card scroll"><table class="stack" id="dtable"><thead><tr><th>Palabra</th><th>Traducción</th><th>Categoría</th><th>Estado</th><th>Próximo repaso</th></tr></thead><tbody>
       ${ids.map(id => { const w = C.words[id], c = S.vocab[id]; return `<tr data-cat="${w.cat}" data-s="${esc((w.it + ' ' + w.es).toLowerCase())}"><td data-l="Palabra"><strong>${esc(wordTitle(w))}</strong></td><td data-l="Traducción">${esc(w.es)}</td><td data-l="Categoría">${esc(C.cats[w.cat])}</td><td data-l="Estado">${label[c.state] || c.state}</td><td data-l="Próximo repaso">${E.human(c.due)}</td></tr>`; }).join('')}
@@ -580,9 +585,9 @@ function errorsTable(list) {
   return `<div class="scroll"><table class="stack"><thead><tr><th>Escribiste</th><th>Correcto</th><th>Tipo</th><th>Explicación</th></tr></thead><tbody>${list.map(x => `<tr><td data-l="Escribiste">${esc(x.original)}</td><td data-l="Correcto"><strong>${esc(x.correct)}</strong></td><td data-l="Tipo"><span class="chip ${sev[x.severity] ?? ''}">${esc(x.severity)}</span><br><span class="tiny mut">${esc(x.type)}</span></td><td data-l="Explicación">${esc(x.explanation)}${x.rule ? `<br><span class="tiny mut">Regla: ${esc(x.rule)}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function viewConv(id) {
-  if (!ui.aiOK) return `${backLink('#practica', 'Práctica')}<section class="sec"><h1>Conversación</h1><p class="notice">El interlocutor IA no está disponible en esta vista. Abre la academia desde Claude con tu cuenta para conversar.</p></section>`;
+  if (!ui.aiOK) return `${backLink(gymHref(), 'Volver a la palestra')}<section class="sec"><h1>Conversación</h1><p class="notice">El interlocutor IA no está disponible en esta vista. Abre la academia desde Claude con tu cuenta para conversar.</p></section>`;
   const st = E.moduleStatuses(C, S.progress);
-  if (!id) return `${backLink('#practica', 'Práctica')}<section class="sec"><h1>Conversación</h1><p class="mut">Un interlocutor nativo simulado por Claude. No te corrige mientras hablas: al terminar recibes todas las correcciones juntas y una valoración.</p></section>
+  if (!id) return `${backLink(gymHref(), 'Volver a la palestra')}<section class="sec"><h1>Conversación</h1><p class="mut">Un interlocutor nativo simulado por Claude. No te corrige mientras hablas: al terminar recibes todas las correcciones juntas y una valoración.</p></section>
     <section class="sec grid">${C.scenarios.map(s => { const open = ['done', 'progress', 'review'].includes(st[s.after]); return `<div class="card"><span class="chip">${s.level}</span><h3 style="margin-top:8px">${esc(s.title)}</h3><p class="small">${esc(s.goal)}</p>${open ? `<a class="btn pri sm" href="#conversacion-${s.id}">Practicar</a>` : `<p class="tiny mut">Se abre al empezar «${esc(C.mod[s.after].title)}».</p>`}</div>`; }).join('')}</section>`;
   const sc = C.scenarios.find(s => s.id === id); if (!sc) return viewNotFound();
   const ch = ui.chat && ui.chat.sc.id === id ? ui.chat : null;
@@ -631,7 +636,7 @@ async function chatEnd() {
 function viewWrite(mid) {
   const m = C.mod[mid]; if (!m || !m.lessons.length) return viewNotFound();
   const L = C.lessons[m.lessons[0]], P = L.production, prev = lst(mid, L.id)?.production, r = ui.write[mid];
-  return `<div class="lesson">${backLink('#practica', 'Práctica')}<section class="sec"><span class="chip">${m.level} · ${esc(m.title)}</span><h1 style="margin-top:10px">Producción escrita</h1><p>${esc(P.prompt)}</p>
+  return `<div class="lesson">${backLink(gymHref(), 'Volver a la palestra')}<section class="sec"><span class="chip">${m.level} · ${esc(m.title)}</span><h1 style="margin-top:10px">Producción escrita</h1><p>${esc(P.prompt)}</p>
     ${prev ? `<p class="small mut">Última corrección: ${prev.score}/10 el ${E.human(prev.at)}.</p>` : ''}</section>
     ${ui.aiOK ? `<section class="sec"><textarea id="wtext" data-m="${mid}" placeholder="Scrivi qui…" aria-label="Tu texto">${esc(ui.drafts[mid] ?? '')}</textarea>
       <div class="row" style="margin-top:10px"><button class="btn pri" data-act="writecheck" data-m="${mid}" ${r?.busy ? 'disabled' : ''}>${r?.busy ? 'Corrigiendo…' : 'Corregir con el profesor IA'}</button><span class="tiny mut">Mínimo ${P.min} frases. No uses traductor: la corrección solo es útil si el texto es tuyo.</span></div>
@@ -665,7 +670,7 @@ async function writeCheck(mid) {
 /* ---------- Repaso espaciado de gramática ---------- */
 function viewReviews() {
   const due = E.dueReviews(C, S.progress, day());
-  const head = `${backLink('#practica', 'Práctica')}<section class="sec"><h1>Repaso de gramática</h1><p class="mut">Cada módulo superado vuelve a aparecer a los 3, 7, 21, 60 y 120 días. Si fallas un repaso, el módulo pasa a «Necesita repaso» y bloquea los módulos que dependen de él hasta que lo recuperes.</p></section>`;
+  const head = `${backLink(gymHref(), 'Volver a la palestra')}<section class="sec"><h1>Repaso de gramática</h1><p class="mut">Cada módulo superado vuelve a aparecer a los 3, 7, 21, 60 y 120 días. Si fallas un repaso, el módulo pasa a «Necesita repaso» y bloquea los módulos que dependen de él hasta que lo recuperes.</p></section>`;
   if (!due.length) {
     const next = C.modules.filter(m => S.progress[m.id]?.review).map(m => ({ m, d: S.progress[m.id].review.due })).sort((a, b) => a.d.localeCompare(b.d))[0];
     return `${head}<div class="empty">No hay repasos pendientes.${next ? ` El próximo: ${esc(next.m.title)}, el ${E.human(next.d)}.` : ''}</div>`;
@@ -692,7 +697,7 @@ function reviewCheck(mid) {
 /* ---------- Puntos débiles ---------- */
 function viewErrors() {
   const weak = E.weakTags(S.errors, day(), 5);
-  const head = `${backLink('#practica', 'Práctica')}<section class="sec"><h1>Puntos débiles</h1><p class="mut">Aquí aparece lo que fallas dos o más veces. Para cada punto: la teoría, tus errores y ejercicios específicos. Tres aciertos seguidos lo dan por resuelto y se vuelve a comprobar a la semana.</p></section>`;
+  const head = `${backLink(gymHref(), 'Volver a la palestra')}<section class="sec"><h1>Puntos débiles</h1><p class="mut">Aquí aparece lo que fallas dos o más veces. Para cada punto: la teoría, tus errores y ejercicios específicos. Tres aciertos seguidos lo dan por resuelto y se vuelve a comprobar a la semana.</p></section>`;
   if (!weak.length) return `${head}<div class="empty">No hay errores recurrentes ahora mismo. Sigue así.</div>`;
   return head + weak.map(t => {
     const e = S.errors[t], tg = C.tags[t], pool = E.seededShuffle(C.byTag[t] || [], t + day()).slice(0, 4);
@@ -705,19 +710,84 @@ function viewErrors() {
 }
 
 /* ---------- Práctica (centro) ---------- */
-function viewPractice() {
-  const st = E.moduleStatuses(C, S.progress), d = day();
-  const started = C.modules.filter(m => m.lessons.length && C.lessons[m.lessons[0]] && ['done', 'progress', 'review'].includes(st[m.id]));
+function viewPractice(arg) {
+  const lv = arg && THEMES[arg.toUpperCase()] ? arg.toUpperCase() : (ui.world || curLevel());
+  ui.world = lv;
+  const th = THEMES[lv], st = E.moduleStatuses(C, S.progress), d = day();
+  const mods = C.modules.filter(m => m.level === lv);
+  const started = mods.filter(m => m.lessons.length && C.lessons[m.lessons[0]] && ['done', 'progress', 'review'].includes(st[m.id]));
   const due = Object.values(S.vocab).filter(c => c.due <= d).length;
-  return `<section class="sec"><h1>Práctica</h1><p class="mut">Todo lo que no es una lección nueva: repasar, escuchar, conversar y escribir.</p></section>
+  const revs = E.dueReviews(C, S.progress, d).filter(m => m.level === lv).length;
+  const weak = E.weakTags(S.errors, d, 20).filter(t => C.mod[C.tags[t]?.module]?.level === lv).length;
+  const scen = C.scenarios.filter(sc => sc.level === lv && ['done', 'progress', 'review'].includes(st[sc.after]));
+  return `${backLink(worldHref(lv), 'Volver al mundo')}<section class="sec"><span class="chip">Mundo ${lv} · ${esc(th.name)}</span><h1 style="margin-top:10px">Palestra</h1><p class="mut">El gimnasio de este mundo: entrena lo aprendido sin abrir lecciones nuevas.</p></section>
   <section class="sec grid">
     <div class="card"><h3>Tarjetas</h3><p>${due} para hoy · ${Object.keys(S.vocab).length} en total</p><div class="row"><a class="btn pri sm" href="#tarjetas">Repasar</a><a class="btn sm" href="#diccionario">Diccionario</a></div></div>
-    <div class="card"><h3>Repaso de gramática</h3><p>${E.dueReviews(C, S.progress, d).length} pendientes</p><a class="btn sm" href="#repaso">Abrir</a></div>
-    <div class="card"><h3>Puntos débiles</h3><p>${E.weakTags(S.errors, d, 5).length} detectados</p><a class="btn sm" href="#errores">Trabajarlos</a></div>
-    ${ui.aiOK ? '<div class="card"><h3>Conversación</h3><p>Interlocutor IA con corrección al final.</p><a class="btn sm" href="#conversacion">Elegir escenario</a></div>' : ''}
+    <div class="card"><h3>Repaso de gramática</h3><p>${revs} pendiente${revs === 1 ? '' : 's'} en este mundo</p><a class="btn sm" href="#repaso">Abrir</a></div>
+    <div class="card"><h3>Puntos débiles</h3><p>${weak} de este mundo</p><a class="btn sm" href="#errores">Trabajarlos</a></div>
+    ${ui.aiOK ? `<div class="card"><h3>Conversación</h3><p>${scen.length ? `${scen.length} escenario${scen.length === 1 ? '' : 's'} de este mundo` : 'Se abren al empezar las casetas de este mundo.'}</p>${scen.length ? '<a class="btn sm" href="#conversacion">Elegir escenario</a>' : ''}</div>` : ''}
   </section>
-  <section class="sec"><h2>${ui.aiOK ? 'Escucha y escritura por módulo' : 'Escuchas por módulo'}</h2>${started.length ? `<div class="card scroll"><table class="stack"><thead><tr><th>Módulo</th><th>Escucha</th><th>Escritura</th></tr></thead><tbody>${started.map(m => { const ls = lst(m.id, m.lessons[0]); return `<tr><td data-l="Módulo"><strong>${esc(m.title)}</strong><br><span class="tiny mut">${m.level}</span></td><td data-l="Escucha"><a href="#escucha-${m.id}">${esc(C.lessons[m.lessons[0]].listening.title)}</a>${ls?.listening ? ` · ${pct(ls.listening.score)}` : ''}</td><td data-l="Escritura">${ui.aiOK ? `<a href="#escritura-${m.id}">Redactar</a>` : '—'}${ls?.production ? ` · ${ls.production.score}/10` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="empty">Empieza tu primera lección para desbloquear escuchas y redacciones.</div>'}</section>`;
+  <section class="sec"><h2>${ui.aiOK ? 'Escucha y escritura' : 'Escuchas'}</h2>${started.length ? `<div class="card scroll"><table class="stack"><thead><tr><th>Caseta</th><th>Escucha</th>${ui.aiOK ? '<th>Escritura</th>' : ''}</tr></thead><tbody>${started.map(m => { const ls = lst(m.id, m.lessons[0]); return `<tr><td data-l="Caseta"><strong>${esc(m.title)}</strong></td><td data-l="Escucha"><a href="#escucha-${m.id}">${esc(C.lessons[m.lessons[0]].listening.title)}</a>${ls?.listening ? ` · ${pct(ls.listening.score)}` : ''}</td>${ui.aiOK ? `<td data-l="Escritura"><a href="#escritura-${m.id}">Redactar</a>${ls?.production ? ` · ${ls.production.score}/10` : ''}</td>` : ''}</tr>`; }).join('')}</tbody></table></div>` : '<div class="empty">Entra en tu primera caseta de este mundo para desbloquear sus escuchas.</div>'}</section>`;
 }
+
+/* ---------- Mundos ---------- */
+let WV = null;
+const ST_TEXT = { locked: 'Cerrada', available: 'Abierta', progress: 'En curso', done: 'Superada', review: 'Necesita repaso', soon: 'En obras' };
+function worldModel(lv) {
+  const st = E.moduleStatuses(C, S.progress), cur = E.currentModule(C, S.progress);
+  const mods = C.modules.filter(m => m.level === lv).map((m, i) => ({ id: m.id, type: m.type || 'module', num: i + 1, title: m.title, it: m.it, status: st[m.id], missing: m.prereq.filter(p => st[p] !== 'done').map(p => C.mod[p].title) }));
+  return { level: lv, mods, questId: cur && cur.level === lv ? cur.id : null };
+}
+const wdlg = (title, body, action) => `<div class="wd-t">${esc(title)}</div><div class="wd-b">${esc(body)}</div>${action ? `<button class="btn pri sm" data-wact="enter">${esc(action)} <kbd>A</kbd></button>` : ''}`;
+function worldDescribe(t) {
+  const th = THEMES[t.level];
+  if (t.kind === 'gym') return { html: wdlg(`Palestra · ${th.name}`, 'Tarjetas, repasos, puntos débiles y escuchas de este mundo.', 'Entrar') };
+  if (t.kind === 'stone') return { html: wdlg('Piedra de las contraseñas', 'Lee tu código de progreso o escribe uno para recuperar tu avance.', 'Leer') };
+  if (t.kind === 'sign') {
+    const mods = worldModel(t.level).mods, d = mods.filter(m => m.status === 'done' || m.status === 'review').length;
+    return { html: wdlg(`Mundo ${t.level} · ${th.name}`, `${d} de ${mods.length} casetas superadas. ${C.levels.find(l => l.id === t.level)?.goal || ''}`, null) };
+  }
+  const m = t.mod; if (!m) return { html: '' };
+  const title = m.type === 'exam' ? `Examen ${t.level}` : `Caseta ${m.num} · ${m.title}`;
+  const tail = { locked: `Cerrada. Antes tienes que superar: ${m.missing.join(', ')}.`, soon: `${m.type === 'exam' ? 'El examen' : 'Esta caseta'} está en obras: su contenido aún está en preparación.`, progress: 'Estás a mitad de esta caseta.', available: 'Abierta: puedes empezarla.', done: 'Superada. Puedes volver a entrar para repasar.', review: 'Toca repasarla para mantenerla superada.' }[m.status];
+  const action = { progress: 'Continuar', available: 'Entrar', done: 'Volver a entrar', review: 'Repasar' }[m.status] || null;
+  return { html: wdlg(title, `${m.it} · ${tail}`, action) };
+}
+function worldEnter(t) {
+  if (t.kind === 'gym') { location.hash = gymHref(t.level); return; }
+  if (t.kind === 'stone') { modal(`<h3>Piedra de las contraseñas</h3>${codeCard('Tu código de progreso')}<h3 style="margin-top:14px">Escribir un código</h3>${restoreForm()}<div class="row" style="margin-top:14px"><button class="btn" data-act="closemodal">Cerrar</button></div>`); return; }
+  const m = t.mod;
+  if (!m || m.status === 'locked' || m.status === 'soon') return;
+  location.hash = m.status === 'review' ? '#repaso' : '#leccion-' + m.id;
+}
+function viewWorld(arg) {
+  const lv = arg && THEMES[arg.toUpperCase()] ? arg.toUpperCase() : curLevel();
+  ui.world = lv;
+  const th = THEMES[lv], wm = worldModel(lv), done = wm.mods.filter(m => m.status === 'done' || m.status === 'review').length;
+  const arrow = d => `<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${{ up: 'M5 2 9 7H1z', down: 'M5 8 1 3h8z', left: 'M2 5 7 1v8z', right: 'M8 5 3 9V1z' }[d]}" fill="currentColor"/></svg>`;
+  return `<section class="world" id="wroot" data-level="${lv}">
+    <canvas aria-label="Mapa del mundo ${lv}, ${esc(th.name)}. Muévete con las flechas y entra con Enter."></canvas>
+    <div class="wtop"><span class="wtitle"><b>Mundo ${lv}</b> ${esc(th.name)} · ${done}/${wm.mods.length}</span>${banner('mundo')}</div>
+    <div class="wdialog" hidden aria-live="polite"></div>
+    <div class="wpad"><div class="dpad">${['up', 'left', 'right', 'down'].map(d => `<button data-dir="${d}" class="d-${d}" aria-label="${{ up: 'Arriba', down: 'Abajo', left: 'Izquierda', right: 'Derecha' }[d]}">${arrow(d)}</button>`).join('')}</div><button class="abtn" data-a="1" aria-label="Entrar">A</button></div>
+    <p class="whelp">Flechas o WASD para moverte · Enter para entrar · o toca una caseta</p>
+    <nav class="sr-only" aria-label="Casetas del mundo ${lv}">${wm.mods.map(m => `<a href="#leccion-${m.id}">Caseta ${m.num}: ${esc(m.title)} (${ST_TEXT[m.status]})</a>`).join('')}<a href="${gymHref(lv)}">Palestra</a></nav>
+  </section>`;
+}
+function mountWorldView(lv) {
+  const root = $('#wroot'); if (!root) return;
+  WV = mountWorld(root, worldModel(lv), { enter: worldEnter, describe: worldDescribe, moved: p => { ui.wpos[lv] = p; try { sessionStorage.setItem('it-wpos', JSON.stringify(ui.wpos)); } catch { } } }, ui.wpos[lv]);
+  window.__world = WV;
+}
+function renderMenu() {
+  const m = $('#menu'); if (!m) return;
+  $('#menubtn').hidden = !S.profile;
+  if (!S.profile) { m.innerHTML = ''; return; }
+  const st = E.moduleStatuses(C, S.progress), [r] = parseHash();
+  m.innerHTML = `<p class="mh">Mundos</p>${LEVELS.map(lv => { const mods = C.modules.filter(x => x.level === lv), d = mods.filter(x => st[x.id] === 'done' || st[x.id] === 'review').length; return `<a href="#mundo-${lv.toLowerCase()}" class="mi ${r === 'mundo' && ui.world === lv ? 'on' : ''}"><span class="sw" style="background:${THEMES[lv].ui.accent}"></span><span><b>${lv} · ${THEMES[lv].name}</b><small>${d} de ${mods.length} casetas</small></span></a>`; }).join('')}
+    <p class="mh">Academia</p><a class="mi" href="#inicio"><span class="sw ic"></span><span><b>Inicio</b><small>Tu siguiente paso y tu semana</small></span></a><a class="mi" href="#plan"><span class="sw ic"></span><span><b>Mi plan</b><small>Sesiones e itinerario</small></span></a><a class="mi" href="#progreso"><span class="sw ic"></span><span><b>Progreso</b><small>Competencias y código</small></span></a>`;
+}
+function setMenu(open) { const m = $('#menu'), b = $('#menubtn'); if (!m || !b) return; m.hidden = !open; b.setAttribute('aria-expanded', String(open)); }
 
 /* ---------- Progreso ---------- */
 function viewProgress() {
@@ -734,6 +804,7 @@ function viewProgress() {
   <section class="sec"><h2>Historial de errores</h2>${errs.length ? `<div class="card scroll"><table class="stack"><thead><tr><th>Punto</th><th>Veces</th><th>Último</th><th>Estado</th><th>Ejemplo</th></tr></thead><tbody>${errs.map(([t, e]) => `<tr><td data-l="Punto">${esc(C.tags[t]?.label || t)}</td><td data-l="Veces">${e.n}</td><td data-l="Último">${e.last ? E.human(e.last) : '—'}</td><td data-l="Estado">${e.resolved ? 'Resuelto' : 'Activo'}</td><td data-l="Ejemplo">${e.recent?.[0] ? `${esc(e.recent[0].a)} → <strong>${esc(e.recent[0].sol)}</strong>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Sin errores registrados todavía.</div>'}</section>
   <section class="sec"><h2>Evaluaciones</h2>${ev.length ? `<div class="card scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Tipo</th><th>Contenido</th><th>Resultado</th></tr></thead><tbody>${ev.map(e => `<tr><td data-l="Fecha">${E.human(e.at)}</td><td data-l="Tipo">${EVAL[e.type] || e.type}</td><td data-l="Contenido">${esc(evalRef(e))}</td><td data-l="Resultado"><strong>${pct(e.score)}</strong></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aún no hay evaluaciones.</div>'}</section>
   ${codeCard('Tu código de progreso')}
+  <section class="sec card"><h3>Todas las casetas en lista</h3><p class="small">La ruta completa de A0 a B1 como lista, con el estado de cada módulo.</p><a class="btn sm" href="#ruta">Ver la lista</a></section>
   <section class="sec card"><h3>Prueba de nivel</h3>${dg ? `<p>${dg.restored ? `Punto de partida <strong>${dg.start}</strong>, recuperado de un código el ${E.human(dg.at)}.` : `Hecha el ${E.human(dg.at)}. Punto de partida: <strong>${dg.start}</strong>.`}</p>${diagBars(dg.blocks || {})}` : '<p class="mut">No la has hecho todavía.</p>'}<a class="btn sm" href="#diagnostico">${dg ? 'Repetir la prueba' : 'Hacer la prueba'}</a></section>
   <section class="sec card"><h3>Recuperar con un código</h3><p class="small">Sustituye el progreso de este dispositivo por el que guarda un código.</p>${restoreForm()}</section>
   <section class="sec card"><h3>Datos</h3><p class="small mut">${status.mode === 'db' ? 'Tu progreso se guarda en tu espacio privado de esta academia: nadie más puede verlo, tampoco quien comparta la página contigo.' : status.mode === 'local' ? 'Tu progreso se guarda automáticamente en este navegador. Si cambias de dispositivo o el navegador borra sus datos, recupéralo con tu código.' : 'Esta vista no puede guardar datos: lo que hagas se perderá al cerrar. Apunta tu código antes de salir.'}</p><button class="btn sm" data-act="askreset">Borrar todo mi progreso</button></section>`;
@@ -798,7 +869,7 @@ async function doRestore() {
   ui.ex = {}; ui.quiz = {}; ui.step = {}; ui.srs = null; ui.diag = null; ui.session = null;
   try { sessionStorage.removeItem('it-session'); } catch { }
   await replaceAll(next);
-  location.hash = '#inicio'; render(); toast('Progreso recuperado.');
+  ui.wpos = {}; location.hash = '#mundo'; render(); toast('Progreso recuperado.');
 }
 
 /* ---------- Prueba de nivel ---------- */
@@ -865,19 +936,19 @@ function diagResult() {
       <p><strong>Empiezas por:</strong> ${cur ? esc(cur.title) : 'el primer módulo disponible'}${cur && cur.level !== res.start ? ` <span class="small mut">(es el primer módulo con contenido publicado y sin superar; el resto de ${res.start} se irá añadiendo)</span>` : ''}.</p></div>
     ${prod ? `<div class="card" style="margin-top:14px"><h3>Tu redacción</h3>${prod.busy ? '<p class="mut">El profesor IA está corrigiendo tu texto…</p>' : prod.err ? `<p class="notice err">${esc(prod.err)}</p>` : writeResult(prod.res)}</div>` : ''}
     <h2 style="margin-top:22px">Revisa tus respuestas</h2>${(() => { let n = 0; return C.diag.blocks.map(b => b.items.map(it => exHTML(it, 'd:x', { deferred: true, num: ++n })).join('')).join(''); })()}
-    <div class="row" style="margin:18px 0"><a class="btn pri" href="${cur ? '#leccion-' + cur.id : '#ruta'}">Empezar</a><a class="btn" href="#plan">Ver mi plan</a></div></section>`;
+    <div class="row" style="margin:18px 0"><a class="btn pri" href="${worldHref(cur?.level || res.start)}">Ir a mi mundo</a><a class="btn" href="#plan">Ver mi plan</a></div></section>`;
 }
 
 function viewNotFound() { return `<section class="sec"><h2>No se encuentra esta página</h2><a class="btn" href="#inicio">Ir al inicio</a></section>`; }
 
 /* ======================= Enrutado ======================= */
-const VIEWS = { inicio: viewHome, plan: viewPlan, ruta: viewRoute, practica: viewPractice, progreso: viewProgress, leccion: viewLesson, escucha: viewListen, tarjetas: viewCards, diccionario: viewDict, conversacion: viewConv, escritura: viewWrite, repaso: viewReviews, errores: viewErrors, diagnostico: viewDiag, sesion: viewSession };
-const NAV = { leccion: 'ruta', escucha: 'practica', tarjetas: 'practica', diccionario: 'practica', conversacion: 'practica', escritura: 'practica', repaso: 'practica', errores: 'practica', sesion: 'plan', diagnostico: 'inicio' };
+const VIEWS = { mundo: viewWorld, palestra: viewPractice, inicio: viewHome, plan: viewPlan, ruta: viewRoute, practica: viewPractice, progreso: viewProgress, leccion: viewLesson, escucha: viewListen, tarjetas: viewCards, diccionario: viewDict, conversacion: viewConv, escritura: viewWrite, repaso: viewReviews, errores: viewErrors, diagnostico: viewDiag, sesion: viewSession };
 const TRACK = { leccion: 'grammar', repaso: 'grammar', errores: 'grammar', diagnostico: 'grammar', tarjetas: 'vocab', escucha: 'listening', conversacion: 'speaking', escritura: 'writing' };
 function parseHash() {
-  const h = decodeURIComponent(location.hash.slice(1)) || 'inicio';
-  for (const p of ['leccion', 'escucha', 'escritura', 'sesion', 'conversacion']) if (h.startsWith(p + '-')) return [p, h.slice(p.length + 1)];
-  return [VIEWS[h] ? h : 'inicio', null];
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h) return ['mundo', null];
+  for (const p of ['leccion', 'escucha', 'escritura', 'sesion', 'conversacion', 'mundo', 'palestra']) if (h.startsWith(p + '-')) return [p, h.slice(p.length + 1)];
+  return [VIEWS[h] ? h : 'mundo', null];
 }
 let lastRoute = '';
 function banner(r) {
@@ -892,15 +963,30 @@ function render() {
   if (status.mode === 'connecting') { v.innerHTML = '<p class="mut" style="padding:40px 0">Conectando con tu progreso…</p>'; return; }
   if (status.mode === 'error') { v.innerHTML = `<section class="sec card"><h2>No se puede abrir tu progreso</h2><p>${esc(status.error)}</p><p class="small mut">Tus datos no se han tocado. Comprueba la conexión y vuelve a intentarlo.</p><button class="btn pri" data-act="retryload">Reintentar</button></section>`; return; }
   const [r, arg] = parseHash();
+  setMenu(false);
+  const inWorld = !!S.profile && r === 'mundo';
+  if (inWorld && WV && $('#wroot')) {
+    const lv = arg && THEMES[arg.toUpperCase()] ? arg.toUpperCase() : curLevel();
+    if (WV.level === lv) { WV.update(worldModel(lv)); const t = $('#wroot .wtop'); if (t) { const wm = worldModel(lv); t.innerHTML = `<span class="wtitle"><b>Mundo ${lv}</b> ${esc(THEMES[lv].name)} · ${wm.mods.filter(m => m.status === 'done' || m.status === 'review').length}/${wm.mods.length}</span>${banner('mundo')}`; } renderMenu(); return; }
+  }
+  if (WV) { WV.destroy(); WV = null; window.__world = null; }
   ui.reg = {};
+  if (['leccion', 'escucha', 'escritura'].includes(r) && C.mod[arg]) ui.world = C.mod[arg].level;
   const html = S.profile ? VIEWS[r](arg) : viewWelcome();
-  v.innerHTML = banner(r) + html;
-  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === (NAV[r] || r)));
+  const top = S.profile && ['inicio', 'plan', 'progreso', 'ruta'].includes(r) ? `<p class="paneltop"><a class="btn sm back" href="${worldHref()}">◀ Volver al mundo</a></p>` : '';
+  v.innerHTML = (inWorld ? '' : banner(r)) + top + html;
+  document.body.classList.toggle('in-world', inWorld);
+  document.documentElement.dataset.world = ui.world || curLevelSafe();
+  const wh = $('#where'); if (wh) wh.textContent = S.profile ? (inWorld ? '' : `Mundo ${ui.world || curLevelSafe()} · ${THEMES[ui.world || curLevelSafe()].name}`) : '';
+  renderMenu();
+  if (inWorld) mountWorldView(ui.world);
   setTrack(S.profile ? TRACK[r] || null : null);
   const key = r + ':' + (arg || '');
   if (key !== lastRoute) { lastRoute = key; window.scrollTo(0, 0); }
   if (r === 'diccionario') filterDict();
 }
+
+function curLevelSafe() { try { return S.profile ? curLevel() : 'A0'; } catch { return 'A0'; } }
 
 /* ======================= Acciones ======================= */
 const ACTS = {
@@ -937,17 +1023,19 @@ const ACTS = {
   onboard: d => {
     const days = [0, 1, 2, 3].map(i => +$('#sd' + i).value);
     S.profile = { createdAt: day(), startDate: day(), weeklyMin: +$('#wmin').value, days, diag: null, skipDiag: d.go === 'zero' };
-    save('profile'); location.hash = d.go === 'diag' ? '#diagnostico' : '#inicio'; render();
+    save('profile'); location.hash = d.go === 'diag' ? '#diagnostico' : '#mundo-a0'; render();
   },
   askreset: () => modal(`<h3>¿Borrar todo tu progreso?</h3><p>Se eliminarán tu plan, la prueba de nivel, las lecciones, las tarjetas y el historial. No se puede deshacer.</p><div class="row"><button class="btn pri" data-act="doreset">Sí, borrar todo</button><button class="btn" data-act="closemodal">Cancelar</button></div>`),
   doreset: async () => { closeModal(); await resetAll(); ui.ex = {}; ui.quiz = {}; ui.step = {}; ui.srs = null; ui.session = null; ui.diag = null; location.hash = '#inicio'; render(); toast('Progreso borrado.'); },
   closemodal: () => closeModal(),
   retryload: () => load(),
+  menu: () => setMenu($('#menu').hidden),
   copycode: async d => { try { await navigator.clipboard.writeText(d.c); toast('Código copiado.'); } catch { toast('No se ha podido copiar: apúntalo a mano.'); } },
   restore: (d, el) => askRestore(el.closest('form')?.querySelector('input')?.value || ''),
   dorestore: () => doRestore()
 };
 document.addEventListener('click', e => {
+  if (!e.target.closest('.menuwrap')) setMenu(false);
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
   if (a === 'closemodal' && e.target !== b) return;
@@ -964,6 +1052,12 @@ document.addEventListener('submit', e => {
   e.preventDefault(); const t = $('#chatin'); chatSend(t.value);
 });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if ($('#layer .modal')) { closeModal(); return; }
+    if (!$('#menu')?.hidden) { setMenu(false); $('#menubtn')?.focus(); return; }
+    if (S.profile && parseHash()[0] !== 'mundo' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) location.hash = worldHref();
+    return;
+  }
   if (e.key !== 'Enter' || e.shiftKey) return;
   const t = e.target;
   if (t.id === 'chatin') { e.preventDefault(); chatSend(t.value); return; }
@@ -1000,7 +1094,10 @@ async function start(hot) {
     $('#view').innerHTML = `<section class="sec card"><h2>No se ha podido cargar el contenido</h2><p class="mut">${esc(e.message)}</p></section>`; return;
   }
   if (hot?.drafts) ui.drafts = hot.drafts;
+  try { ui.wpos = JSON.parse(sessionStorage.getItem('it-wpos') || '{}'); } catch { ui.wpos = {}; }
   try { ui.session = hot?.session || sessionStorage.getItem('it-session') || null; } catch { ui.session = hot?.session || null; }
+  const hdr = document.querySelector('.top');
+  if (hdr) { const setH = () => document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px'); const hro = new ResizeObserver(setH); hro.observe(hdr); setH(); }
   onStatus(() => render());
   render();
   await init();

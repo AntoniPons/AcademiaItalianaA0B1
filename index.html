@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Italiano B1</title>
-<meta name="claude:search" content="Academia personal de italiano para hispanohablantes, de A0 a B1, con un plan de dos horas semanales. Incluye prueba de nivel, ruta de aprendizaje, lecciones que van de la teoría a la práctica, tarjetas con repetición espaciada, escuchas, conversación y corrección de textos con IA, y códigos de progreso para recuperar el avance en otro dispositivo. Estética editorial sobria en verde oscuro y blanco roto, con un discreto detalle tricolor.">
+<meta name="claude:search" content="Academia personal de italiano para hispanohablantes, de A0 a B1, con un plan de dos horas semanales. Incluye prueba de nivel, ruta de aprendizaje, lecciones que van de la teoría a la práctica, tarjetas con repetición espaciada, escuchas, conversación y corrección de textos con IA, y códigos de progreso para recuperar el avance en otro dispositivo. Es un minijuego en pixel art: un personaje recorre cuatro mundos (campo, desierto, hielo e infierno) y entra en casetas que son los módulos del curso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f6f2,#0f1412);--surface:light-dark(#ffffff,#161d1a);--ink:light-dark(#17201c,#e7ebe8);--muted:light-dark(#5b6661,#9ba6a0);--line:light-dark(#e2e1db,#27302c);
@@ -39,25 +39,16 @@ button{cursor:pointer}
 .nav a{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
 .nav a.on{color:var(--green);background:var(--soft)}
 .nav svg{width:20px;height:20px;flex:none}
-@media(max-width:760px){
- .nav{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--surface);border-top:1px solid var(--line);justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:30}
- .nav a{flex-direction:column;gap:2px;font-size:11px;padding:6px 4px;min-width:60px;min-height:48px;justify-content:center}
- main{padding-bottom:84px}
-}
+
 main{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
 .notice{margin:12px 0;padding:10px 14px;border-radius:10px;background:var(--amber-soft);color:var(--amber);font-size:14px}
 .notice.err{background:var(--red-soft);color:var(--red)}
 </style>
 <header class="top">
  <div class="bar">
-  <a class="brand" href="#inicio">Italiano B1<small>Academia</small></a>
-  <nav class="nav" id="nav" aria-label="Secciones">
-   <a href="#inicio" data-r="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
-   <a href="#plan" data-r="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Mi plan</a>
-   <a href="#ruta" data-r="ruta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Ruta</a>
-   <a href="#practica" data-r="practica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="13" height="17" rx="2"/><path d="M8 7h5M8 11h5M20 7v14H8"/></svg>Práctica</a>
-   <a href="#progreso" data-r="progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progreso</a>
-  </nav>
+  <div class="menuwrap"><button class="menubtn" id="menubtn" data-act="menu" aria-expanded="false" aria-controls="menu" hidden><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 2h8v1.4H1zM1 4.3h8v1.4H1zM1 6.6h8V8H1z" fill="currentColor"/></svg><span>Menú</span></button><div class="menu-pop" id="menu" hidden></div></div>
+  <a class="brand" href="#">Italiano B1<small>Academia</small></a>
+  <span class="where" id="where"></span>
   <claude-share></claude-share>
  </div>
 </header>
@@ -172,7 +163,6 @@ label{font-size:14px;font-weight:500}
 .fb p{margin:.3em 0}.fb .rule{font-size:13px;color:var(--muted)}
 .hint{font-size:14px;color:var(--muted);margin-top:8px}
 .lnav{display:flex;justify-content:space-between;gap:10px;margin:22px 0;position:sticky;bottom:0;padding:10px 0;background:linear-gradient(transparent,var(--bg) 30%)}
-@media(max-width:760px){.lnav{bottom:64px}}
 .score{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:12px}
 .score b{font-family:var(--serif);font-size:34px}
 .vlist{display:grid;gap:8px}
@@ -205,6 +195,90 @@ details.mod .body{padding:0 14px 14px}
 .codecard{border-color:var(--green)}
 .code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:clamp(22px,5vw,30px);font-weight:600;letter-spacing:.06em;color:var(--green);background:var(--soft);border-radius:10px;padding:12px 14px;margin:6px 0 12px;overflow-wrap:anywhere;user-select:all}
 .sessbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;padding:8px 12px;border-radius:10px;background:var(--soft);font-size:14px}
+</style>
+<style>
+/* ===== Estética de videojuego 2D (pixel art) ===== */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fbf3df;--surface:#fffaf0;--ink:#2e2019;--muted:#6f5d50;--line:#e3d3b2;--on-green:#ffffff;--red:#b3261e;--red-soft:#fbe1dc;--amber:#8a5a00;--amber-soft:#fbefd3;--edge:#2e2019;--serif:"Pixelify Sans","Courier New",monospace;--sans:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;--band-ink:#fff6e0;--band-mut:#e9dcc0}
+:root[data-world=A0]{--green:#3f8f4b;--green-2:#2c6b37;--soft:#e4f2da;--band:#24452c;--sky:#cdeeb4}
+:root[data-world=A1]{--green:#b8622a;--green-2:#8f4a1e;--soft:#f8ead2;--band:#5a3216;--sky:#f7dfae}
+:root[data-world=A2]{--green:#2f78ad;--green-2:#225a85;--soft:#e1f0fa;--band:#1c3a57;--sky:#d9eefb}
+:root[data-world=B1]{--green:#c83a2c;--green-2:#8e2119;--soft:#f9e3dc;--band:#2b0f12;--sky:#5a2328}
+body{background:var(--bg) radial-gradient(circle at 1px 1px,#00000010 1px,transparent 1.5px) 0 0/14px 14px;font-family:var(--sans);font-size:16.5px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.01em;line-height:1.12}
+h1{font-size:clamp(28px,5.2vw,42px)}h2{font-size:clamp(22px,3.6vw,30px)}h3{font-size:19px}
+.top{background:var(--band);border-bottom:4px solid var(--edge)}
+.top .bar{gap:10px}
+.brand{color:var(--band-ink);font-family:var(--serif);font-size:21px}.brand small{color:var(--band-mut)}
+.where{margin-left:auto;color:var(--band-mut);font-family:var(--serif);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menuwrap{position:relative}
+.menubtn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 14px;border:3px solid var(--edge);border-radius:12px;background:#fff6e0;color:var(--edge);font-family:var(--serif);font-size:16px;font-weight:600;box-shadow:0 4px 0 var(--edge)}
+.menubtn[hidden]{display:none}
+.menubtn svg{width:18px;height:18px}
+.menubtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.menu-pop{position:absolute;top:calc(100% + 10px);left:0;z-index:40;width:min(320px,calc(100vw - 24px));background:#fffaf0;border:4px solid var(--edge);border-radius:16px;box-shadow:0 6px 0 var(--edge);padding:8px}
+.menu-pop .mh{font-family:var(--serif);font-size:13px;color:var(--muted);margin:8px 8px 4px}
+.mi{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);min-height:48px}
+.mi:hover,.mi:focus-visible,.mi.on{background:var(--soft)}
+.mi b{display:block;font-family:var(--serif);font-weight:600;font-size:16px}.mi small{color:var(--muted);font-size:13px}
+.sw{width:22px;height:22px;border-radius:6px;border:3px solid var(--edge);flex:none}.sw.ic{background:#fff3d6}
+.card,.ex,.theory,.vrow,.score,.fcard,details.mod,.cal>div{border:3px solid var(--edge);border-radius:14px;box-shadow:0 4px 0 #2e201933}
+.card,.ex,.vrow,.score,.fcard,details.mod{background:var(--surface)}
+.theory{background:#fffdf6;border-left-width:8px;border-left-color:var(--green)}
+.practice{background:var(--soft);border:3px dashed #2e201955;border-radius:16px}
+.btn{border:3px solid var(--edge);border-radius:12px;box-shadow:0 4px 0 var(--edge);font-family:var(--serif);font-weight:600;font-size:16px;background:#fff6e0;color:var(--edge);transition:transform .06s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.btn.pri{background:var(--green);color:#fff;border-color:var(--edge)}
+.btn.sm{font-size:14.5px;min-height:38px}
+.btn.back{background:#fff6e0}
+.band .btn{background:#fff6e0;color:var(--edge);border-color:var(--edge)}
+.band .btn.pri{background:#f2c94c;color:var(--edge)}
+.band{border-bottom:4px solid var(--edge)}
+.chip{font-family:var(--serif);border:2px solid var(--edge);background:#fff3d6;color:var(--edge)}
+.chip.done{background:var(--green);color:#fff}
+.opt{border:3px solid var(--edge);border-radius:12px;background:#fffdf6;box-shadow:0 3px 0 #2e201944;font-weight:600}
+.opt.sel{background:var(--soft)}
+.opt.right{background:var(--green);color:#fff}
+.opt.wrong{background:var(--red-soft);color:var(--red);border-color:var(--red)}
+.tok button,.chips button,.acc button,.grades button{border:3px solid var(--edge);border-radius:10px;box-shadow:0 3px 0 #2e201944;font-weight:700}
+input[type=text],textarea,select{border:3px solid var(--edge);border-radius:12px;background:#fffdf6}
+.meter{height:12px;border:2px solid var(--edge);background:#fff3d6}
+.meter>i{border-radius:0}
+.stat b{font-family:var(--serif)}
+.steps button{height:12px;border:2px solid var(--edge);background:#fff3d6}
+.steps button.on{background:var(--green)}.steps button.cur{background:#f2c94c}
+.fb{border:2px solid var(--edge)}
+.notice{border:2px solid var(--edge)}
+.toast{font-family:var(--serif);border:3px solid var(--edge);background:#fff6e0;color:var(--edge);box-shadow:0 4px 0 var(--edge);bottom:24px}
+.modal .card{border-width:4px;box-shadow:0 6px 0 var(--edge);max-height:90vh;overflow:auto}
+.paneltop{margin:16px 0 0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+kbd{font-family:var(--serif);font-size:12px;border:2px solid currentColor;border-radius:5px;padding:0 4px;margin-left:4px;opacity:.85}
+/* Mundo */
+body.in-world{overflow:hidden;background:var(--band)}
+body.in-world main{max-width:none;padding:0}
+.world{position:relative;height:calc(100dvh - var(--hh,74px));overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.world canvas{display:block;width:100%;height:100%;image-rendering:pixelated;cursor:pointer}
+.wtop{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}
+.wtop .notice{pointer-events:auto;max-width:520px;margin:0}
+.wtitle{font-family:var(--serif);font-size:15px;color:var(--edge);background:#fff6e0;border:3px solid var(--edge);border-radius:12px;padding:5px 12px;box-shadow:0 4px 0 var(--edge)}
+.wtitle b{color:var(--green)}
+.wdialog{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;width:min(560px,calc(100% - 24px));background:#fffaf0;border:4px solid var(--edge);border-radius:16px;box-shadow:0 6px 0 var(--edge);padding:12px 16px 14px}
+.wd-t{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:2px}
+.wd-b{font-size:15px;margin-bottom:10px;color:#4a3a30}
+.wdialog .btn{min-width:150px}
+.wpad{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 16px;pointer-events:none}
+.dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);pointer-events:auto}
+.dpad button{border:3px solid var(--edge);background:#fff6e0;color:var(--edge);border-radius:12px;box-shadow:0 4px 0 var(--edge);display:flex;align-items:center;justify-content:center;touch-action:none}
+.dpad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.dpad svg{width:20px;height:20px}
+.d-up{grid-column:2;grid-row:1}.d-left{grid-column:1;grid-row:2}.d-right{grid-column:3;grid-row:2}.d-down{grid-column:2;grid-row:3}
+.abtn{pointer-events:auto;width:72px;height:72px;border-radius:50%;border:4px solid var(--edge);background:#f2c94c;color:var(--edge);font-family:var(--serif);font-size:26px;font-weight:700;box-shadow:0 5px 0 var(--edge);touch-action:none}
+.abtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
+.whelp{position:absolute;right:12px;top:12px;margin:0;font-family:var(--serif);font-size:13px;color:var(--edge);background:#fff6e0;border:3px solid var(--edge);border-radius:10px;padding:4px 10px;box-shadow:0 3px 0 var(--edge);pointer-events:none}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){.wpad{display:none}}
+@media (pointer:coarse),(max-width:899px){.whelp{display:none}.wdialog{top:62px;bottom:auto;padding:10px 14px 12px}.wd-t{font-size:17px}.wd-b{font-size:14.5px;margin-bottom:8px}}
+.codecard .code{border:3px solid var(--edge)}
+@media(max-width:520px){.brand small{display:none}.brand{font-size:18px}.where{font-size:13px}}
 </style>
 <main id="view"><p class="mut" style="padding:40px 0">Cargando la academia…</p></main>
 <div id="layer"></div>

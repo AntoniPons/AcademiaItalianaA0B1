@@ -104,6 +104,9 @@ with sync_playwright() as p:
     p2.goto('http://localhost:8765/index.html'); p2.wait_for_selector('text=Tu academia'); print('web mode, sin aviso de memoria:', p2.locator('.notice').count()==0)
     # anchura horizontal
     page.goto('http://localhost:8765/index.html#ruta'); w=page.evaluate('document.documentElement.scrollWidth'); print('scrollWidth @390:', w)
+    for lv in ['a0','a1','a2','b1']:
+        page.goto('http://localhost:8765/index.html#mundo-'+lv); page.wait_for_selector('#wroot canvas'); time.sleep(.6)
+        st=page.evaluate('window.__world.state()'); print('mundo',lv,'nivel',st['level'],'scrollWidth',page.evaluate('document.documentElement.scrollWidth')); page.screenshot(path=SH+f'17-mundo-{lv}.png')
     b.close()
 srv.terminate()
 print('ERRORS:', errors if errors else 'none')

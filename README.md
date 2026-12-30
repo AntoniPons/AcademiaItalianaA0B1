@@ -2,8 +2,15 @@
 
 Academia web para que un hispanohablante aprenda italiano de A0 a B1 (MCER) con un plan de dos horas semanales. Incluye prueba de nivel, ruta de aprendizaje, lecciones que van de la teoría a la práctica, tarjetas con repetición espaciada, escuchas, conversación y corrección de textos con IA.
 
+Se navega como un **minijuego en pixel art**: un personaje recorre cuatro mundos, uno por nivel, y entra en casetas que son los módulos del curso.
+
 ## Funcionalidades
 
+- **Mundos**: A0 Campo, A1 Desierto, A2 Hielo y B1 Infierno. Cada módulo es una caseta numerada en orden; el examen del nivel es un castillo. El estado se ve en el mapa: bandera (superado), humo (en curso), tablones con candado (bloqueado), valla (en preparación), exclamación (necesita repaso) y una flecha sobre la caseta que toca.
+- **Controles**: flechas o WASD y Enter/Espacio en el ordenador; cruceta y botón A en el móvil; o tocar una caseta para que el personaje vaya andando. Las lecciones se abren al entrar en la caseta y «Volver al mundo» devuelve al personaje a su puerta.
+- **Palestra**: el gimnasio de cada mundo reúne la práctica de ese nivel (tarjetas, repaso de gramática, puntos débiles, escuchas y conversación).
+- **Piedra de las contraseñas**: junto a la salida de cada mundo; muestra el código de progreso y permite introducir uno.
+- **Menú desplegable**: cambia de mundo y da acceso a Inicio, Mi plan y Progreso.
 - **Prueba de nivel**: 50 preguntas de A0 a B1, con lectura y redacción opcional. Fija el punto de partida y da por superados los módulos que se dominan; esos módulos se confirman con un repaso a los 7 días.
 - **Plan semanal**: cuatro sesiones de 30 minutos (gramática, vocabulario, escucha y conversación, consolidación). El reparto cambia según los resultados y las sesiones no hechas se recolocan dentro de la semana.
 - **Ruta A0 → B1**: 43 módulos con prerrequisitos. Un repaso fallado bloquea los módulos que dependen de ese tema.
@@ -52,9 +59,11 @@ Hace falta servirla por HTTP (no con `file://`), porque carga el contenido con `
 ## Estructura
 
 ```
-index.html          Estructura y estilos
+index.html          Estructura y estilos (aspecto de videojuego 2D)
 js/
-  app.js            Interfaz: vistas, ejercicios, sesiones y enrutado por hash
+  app.js            Interfaz: vistas, ejercicios, sesiones, menú y enrutado por hash
+  world.js          Mapa de cada mundo, cámara, movimiento por casillas y controles
+  pixel.js          Arte pixel original: personaje, suelos, casetas, palestra, examen y temas de cada mundo
   engine.js         Lógica pura: corrección, repetición espaciada, estados, plan, previsión, diagnóstico
   store.js          Persistencia (base de datos del artefacto en Claude; navegador fuera de Claude)
   ai.js             Profesor IA y voz
@@ -82,11 +91,13 @@ Tipos de ejercicio: `mc` (opción múltiple), `fill` (completar con `___`), `tra
 
 ```bash
 npm run validate   # coherencia del contenido: respuestas, etiquetas, vocabulario, prerrequisitos
-npm test           # motor pedagógico y códigos de progreso
+npm test           # motor pedagógico, códigos de progreso, sprites y mapas (todo alcanzable)
 npm run e2e        # flujos completos en Chromium (requiere: pip install playwright && playwright install chromium)
 ```
 
-`tests/e2e.py` prueba la versión de Claude simulando la base de datos, la IA y la voz con `tests/mock.js`. `tests/e2e_web.py` prueba la versión web: guarda en el navegador, recarga, borra los datos y recupera con el código.
+`tests/e2e.py` prueba la versión de Claude simulando la base de datos, la IA y la voz con `tests/mock.js`. `tests/e2e_web.py` prueba la versión web jugando: anda con el teclado, abre el menú, lee la piedra, comprueba que una caseta cerrada no deja entrar, entra en la primera caseta, supera la lección, vuelve al mundo, borra los datos y recupera con el código.
+
+El arte es original (16 × 16 píxeles por casilla); no reutiliza personajes ni gráficos de otros juegos. Tipografías: Pixelify Sans y Nunito (Google Fonts).
 
 ## Licencia
 
