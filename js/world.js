@@ -1,7 +1,7 @@
 // world.js — Mapa de cada mundo: casetas (módulos), palestra, examen, piedra de contraseñas y el personaje.
-import { T, THEMES, heroFrame, drawGround, drawPath, drawWater, drawDeco, drawObstacle, drawHut, drawGym, drawExam, drawStone, drawSign, rng } from './pixel.js';
+import { T, THEMES, heroFrame, npcFrame, isSideAnimal, drawGround, drawPath, drawWater, drawDeco, drawObstacle, drawHut, drawGym, drawExam, drawStone, drawSign, rng } from './pixel.js';
 
-const STEP_MS = 150;
+const STEP_MS = 150, NPC_STEP_MS = 280, NPC_RANGE = 3;
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const KEYS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right' };
 const ACTION_KEYS = new Set(['Enter', 'Space', 'KeyZ', 'KeyE']);
@@ -69,6 +69,26 @@ export function buildLayout(level, mods) {
   return L;
 }
 
+/* ---------- Vecinos ---------- */
+// Casa de cada vecino: hierba cerca del camino, nunca en el camino ni delante de una puerta,
+// así nunca cortan el paso a una caseta. Determinista por mundo.
+const npcTile = (L, x, y) => x > 0 && y > 0 && x < L.W - 1 && y < L.H - 1 && !L.solid[y * L.W + x] && !L.path[y * L.W + x] && !L.fronts.has(y * L.W + x);
+export function placeNPCs(L, defs, avoid) {
+  const near = (x, y) => { for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const nx = x + dx, ny = y + dy; if (nx >= 0 && ny >= 0 && nx < L.W && ny < L.H && L.path[ny * L.W + nx]) return true; } return false; };
+  const cand = [];
+  for (let y = 1; y < L.H - 1; y++) for (let x = 1; x < L.W - 1; x++) if (npcTile(L, x, y) && near(x, y) && Math.abs(x - L.start.x) + Math.abs(y - L.start.y) >= 3 && !(avoid && avoid.x === x && avoid.y === y)) cand.push({ x, y });
+  const rnd = rng(L.level.charCodeAt(1) * 977 + L.level.charCodeAt(0) * 31 + 13);
+  for (let i = cand.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [cand[i], cand[j]] = [cand[j], cand[i]]; }
+  const out = [];
+  for (const def of defs) {
+    const far = d => cand.find(c => out.every(o => Math.abs(o.hx - c.x) + Math.abs(o.hy - c.y) >= d));
+    const c = far(6) || far(4) || far(2) || cand[out.length];
+    if (!c) break;
+    out.push({ def, hx: c.x, hy: c.y });
+  }
+  return out;
+}
+
 /* ---------- Capa estática ---------- */
 function renderLayer(L) {
   const th = THEMES[L.level], c = document.createElement('canvas');
@@ -102,9 +122,13 @@ export function mountWorld(root, model, cb, startPos) {
   const dlg = root.querySelector('.wdialog');
   const id = (x, y) => y * L.W + x;
   const walk = (x, y) => x >= 0 && y >= 0 && x < L.W && y < L.H && !L.solid[id(x, y)];
+  const free = (x, y) => walk(x, y) && !npcAt(x, y);
   const start = startPos && walk(startPos.x, startPos.y) ? startPos : model.questId ? frontOf(model.questId) || L.start : L.start;
   const P = { x: start.x, y: start.y, dir: start.dir || 'down', moving: false, fromX: start.x, fromY: start.y, t: 0, steps: 0 };
-  let held = [], queue = [], pending = null, raf = 0, last = performance.now(), S = 2, alive = true, dlgKey = '';
+  let held = [], queue = [], pending = null, raf = 0, last = performance.now(), S = 2, alive = true, dlgKey = '', goal = null, blockT = 0, talking = null;
+  const npcs = placeNPCs(L, model.npcs || [], start).map(n => ({ ...n, x: n.hx, y: n.hy, fromX: n.hx, fromY: n.hy, t: 1, moving: false, dir: 'down', hdir: 'left', steps: 0, li: 0, nextAt: performance.now() + 600 + Math.random() * 1500, pauseUntil: 0 }));
+  const npcAt = (x, y, self) => npcs.find(n => n !== self && ((n.x === x && n.y === y) || (n.moving && n.fromX === x && n.fromY === y)));
+  const heroOn = (x, y) => (P.x === x && P.y === y) || (P.moving && P.fromX === x && P.fromY === y) || (queue[0] && queue[0].x === x && queue[0].y === y);
   function frontOf(modId) { const b = L.buildings.find(bb => bb.id === modId); return b ? { x: b.fx, y: b.fy, dir: 'up' } : null; }
   const modOf = b => (b.id ? M.mods.find(m => m.id === b.id) : null);
 
@@ -118,35 +142,65 @@ export function mountWorld(root, model, cb, startPos) {
 
   function bfs(tx, ty) {
     const sx = P.x, sy = P.y;
-    if (!walk(tx, ty)) return null;
+    if (!free(tx, ty)) return null;
     const prev = new Int32Array(L.W * L.H).fill(-1), q = [id(sx, sy)]; prev[id(sx, sy)] = id(sx, sy);
     while (q.length) {
       const cur = q.shift(), cx = cur % L.W, cy = (cur / L.W) | 0;
       if (cx === tx && cy === ty) break;
-      for (const [dx, dy] of Object.values(DIRS)) { const nx = cx + dx, ny = cy + dy; if (walk(nx, ny) && prev[id(nx, ny)] < 0) { prev[id(nx, ny)] = cur; q.push(id(nx, ny)); } }
+      for (const [dx, dy] of Object.values(DIRS)) { const nx = cx + dx, ny = cy + dy; if (free(nx, ny) && prev[id(nx, ny)] < 0) { prev[id(nx, ny)] = cur; q.push(id(nx, ny)); } }
     }
     if (prev[id(tx, ty)] < 0) return null;
     const out = []; let c = id(tx, ty);
     while (c !== id(sx, sy)) { out.unshift({ x: c % L.W, y: (c / L.W) | 0 }); c = prev[c]; }
     return out;
   }
-  function goTo(tx, ty, then) { const p = bfs(tx, ty); if (!p) return false; queue = p; pending = then || null; if (!p.length && then) arrive(); return true; }
+  function goTo(tx, ty, then) { const p = bfs(tx, ty); if (!p) return false; queue = p; pending = then || null; goal = { x: tx, y: ty }; blockT = 0; if (!p.length && then) arrive(); return true; }
   function walkToTarget(b) { const f = L.fronts.get(id(b.fx, b.fy)); goTo(b.fx, b.fy, { b, face: f?.face || 'up' }); }
 
   function tryStep(dir) {
     P.dir = dir;
     const [dx, dy] = DIRS[dir], nx = P.x + dx, ny = P.y + dy;
+    if (walk(nx, ny) && npcAt(nx, ny)) return 'npc';
     if (!walk(nx, ny)) { queue = []; return false; }
     P.fromX = P.x; P.fromY = P.y; P.x = nx; P.y = ny; P.t = 0; P.moving = true; P.steps++;
     return true;
   }
   function arrive() {
     cb.moved?.({ x: P.x, y: P.y, dir: P.dir });
-    if (!queue.length && pending) { const p = pending; pending = null; P.dir = p.face; updateDialog(); interact(); return; }
+    if (!queue.length && pending) { const p = pending; pending = null; if (p.npc) { faceTo(p.npc); talk(p.npc); return; } P.dir = p.face; updateDialog(); interact(); return; }
     updateDialog();
   }
   function here() { const f = L.fronts.get(id(P.x, P.y)); return f || null; }
+  const faceTo = n => { P.dir = n.x > P.x ? 'right' : n.x < P.x ? 'left' : n.y > P.y ? 'down' : 'up'; };
+  function facingNPC() { const [dx, dy] = DIRS[P.dir]; return npcs.find(n => n.x === P.x + dx && n.y === P.y + dy) || null; }
+  function talk(n) {
+    const lines = n.def.lines || []; if (!lines.length) return;
+    talking = n;
+    const dx = P.x - n.x, dy = P.y - n.y;
+    n.dir = dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up'; if (dx) n.hdir = n.dir;
+    n.pauseUntil = performance.now() + 6000;
+    const i = n.li % lines.length; n.li++;
+    const d = cb.describe({ kind: 'npc', npc: n.def, line: lines[i], idx: i, total: lines.length, level: M.level });
+    dlgKey = `npc:${n.def.id}:${n.li}`; dlg.innerHTML = d.html; dlg.hidden = false;
+  }
+  function approach(n) {
+    n.pauseUntil = performance.now() + 9000;
+    if (!P.moving && Math.abs(P.x - n.x) + Math.abs(P.y - n.y) === 1) { faceTo(n); talk(n); return true; }
+    let best = null;
+    for (const [dx, dy] of Object.values(DIRS)) {
+      const ax = n.x + dx, ay = n.y + dy, mine = ax === P.x && ay === P.y;
+      if (!mine && !free(ax, ay)) continue;
+      const p = mine ? [] : bfs(ax, ay);
+      if (p && (!best || p.length < best.p.length)) best = { p, ax, ay };
+    }
+    if (!best) return false;
+    queue = best.p; pending = { npc: n }; goal = { x: best.ax, y: best.ay }; blockT = 0;
+    if (!queue.length && !P.moving) arrive();
+    return true;
+  }
   function interact() {
+    if (P.moving) return;
+    const fn = facingNPC(); if (fn) { talk(fn); return; }
     const f = here(); if (!f) return;
     P.dir = f.face;
     const b = f.b, mod = modOf(b);
@@ -171,9 +225,27 @@ export function mountWorld(root, model, cb, startPos) {
       if (hd) { queue = []; pending = null; tryStep(hd); }
       else if (queue.length) {
         const n = queue[0], dir = n.x > P.x ? 'right' : n.x < P.x ? 'left' : n.y > P.y ? 'down' : 'up';
-        if (tryStep(dir)) queue.shift(); else { queue = []; pending = null; }
+        const r = tryStep(dir);
+        if (r === true) { queue.shift(); blockT = 0; }
+        else if (r === 'npc') { // un vecino se ha cruzado: esperar un poco y buscar otro camino
+          blockT += dt;
+          if (blockT > 450 && goal) { const p = bfs(goal.x, goal.y); if (p && p.length) { queue = p; blockT = 0; } else if (blockT > 5000) { queue = []; pending = null; } }
+        } else { queue = []; pending = null; }
       }
-      if (P.moving) { dlg.hidden = true; dlgKey = ''; }
+      if (P.moving) { dlg.hidden = true; dlgKey = ''; talking = null; }
+    }
+  }
+  function updateNPCs(dt, now) {
+    for (const n of npcs) {
+      if (n.moving) { n.t += dt / NPC_STEP_MS; if (n.t >= 1) { n.t = 1; n.moving = false; } continue; }
+      if (reduce() || now < n.pauseUntil || now < n.nextAt) continue;
+      n.nextAt = now + 900 + Math.random() * 2400;
+      const keys = Object.keys(DIRS), d = keys[Math.floor(Math.random() * 4)];
+      n.dir = d; if (d === 'left' || d === 'right') n.hdir = d;
+      if (Math.random() < 0.3) continue; // a veces solo se gira
+      const [dx, dy] = DIRS[d], nx = n.x + dx, ny = n.y + dy;
+      if (Math.abs(nx - n.hx) + Math.abs(ny - n.hy) > NPC_RANGE || !npcTile(L, nx, ny) || npcAt(nx, ny, n) || heroOn(nx, ny)) continue;
+      n.fromX = n.x; n.fromY = n.y; n.x = nx; n.y = ny; n.t = 0; n.moving = true; n.steps++;
     }
   }
 
@@ -228,15 +300,37 @@ export function mountWorld(root, model, cb, startPos) {
     // marcador de la caseta que toca
     const qb = M.questId && L.buildings.find(b => b.id === M.questId);
     if (qb) { const bob = reduce() ? 0 : Math.sin(time / 260) * 2.5, cx = (qb.x * T + qb.w * T / 2 - cam.x) * S, cy = (qb.y * T - 14 + bob - cam.y) * S, u = S; ctx.fillStyle = '#2e2019'; ctx.beginPath(); ctx.moveTo(cx - 5 * u, cy - 4 * u); ctx.lineTo(cx + 5 * u, cy - 4 * u); ctx.lineTo(cx, cy + 3 * u); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#f2c94c'; ctx.beginPath(); ctx.moveTo(cx - 3.5 * u, cy - 3.2 * u); ctx.lineTo(cx + 3.5 * u, cy - 3.2 * u); ctx.lineTo(cx, cy + 1.6 * u); ctx.closePath(); ctx.fill(); }
-    // personaje
-    const frame = P.moving ? (P.steps % 2 ? 1 : 3) : 0;
-    ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(Math.round((wx + 3 - cam.x) * S), Math.round((wy + 14 - cam.y) * S), 10 * S, 2 * S);
-    ctx.drawImage(heroFrame(P.dir, frame), Math.round((wx - cam.x) * S), Math.round((wy - 1 - cam.y) * S), T * S, T * S);
+    // personaje y vecinos, ordenados por profundidad
+    const ents = npcs.map(n => { const pr = n.moving ? Math.min(1, n.t) : 1; return { n, x: (n.fromX + (n.x - n.fromX) * pr) * T, y: (n.fromY + (n.y - n.fromY) * pr) * T }; });
+    ents.push({ hero: true, x: wx, y: wy });
+    ents.sort((a, b) => a.y - b.y);
+    const shadow = (x, y) => { ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(Math.round((x + 3 - cam.x) * S), Math.round((y + 14 - cam.y) * S), 10 * S, 2 * S); };
+    for (const e of ents) {
+      if (e.hero) {
+        const frame = P.moving ? (P.steps % 2 ? 1 : 3) : 0;
+        shadow(wx, wy);
+        ctx.drawImage(heroFrame(P.dir, frame, M.heroPal), Math.round((wx - cam.x) * S), Math.round((wy - 1 - cam.y) * S), T * S, T * S);
+        continue;
+      }
+      const n = e.n, look = n.def.look, animal = look.type !== 'person';
+      const fr = look.type === 'flame' ? (reduce() ? 0 : Math.floor(time / 260) % 2) : n.moving ? (animal ? n.steps % 2 : n.steps % 2 ? 1 : 3) : 0;
+      const dir = animal && isSideAnimal(look) ? n.hdir : n.dir;
+      const bob = look.type === 'flame' && !reduce() ? Math.round(Math.sin(time / 300) * 1.5) - 2 : 0;
+      shadow(e.x, e.y);
+      ctx.drawImage(npcFrame(look, n.def.id, dir, fr), Math.round((e.x - cam.x) * S), Math.round((e.y - 1 + bob - cam.y) * S), T * S, T * S);
+      // bocadillo «…» cuando estás cerca: se puede hablar
+      if (talking !== n && !P.moving && Math.abs(n.x - P.x) + Math.abs(n.y - P.y) <= 2) {
+        const bx = Math.round((e.x + 9 - cam.x) * S), by = Math.round((e.y - 7 + bob - cam.y) * S), u = S;
+        ctx.fillStyle = '#2e2019'; ctx.fillRect(bx - u, by - u, 11 * u, 7 * u); ctx.fillRect(bx + u, by + 5 * u, 2 * u, 2 * u);
+        ctx.fillStyle = '#fffaf0'; ctx.fillRect(bx, by, 9 * u, 5 * u);
+        ctx.fillStyle = '#2e2019'; for (let i = 0; i < 3; i++) ctx.fillRect(bx + (2 + i * 2) * u, by + 2 * u, u, u);
+      }
+    }
   }
   function loop(now) {
     if (!alive) return;
     const dt = Math.min(64, now - last); last = now;
-    update(dt); draw(now);
+    update(dt); updateNPCs(dt, now); draw(now);
     raf = requestAnimationFrame(loop);
   }
   raf = requestAnimationFrame(loop);
@@ -260,18 +354,21 @@ export function mountWorld(root, model, cb, startPos) {
     const r = cv.getBoundingClientRect(), dpr = cv.width / r.width;
     const cam = camFor(P.x * T, P.y * T);
     const tx = Math.floor(((e.clientX - r.left) * dpr / S + cam.x) / T), ty = Math.floor(((e.clientY - r.top) * dpr / S + cam.y) / T);
+    const n = npcs.find(k => k.x === tx && k.y === ty) || npcs.find(k => k.moving && k.fromX === tx && k.fromY === ty) || npcs.find(k => k.x === tx && k.y === ty + 1);
+    if (n) { approach(n); return; }
     const b = L.btile.get(id(tx, ty));
     if (b) { walkToTarget(b); return; }
     goTo(tx, ty);
   };
   cv.addEventListener('pointerdown', tap);
-  dlg.addEventListener('click', e => { if (e.target.closest('[data-wact="enter"]')) interact(); });
+  dlg.addEventListener('click', e => { if (e.target.closest('[data-wact="enter"]')) interact(); else if (e.target.closest('[data-wact="talk"]') && talking) talk(talking); });
 
   updateDialog();
   const api = {
     level: model.level,
     update(m) { M = m; dlgKey = ''; updateDialog(); },
-    state: () => ({ x: P.x, y: P.y, dir: P.dir, level: M.level, moving: P.moving, at: here()?.b.id || here()?.b.kind || null }),
+    state: () => ({ x: P.x, y: P.y, dir: P.dir, level: M.level, moving: P.moving, at: here()?.b.id || here()?.b.kind || null, talking: talking?.def.id || null, npcs: npcs.map(n => ({ id: n.def.id, x: n.x, y: n.y, hx: n.hx, hy: n.hy, moving: n.moving })) }),
+    talkTo(npcId) { const n = npcs.find(k => k.def.id === npcId); return n ? approach(n) : false; },
     walkTo(target) { const b = target === 'gym' || target === 'stone' || target === 'sign' ? (target === 'gym' ? L.buildings.find(x => x.kind === 'gym') : L[target]) : L.buildings.find(x => x.id === target); if (b) walkToTarget(b); return !!b; },
     layout: L,
     destroy() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('blur', blur); }

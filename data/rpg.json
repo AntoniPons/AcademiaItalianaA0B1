@@ -1,0 +1,78 @@
+{
+  "_info": "Enemigos (común, élite y jefe) y equipo de cada mundo. El equipo se gana en este orden: cada victoria en un mundo da la siguiente pieza de su lista. taunts: lo que dice el enemigo al atacar.",
+  "enemies": {
+    "A0": {
+      "common": { "id": "bruco", "name": "Bruco Brontolone", "es": "Oruga gruñona", "art": "bruco", "taunts": [
+        { "it": "Ciao! No, non ciao. Grrr!", "es": "¡Hola! No, hola no. ¡Grrr!" },
+        { "it": "Mangio la tua insalata!", "es": "¡Me como tu ensalada!" } ] },
+      "elite": { "id": "corvo", "name": "Corvo Ladro", "es": "Cuervo ladrón", "art": "corvo", "taunts": [
+        { "it": "Questo è mio!", "es": "¡Esto es mío!" },
+        { "it": "Grazie per la penna!", "es": "¡Gracias por el boli!" } ] },
+      "boss": { "id": "spaventapasseri", "name": "Spaventapasseri", "es": "Espantapájaros", "art": "spaventapasseri", "taunts": [
+        { "it": "Buh! Hai paura?", "es": "¡Bu! ¿Tienes miedo?" },
+        { "it": "Io sono il re del campo!", "es": "¡Yo soy el rey del campo!" } ] }
+    },
+    "A1": {
+      "common": { "id": "scorpione", "name": "Scorpioncino", "es": "Escorpioncito", "art": "scorpione", "taunts": [
+        { "it": "Attento ai piedi!", "es": "¡Cuidado con los pies!" },
+        { "it": "Sono piccolo, ma pungo!", "es": "¡Soy pequeño, pero pico!" } ] },
+      "elite": { "id": "cactus", "name": "Cactus Rabbioso", "es": "Cactus rabioso", "art": "cactus", "taunts": [
+        { "it": "Non abbracciarmi!", "es": "¡No me abraces!" },
+        { "it": "Ho sete e sono arrabbiato!", "es": "¡Tengo sed y estoy enfadado!" } ] },
+      "boss": { "id": "mummia", "name": "Mummia Smemorata", "es": "Momia despistada", "art": "mummia", "taunts": [
+        { "it": "Come mi chiamo? Non ricordo…", "es": "¿Cómo me llamo? No me acuerdo…" },
+        { "it": "Dove ho messo la mia piramide?", "es": "¿Dónde he puesto mi pirámide?" } ] }
+    },
+    "A2": {
+      "common": { "id": "pupazzo", "name": "Pupazzo Ribelle", "es": "Muñeco de nieve rebelde", "art": "pupazzo", "taunts": [
+        { "it": "Mi hanno messo una carota al posto del naso!", "es": "¡Me han puesto una zanahoria en lugar de nariz!" },
+        { "it": "Io non mi sciolgo!", "es": "¡Yo no me derrito!" } ] },
+      "elite": { "id": "lupo", "name": "Lupo delle Nevi", "es": "Lobo de las nieves", "art": "lupo", "taunts": [
+        { "it": "Non mangio da tre giorni.", "es": "Llevo tres días sin comer." },
+        { "it": "Ieri ho ululato tutta la notte.", "es": "Ayer aullé toda la noche." } ] },
+      "boss": { "id": "yeti", "name": "Yeti", "es": "Yeti", "art": "yeti", "taunts": [
+        { "it": "Nessuno mi ha mai fatto una bella foto!", "es": "¡Nadie me ha hecho nunca una buena foto!" },
+        { "it": "Quando ero piccolo, avevo freddo anch'io.", "es": "Cuando era pequeño, yo también tenía frío." } ] }
+    },
+    "B1": {
+      "common": { "id": "pipistrello", "name": "Pipistrello di Brace", "es": "Murciélago de brasa", "art": "pipistrello", "taunts": [
+        { "it": "Se non fosse così buio, ti vedrei meglio.", "es": "Si no estuviera tan oscuro, te vería mejor." },
+        { "it": "Spero che tu abbia portato l'acqua.", "es": "Espero que hayas traído agua." } ] },
+      "elite": { "id": "scheletro", "name": "Scheletro Chiacchierone", "es": "Esqueleto parlanchín", "art": "scheletro", "taunts": [
+        { "it": "Da vivo parlavo ancora di più!", "es": "¡De vivo hablaba todavía más!" },
+        { "it": "Tutti pensano che io sia troppo magro.", "es": "Todos piensan que estoy demasiado delgado." } ] },
+      "boss": { "id": "drago", "name": "Drago di Lava", "es": "Dragón de lava", "art": "drago", "taunts": [
+        { "it": "Se mi avessi rispettato, non saresti qui.", "es": "Si me hubieras respetado, no estarías aquí." },
+        { "it": "Pensavi che fossi solo una lucertola?", "es": "¿Pensabas que solo era una lagartija?" } ] }
+    }
+  },
+  "gear": [
+    { "id": "a0-bastone", "lv": "A0", "slot": "arma", "name": "Bastone di nocciolo", "es": "Bastón de avellano", "atk": 2, "icon": "sword", "pal": { "b": "#c9915a", "B": "#8a5a3b", "G": "#6b4329", "H": "#6b4329" } },
+    { "id": "a0-cappello", "lv": "A0", "slot": "casco", "name": "Cappello di paglia", "es": "Sombrero de paja", "hp": 2, "icon": "hat", "pal": { "A": "#e8c35a", "a": "#c84b3c" } },
+    { "id": "a0-gilet", "lv": "A0", "slot": "armadura", "name": "Gilet di lana", "es": "Chaleco de lana", "hp": 3, "def": 1, "icon": "plate", "pal": { "M": "#c84b3c", "m": "#9e3a2f" } },
+    { "id": "a0-spada", "lv": "A0", "slot": "arma", "name": "Spada di legno", "es": "Espada de madera", "atk": 3, "icon": "sword", "pal": { "b": "#e3c283", "B": "#c9915a", "G": "#7a4a2c", "H": "#3a2a22" } },
+    { "id": "a0-elmo", "lv": "A0", "slot": "casco", "name": "Elmo di cuoio", "es": "Casco de cuero", "hp": 3, "def": 1, "icon": "helm", "pal": { "M": "#8a5a3b", "m": "#c9915a" } },
+    { "id": "a0-corazza", "lv": "A0", "slot": "armadura", "name": "Corazza di cuoio", "es": "Coraza de cuero", "hp": 4, "def": 1, "icon": "plate", "pal": { "M": "#8a5a3b", "m": "#6b4329" } },
+
+    { "id": "a1-scimitarra", "lv": "A1", "slot": "arma", "name": "Scimitarra di bronzo", "es": "Cimitarra de bronce", "atk": 6, "icon": "sword", "pal": { "b": "#f3c98a", "B": "#c9873a", "G": "#8f4a1e", "H": "#5a3216" } },
+    { "id": "a1-turbante", "lv": "A1", "slot": "casco", "name": "Turbante del deserto", "es": "Turbante del desierto", "hp": 4, "def": 1, "icon": "hat", "pal": { "A": "#f3e2c6", "a": "#2f78ad" } },
+    { "id": "a1-tunica", "lv": "A1", "slot": "armadura", "name": "Tunica di lino", "es": "Túnica de lino", "hp": 5, "def": 1, "icon": "plate", "pal": { "M": "#efe0c0", "m": "#c9b48a" } },
+    { "id": "a1-lancia", "lv": "A1", "slot": "arma", "name": "Lancia del sole", "es": "Lanza del sol", "atk": 8, "icon": "sword", "pal": { "b": "#fff2b0", "B": "#f2c94c", "G": "#b8622a", "H": "#6b3f22" } },
+    { "id": "a1-elmo", "lv": "A1", "slot": "casco", "name": "Elmo di bronzo", "es": "Casco de bronce", "hp": 5, "def": 1, "icon": "helm", "pal": { "M": "#c9873a", "m": "#f3c98a" } },
+    { "id": "a1-corazza", "lv": "A1", "slot": "armadura", "name": "Corazza di bronzo", "es": "Coraza de bronce", "hp": 6, "def": 2, "icon": "plate", "pal": { "M": "#c9873a", "m": "#8f4a1e" } },
+
+    { "id": "a2-spada", "lv": "A2", "slot": "arma", "name": "Spada di ghiaccio", "es": "Espada de hielo", "atk": 11, "icon": "sword", "pal": { "b": "#ffffff", "B": "#8fd3f7", "G": "#2f78ad", "H": "#1c3a57" } },
+    { "id": "a2-berretto", "lv": "A2", "slot": "casco", "name": "Berretto di pelliccia", "es": "Gorro de piel", "hp": 6, "def": 1, "icon": "hat", "pal": { "A": "#e9e4da", "a": "#8a6a4a" } },
+    { "id": "a2-mantello", "lv": "A2", "slot": "armadura", "name": "Mantello di pelliccia", "es": "Manto de piel", "hp": 7, "def": 2, "icon": "plate", "pal": { "M": "#e9e4da", "m": "#b9b2a6" } },
+    { "id": "a2-martello", "lv": "A2", "slot": "arma", "name": "Martello del nord", "es": "Martillo del norte", "atk": 13, "icon": "hammer", "pal": { "M": "#9ab7cc", "m": "#ffffff", "T": "#5a3a22", "H": "#2f78ad" } },
+    { "id": "a2-elmo", "lv": "A2", "slot": "casco", "name": "Elmo d'argento", "es": "Casco de plata", "hp": 7, "def": 2, "icon": "helm", "pal": { "M": "#c9d4de", "m": "#ffffff" } },
+    { "id": "a2-armatura", "lv": "A2", "slot": "armadura", "name": "Armatura d'argento", "es": "Armadura de plata", "hp": 8, "def": 2, "icon": "plate", "pal": { "M": "#c9d4de", "m": "#8a9aab" } },
+
+    { "id": "b1-spada", "lv": "B1", "slot": "arma", "name": "Spada di ossidiana", "es": "Espada de obsidiana", "atk": 15, "icon": "sword", "pal": { "b": "#8a6a75", "B": "#2a1a22", "G": "#c83a2c", "H": "#5a3a22" } },
+    { "id": "b1-elmo", "lv": "B1", "slot": "casco", "name": "Elmo di ossidiana", "es": "Casco de obsidiana", "hp": 8, "def": 2, "icon": "helm", "pal": { "M": "#3d2b31", "m": "#8a6a75" } },
+    { "id": "b1-cotta", "lv": "B1", "slot": "armadura", "name": "Cotta di maglia", "es": "Cota de malla", "hp": 9, "def": 2, "icon": "plate", "pal": { "M": "#7a7a86", "m": "#4a4a56" } },
+    { "id": "b1-martello", "lv": "B1", "slot": "arma", "name": "Martello di lava", "es": "Martillo de lava", "atk": 18, "icon": "hammer", "pal": { "M": "#4a343b", "m": "#ff7a1a", "T": "#2a1a22", "H": "#c83a2c" } },
+    { "id": "b1-corona", "lv": "B1", "slot": "casco", "name": "Corona di fiamme", "es": "Corona de llamas", "hp": 9, "def": 2, "icon": "crown", "pal": { "Y": "#ff9a2a", "R": "#c83a2c" } },
+    { "id": "b1-armatura", "lv": "B1", "slot": "armadura", "name": "Armatura del drago", "es": "Armadura del dragón", "hp": 10, "def": 3, "icon": "plate", "pal": { "M": "#c83a2c", "m": "#ffd447" } }
+  ]
+}

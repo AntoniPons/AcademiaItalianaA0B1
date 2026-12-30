@@ -2,6 +2,8 @@ import json, os, re, subprocess, sys, time
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 CHROME=os.environ.get('CHROME_PATH')  # opcional: ruta a un Chrome instalado
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, HERE)
+from battle_helpers import fight
 R=os.path.join(ROOT,'data')+'/'
 D=json.load(open(R+'diagnostic.json'))
 srv=subprocess.Popen([sys.executable,'-m','http.server','8765','-d',ROOT],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -56,15 +58,13 @@ with sync_playwright() as p:
     page.goto('http://localhost:8765/index.html#leccion-a1-artdet'); page.wait_for_selector('.lhead')
     page.get_by_role('button',name='Empezar').click()
     page.screenshot(path=SH+'05-theory.png',full_page=False)
-    for _ in range(3): page.locator('.lnav').get_by_role('button',name='Continuar').click()
-    for i,ex in enumerate(L['guided']): answer(page,'g:a1-artdet',ex,correct=(i!=1))
-    page.screenshot(path=SH+'06-guided.png',full_page=False)
-    page.locator('.lnav').get_by_role('button',name='Continuar').click()
-    for ex in L['autonomous']: answer(page,'a:a1-artdet',ex)
-    page.locator('.lnav').get_by_role('button',name='Continuar').click()
-    for ex in L['consolidation']['items']: answer(page,'c:a1-artdet:1',ex,immediate=False)
-    page.get_by_role('button',name='Corregir la prueba').click()
-    page.wait_for_selector('text=Superada'); page.screenshot(path=SH+'07-consol.png',full_page=False)
+    while page.locator('#lfoot [data-act=tpage]',has_text='Siguiente').count(): page.locator('#lfoot [data-act=tpage]',has_text='Siguiente').click()
+    for _ in range(2): page.locator('.lnav').get_by_role('button',name='Continuar').click()
+    page.locator('.lnav').get_by_role('button',name='¡Al combate!').click()
+    print('guided:', fight(page, wrong_at=(1,), shots=SH+'06-guided')[-1])
+    page.click('.bend [data-act=step][data-s="5"]'); print('autonomous:', fight(page)[-1])
+    page.click('.bend [data-act=step][data-s="6"]'); print('boss:', fight(page)[-1])
+    page.wait_for_selector('text=Lección superada'); page.screenshot(path=SH+'07-consol.png',full_page=False)
     # persistencia tras recarga
     page.reload(); page.goto('http://localhost:8765/index.html#ruta'); page.wait_for_selector('.lvl'); time.sleep(.3)
     txt=page.inner_text('main')
@@ -79,7 +79,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Mostrar la respuesta').click(); page.screenshot(path=SH+'08-card.png')
     # escucha
     page.goto('http://localhost:8765/index.html#escucha-a1-artdet'); page.get_by_role('button',name='Escuchar').first.click(); time.sleep(.3)
-    for q in L['listening']['questions']: answer(page,'l:a1-artdet',q)
+    print('listening:', fight(page)[-1])
     page.wait_for_selector('text=Transcripción'); print('spoken lines:', page.evaluate('window.__spoken.length'))
     # escritura
     page.goto('http://localhost:8765/index.html#escritura-a1-artdet'); page.fill('#wtext','Nella mia camera c\'è un letto. Il zaino è sotto il letto. Io sono bene. Ci sono due finestre.')

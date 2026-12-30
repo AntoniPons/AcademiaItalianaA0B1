@@ -1,6 +1,6 @@
 # Italiano B1 — Registro de desarrollo
 
-Versión 1.2 · 30 dic 2026. Se ejecuta como artefacto de Claude y como web independiente (ver README).
+Versión 1.3 · 30 dic 2026. Se ejecuta como artefacto de Claude y como web independiente (ver README).
 
 ## Decisión de arquitectura
 
@@ -35,6 +35,16 @@ Versión 1.2 · 30 dic 2026. Se ejecuta como artefacto de Claude y como web inde
 - Controles: teclado, cruceta táctil y toque para ir andando (búsqueda de camino). Respeta «reducir movimiento». Hay una lista de casetas oculta para lectores de pantalla.
 - Arte original dibujado en código (sin imágenes externas). El contenido y la lógica pedagógica no cambian.
 
+## Versión 1.3 (30 dic 2026): vecinos y modo RPG
+
+- **Vecinos**: 4 por mundo (16 en total) con frases graduadas por nivel y traducción. Pasean por la hierba, nunca por el camino ni delante de una puerta, para no cortar el paso.
+- **Profesor**: un vecino de cada mundo presenta la lección (A0 Lucia, A1 Giulia, A2 Tommaso, B1 Ettore). La teoría se lee por páginas.
+- **Combates en todos los ejercicios** (salvo prueba de nivel y tarjetas): común en la guiada, élite en la autónoma, jefe en la consolidación (mínimo 10 ítems, barajados en cada intento y con ejercicios de producción). 3 enemigos por mundo, con frases en italiano al atacar.
+- **Decisiones del estudiante**: vencer al jefe es aprobar; caer en una lección devuelve al mundo con la lección a 0.
+- **Revisado por un consejo de cinco perspectivas**. Propuestas aceptadas por el estudiante: suelo del 70 % para vencer al jefe, sin muerte en palestra y repasos, y sin barra de bloqueo (un fallo hace un daño fijo reducido por la defensa). Propuesta rechazada: punto de control entre fases.
+- **Otras salvaguardas del consejo**: cada respuesta se registra en repasos y puntos débiles antes de calcular el daño; la explicación de un fallo se lee sin prisa; «casi» es medio golpe y «No lo sé» medio daño; recargar no cura; botín fijo (sin azar); botón «Ver la regla» durante el combate; ajustes «Barra» y «Rápido».
+- **Equipo**: 24 piezas (6 por mundo) con nombre en italiano. Pantalla «Equipo» en el menú. El código de progreso pasa a la versión 2 (incluye victorias, equipo y ajustes) y sigue aceptando los códigos de la versión 1.
+
 ## Pendiente (orden previsto)
 
 1. Contenido A1 restante: verbos en -ARE, -ERE/-IRE, irregulares, adjetivos, reflexivos, modales, preposiciones simples y articuladas, preguntas y negación.
@@ -45,7 +55,9 @@ Versión 1.2 · 30 dic 2026. Se ejecuta como artefacto de Claude y como web inde
 6. Contenido A2 y B1, y sus exámenes.
 7. Publicar la versión web en GitHub Pages.
 8. Accesibilidad (revisión con lector de pantalla del mapa) y rendimiento.
-9. Minijuego: sonido opcional, animación de entrada en las casetas y un personaje con PNJ que den pistas en italiano.
+9. Minijuego: sonido opcional y animación de entrada en las casetas.
+10. Ideas del consejo para más adelante: bestiario de errores (cada punto débil como un monstruo que reaparece con la repetición espaciada) y equipo con afinidad gramatical.
+11. Medir si el juego enseña igual o más: precisión al primer intento en los repasos diferidos y ejercicios por minuto, antes y después del modo RPG.
 
 ## Problemas detectados y limitaciones conocidas
 
@@ -53,6 +65,8 @@ Versión 1.2 · 30 dic 2026. Se ejecuta como artefacto de Claude y como web inde
 - La IA y la voz solo funcionan dentro de Claude. En la versión web el progreso se guarda en el navegador; Safari puede borrarlo tras siete días de uso de Safari sin abrir la web, y en ese caso se recupera con el código.
 - El código no guarda el calendario de cada tarjeta ni el historial de errores: al restaurar se reprograman los repasos.
 - La conversación es escrita: la expresión oral real aún no se evalúa.
+- El casco y la armadura se ven en el personaje como un cambio de color (el casco tiñe el pelo), no como una pieza dibujada encima.
+- Con golpes perfectos o con la mejor arma del mundo, al jefe se le puede ganar con el 70 % de aciertos; sin barra y sin equipo hace falta el 80 %. Contra comunes y élites el suelo es del 50 % y el 60 %.
 - El mapa usa un lienzo (canvas); la navegación por teclado funciona, pero la experiencia con lector de pantalla se apoya en una lista alternativa y no se ha probado con usuarios.
 - El calendario semanal se basa en semanas ISO (lunes a domingo).
 - Corregido antes de la v1: las barras de competencias se dibujaban a un tercio de su tamaño (selector CSS); las estadísticas se podían perder si la página se cerraba justo tras una prueba (ahora se guardan al ocultar la página); un usuario nuevo veía sesiones «atrasadas» de días anteriores a su alta.
@@ -63,6 +77,8 @@ Versión 1.2 · 30 dic 2026. Se ejecuta como artefacto de Claude y como web inde
 - Tests del motor: fechas ISO, corrección (tildes y apóstrofos), SRS, estados, plan, reparto dinámico, previsión y diagnóstico.
 - Tests del código de progreso: 2000 idas y vueltas aleatorias, tolerancia a minúsculas, espacios y O/0, y detección del 99,7 % de los errores de un carácter.
 - Prueba web de extremo a extremo: guardar en el navegador, recargar, borrar los datos, rechazar un código inventado, recuperar con el código real y comprobar que el código regenerado coincide.
+- Tests del modo RPG: tabla de aciertos mínimos por mundo, rango y equipo; el nominal gana siempre y nunca se gana por debajo del suelo; fallos hasta caer (sin equipo: al menos 6 ante un común, 5 ante un élite y 4 ante un jefe); botín fijo; equipo que no tienes no cuenta; 2000 idas y vueltas del código v2 y compatibilidad con la v1.
+- Prueba de extremo a extremo del RPG: recargar a mitad no cura ni repite turno, caer reinicia la lección y conserva los errores, el profesor vuelve a explicar, la palestra no mata y el código recupera victorias y equipo.
 - Tests del minijuego: todos los sprites miden 16 px de ancho; en los cuatro mundos cada caseta, la palestra, el examen y la piedra son alcanzables desde la salida, sin solapes, y los mapas son deterministas.
 - Prueba web del juego: andar con el teclado, menú, piedra, caseta bloqueada, entrada en la lección y vuelta al mundo con el marcador actualizado.
 - Prueba de extremo a extremo en Chrome (móvil 390 px y escritorio 1280 px, modo claro y oscuro): onboarding, diagnóstico, lección completa, recarga con persistencia, tarjetas, escucha, escritura, conversación, plan, sesión y progreso, sin errores de JavaScript.

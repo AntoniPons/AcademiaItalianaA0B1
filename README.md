@@ -2,7 +2,7 @@
 
 Academia web para que un hispanohablante aprenda italiano de A0 a B1 (MCER) con un plan de dos horas semanales. Incluye prueba de nivel, ruta de aprendizaje, lecciones que van de la teoría a la práctica, tarjetas con repetición espaciada, escuchas, conversación y corrección de textos con IA.
 
-Se navega como un **minijuego en pixel art**: un personaje recorre cuatro mundos, uno por nivel, y entra en casetas que son los módulos del curso.
+Se navega como un **minijuego en pixel art**: un personaje recorre cuatro mundos, uno por nivel, y entra en casetas que son los módulos del curso. Dentro, un vecino del mundo explica la lección y los ejercicios son **combates por turnos** que dan equipo (espadas, cascos y armaduras).
 
 ## Funcionalidades
 
@@ -10,14 +10,26 @@ Se navega como un **minijuego en pixel art**: un personaje recorre cuatro mundos
 - **Controles**: flechas o WASD y Enter/Espacio en el ordenador; cruceta y botón A en el móvil; o tocar una caseta para que el personaje vaya andando. Las lecciones se abren al entrar en la caseta y «Volver al mundo» devuelve al personaje a su puerta.
 - **Palestra**: el gimnasio de cada mundo reúne la práctica de ese nivel (tarjetas, repaso de gramática, puntos débiles, escuchas y conversación).
 - **Piedra de las contraseñas**: junto a la salida de cada mundo; muestra el código de progreso y permite introducir uno.
-- **Menú desplegable**: cambia de mundo y da acceso a Inicio, Mi plan y Progreso.
+- **Menú desplegable**: cambia de mundo y da acceso a Inicio, Mi plan, Progreso y Equipo.
+- **Vecinos**: cuatro por mundo (tres personas y un animal) que pasean por la hierba sin cortar nunca el camino. Al hablarles dicen frases cortas en italiano, con traducción, cada vez más difíciles según el mundo. Uno de ellos es el profesor de las casetas de ese mundo.
+
+## Modo RPG
+
+- **El profesor**: la introducción, la teoría (por páginas), los ejemplos y el vocabulario los presenta un vecino del mundo como un diálogo.
+- **Combates**: la práctica guiada es un enemigo común, la autónoma un élite y la consolidación el jefe del mundo (con al menos 10 ejercicios). También son combates los repasos, los puntos débiles y las preguntas de las escuchas. No lo son la prueba de nivel ni las tarjetas (que se autoevalúan).
+- **Turno**: si aciertas, atacas; una barra de tiempo da un golpe crítico si pulsas en el centro. Si fallas, primero lees la explicación sin prisa y después el enemigo te ataca. «Casi» (tildes o apóstrofos) es medio golpe. «No lo sé» te quita la mitad de vida que un fallo.
+- **Reglas de equilibrio** (`js/rpg.js`): acertar el porcentaje de siempre (80 % contra el jefe) gana siempre, aunque no pulses la barra. Ni el equipo ni los reflejos permiten ganar por debajo de un suelo (70 % contra el jefe). Vencer al jefe es aprobar la lección.
+- **Caer**: en una lección vuelves al mundo y la lección empieza de cero, pero tus errores quedan registrados para repasos y puntos débiles. En la palestra y los repasos no se muere (te quedas con 1 PV).
+- **Botín y equipo**: cada victoria en un mundo da la siguiente de sus 6 piezas (2 armas, 2 cascos y 2 armaduras con nombre en italiano). El arma solo ayuda en su mundo y en los anteriores. El equipo cambia los colores del personaje y se elige en «Equipo».
+- **Accesibilidad**: «Barra: no» quita la barra (cada acierto es un buen golpe) y se activa sola con «reducir movimiento». «Rápido» acorta las animaciones.
+- **Recargar no cura**: el estado del combate se guarda en cada turno.
 - **Prueba de nivel**: 50 preguntas de A0 a B1, con lectura y redacción opcional. Fija el punto de partida y da por superados los módulos que se dominan; esos módulos se confirman con un repaso a los 7 días.
 - **Plan semanal**: cuatro sesiones de 30 minutos (gramática, vocabulario, escucha y conversación, consolidación). El reparto cambia según los resultados y las sesiones no hechas se recolocan dentro de la semana.
 - **Ruta A0 → B1**: 43 módulos con prerrequisitos. Un repaso fallado bloquea los módulos que dependen de ese tema.
 - **Lecciones TEORÍA → PRÁCTICA** en 7 pasos: introducción, teoría, ejemplos, vocabulario, práctica guiada, práctica autónoma y consolidación (≥ 80 %).
 - **Práctica**: tarjetas con repetición espaciada, escuchas con transcripción desbloqueable, conversación con interlocutor IA, redacciones corregidas y puntos débiles con ejercicios específicos.
 - **Progreso**: competencias, horas de estudio activo real, historial de errores y evaluaciones, y previsión orientativa por nivel.
-- **Código de progreso**, como las contraseñas de los videojuegos clásicos: un código corto (12 a 20 caracteres, por ejemplo `22TR-0000-0FBW`) que se renueva al avanzar y permite recuperar el progreso en cualquier dispositivo, dentro o fuera de Claude.
+- **Código de progreso**, como las contraseñas de los videojuegos clásicos: un código corto (de 17 a 26 caracteres, por ejemplo `42TR-0000-0DG0-200D-A`) que se renueva al avanzar y permite recuperar el progreso y el equipo en cualquier dispositivo, dentro o fuera de Claude. Los códigos de la versión anterior se siguen aceptando.
 
 Estado del contenido: 6 de los 43 módulos tienen lecciones completas (pronunciación, saludos, essere, avere, artículos determinados, indeterminados y plural). El resto aparece como «En preparación». Ver [docs/REGISTRO.md](docs/REGISTRO.md).
 
@@ -41,9 +53,9 @@ Aviso para iPhone y Mac: Safari borra los datos guardados por una web tras siete
 
 ### Qué guarda el código
 
-Versión, fecha de inicio, nivel de partida, módulo y paso en curso, minutos estudiados (en tramos de 15) y un bit por módulo superado, más una suma de control de 10 bits que detecta más del 99 % de los errores de un carácter. Se escribe en base 32 de Crockford (sin I, L, O ni U); se aceptan minúsculas, espacios y la O en lugar del 0.
+Versión, fecha de inicio, nivel de partida, módulo y paso en curso, minutos estudiados (en tramos de 15) y un bit por módulo superado; desde la versión 2, también las victorias de cada mundo, el equipo puesto y los ajustes del combate. Termina con una suma de control de 10 bits que detecta más del 99 % de los errores de un carácter. Se escribe en base 32 de Crockford (sin I, L, O ni U); se aceptan minúsculas, espacios y la O en lugar del 0.
 
-No caben el calendario de cada tarjeta ni el historial de errores. Al restaurar, los módulos superados reciben un repaso de confirmación en los días siguientes y su vocabulario vuelve a las tarjetas. El orden de módulos del código está congelado en `js/code.js`: los módulos nuevos se añaden al final.
+No caben el calendario de cada tarjeta ni el historial de errores. Al restaurar, los módulos superados reciben un repaso de confirmación en los días siguientes y su vocabulario vuelve a las tarjetas. El orden de módulos y de piezas de equipo del código está congelado en `js/code.js`: lo nuevo se añade al final.
 
 ## Ejecutar en local
 
@@ -62,8 +74,9 @@ Hace falta servirla por HTTP (no con `file://`), porque carga el contenido con `
 index.html          Estructura y estilos (aspecto de videojuego 2D)
 js/
   app.js            Interfaz: vistas, ejercicios, sesiones, menú y enrutado por hash
-  world.js          Mapa de cada mundo, cámara, movimiento por casillas y controles
-  pixel.js          Arte pixel original: personaje, suelos, casetas, palestra, examen y temas de cada mundo
+  world.js          Mapa de cada mundo, cámara, movimiento por casillas, vecinos y controles
+  pixel.js          Arte pixel original: personaje, vecinos, enemigos, equipo, suelos y edificios de cada mundo
+  rpg.js            Reglas del combate, del equipo y del botín (sin interfaz)
   engine.js         Lógica pura: corrección, repetición espaciada, estados, plan, previsión, diagnóstico
   store.js          Persistencia (base de datos del artefacto en Claude; navegador fuera de Claude)
   ai.js             Profesor IA y voz
@@ -74,6 +87,8 @@ data/
   vocab.json        Vocabulario con categorías
   diagnostic.json   Prueba de nivel
   scenarios.json    Escenarios de conversación
+  npcs.json         Vecinos de cada mundo, sus frases y quién es el profesor
+  rpg.json          Enemigos (común, élite y jefe) y equipo de cada mundo
 tests/              Validador de contenido, pruebas del motor y prueba de extremo a extremo
 docs/REGISTRO.md    Implementado, pendiente y problemas detectados
 ```
@@ -91,13 +106,13 @@ Tipos de ejercicio: `mc` (opción múltiple), `fill` (completar con `___`), `tra
 
 ```bash
 npm run validate   # coherencia del contenido: respuestas, etiquetas, vocabulario, prerrequisitos
-npm test           # motor pedagógico, códigos de progreso, sprites y mapas (todo alcanzable)
+npm test           # motor pedagógico, códigos de progreso, sprites, mapas, vecinos y equilibrio del combate
 npm run e2e        # flujos completos en Chromium (requiere: pip install playwright && playwright install chromium)
 ```
 
-`tests/e2e.py` prueba la versión de Claude simulando la base de datos, la IA y la voz con `tests/mock.js`. `tests/e2e_web.py` prueba la versión web jugando: anda con el teclado, abre el menú, lee la piedra, comprueba que una caseta cerrada no deja entrar, entra en la primera caseta, supera la lección, vuelve al mundo, borra los datos y recupera con el código.
+`tests/e2e.py` prueba la versión de Claude simulando la base de datos, la IA y la voz con `tests/mock.js`. `tests/rpg.test.mjs` imprime la tabla de aciertos mínimos para ganar sin equipo, con equipo medio y con el mejor, y comprueba que el porcentaje nominal gana siempre y que nunca se gana por debajo del suelo. `tests/e2e_rpg.py` prueba que recargar no cura, que caer reinicia la lección sin borrar los errores, que en la palestra no se muere y que el código recupera el equipo. `tests/e2e_web.py` prueba la versión web jugando: anda con el teclado, abre el menú, lee la piedra, comprueba que una caseta cerrada no deja entrar, entra en la primera caseta, supera la lección, vuelve al mundo, borra los datos y recupera con el código.
 
-El arte es original (16 × 16 píxeles por casilla); no reutiliza personajes ni gráficos de otros juegos. Tipografías: Pixelify Sans y Nunito (Google Fonts).
+El arte es original (16 × 16 píxeles por casilla), incluidos vecinos, enemigos y equipo; no reutiliza personajes ni gráficos de otros juegos. Tipografías: Pixelify Sans y Nunito (Google Fonts).
 
 ## Licencia
 

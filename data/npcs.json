@@ -1,0 +1,101 @@
+{
+  "_info": "Vecinos de cada mundo. Las frases suben de nivel con el mundo. narr: true = narración (se muestra en cursiva). teacher: vecino que explica las lecciones de ese mundo.",
+  "teachers": { "A0": "lucia", "A1": "giulia", "A2": "tommaso", "B1": "ettore" },
+  "worlds": {
+    "A0": [
+      { "id": "nonna-pina", "name": "Nonna Pina", "look": { "type": "person", "top": "short", "hair": "none", "pal": { "H": "#e9e4da", "S": "#f0c8a0", "C": "#8a5aa8", "c": "#6c4488", "P": "#5a4a6a", "K": "#3a2a22" } },
+        "lines": [
+          { "it": "Ciao, tesoro! Hai mangiato?", "es": "¡Hola, cariño! ¿Has comido?" },
+          { "it": "Mangia, mangia, che sei magro!", "es": "¡Come, come, que estás muy delgado!" },
+          { "it": "Piano piano si va lontano.", "es": "Poco a poco se llega lejos." }
+        ] },
+      { "id": "beppe", "name": "Beppe, il contadino", "look": { "type": "person", "top": "hat", "hair": "none", "pal": { "A": "#e8c35a", "a": "#b07a2a", "H": "#6b4a2c", "S": "#e2a878", "C": "#c84b3c", "c": "#9e3a2f", "P": "#3b5b9a", "K": "#5a3a22" } },
+        "lines": [
+          { "it": "Buongiorno! Bella giornata, eh?", "es": "¡Buenos días! Qué día tan bonito, ¿eh?" },
+          { "it": "Questi pomodori sono buonissimi!", "es": "¡Estos tomates están buenísimos!" },
+          { "it": "Io lavoro, tu studi. Va bene così!", "es": "Yo trabajo y tú estudias. ¡Así está bien!" }
+        ] },
+      { "id": "lucia", "name": "Lucia", "look": { "type": "person", "top": "short", "hair": "long", "pal": { "H": "#3a2418", "S": "#f2cfa8", "C": "#f2c94c", "c": "#d9a92a", "P": "#3f8f4b", "K": "#7a4a2c" } },
+        "lines": [
+          { "it": "Ciao! Mi chiamo Lucia. E tu?", "es": "¡Hola! Me llamo Lucía. ¿Y tú?" },
+          { "it": "Sono la maestra delle casette. Entra quando vuoi!", "es": "Soy la maestra de las casetas. ¡Entra cuando quieras!" },
+          { "it": "Ciao ciao! A presto!", "es": "¡Adiós! ¡Hasta pronto!" }
+        ] },
+      { "id": "micio", "name": "Micio, il gatto", "look": { "type": "cat" },
+        "lines": [
+          { "it": "Miao.", "es": "Miau." },
+          { "it": "Il gatto fa le fusa.", "es": "El gato ronronea.", "narr": true }
+        ] }
+    ],
+    "A1": [
+      { "id": "gino", "name": "Gino, il mercante", "look": { "type": "person", "top": "hat", "hair": "none", "pal": { "A": "#f3e2c6", "a": "#c9a27a", "H": "#2e1d17", "S": "#c98a62", "C": "#2f78ad", "c": "#225a85", "P": "#e8d6b0", "K": "#6b3f22" } },
+        "lines": [
+          { "it": "Acqua fresca! Solo due euro!", "es": "¡Agua fresca! ¡Solo dos euros!" },
+          { "it": "Fa caldo, eh? Qui fa sempre caldo.", "es": "Hace calor, ¿eh? Aquí siempre hace calor." },
+          { "it": "Vuoi un gelato? Scherzo: si è sciolto.", "es": "¿Quieres un helado? Es broma: se ha derretido." }
+        ] },
+      { "id": "giulia", "name": "Giulia, l'esploratrice", "look": { "type": "person", "top": "hat", "hair": "long", "pal": { "A": "#a07344", "a": "#6b4a2c", "H": "#c8733a", "S": "#f2cfa8", "C": "#d9c08a", "c": "#b89a5a", "P": "#6b5a3a", "K": "#3a2a22" } },
+        "lines": [
+          { "it": "Cerco la mia bussola. L'hai vista?", "es": "Busco mi brújula. ¿La has visto?" },
+          { "it": "La sabbia è dappertutto: nelle scarpe, nel letto, nel caffè…", "es": "La arena está por todas partes: en los zapatos, en la cama, en el café…" },
+          { "it": "Nelle casette spiego la grammatica. È più facile di una piramide!", "es": "En las casetas explico la gramática. ¡Es más fácil que una pirámide!" }
+        ] },
+      { "id": "rossi", "name": "Il signor Rossi, turista", "look": { "type": "person", "top": "short", "hair": "none", "pal": { "H": "#5b3a29", "S": "#f4a58a", "C": "#e86a9a", "c": "#c44a7a", "P": "#f2e6c8", "K": "#8a5a3b" } },
+        "lines": [
+          { "it": "Sono in vacanza! Ma dov'è il mare?", "es": "¡Estoy de vacaciones! Pero ¿dónde está el mar?" },
+          { "it": "Ho dimenticato la crema solare.", "es": "Me he olvidado la crema solar." }
+        ] },
+      { "id": "geco", "name": "Il geco", "look": { "type": "lizard" },
+        "lines": [
+          { "it": "Il geco ti guarda. Non sbatte le palpebre.", "es": "El geco te mira. No parpadea.", "narr": true },
+          { "it": "Corre via e torna subito.", "es": "Sale corriendo y vuelve enseguida.", "narr": true }
+        ] }
+    ],
+    "A2": [
+      { "id": "tommaso", "name": "Tommaso, il pescatore", "look": { "type": "person", "top": "beanie", "hair": "none", "pal": { "A": "#c84b3c", "a": "#9e3a2f", "H": "#8a6a4a", "S": "#e8b08a", "C": "#e3b33a", "c": "#b8862a", "P": "#3b4b6a", "K": "#2e2019" } },
+        "lines": [
+          { "it": "Oggi non ho pescato neanche un pesce.", "es": "Hoy no he pescado ni un pez." },
+          { "it": "Quando ero giovane, qui pescavo pesci enormi!", "es": "Cuando era joven, ¡aquí pescaba peces enormes!" },
+          { "it": "Se hai dubbi sul passato, vieni nelle casette: te lo spiego io.", "es": "Si tienes dudas con el pasado, ven a las casetas: te lo explico yo." }
+        ] },
+      { "id": "sara", "name": "Sara, la pattinatrice", "look": { "type": "person", "top": "beanie", "hair": "long", "pal": { "A": "#2f78ad", "a": "#225a85", "H": "#2e1d17", "S": "#f2cfa8", "C": "#e86a6a", "c": "#c44a4a", "P": "#2b2d3a", "K": "#f4faff" } },
+        "lines": [
+          { "it": "Ieri sono caduta tre volte. Oggi solo due!", "es": "Ayer me caí tres veces. ¡Hoy solo dos!" },
+          { "it": "Ti piace pattinare? A me moltissimo.", "es": "¿Te gusta patinar? A mí, muchísimo." }
+        ] },
+      { "id": "nino", "name": "Nino", "look": { "type": "person", "top": "short", "hair": "none", "pal": { "H": "#c8733a", "S": "#f2cfa8", "C": "#4fa646", "c": "#3a8a35", "P": "#3b5b9a", "K": "#2e2019" } },
+        "lines": [
+          { "it": "Ho fatto un pupazzo di neve. Si chiama Gelindo.", "es": "He hecho un muñeco de nieve. Se llama Gelindo." },
+          { "it": "Se mi tiri una palla di neve, te ne tiro due!", "es": "Si me tiras una bola de nieve, ¡yo te tiro dos!" }
+        ] },
+      { "id": "pinguino", "name": "Il pinguino", "look": { "type": "penguin" },
+        "lines": [
+          { "it": "Il pinguino scivola sulla pancia e se ne va.", "es": "El pingüino se desliza sobre la barriga y se va.", "narr": true },
+          { "it": "Ti saluta con la pinna.", "es": "Te saluda con la aleta.", "narr": true }
+        ] }
+    ],
+    "B1": [
+      { "id": "bruno", "name": "Bruno, il diavoletto", "look": { "type": "person", "top": "horns", "hair": "none", "pal": { "A": "#e8dcc8", "H": "#2a1a22", "S": "#d9473a", "e": "#ffd447", "C": "#2a1a22", "c": "#1a0f12", "P": "#2a1a22", "K": "#120607" } },
+        "lines": [
+          { "it": "Se fossi in te, non toccherei la lava.", "es": "Yo que tú, no tocaría la lava." },
+          { "it": "Credo che qui l'aria condizionata non funzioni.", "es": "Creo que aquí el aire acondicionado no funciona." }
+        ] },
+      { "id": "ettore", "name": "Ettore, il fabbro", "look": { "type": "person", "top": "short", "hair": "none", "pal": { "H": "#3a2a22", "S": "#c98a62", "C": "#6a4a3a", "c": "#4a3226", "P": "#3a2a22", "K": "#1a0f12" } },
+        "lines": [
+          { "it": "Magari piovesse ogni tanto!", "es": "¡Ojalá lloviera de vez en cuando!" },
+          { "it": "Lavoro qui da trecento anni e non ho mai preso un giorno di ferie.", "es": "Trabajo aquí desde hace trescientos años y nunca me he tomado un día de vacaciones." },
+          { "it": "Il congiuntivo si forgia come il ferro: con pazienza.", "es": "El subjuntivo se forja como el hierro: con paciencia." }
+        ] },
+      { "id": "marta", "name": "Marta, la turista", "look": { "type": "person", "top": "hat", "hair": "long", "pal": { "A": "#f6e7c4", "a": "#e86a9a", "H": "#e8c35a", "S": "#f2cfa8", "C": "#7cc35b", "c": "#5fa847", "P": "#3b5b9a", "K": "#8a5a3b" } },
+        "lines": [
+          { "it": "Mi avevano detto che era un posto tranquillo…", "es": "Me habían dicho que era un sitio tranquilo…" },
+          { "it": "Se l'avessi saputo, avrei portato il ventilatore.", "es": "Si lo hubiera sabido, habría traído el ventilador." }
+        ] },
+      { "id": "fiammella", "name": "Fiammella", "look": { "type": "flame" },
+        "lines": [
+          { "it": "Scoppietta allegramente.", "es": "Chisporrotea alegremente.", "narr": true },
+          { "it": "Non avvicinarti troppo: scotto!", "es": "¡No te acerques demasiado, que quemo!" }
+        ] }
+    ]
+  }
+}

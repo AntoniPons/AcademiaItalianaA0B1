@@ -69,10 +69,12 @@ const HERO_ROWS = {
   up: [UP.concat(LEGS.stand), UP.concat(LEGS.walkA), UP.concat(LEGS.stand), UP.concat(LEGS.walkB)],
   side: [SIDE.concat(LEGS.sideStand), SIDE.concat(LEGS.sideWalk), SIDE.concat(LEGS.sideStand), SIDE.concat(LEGS.sideWalk)]
 };
-export function heroFrame(dir, frame) {
-  const f = frame % 4;
-  if (dir === 'left' || dir === 'right') return sprite('hero-side-' + f, HERO_ROWS.side[f], HERO_PAL, dir === 'left');
-  return sprite(`hero-${dir}-${f}`, HERO_ROWS[dir][f], HERO_PAL);
+// pal: colores del equipo (casco → H, armadura → W y P). Sin pal, el personaje de siempre.
+export function heroFrame(dir, frame, pal) {
+  const f = frame % 4, key = pal ? '-' + Object.entries(pal).map(([k, v]) => k + v).join('') : '';
+  const P = pal ? { ...HERO_PAL, ...pal } : HERO_PAL;
+  if (dir === 'left' || dir === 'right') return sprite('hero-side-' + f + key, HERO_ROWS.side[f], P, dir === 'left');
+  return sprite(`hero-${dir}-${f}${key}`, HERO_ROWS[dir][f], P);
 }
 
 const OBST = {
@@ -208,3 +210,87 @@ export function drawSign(c, X, Y) {
   const o = '#2e2019', r = (x, y, w, h, col) => R(c, X + x, Y + y, w, h, col);
   r(7, 9, 2, 7, o); r(1, 2, 14, 8, o); r(2, 3, 12, 6, '#c9915a'); r(2, 3, 12, 1, '#e0ad73'); r(4, 5, 8, 1, '#7a4a2c'); r(4, 7, 6, 1, '#7a4a2c');
 }
+
+/* ---------------- Vecinos (PNJ) ---------------- */
+// Personas: se componen por capas (cabeza, cara, cuerpo, piernas). Animales: matrices propias con 2 fotogramas.
+export const NPC_PAL = { o: '#2e2019', e: '#2e2019', H: '#5b3a29', S: '#f0c8a0', C: '#3f7fbf', c: '#2f5f99', P: '#4a4a5a', K: '#3a2a22', A: '#e8c35a', a: '#b8862a', W: '#ffffff' };
+const P_TOP = {
+  short: { front: ['................', '......oooo......', '.....oHHHHo.....', '....oHHHHHHo....', '....oHHHHHHo....'] },
+  hat: { front: ['......oooo......', '.....oAAAAo.....', '.....oAaaAo.....', '..oAAAAAAAAAAo..', '...oooooooooo...'], side: ['......oooo......', '.....oAAAAo.....', '.....oAaaAo.....', '...oAAAAAAAAAAo.', '....oooooooooo..'] },
+  beanie: { front: ['.......oo.......', '......oWWo......', '.....oAAAAo.....', '....oAAAAAAo....', '....oaAaAaAo....'] },
+  horns: { front: ['...A........A...', '...AA.oooo.AA...', '....AoHHHHoA....', '....oHHHHHHo....', '....oHHHHHHo....'] }
+};
+const P_FACE = {
+  none: { down: ['....oHSSSSHo....', '....oSeSSeSo....', '....oSSSSSSo....', '.....oSSSSo.....'], up: ['....oHHHHHHo....', '....oHHHHHHo....', '....oHHHHHHo....', '.....oSSSSo.....'], side: ['....oHHHSSSo....', '....oHHSSeSo....', '....oHSSSSSo....', '.....oSSSSo.....'] },
+  long: { down: ['...oHHSSSSHHo...', '...oHSeSSeSHo...', '...oHSSSSSSHo...', '...oHoSSSSoHo...'], up: ['...oHHHHHHHHo...', '...oHHHHHHHHo...', '...oHHHHHHHHo...', '...oHHHHHHHHo...'], side: ['...oHHHHSSSo....', '...oHHHSSeSo....', '...oHHHSSSSo....', '...oHHHoSSo.....'] }
+};
+const P_BODY = { down: ['....oCCCCCCo....', '...oSCCCCCCSo...', '...oSCCccCCSo...', '....oCCCCCCo....'], up: ['....oCCCCCCo....', '...oSCCCCCCSo...', '...oSCCCCCCSo...', '....oCCCCCCo....'], side: ['.....oCCCCo.....', '.....oCCCSo.....', '.....oCcCSo.....', '.....oCCCCo.....'] };
+const P_LEGS = { stand: ['....oPPPPPPo....', '....oPPooPPo....', '....oKKooKKo....'], walkA: ['....oPPPPPPo....', '....oPPooKKo....', '....oKKo.oo.....'], sideStand: ['.....oPPPPo.....', '.....oPPPPo.....', '.....oKKKKo.....'], sideWalk: ['.....oPPPPo.....', '....oPPooPPo....', '...oKKo..oKKo...'] };
+P_LEGS.walkB = P_LEGS.walkA.map(r => [...r].reverse().join(''));
+const ANIMALS = {
+  cat: { side: true, pal: { C: '#e8a04a', c: '#c27a2a', n: '#e47b8a' }, frames: [
+    ['................', '................', '................', '................', '................', '.........o...o..', '........oCo.oCo.', '........oCCCCCo.', '........oCeCeCo.', '..o.....oCCnCCo.', '.oCo.ooooCCCCo..', '..oCoCCCCCCCCo..', '...oCCcCCcCCCo..', '...oCCCCCCCCCo..', '....oCo..oCo....', '....oo...oo.....'],
+    ['................', '................', '................', '................', '................', '.........o...o..', '........oCo.oCo.', '........oCCCCCo.', '........oCeCeCo.', '..o.....oCCnCCo.', '.oCo.ooooCCCCo..', '..oCoCCCCCCCCo..', '...oCCcCCcCCCo..', '...oCCCCCCCCCo..', '...oCo....oCo...', '...oo.....oo....']] },
+  lizard: { side: true, pal: { G: '#6fbf4a', g: '#4a9a35' }, frames: [
+    ['................', '................', '................', '................', '................', '................', '................', '................', '................', '................', '..........oooo..', '.........oGGGGo.', '...ooooooooGeGGo', 'ooGGGGGGGgGGGGo.', '..oooGgGGgGGGo..', '....oGo...oGo...'],
+    ['................', '................', '................', '................', '................', '................', '................', '................', '................', '................', '..........oooo..', '.........oGGGGo.', '...ooooooooGeGGo', '.oGGGGGGGgGGGGo.', '..oooGgGGgGGGo..', '...oGo.....oGo..']] },
+  penguin: { side: false, pal: { K: '#2b2d3a', W: '#ffffff', Y: '#f2a23a', e: '#ffffff' }, frames: [
+    ['................', '................', '................', '......oooo......', '.....oKKKKo.....', '....oKKKKKKo....', '....oKeKKeKo....', '....oKKYYKKo....', '...oKKWWWWKKo...', '..oKKWWWWWWKKo..', '..oKoWWWWWWoKo..', '...ooWWWWWWoo...', '....oWWWWWWo....', '....oKWWWWKo....', '.....oooooo.....', '....oYYo.oYYo...'],
+    ['................', '................', '................', '......oooo......', '.....oKKKKo.....', '....oKKKKKKo....', '....oKeKKeKo....', '....oKKYYKKo....', '...oKKWWWWKKo...', '..oKKWWWWWWKKo..', '.oKooWWWWWWooKo.', '...ooWWWWWWoo...', '....oWWWWWWo....', '....oKWWWWKo....', '.....oooooo.....', '...oYYo..oYYo...']] },
+  flame: { side: false, pal: { Y: '#ffd447', O: '#ff9a2a', R: '#e8451f', e: '#2a0f0f', m: '#2a0f0f' }, frames: [
+    ['................', '................', '........o.......', '.......oYo......', '......oYYo......', '.....oYOYYo.....', '....oYOOOYYo....', '...oYOORROOYo...', '...oYORRRROYo...', '..oYOReRReROYo..', '..oYORRRRRROYo..', '..oYOORmmROOYo..', '...oYOOOOOOYo...', '....ooYYYYoo....', '......oooo......', '................'],
+    ['................', '................', '.......o........', '......oYo.......', '......oYYo......', '.....oYYOYo.....', '....oYOOOYYo....', '...oYOORROOYo...', '...oYORRRROYo...', '..oYOReRReROYo..', '..oYORRRRRROYo..', '..oYOORmmROOYo..', '...oYOOOOOOYo...', '....ooYYYYoo....', '......oooo......', '................']] }
+};
+export const NPC_TYPES = ['person', ...Object.keys(ANIMALS)];
+export const NPC_TOPS = Object.keys(P_TOP), NPC_HAIR = Object.keys(P_FACE);
+// Filas de un PNJ para una dirección y fotograma (sin lienzo: se usa también en las pruebas).
+export function npcRows(look, dir, frame) {
+  const an = ANIMALS[look.type];
+  if (an) return an.frames[frame % an.frames.length];
+  const view = dir === 'left' || dir === 'right' ? 'side' : dir === 'up' ? 'up' : 'down';
+  const top = P_TOP[look.top] || P_TOP.short, face = (P_FACE[look.hair] || P_FACE.none)[view];
+  const f = frame % 4, legs = view === 'side' ? (f % 2 ? P_LEGS.sideWalk : P_LEGS.sideStand) : f === 1 ? P_LEGS.walkA : f === 3 ? P_LEGS.walkB : P_LEGS.stand;
+  return [...(view === 'side' && top.side ? top.side : top.front), ...face, ...P_BODY[view], ...legs];
+}
+export function npcFrame(look, key, dir, frame) {
+  const an = ANIMALS[look.type];
+  const flip = an ? an.side && dir === 'left' : dir === 'left';
+  const pal = npcPal(look);
+  const view = an ? 'a' : dir === 'left' || dir === 'right' ? 'side' : dir;
+  return sprite(`npc-${key}-${view}-${frame % (an ? an.frames.length : 4)}`, npcRows(look, dir, frame), pal, flip);
+}
+export const isSideAnimal = look => !!ANIMALS[look.type]?.side;
+export const npcPal = look => ({ ...NPC_PAL, ...(ANIMALS[look.type]?.pal || {}), ...(look.pal || {}) });
+for (const [k, v] of Object.entries(ANIMALS)) v.frames.forEach((r, i) => { SPRITE_ROWS[`npc-${k}-${i}`] = r; });
+
+/* ---------------- Enemigos (miran a la izquierda, hacia el personaje) ---------------- */
+const B = '................';
+export const ENEMY_ART = {
+  bruco: { pal: { G: '#7cc35b', g: '#4e9e3c', e: '#2e2019', m: '#c84b3c' }, rows: [B, B, B, B, '.o..o...........', '..oo............', '.oGGGo..........', 'oGeGeGo.........', 'oGGGGGooo.oo.oo.', 'oGmmGGoGGoGGoGGo', '.oGGGoGgGoGgGoGo', '..oooGGGGGGGGGGo', '....oGgGGgGGgGo.', '.....oo.oo.oo...', B, B] },
+  corvo: { pal: { K: '#2b2d3a', k: '#4a4e63', Y: '#f2a23a', w: '#ffffff', R: '#c84b3c' }, rows: [B, B, B, '......oooo......', '.....oRRRRo.....', '....oKwKKKKo....', '..ooKKKKKKKo....', '.oYYoKKKKKKKo...', '..ooKKKKKKKKKo..', '....oKKKKKKKKKo.', '....oKKkKKKKKKKo', '.....oKKkkKKKKo.', '......oKKKKKKo..', '.......oYo.oYo..', '......oYYooYYo..', B] },
+  spaventapasseri: { pal: { A: '#e8c35a', S: '#d9b77a', e: '#2e2019', m: '#7a4a2c', R: '#3b5b9a', p: '#c84b3c', T: '#8a5a3b', Y: '#f2d06b' }, rows: ['......oooo......', '.....oAAAAo.....', '..ooooAAAAoooo..', '.oAAAAAAAAAAAAo.', '..oooooooooooo..', '....oSSSSSSo....', '....oSeSSeSo....', '....oSSmmSSo....', '.....oSSSSo.....', 'oooooRRRRRRooooo', 'YoTTTRRpRRRTTToY', '....oRRRRRRo....', '....oRRpRRRo....', '.....oTTTTo.....', '.......oTo......', '.......oTo......'] },
+  scorpione: { pal: { S: '#c9733a', s: '#8f4a1e', R: '#e8451f', e: '#2e2019' }, rows: [B, B, '........oooo....', '.......oRSSSo...', '........oo.oSo..', '...........oSo..', '...........oSo..', '..o.o......oSo..', '.oSoSo....oSSo..', 'oSSoSSoooooSSo..', '.ooSeSeSSSSSSo..', '...oSSSSSSSSSSo.', '...oSsSSsSSsSSo.', '...o.oo.oo.oo.o.', B, B] },
+  cactus: { pal: { G: '#5aa64a', L: '#8fd06a', g: '#2b4a2a', e: '#c84b3c', m: '#2b4a2a', P: '#c0703a' }, rows: [B, '......oooo......', '.....oGGGGo.....', '.....oGLGGo.....', '.oo..ogGGgo..oo.', 'oGGo.oeGGeo.oGGo', 'oGLo.oGGGGo.oGLo', 'oGGooGmmmmGooGGo', '.oGGGGGGGGGGGGo.', '..ooooGLGGoooo..', '.....oGLGGo.....', '.....oGLGGo.....', '....ooGGGGoo....', '...oPPPPPPPPo...', '....oPPPPPPo....', '.....oooooo.....'] },
+  mummia: { pal: { B: '#efe6cf', b: '#c9bc9a', e: '#e8451f' }, rows: [B, '.....oooooo.....', '....oBBBBBBo....', '....obbBBBBo....', '....oBeBBeBo....', '....oBBbbBBo....', '.....oBBBBo.....', '...ooBBBBBBoo...', '..oBBbBBBBbBBo..', '.oBbo.oBBbo.oBbo', '.ooo..oBBBBo.ooo', '......obBBBo....', '......oBBbBo....', '.....oBBooBBo...', '.....obbo.obbo..', '.....oooo.oooo..'] },
+  pupazzo: { pal: { W: '#f4faff', K: '#2b2d3a', O: '#f28a2a', m: '#2b2d3a', R: '#c84b3c', T: '#7a4f33', e: '#2b2d3a' }, rows: [B, '......oooo......', '.....oKKKKo.....', '....ooooooooo...', '.....oWWWWo.....', '....oWeWWeWo....', '..oOOOWWWWWo....', '....oWWmmWWo....', '.....oWWWWo.....', 'To..oWWWWWWo..oT', '.TToWWWRWWWWoTT.', '...oWWWWWWWWo...', '..oWWWWRWWWWWo..', '..oWWWWWWWWWWo..', '...oWWWWWWWWo...', '....oooooooo....'] },
+  lupo: { pal: { G: '#c9dceb', g: '#9ab7cc', W: '#ffffff', e: '#e8451f', N: '#2b2d3a' }, rows: [B, B, B, '..o.o...........', '.oGoGo..........', '.oGGGGo.........', 'oGeGGGGoooooooo.', 'oNGGGGGGGGGGGGGo', '.oWWGGGGGGGGGGo.', '..ooGGGGGGGGGGGo', '....oGGgGGGGgGGo', '....oGo.oGGo.oGo', '....oGo.oGo..oGo', '....oo..oo...oo.', B, B] },
+  yeti: { pal: { W: '#f4faff', B: '#7fa7c7', e: '#2b2d3a', m: '#2b2d3a' }, rows: [B, '.....oooooo.....', '....oWWWWWWo....', '...oWWWWWWWWo...', '...oWBBBBBBWo...', '...oWBeBBeBWo...', '...oWBmmmmBWo...', '.ooWWWBBBBWWWoo.', 'oWWWWWWWWWWWWWWo', 'oWWoWWWWWWWWoWWo', 'oWWoWWWWWWWWoWWo', 'oBBoWWWWWWWWoBBo', '.ooooWWWWWWoooo.', '....oWWWooWWWo..', '...oBBBo..oBBBo.', '...ooooo..ooooo.'] },
+  pipistrello: { pal: { R: '#8a2329', r: '#5e161b', e: '#ffd447', m: '#ff9a2a' }, rows: [B, B, B, '.o............o.', '.oo...o..o...oo.', '.oRo..oRRo..oRo.', '.oRRooRRRRooRRo.', '.oRRRReRReRRRRo.', '.oRrRRRmmRRRrRo.', '..oro.oRRo.oro..', '...o..oRRo..o...', '.......oo.......', B, B, B, B] },
+  scheletro: { pal: { W: '#f3ede0', k: '#2a1a22' }, rows: [B, '.....oooooo.....', '....oWWWWWWo....', '....oWkWWkWo....', '....oWWWWWWo....', '.....oWkWkWo....', '......oWWo......', '...oooWWWWooo...', '..oWoWWWWWWoWo..', '..oWoWkWWkWoWo..', '..oWooWWWWooWo..', '..oWo.oWWo.oWo..', '..oWo.oWWo.oWo..', '...o..oWWo..o...', '......oWooWo....', '.....ooo..ooo...'] },
+  drago: { pal: { R: '#c83a2c', r: '#ff9a2a', e: '#ffd447', Y: '#ffd447' }, rows: [B, '....o..o........', '....oo.oo.......', '...oRRRRRo......', '..oRRRReRRo.....', 'oooRRRRRRRo...o.', 'YYoRRRRRRRRo.oRo', 'o.oRRRRRRRRRoRRo', '...ooRRRRRRRRRo.', '....oRRrRRRRRRo.', '...oRRrrRRRRRRo.', '...oRRRrRRRRRo..', '....oRRRRRRRRo..', '....oRo.oRo.oRo.', '....oo..oo..oo..', B] }
+};
+export const enemySprite = (art, frame = 0) => sprite('en-' + art, ENEMY_ART[art].rows, { o: '#2e2019', ...ENEMY_ART[art].pal });
+
+/* ---------------- Iconos del equipo ---------------- */
+const ICONS = {
+  sword: [B, '............oo..', '...........obbo.', '..........obBo..', '.........obBo...', '........obBo....', '.......obBo.....', '......obBo......', '..o..obBo.......', '..ooobBo........', '...oGGo.........', '..oHoGGo........', '.oHo.oo.........', 'oGo.............', '.o..............', B],
+  hammer: [B, '....oooooooo....', '...oMMMMMMMMo...', '...oMmMMMMMMo...', '...oMMMMMMMMo...', '....ooooTooo....', '.......oTo......', '.......oTo......', '.......oTo......', '.......oTo......', '.......oTo......', '.......oTo......', '.......oHo......', '.......ooo......', B, B],
+  hat: [B, B, B, B, B, B, '.....oooooo.....', '....oAAAAAAo....', '....oAaaaaAo....', '.ooooAAAAAAoooo.', 'oAAAAAAAAAAAAAAo', '.oooooooooooooo.', B, B, B, B],
+  helm: [B, B, B, '.....oooooo.....', '....oMMMMMMo....', '...oMmMMMMMMo...', '...oMMMMMMMMo...', '...oMMMMMMMMo...', '...oMKKKKKKMo...', '...oMMMMMMMMo...', '...oMMMoMMMMo...', '....oooooooo....', B, B, B, B],
+  crown: [B, B, B, B, B, B, '...o...oo...o...', '...oo.oYYo.oo...', '...oYoYYYYoYo...', '...oYYYRYYYYo...', '...oYYYYYYYYo...', '....oooooooo....', B, B, B, B],
+  plate: [B, B, B, '...oo......oo...', '..oMMo....oMMo..', '..oMMMooooMMMo..', '..oMMMMMMMMMMo..', '...oMmMMMMmMo...', '...oMMMMMMMMo...', '...oMMmMMmMMo...', '...oMMMMMMMMo...', '....oMMMMMMo....', '.....oooooo.....', B, B, B]
+};
+export const ICON_SHAPES = Object.keys(ICONS);
+export const iconSprite = (shape, key, pal) => sprite('ic-' + key, ICONS[shape], { o: '#2e2019', K: '#2e2019', ...pal });
+for (const [k, v] of Object.entries(ENEMY_ART)) SPRITE_ROWS['en-' + k] = v.rows;
+for (const [k, v] of Object.entries(ICONS)) SPRITE_ROWS['ic-' + k] = v;
