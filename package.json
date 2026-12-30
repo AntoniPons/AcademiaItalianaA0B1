@@ -8,6 +8,6 @@
     "start": "python3 -m http.server 8000",
     "validate": "node tests/validate.mjs",
     "test": "node tests/engine.test.mjs && node tests/code.test.mjs && node tests/world.test.mjs && node tests/rpg.test.mjs",
-    "e2e": "python3 tests/e2e.py && python3 tests/e2e_web.py && python3 tests/e2e_rpg.py"
+    "e2e": "python3 tests/e2e.py && python3 tests/e2e_web.py && python3 tests/e2e_rpg.py && python3 tests/e2e_keys.py"
   }
 }

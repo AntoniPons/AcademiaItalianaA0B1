@@ -62,8 +62,8 @@ with sync_playwright() as p:
     for _ in range(2): page.locator('.lnav').get_by_role('button',name='Continuar').click()
     page.locator('.lnav').get_by_role('button',name='¡Al combate!').click()
     print('guided:', fight(page, wrong_at=(1,), shots=SH+'06-guided')[-1])
-    page.click('.bend [data-act=step][data-s="5"]'); print('autonomous:', fight(page)[-1])
-    page.click('.bend [data-act=step][data-s="6"]'); print('boss:', fight(page)[-1])
+    page.click('.bact [data-act=step][data-s="5"]'); print('autonomous:', fight(page)[-1])
+    page.click('.bact [data-act=step][data-s="6"]'); print('boss:', fight(page)[-1])
     page.wait_for_selector('text=Lección superada'); page.screenshot(path=SH+'07-consol.png',full_page=False)
     # persistencia tras recarga
     page.reload(); page.goto('http://localhost:8765/index.html#ruta'); page.wait_for_selector('.lvl'); time.sleep(.3)

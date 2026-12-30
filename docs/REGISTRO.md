@@ -60,6 +60,15 @@ Versión 1.4 · 30 dic 2026. Se ejecuta como artefacto de Claude y como web inde
 - **Luz HD-2D en las explicaciones**: escena del profesor ante una pizarra, con su caseta al fondo y el estudiante escuchando; también en «Ver la regla».
 - Código compartido de luces en `js/light.js` (mundo, combates y explicaciones) y escenas en `js/scene.js`. Fondos en caché, luces a ¼ de resolución, 30 fps y apagado automático si dibujar cuesta más de 14 ms por fotograma. En el navegador de pruebas (sin GPU, pantalla 2×): 60 fps en combate y en la explicación.
 
+## Versión 1.6 (30 dic 2026): pantalla de combate y teclado
+
+- **Combate a pantalla (casi) completa**, a petición del estudiante: escena arriba, ejercicio y explicación en el centro, barra de acciones fija abajo. El resultado, el botín, el código de progreso y el paso al siguiente enemigo (o a la siguiente caseta tras el jefe) salen dentro del combate.
+- **Sin desplazarse para encontrar opciones**: los botones del turno viven en la barra inferior (Comprobar, Borrar, Pista, No lo sé y Regla se han sacado del ejercicio); en las lecciones, el pie «Anterior · Menú · Siguiente» queda pegado abajo. En el móvil, la escena se encoge al escribir y la página se ajusta al teclado (`interactive-widget=resizes-content`, Android).
+- **Teclado en toda la lección**: flechas y Enter para avanzar, números para elegir, Espacio para golpear, letras para las acciones del combate y Esc para los menús. Las opciones muestran su número.
+- **Menús numerados** (combate y lección) para lo que no cabe en la barra: ajustes del combate, regla, audio o diálogo de la escucha, pasos de la lección, volver al mundo.
+- Repasos, puntos débiles y escuchas muestran cada combate como una tarjeta que lo abre a pantalla completa (antes se veían varios combates seguidos en la página).
+- Pruebas: los tres recorridos de extremo a extremo pasan con la nueva pantalla; un recorrido nuevo juega una lección entera solo con el teclado (de la introducción al siguiente enemigo) en el móvil (390×844) y en el ordenador (1280×800), con la barra de acciones siempre dentro de la pantalla.
+
 ## Pendiente (orden previsto)
 
 1. Contenido A1 restante: verbos en -ARE, -ERE/-IRE, irregulares, adjetivos, reflexivos, modales, preposiciones simples y articuladas, preguntas y negación.
@@ -69,7 +78,7 @@ Versión 1.4 · 30 dic 2026. Se ejecuta como artefacto de Claude y como web inde
 5. Expresión oral por voz (dictado) y, si es viable, evaluación de la pronunciación.
 6. Contenido A2 y B1, y sus exámenes.
 7. Publicar la versión web en GitHub Pages.
-8. Accesibilidad (revisión con lector de pantalla del mapa) y rendimiento.
+8. Accesibilidad: revisión con lector de pantalla del mapa y de la pantalla de combate (hoy anuncia el turno con `aria-live`, pero no se ha probado con usuarios) y rendimiento.
 9. Minijuego: sonido opcional y animación de entrada en las casetas.
 10. Ideas del consejo para más adelante: bestiario de errores (cada punto débil como un monstruo que reaparece con la repetición espaciada) y equipo con afinidad gramatical.
 11. Medir si el juego enseña igual o más: precisión al primer intento en los repasos diferidos y ejercicios por minuto, antes y después del modo RPG.

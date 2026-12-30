@@ -34,6 +34,27 @@ Se navega como un **minijuego en pixel art**: un personaje recorre cuatro mundos
 - **Accesibilidad**: «Barra: no» quita la barra (cada acierto es un buen golpe) y se activa sola con «reducir movimiento». «Rápido» acorta las animaciones.
 - **Recargar no cura**: el estado del combate se guarda en cada turno.
 
+## Pantalla de combate y teclado
+
+- **El combate ocupa casi toda la pantalla** (toda, en el móvil): arriba la escena con los dos luchadores, en el centro el ejercicio y la explicación, y abajo una barra de acciones fija con el botón que toca (¡A luchar!, Comprobar, ¡Golpea!, Siguiente, Entendido…). El paso al siguiente enemigo y el resultado final (botín, código de progreso, siguiente caseta) también salen dentro del combate.
+- **Nunca hace falta desplazarse para encontrar una opción**: los botones del turno están siempre en la barra de abajo; si una explicación es larga, solo se desplaza el texto. En las lecciones, la barra «Anterior · Menú · Siguiente» queda pegada al borde inferior. Al escribir en el móvil, la escena se encoge para dejar sitio al teclado.
+- **Teclado**:
+
+  | Dónde | Tecla | Acción |
+  |---|---|---|
+  | Lección | <kbd>→</kbd> o <kbd>⏎</kbd> / <kbd>←</kbd> | Siguiente / anterior |
+  | Lección y combate | <kbd>Esc</kbd> | Menú (numerado: cada opción se elige con su número) |
+  | Combate | <kbd>⏎</kbd> | El botón principal (empezar, comprobar, siguiente, entendido…) |
+  | Combate | <kbd>1</kbd>-<kbd>9</kbd> (<kbd>0</kbd> = 10) | Elegir opción, palabra o la palabra incorrecta |
+  | Combate | <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> | Moverse entre opciones y botones |
+  | Combate | <kbd>Espacio</kbd> | Golpear en la barra de tiempo |
+  | Combate | <kbd>N</kbd> · <kbd>P</kbd> · <kbd>R</kbd> · <kbd>⌫</kbd> | No lo sé · pista · ver la regla · borrar la última palabra |
+  | Combate | <kbd>L</kbd> · <kbd>E</kbd> · <kbd>C</kbd> | Escuchar (o leer) el diálogo · equipar el botín · copiar el código |
+
+- **Menú del combate** (<kbd>Esc</kbd> o «☰ Menú»): seguir luchando, ver la regla, escuchar o leer el diálogo (en las escuchas), barra de tiempo, rápido, luces, repasar la explicación, volver al mundo o cerrar el combate. El combate queda guardado al salir.
+- **Menú de la lección** (<kbd>Esc</kbd>): saltar a cualquiera de los 7 pasos ya alcanzados o volver al mundo.
+- Fuera de las lecciones (repasos, puntos débiles y escuchas), cada combate aparece como una tarjeta con su enemigo y se abre a pantalla completa con «¡A luchar!».
+
 ## Iluminación (estilo HD-2D)
 
 Los mundos, los combates y las explicaciones del profesor combinan pixel art nítido con luz suave en alta resolución: oscuridad ambiental propia de cada mundo (tarde dorada en el Campo, mediodía en el Desierto, anochecer en el Hielo y noche de lava en el Infierno), fuentes de luz en ventanas, puertas, lava, cristales, brasas, la piedra de las contraseñas y el propio personaje, brillo aditivo, rayos de sol, partículas (polen, arena, nieve y brasas), sombras difuminadas, desenfoque de profundidad arriba y abajo y viñeta.

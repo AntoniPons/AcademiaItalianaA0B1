@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <link rel="icon" href="data:,">
 <title>Italiano B1</title>
 <meta name="claude:search" content="Academia personal de italiano para hispanohablantes, de A0 a B1, con un plan de dos horas semanales. Incluye prueba de nivel, ruta de aprendizaje, lecciones que van de la teoría a la práctica, tarjetas con repetición espaciada, escuchas, conversación y corrección de textos con IA, y códigos de progreso para recuperar el avance en otro dispositivo. Es un minijuego en pixel art: un personaje recorre cuatro mundos (campo, desierto, hielo e infierno) y entra en casetas que son los módulos del curso.">
@@ -27,6 +27,78 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--green-2);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Pantalla de combate (casi toda la pantalla) ===== */
+html.battling,html.battling body{overflow:hidden}
+.bscreen{position:fixed;inset:0;z-index:45;margin:0;display:flex;background:rgba(24,14,10,.88);padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.bframe{flex:1;display:flex;flex-direction:column;min-height:0;width:100%;max-width:1500px;margin:0 auto;background:#fffaf0;border:4px solid var(--edge);border-radius:18px;box-shadow:0 6px 0 var(--edge);overflow:hidden}
+.btop{flex:none;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:var(--band);color:#fff6e0;font-family:var(--serif);font-size:14.5px;border-bottom:4px solid var(--edge);min-height:46px}
+.btop .bt-t{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.btop .bscore{flex:none;white-space:nowrap;font-size:13.5px}.btop .bscore small{opacity:.8;font-size:12px}
+.btop .okc{color:#9be27a}.btop .noc{color:#ffb347}
+.bmb{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;border:3px solid var(--edge);border-radius:10px;background:#fff6e0;color:var(--edge);font-family:var(--serif);font-weight:600;font-size:14px;cursor:pointer}
+.bscreen .arena{flex:none;height:clamp(150px,36dvh,340px);border:0;border-bottom:4px solid var(--edge);border-radius:0;box-shadow:none}
+.bscreen .fighter.foe,.bscreen .fighter.foe.rank-boss{top:auto;bottom:40%}
+.bscreen .fighter.me{bottom:16px}
+.bpanel{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px max(16px,calc((100% - 980px) / 2))}
+.bact{padding-inline:max(10px,calc((100% - 1000px) / 2))!important}
+.bpanel>:first-child{margin-top:0}
+.bpanel .ex{margin:0 0 10px;box-shadow:none}
+.bpanel .fb{margin:0 0 10px}
+.bpanel .bmsg{margin:0 0 10px}
+.bact{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;padding:8px 10px;border-top:4px solid var(--edge);background:#fff3d6}
+.bact .bhint{margin-right:auto;font-size:13px;color:var(--muted)}
+.bact .btn{min-height:44px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.bact .btn.sm{min-height:40px;padding:4px 10px}
+.bscreen .bend,.bscreen .dead{margin:0}
+.bscreen .bend h3{margin-top:0}
+.bscreen .lpass{margin-top:10px}.bscreen .lpass ul{margin:0;padding-left:1.2em}
+.codemini{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;padding:8px 12px;border:3px solid var(--edge);border-radius:12px;background:var(--surface)}
+.codemini .code{margin:0;font-size:20px;letter-spacing:.08em;padding:2px 8px;border-radius:8px}
+/* Números de las opciones (atajos 1-9) */
+.bscreen .opts,.bscreen .tok,.bscreen .chips{counter-reset:o}
+.bscreen .opts button::before,.bscreen .tok button::before,.bscreen .chips button::before{counter-increment:o;content:counter(o);display:inline-block;min-width:17px;height:17px;line-height:14px;margin-right:8px;border:2px solid currentColor;border-radius:5px;font-size:11px;text-align:center;opacity:.6;font-family:var(--serif);vertical-align:2px}
+.bscreen .tok button::before,.bscreen .chips button::before{min-width:14px;height:14px;line-height:11px;font-size:9.5px;margin-right:5px}
+.bscreen .opts{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+/* Al escribir (teclado del móvil abierto), la escena se encoge para dejar sitio */
+.bscreen:has(input:focus) .arena{height:clamp(110px,20dvh,170px)}
+.bscreen:has(input:focus) .hud small{display:none}
+:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}
+@media(max-width:520px){
+  .bscreen{padding:0}
+  .bframe{border:0;border-radius:0;box-shadow:none}
+  .btop{gap:6px;padding:5px 6px 5px 10px;font-size:13px;min-height:42px}
+  .btop .bscore{font-size:12px}.btop .bscore small{display:none}
+  .bmb{padding:3px 8px;font-size:13px}
+  .bscreen .arena{height:clamp(140px,34dvh,300px)}
+  .bpanel{padding:10px 12px}
+}
+@media(max-width:520px) and (min-height:640px){
+  .bscreen canvas.hero{width:76px;height:76px}.bscreen canvas.enemy{width:84px;height:84px}
+  .bscreen .rank-elite canvas.enemy{width:96px;height:96px}.bscreen .rank-boss canvas.enemy,.bscreen .rank-review canvas.enemy{width:112px;height:112px}
+}
+@media(hover:none){.bact kbd,.lnav kbd,.bmb kbd{display:none}}
+@media(min-width:900px) and (min-height:700px){.bscreen canvas.hero{width:108px;height:108px}.bscreen canvas.weapon{left:76px;top:18px;width:54px;height:54px}.bscreen canvas.enemy{width:116px;height:116px}.bscreen .rank-elite canvas.enemy{width:132px;height:132px}.bscreen .rank-boss canvas.enemy,.bscreen .rank-review canvas.enemy{width:156px;height:156px}.bscreen .fighter.me{left:8%}}
+/* Lanzador de combates fuera de las lecciones */
+.blaunch{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:10px 12px;border:3px solid var(--edge);border-radius:14px;background:var(--surface);box-shadow:0 4px 0 #2e201933;margin:8px 0}
+.blaunch canvas.big{width:56px;height:56px;flex:none;background:var(--soft);border:2px solid var(--edge);border-radius:10px;padding:3px}
+.blaunch .bl-t{flex:1 1 150px;min-width:0}.blaunch .bl-t b{display:block;font-family:var(--serif)}.blaunch .bl-t small{color:var(--muted);font-size:13.5px}.blaunch .btn{margin-left:auto}
+/* Menús con teclado */
+.kmenu h3{margin:0 0 8px}
+.kmenu .mi{width:100%;border:0;background:none;text-align:left;font:inherit;cursor:pointer}
+.kmenu .mi[disabled]{opacity:.45;cursor:default}
+.kmenu .mi.on{background:var(--soft)}
+.kmenu .mk{flex:none;width:26px;height:26px;border:2px solid var(--edge);border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:14px;background:#fff3d6}
+.kmenu .mi small{display:block}
+.kfoot{font-size:12.5px;color:var(--muted);margin:10px 4px 0;line-height:1.9}
+.kfoot kbd{margin:0 1px}
+/* Pie de la lección siempre visible (pegado al borde inferior de la pantalla) */
+.lesson #lfoot:has(.lnav){position:sticky;bottom:0;z-index:5;margin-top:18px;padding:16px 0 max(10px,env(safe-area-inset-bottom));background:linear-gradient(rgba(247,246,242,0),var(--bg) 30%)}
+.lesson #lfoot:has(.lnav)>p{margin:0 0 6px}
+.lesson #lfoot .lnav{position:static;margin:0;padding:0;background:none}
+.lnav{align-items:center}
+.lnav .btn{display:inline-flex;align-items:center;gap:6px}
+@media(hover:none){.bact .bhint{display:none}}
 </style>
 </head>
 <body>

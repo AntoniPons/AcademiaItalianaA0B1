@@ -8,13 +8,13 @@ def answer(pg, correct=True):
         n = len(ex['options']) if t == 'mc' else len(ex['sentence'].split(' '))
         pg.click(f"{sel} [data-act=pick][data-v='{ex['answer'] if correct else (ex['answer'] + 1) % n}']")
     elif t in ('fill', 'translate'):
-        pg.fill(f"{sel} input[type=text]", ex['answer'][0] if correct else 'zzz'); pg.click(f"{sel} [data-act=submit]")
+        pg.fill(f"{sel} input[type=text]", ex['answer'][0] if correct else 'zzz'); pg.click(".battle .bact [data-act=submit]")
     elif t == 'order':
         words = ex['words']; target = ex['answer'][0].split(' ') if correct else list(reversed(words)); used = set()
         for w in target:
             for i, ww in enumerate(words):
                 if ww == w and i not in used: used.add(i); pg.click(f"{sel} [data-act=chip][data-v='{i}']"); break
-        pg.click(f"{sel} [data-act=submit]")
+        pg.click(".battle .bact [data-act=submit]")
     return it
 def strike(pg, grade='perfect'):
     """Pulsa la barra en el centro (perfect) o en el borde (poor), con la hora exacta del propio navegador."""
@@ -23,6 +23,7 @@ def strike(pg, grade='perfect'):
     pg.evaluate("""off => new Promise(res => { const B = Object.values(__app.ui.bt).find(b => b.phase === 'bar'); const go = () => { document.querySelector('.battle button[data-act=bhit]').click(); res(); }; const wait = () => { if (!B.t0) return requestAnimationFrame(wait); setTimeout(go, Math.max(0, B.t0 + off - performance.now())); }; wait(); })""", off)
 def fight(pg, wrong_at=(), grade='perfect', shots=None):
     """Juega el combate visible. Devuelve 'dead' si caes o la lista [clave, resultado, botín]."""
+    if not pg.locator('.bscreen').count() and pg.locator('.blaunch [data-act=bopen]').count(): pg.locator('.blaunch [data-act=bopen]').first.click()  # fuera de las lecciones, el combate se abre desde su tarjeta
     if pg.locator('.battle [data-act=bstart]').count(): pg.click('.battle [data-act=bstart]')
     grades = []
     while True:

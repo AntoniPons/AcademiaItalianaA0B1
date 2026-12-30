@@ -40,7 +40,7 @@ with sync_playwright() as p:
     # 3) palestra: puntos débiles sin muerte
     pg.evaluate("(()=>{const t=Object.keys(__app.C.byTag)[0]; __app.S.errors[t]={n:3,recent:[],streak:0,last:new Date().toISOString().slice(0,10)};})()")
     pg.goto(U+'#errores'); pg.wait_for_selector('h1'); time.sleep(.3)
-    nb = pg.locator('.battle').count(); ok(nb >= 1, f'puntos débiles: {nb} combates')
+    nb = pg.locator('.blaunch').count(); ok(nb >= 1, f'puntos débiles: {nb} combates (tarjetas que abren el combate)')
     r = fight(pg, wrong_at=range(0, 10)); it = pg.evaluate("Object.values(__app.ui.bt).filter(b=>b.spec.kind==='e').map(b=>[b.b.result,b.b.php])")
     ok(all(x[0] in ('faint','win') for x in it) and pg.evaluate("__app.S.progress['a0-pron'].lessons['l-a0-pron'].deaths")==1, f'en la palestra no se muere ni se reinicia nada: {it}')
     # 4) equipo y código v2
