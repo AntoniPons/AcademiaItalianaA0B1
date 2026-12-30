@@ -1,6 +1,6 @@
 # Italiano B1 — Registro de desarrollo
 
-Versión 1 · 30 dic 2026. Se ejecuta como artefacto de Claude (ver README).
+Versión 1.1 · 30 dic 2026. Se ejecuta como artefacto de Claude y como web independiente (ver README).
 
 ## Decisión de arquitectura
 
@@ -20,6 +20,12 @@ Versión 1 · 30 dic 2026. Se ejecuta como artefacto de Claude (ver README).
 - Conversación con interlocutor IA (6 escenarios A0-A1), con correcciones agrupadas al final y valoración de comunicación, corrección y fluidez.
 - Dashboard, ruta, progreso, diccionario personal, previsión por nivel recalculada con el ritmo real y tiempo de estudio activo real (sin contar inactividad de más de 5 minutos).
 
+## Versión 1.1 (30 dic 2026)
+
+- **Códigos de progreso** al estilo de las contraseñas de los videojuegos clásicos: 12 a 20 caracteres con suma de control. Aparecen en «Progreso» y al superar cada módulo, y se pueden introducir en la bienvenida o en «Progreso». Funcionan entre la versión de Claude y la web.
+- **Versión web sin Claude**: guardado automático en el navegador, sin cuentas ni servidor; sin IA ni voz (por decisión de diseño: se quitan la conversación y la redacción, y la escucha pasa a lectura).
+- Descartado: inicio de sesión con usuario, contraseña y base SQL. El código de progreso cubre la necesidad (recuperar el avance y cambiar de dispositivo) sin cuentas ni servidor.
+
 ## Pendiente (orden previsto)
 
 1. Contenido A1 restante: verbos en -ARE, -ERE/-IRE, irregulares, adjetivos, reflexivos, modales, preposiciones simples y articuladas, preguntas y negación.
@@ -28,13 +34,14 @@ Versión 1 · 30 dic 2026. Se ejecuta como artefacto de Claude (ver README).
 4. Libreta personal: expresiones, reglas y frases propias convertibles en tarjetas.
 5. Expresión oral por voz (dictado) y, si es viable, evaluación de la pronunciación.
 6. Contenido A2 y B1, y sus exámenes.
-7. Persistencia e IA propias para poder usar la app fuera de Claude (por ejemplo en GitHub Pages).
+7. Publicar la versión web en GitHub Pages.
 8. Accesibilidad (revisión con lector de pantalla) y rendimiento.
 
 ## Problemas detectados y limitaciones conocidas
 
 - Si el estudiante supera en la prueba todos los módulos con contenido publicado, la ruta muestra «En preparación» hasta que se añadan los siguientes.
-- La IA, la voz y el guardado del progreso solo funcionan dentro de Claude. Fuera de Claude la app funciona en modo memoria: la escucha pasa a ser lectura, se ocultan la conversación y la escritura, y el progreso se pierde al cerrar.
+- La IA y la voz solo funcionan dentro de Claude. En la versión web el progreso se guarda en el navegador; Safari puede borrarlo tras siete días de uso de Safari sin abrir la web, y en ese caso se recupera con el código.
+- El código no guarda el calendario de cada tarjeta ni el historial de errores: al restaurar se reprograman los repasos.
 - La conversación es escrita: la expresión oral real aún no se evalúa.
 - El calendario semanal se basa en semanas ISO (lunes a domingo).
 - Corregido antes de la v1: las barras de competencias se dibujaban a un tercio de su tamaño (selector CSS); las estadísticas se podían perder si la página se cerraba justo tras una prueba (ahora se guardan al ocultar la página); un usuario nuevo veía sesiones «atrasadas» de días anteriores a su alta.
@@ -43,4 +50,6 @@ Versión 1 · 30 dic 2026. Se ejecuta como artefacto de Claude (ver README).
 
 - Validador de contenido: 6 lecciones, 110 palabras, 50 ítems de diagnóstico, 0 errores de coherencia (respuestas, etiquetas, vocabulario y prerrequisitos).
 - Tests del motor: fechas ISO, corrección (tildes y apóstrofos), SRS, estados, plan, reparto dinámico, previsión y diagnóstico.
+- Tests del código de progreso: 2000 idas y vueltas aleatorias, tolerancia a minúsculas, espacios y O/0, y detección del 99,7 % de los errores de un carácter.
+- Prueba web de extremo a extremo: guardar en el navegador, recargar, borrar los datos, rechazar un código inventado, recuperar con el código real y comprobar que el código regenerado coincide.
 - Prueba de extremo a extremo en Chrome (móvil 390 px y escritorio 1280 px, modo claro y oscuro): onboarding, diagnóstico, lección completa, recarga con persistencia, tarjetas, escucha, escritura, conversación, plan, sesión y progreso, sin errores de JavaScript.

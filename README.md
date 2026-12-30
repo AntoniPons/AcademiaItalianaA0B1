@@ -10,6 +10,7 @@ Academia web para que un hispanohablante aprenda italiano de A0 a B1 (MCER) con 
 - **Lecciones TEORÍA → PRÁCTICA** en 7 pasos: introducción, teoría, ejemplos, vocabulario, práctica guiada, práctica autónoma y consolidación (≥ 80 %).
 - **Práctica**: tarjetas con repetición espaciada, escuchas con transcripción desbloqueable, conversación con interlocutor IA, redacciones corregidas y puntos débiles con ejercicios específicos.
 - **Progreso**: competencias, horas de estudio activo real, historial de errores y evaluaciones, y previsión orientativa por nivel.
+- **Código de progreso**, como las contraseñas de los videojuegos clásicos: un código corto (12 a 20 caracteres, por ejemplo `22TR-0000-0FBW`) que se renueva al avanzar y permite recuperar el progreso en cualquier dispositivo, dentro o fuera de Claude.
 
 Estado del contenido: 6 de los 43 módulos tienen lecciones completas (pronunciación, saludos, essere, avere, artículos determinados, indeterminados y plural). El resto aparece como «En preparación». Ver [docs/REGISTRO.md](docs/REGISTRO.md).
 
@@ -23,7 +24,19 @@ La app está pensada para ejecutarse como **artefacto de Claude** (claude.ai), q
 | `sample` | Corrección de redacciones, conversación y validación de traducciones |
 | `tts` | Lectura en voz alta de diálogos, ejemplos y vocabulario |
 
-Fuera de Claude (por ejemplo en GitHub Pages o en local) **no existe `window.claude`**: la app funciona en modo memoria y lo avisa con un banner. Se pueden hacer la prueba de nivel, las lecciones, las tarjetas y las escuchas (en modo lectura), pero el progreso se pierde al cerrar y no hay IA ni voz. Para usarla de forma independiente habría que conectar `js/store.js` a otra persistencia (localStorage o Supabase) y `js/ai.js` a una API propia.
+Fuera de Claude (por ejemplo en GitHub Pages o en local) **no existe `window.claude`** y la app funciona como versión web:
+
+- El progreso se guarda automáticamente en el navegador (`localStorage`), sin cuentas ni servidor.
+- La copia de seguridad es el **código de progreso** (en «Progreso» y al superar cada módulo). Sirve para cambiar de dispositivo o para recuperar el avance si el navegador borra sus datos.
+- No hay IA ni voz: desaparecen la conversación y la corrección de redacciones, y las escuchas se hacen como lectura.
+
+Aviso para iPhone y Mac: Safari borra los datos guardados por una web tras siete días de uso de Safari sin abrirla. Las webs añadidas a la pantalla de inicio llevan su propio recuento. Si eso ocurre, basta con introducir el código.
+
+### Qué guarda el código
+
+Versión, fecha de inicio, nivel de partida, módulo y paso en curso, minutos estudiados (en tramos de 15) y un bit por módulo superado, más una suma de control de 10 bits que detecta más del 99 % de los errores de un carácter. Se escribe en base 32 de Crockford (sin I, L, O ni U); se aceptan minúsculas, espacios y la O en lugar del 0.
+
+No caben el calendario de cada tarjeta ni el historial de errores. Al restaurar, los módulos superados reciben un repaso de confirmación en los días siguientes y su vocabulario vuelve a las tarjetas. El orden de módulos del código está congelado en `js/code.js`: los módulos nuevos se añaden al final.
 
 ## Ejecutar en local
 
@@ -43,8 +56,9 @@ index.html          Estructura y estilos
 js/
   app.js            Interfaz: vistas, ejercicios, sesiones y enrutado por hash
   engine.js         Lógica pura: corrección, repetición espaciada, estados, plan, previsión, diagnóstico
-  store.js          Persistencia (base de datos del artefacto; modo memoria si no está)
+  store.js          Persistencia (base de datos del artefacto en Claude; navegador fuera de Claude)
   ai.js             Profesor IA y voz
+  code.js           Códigos de progreso (codificar y decodificar)
 data/
   curriculum.json   Niveles, módulos, prerrequisitos, horas y etiquetas de error
   lessons/*.json    Una lección por archivo
@@ -68,11 +82,11 @@ Tipos de ejercicio: `mc` (opción múltiple), `fill` (completar con `___`), `tra
 
 ```bash
 npm run validate   # coherencia del contenido: respuestas, etiquetas, vocabulario, prerrequisitos
-npm test           # motor pedagógico
-npm run e2e        # flujo completo en Chromium (requiere: pip install playwright && playwright install chromium)
+npm test           # motor pedagógico y códigos de progreso
+npm run e2e        # flujos completos en Chromium (requiere: pip install playwright && playwright install chromium)
 ```
 
-La prueba de extremo a extremo simula la base de datos, la IA y la voz con `tests/mock.js`.
+`tests/e2e.py` prueba la versión de Claude simulando la base de datos, la IA y la voz con `tests/mock.js`. `tests/e2e_web.py` prueba la versión web: guarda en el navegador, recarga, borra los datos y recupera con el código.
 
 ## Licencia
 

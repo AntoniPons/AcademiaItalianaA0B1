@@ -1,10 +1,11 @@
 // app.js — interfaz de la academia. Contenido en /data, lógica en engine.js, persistencia en store.js, IA en ai.js.
 import * as E from './engine.js';
-import { S, status, init, load, save, canSave, onStatus, resetAll } from './store.js';
+import { S, status, init, load, save, canSave, onStatus, resetAll, replaceAll } from './store.js';
 import * as AI from './ai.js';
+import { encodeProgress, decodeProgress } from './code.js';
 
 const C = { modules: [], mod: {}, lessons: {}, tags: {}, levels: [], comp: {}, words: {}, cats: {}, diag: null, scenarios: [], byTag: {} };
-const ui = { reg: {}, ex: {}, step: {}, quiz: {}, listen: {}, write: {}, drafts: {}, aiOK: false, ttsOK: false, session: null, chat: null, srs: null, diag: null, dict: { cat: '', q: '' } };
+const ui = { inClaude: !!window.claude?.use, reg: {}, ex: {}, step: {}, quiz: {}, listen: {}, write: {}, drafts: {}, aiOK: false, ttsOK: false, session: null, chat: null, srs: null, diag: null, dict: { cat: '', q: '' } };
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
@@ -226,8 +227,13 @@ function viewWelcome() {
     </div>
     <div class="card" style="margin-top:14px">
       <h3>Antes de empezar: la prueba de nivel</h3>
-      <p>Unos 20 minutos y 50 preguntas, de A0 a B1, con un texto de lectura y una redacción opcional. Sirve para saber en qué módulo empiezas y qué temas puedes saltarte. Esos temas se vuelven a comprobar más adelante con repasos.</p>
+      <p>Unos 20 minutos y 50 preguntas, de A0 a B1, con un texto de lectura${ui.aiOK ? ' y una redacción opcional' : ''}. Sirve para saber en qué módulo empiezas y qué temas puedes saltarte. Esos temas se vuelven a comprobar más adelante con repasos.</p>
       <div class="row"><button class="btn pri" data-act="onboard" data-go="diag">Hacer la prueba de nivel</button><button class="btn" data-act="onboard" data-go="zero">Empezar desde cero, sin prueba</button></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>¿Ya tienes un código de progreso?</h3>
+      <p class="small">Escríbelo para recuperar tu avance en este dispositivo.</p>
+      ${restoreForm()}
     </div>
   </section>`;
 }
@@ -442,7 +448,7 @@ function consolHTML(mid, L, ls) {
     res = `<div class="score"><b>${pct(q.result.score)}</b><span>${pass ? 'Superada. El módulo queda completado y se programa un primer repaso en 3 días.' : `Por debajo del ${pct(L.consolidation.threshold)}: el módulo no se da por superado. Repasa la teoría y los ejemplos y vuelve a intentarlo.`}</span></div>
       <div class="row">${pass ? '' : `<button class="btn pri" data-act="retry" data-m="${mid}">Intentarlo de nuevo</button><button class="btn" data-act="step" data-m="${mid}" data-s="1">Repasar la teoría</button>`}</div>
       ${pass ? `<div class="card" style="margin-top:12px"><h3>Resumen</h3><ul style="padding-left:1.2em">${L.summary.map(s => `<li>${md(s)}</li>`).join('')}</ul><h3>Para completar el módulo</h3>
-        <div class="row"><a class="btn" href="#escucha-${mid}">Escucha: ${esc(L.listening.title)}</a>${ui.aiOK ? `<a class="btn" href="#escritura-${mid}">Producción escrita</a>` : ''}${nextModuleBtn()}</div></div>` : ''}`;
+        <div class="row"><a class="btn" href="#escucha-${mid}">Escucha: ${esc(L.listening.title)}</a>${ui.aiOK ? `<a class="btn" href="#escritura-${mid}">Producción escrita</a>` : ''}${nextModuleBtn()}</div></div>${codeCard('Nuevo código de progreso')}` : ''}`;
   }
   return `<div class="practice"><span class="tag-pr">Consolidación</span><p class="small mut" style="margin:0 0 10px">Prueba final del módulo: ${items.length} preguntas, sin corrección hasta el final. Necesitas un ${pct(L.consolidation.threshold)}.${done && !q.result ? ' Ya la superaste; puedes repetirla para practicar.' : ''}</p>
     ${items.map((e, i) => exHTML(e, ctx, { deferred: true, shuffle: true, num: i + 1 })).join('')}
@@ -501,7 +507,7 @@ function viewListen(mid) {
   const unlocked = st.finished || prev || !ui.ttsOK || LS.questions.every(q => ui.ex[`${ctx}|${q.id}`]?.done);
   return `<div class="lesson">${backLink('#practica', 'Práctica')}<section class="sec"><span class="chip">${m.level} · ${esc(m.title)}</span><h1 style="margin-top:10px">${esc(LS.title)}</h1><p><strong>Contexto:</strong> ${esc(LS.context)}</p>
     ${ui.ttsOK ? `<div class="row"><button class="btn pri" data-act="play" data-m="${mid}" data-r="1">${st.playing ? 'Reproduciendo…' : 'Escuchar'}</button><button class="btn" data-act="play" data-m="${mid}" data-r="0.8">Más despacio</button><button class="btn" data-act="stop">Parar</button></div><p class="tiny mut">Puedes escucharlo tantas veces como quieras${st.plays ? ` (llevas ${st.plays})` : ''}. Voces sintéticas de Claude.</p>`
-    : '<p class="notice">El audio no está disponible en esta vista. Haz la actividad como lectura: el diálogo está debajo y cuenta como comprensión lectora.</p>'}
+    : `<p class="notice">${ui.inClaude ? 'El audio no está disponible en esta vista.' : 'Esta versión no tiene audio (solo funciona al abrir la academia desde Claude).'} Haz la actividad como lectura: el diálogo está debajo y cuenta como comprensión lectora.</p>`}
     ${prev ? `<p class="small mut">Última vez: ${pct(prev.score)} el ${E.human(prev.at)}.</p>` : ''}</section>
     <section class="sec"><h2>Preguntas</h2>${LS.questions.map((q, i) => exHTML(q, ctx, { num: i + 1 })).join('')}${listenFoot(mid)}</section>
     ${unlocked ? `<section class="sec"><h2>Transcripción</h2><div class="card">${LS.lines.map(l => `<p class="row" style="flex-wrap:nowrap;align-items:flex-start">${say(l.text)}<span><strong>${esc(l.who)}:</strong> ${esc(l.text)}</span></p>`).join('')}</div>
@@ -708,9 +714,9 @@ function viewPractice() {
     <div class="card"><h3>Tarjetas</h3><p>${due} para hoy · ${Object.keys(S.vocab).length} en total</p><div class="row"><a class="btn pri sm" href="#tarjetas">Repasar</a><a class="btn sm" href="#diccionario">Diccionario</a></div></div>
     <div class="card"><h3>Repaso de gramática</h3><p>${E.dueReviews(C, S.progress, d).length} pendientes</p><a class="btn sm" href="#repaso">Abrir</a></div>
     <div class="card"><h3>Puntos débiles</h3><p>${E.weakTags(S.errors, d, 5).length} detectados</p><a class="btn sm" href="#errores">Trabajarlos</a></div>
-    <div class="card"><h3>Conversación</h3><p>${ui.aiOK ? 'Interlocutor IA con corrección al final.' : 'No disponible en esta vista.'}</p>${ui.aiOK ? '<a class="btn sm" href="#conversacion">Elegir escenario</a>' : ''}</div>
+    ${ui.aiOK ? '<div class="card"><h3>Conversación</h3><p>Interlocutor IA con corrección al final.</p><a class="btn sm" href="#conversacion">Elegir escenario</a></div>' : ''}
   </section>
-  <section class="sec"><h2>Escucha y escritura por módulo</h2>${started.length ? `<div class="card scroll"><table class="stack"><thead><tr><th>Módulo</th><th>Escucha</th><th>Escritura</th></tr></thead><tbody>${started.map(m => { const ls = lst(m.id, m.lessons[0]); return `<tr><td data-l="Módulo"><strong>${esc(m.title)}</strong><br><span class="tiny mut">${m.level}</span></td><td data-l="Escucha"><a href="#escucha-${m.id}">${esc(C.lessons[m.lessons[0]].listening.title)}</a>${ls?.listening ? ` · ${pct(ls.listening.score)}` : ''}</td><td data-l="Escritura">${ui.aiOK ? `<a href="#escritura-${m.id}">Redactar</a>` : '—'}${ls?.production ? ` · ${ls.production.score}/10` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="empty">Empieza tu primera lección para desbloquear escuchas y redacciones.</div>'}</section>`;
+  <section class="sec"><h2>${ui.aiOK ? 'Escucha y escritura por módulo' : 'Escuchas por módulo'}</h2>${started.length ? `<div class="card scroll"><table class="stack"><thead><tr><th>Módulo</th><th>Escucha</th><th>Escritura</th></tr></thead><tbody>${started.map(m => { const ls = lst(m.id, m.lessons[0]); return `<tr><td data-l="Módulo"><strong>${esc(m.title)}</strong><br><span class="tiny mut">${m.level}</span></td><td data-l="Escucha"><a href="#escucha-${m.id}">${esc(C.lessons[m.lessons[0]].listening.title)}</a>${ls?.listening ? ` · ${pct(ls.listening.score)}` : ''}</td><td data-l="Escritura">${ui.aiOK ? `<a href="#escritura-${m.id}">Redactar</a>` : '—'}${ls?.production ? ` · ${ls.production.score}/10` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="empty">Empieza tu primera lección para desbloquear escuchas y redacciones.</div>'}</section>`;
 }
 
 /* ---------- Progreso ---------- */
@@ -727,12 +733,72 @@ function viewProgress() {
   <section class="sec"><h2>Evolución semanal</h2>${wks.length ? `<div class="card scroll"><table class="stack"><thead><tr><th>Semana</th><th>Minutos</th><th>Gramática</th><th>Vocabulario</th><th>Escucha</th><th>Escritura</th><th>Conversación</th></tr></thead><tbody>${wks.map(([k, w]) => `<tr><td data-l="Semana">${E.human(w.start)}</td><td data-l="Minutos">${E.weekMinutes(w)}</td><td data-l="Gramática">${accOf(w, 'grammar')}</td><td data-l="Vocabulario">${accOf(w, 'vocab')}</td><td data-l="Escucha">${accOf(w, 'listening')}</td><td data-l="Escritura">${scOf(w, 'writing')}</td><td data-l="Conversación">${scOf(w, 'speaking')}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aún no hay semanas registradas.</div>'}</section>
   <section class="sec"><h2>Historial de errores</h2>${errs.length ? `<div class="card scroll"><table class="stack"><thead><tr><th>Punto</th><th>Veces</th><th>Último</th><th>Estado</th><th>Ejemplo</th></tr></thead><tbody>${errs.map(([t, e]) => `<tr><td data-l="Punto">${esc(C.tags[t]?.label || t)}</td><td data-l="Veces">${e.n}</td><td data-l="Último">${e.last ? E.human(e.last) : '—'}</td><td data-l="Estado">${e.resolved ? 'Resuelto' : 'Activo'}</td><td data-l="Ejemplo">${e.recent?.[0] ? `${esc(e.recent[0].a)} → <strong>${esc(e.recent[0].sol)}</strong>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Sin errores registrados todavía.</div>'}</section>
   <section class="sec"><h2>Evaluaciones</h2>${ev.length ? `<div class="card scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Tipo</th><th>Contenido</th><th>Resultado</th></tr></thead><tbody>${ev.map(e => `<tr><td data-l="Fecha">${E.human(e.at)}</td><td data-l="Tipo">${EVAL[e.type] || e.type}</td><td data-l="Contenido">${esc(evalRef(e))}</td><td data-l="Resultado"><strong>${pct(e.score)}</strong></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Aún no hay evaluaciones.</div>'}</section>
-  <section class="sec card"><h3>Prueba de nivel</h3>${dg ? `<p>Hecha el ${E.human(dg.at)}. Punto de partida: <strong>${dg.start}</strong>.</p>${diagBars(dg.blocks)}` : '<p class="mut">No la has hecho todavía.</p>'}<a class="btn sm" href="#diagnostico">${dg ? 'Repetir la prueba' : 'Hacer la prueba'}</a></section>
-  <section class="sec card"><h3>Datos</h3><p class="small mut">${canSave() ? 'Tu progreso se guarda en tu espacio privado de esta academia: nadie más puede verlo, tampoco quien comparta la página contigo.' : 'Esta vista no puede guardar datos: lo que hagas se perderá al cerrar.'}</p><button class="btn sm" data-act="askreset">Borrar todo mi progreso</button></section>`;
+  ${codeCard('Tu código de progreso')}
+  <section class="sec card"><h3>Prueba de nivel</h3>${dg ? `<p>${dg.restored ? `Punto de partida <strong>${dg.start}</strong>, recuperado de un código el ${E.human(dg.at)}.` : `Hecha el ${E.human(dg.at)}. Punto de partida: <strong>${dg.start}</strong>.`}</p>${diagBars(dg.blocks || {})}` : '<p class="mut">No la has hecho todavía.</p>'}<a class="btn sm" href="#diagnostico">${dg ? 'Repetir la prueba' : 'Hacer la prueba'}</a></section>
+  <section class="sec card"><h3>Recuperar con un código</h3><p class="small">Sustituye el progreso de este dispositivo por el que guarda un código.</p>${restoreForm()}</section>
+  <section class="sec card"><h3>Datos</h3><p class="small mut">${status.mode === 'db' ? 'Tu progreso se guarda en tu espacio privado de esta academia: nadie más puede verlo, tampoco quien comparta la página contigo.' : status.mode === 'local' ? 'Tu progreso se guarda automáticamente en este navegador. Si cambias de dispositivo o el navegador borra sus datos, recupéralo con tu código.' : 'Esta vista no puede guardar datos: lo que hagas se perderá al cerrar. Apunta tu código antes de salir.'}</p><button class="btn sm" data-act="askreset">Borrar todo mi progreso</button></section>`;
 }
 function diagBars(b) {
   const names = { A1: 'Fundamentos y A1', A2: 'A2', B1: 'B1', R: 'Lectura (B1)' };
   return `<div class="comp">${Object.entries(names).filter(([k]) => b[k] != null).map(([k, n]) => `<div><span>${n}</span>${meter(b[k])}<em>${pct(b[k])}</em></div>`).join('')}</div>`;
+}
+
+/* ---------- Código de progreso (como las contraseñas de los videojuegos clásicos) ---------- */
+function progressCode() {
+  const st = E.moduleStatuses(C, S.progress);
+  const done = C.modules.filter(m => st[m.id] === 'done' || st[m.id] === 'review').map(m => m.id);
+  const curMod = C.modules.find(m => st[m.id] === 'progress' && m.lessons.length);
+  const ph = curMod ? Math.min(6, lst(curMod.id, curMod.lessons[0])?.phase || 0) : 0;
+  const minutes = Object.values(S.weeks).reduce((a, w) => a + E.weekMinutes(w), 0) + (S.profile?.priorMinutes || 0);
+  return encodeProgress({ startDate: S.profile?.startDate || day(), diag: S.profile?.diag?.start || null, done, current: curMod ? { id: curMod.id, phase: ph } : null, minutes });
+}
+function codeCard(title) {
+  if (!S.profile) return '';
+  const c = progressCode();
+  return `<section class="sec card codecard"><h3>${esc(title)}</h3><p class="code" aria-label="Código de progreso">${esc(c)}</p>
+    <div class="row"><button class="btn sm pri" data-act="copycode" data-c="${esc(c)}">Copiar</button><span class="tiny mut">Apúntalo o guárdalo en tus notas. Con él recuperas en cualquier dispositivo los módulos superados, el paso en el que vas, tu nivel de partida y las horas estudiadas. Cambia cada vez que avanzas.</span></div></section>`;
+}
+function restoreForm() {
+  return `<form class="row" data-act="restore" style="flex-wrap:nowrap"><input type="text" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de progreso" style="max-width:320px;text-transform:uppercase"><button class="btn" type="button" data-act="restore">Recuperar</button></form>`;
+}
+let pendingRestore = null;
+function askRestore(raw) {
+  const r = decodeProgress(raw);
+  if (!r.ok) { toast(r.error); return; }
+  pendingRestore = r;
+  const titles = r.done.map(id => C.mod[id]?.title).filter(Boolean);
+  const cur = r.current && C.mod[r.current.id];
+  modal(`<h3>Código válido</h3><ul class="small" style="padding-left:1.2em">
+    <li>Empezaste el ${E.human(r.startDate)} ${E.parse(r.startDate).getFullYear()}${r.diag ? ` · punto de partida ${r.diag}` : ''}.</li>
+    <li>${titles.length} módulo${titles.length === 1 ? '' : 's'} superado${titles.length === 1 ? '' : 's'}${titles.length ? `: ${esc(titles.slice(0, 6).join(', '))}${titles.length > 6 ? '…' : ''}` : ''}.</li>
+    ${cur ? `<li>En curso: ${esc(cur.title)} (paso «${E.PHASES[Math.min(r.current.phase, 6)]}»).</li>` : ''}
+    <li>${(r.minutes / 60).toFixed(1).replace('.', ',')} h estudiadas.</li></ul>
+    <p class="small">${S.profile ? 'Esto sustituirá el progreso guardado en este dispositivo. ' : ''}Los módulos superados se volverán a comprobar con repasos en los próximos días y su vocabulario vuelve a tus tarjetas.</p>
+    <div class="row"><button class="btn pri" data-act="dorestore">Recuperar mi progreso</button><button class="btn" data-act="closemodal">Cancelar</button></div>`);
+}
+async function doRestore() {
+  const r = pendingRestore; pendingRestore = null; closeModal(); if (!r) return;
+  const t = day(), prev = S.profile;
+  const next = {
+    profile: { createdAt: t, startDate: r.startDate, weeklyMin: prev?.weeklyMin || 120, days: prev?.days || [1, 3, 5, 0], diag: r.diag ? { at: t, start: r.diag, restored: true, blocks: {} } : null, skipDiag: !r.diag, priorMinutes: r.minutes, restoredAt: t },
+    progress: {}, vocab: {}, weeks: {}, errors: {}
+  };
+  let k = 0;
+  const addW = (ids, st) => ids.forEach(id => { if (C.words[id] && !next.vocab[id]) { next.vocab[id] = st === 'new' ? { reps: 0, ease: 2.5, interval: 0, lapses: 0, due: t, state: 'new', added: t } : { reps: 2, ease: 2.5, interval: 3, lapses: 0, due: E.addDays(t, 1 + (k++ % 7)), state: 'learning', added: t, restored: true }; } });
+  r.done.forEach((id, i) => {
+    const m = C.mod[id]; if (!m) return;
+    const ready = m.lessons.length && m.lessons.every(l => C.lessons[l]);
+    next.progress[id] = { lessons: {}, doneAt: t, restored: true, ...(ready ? { review: { step: 0, due: E.addDays(t, 2 + (i % 6)) } } : {}) };
+    if (ready) m.lessons.forEach(l => addW(C.lessons[l].vocab.concat(C.lessons[l].listening.vocab), 'learning'));
+  });
+  if (r.current && C.mod[r.current.id]?.lessons.length && !next.progress[r.current.id]) {
+    const L = C.lessons[C.mod[r.current.id].lessons[0]];
+    if (L) { next.progress[r.current.id] = { lessons: { [L.id]: { phase: r.current.phase, guided: {}, autonomous: {} } }, startedAt: t }; if (r.current.phase >= 4) addW(L.vocab, 'new'); }
+  }
+  ui.ex = {}; ui.quiz = {}; ui.step = {}; ui.srs = null; ui.diag = null; ui.session = null;
+  try { sessionStorage.removeItem('it-session'); } catch { }
+  await replaceAll(next);
+  location.hash = '#inicio'; render(); toast('Progreso recuperado.');
 }
 
 /* ---------- Prueba de nivel ---------- */
@@ -816,8 +882,8 @@ function parseHash() {
 let lastRoute = '';
 function banner(r) {
   let b = '';
-  if (status.mode === 'memory') b += '<p class="notice">Esta vista no puede guardar tu progreso (sin sesión iniciada o sin almacenamiento disponible). Puedes usar la academia, pero lo que hagas se perderá al cerrar.</p>';
-  if (status.error && status.mode === 'db') b += `<p class="notice err">${esc(status.error)}</p>`;
+  if (status.mode === 'memory') b += '<p class="notice">Esta vista no puede guardar tu progreso (sin sesión iniciada o sin almacenamiento disponible). Puedes usar la academia, pero lo que hagas se perderá al cerrar: apunta tu código de progreso en «Progreso».</p>';
+  if (status.error && (status.mode === 'db' || status.mode === 'local')) b += `<p class="notice err">${esc(status.error)}</p>`;
   if (ui.session && r !== 'sesion' && S.profile) { const p = plan(), s = p.sessions.find(x => x.key === ui.session); if (s) b += `<p class="sessbar"><span>Sesión en curso: <strong>${esc(s.title)}</strong></span><a href="#sesion-${s.key}">Volver a la sesión</a></p>`; }
   return b;
 }
@@ -876,7 +942,10 @@ const ACTS = {
   askreset: () => modal(`<h3>¿Borrar todo tu progreso?</h3><p>Se eliminarán tu plan, la prueba de nivel, las lecciones, las tarjetas y el historial. No se puede deshacer.</p><div class="row"><button class="btn pri" data-act="doreset">Sí, borrar todo</button><button class="btn" data-act="closemodal">Cancelar</button></div>`),
   doreset: async () => { closeModal(); await resetAll(); ui.ex = {}; ui.quiz = {}; ui.step = {}; ui.srs = null; ui.session = null; ui.diag = null; location.hash = '#inicio'; render(); toast('Progreso borrado.'); },
   closemodal: () => closeModal(),
-  retryload: () => load()
+  retryload: () => load(),
+  copycode: async d => { try { await navigator.clipboard.writeText(d.c); toast('Código copiado.'); } catch { toast('No se ha podido copiar: apúntalo a mano.'); } },
+  restore: (d, el) => askRestore(el.closest('form')?.querySelector('input')?.value || ''),
+  dorestore: () => doRestore()
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
@@ -889,6 +958,8 @@ document.addEventListener('click', e => {
   f(b.dataset, b, e);
 });
 document.addEventListener('submit', e => {
+  const rf = e.target.closest('form[data-act="restore"]');
+  if (rf) { e.preventDefault(); askRestore(rf.querySelector('input')?.value || ''); return; }
   const f = e.target.closest('form[data-act="chatsend"]'); if (!f) return;
   e.preventDefault(); const t = $('#chatin'); chatSend(t.value);
 });

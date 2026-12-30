@@ -1,10 +1,12 @@
-// store.js — persistencia del progreso en la base de datos del artefacto (privada para cada usuario).
-// Si la base de datos no está disponible, la app funciona en memoria y lo avisa: nunca simula guardar.
+// store.js — persistencia del progreso.
+// · Dentro de Claude: base de datos del artefacto, privada para cada usuario (modo 'db').
+// · Fuera de Claude (GitHub Pages, local): almacenamiento del navegador (modo 'local'); el código de progreso es la copia de seguridad.
+// · Si nada está disponible: en memoria, con aviso (modo 'memory'). Nunca se simula guardar.
 
 export const S = { profile: null, progress: {}, vocab: {}, weeks: {}, errors: {} };
-export const status = { mode: 'connecting', error: null }; // connecting | db | memory | error
+export const status = { mode: 'connecting', error: null }; // connecting | db | local | memory | error
 
-let db = null, root = null, loaded = false;
+let db = null, root = null, loaded = false, saveMode = 'db';
 const queue = new Map();
 const listeners = new Set();
 export const onStatus = fn => listeners.add(fn);
@@ -12,9 +14,28 @@ const emit = () => listeners.forEach(fn => fn(status));
 
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), ms))]);
 
+// Almacén del navegador con la misma interfaz mínima que la base de datos del artefacto.
+function browserDB() {
+  const KEY = 'italiano-b1:v1';
+  let mem;
+  try { mem = JSON.parse(localStorage.getItem(KEY) || '{}'); localStorage.setItem(KEY + ':test', '1'); localStorage.removeItem(KEY + ':test'); } catch { return null; }
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { throw { code: 'quota_exceeded' }; } };
+  const cl = o => JSON.parse(JSON.stringify(o));
+  const snap = (id, d) => ({ id, exists: d !== undefined, data: () => (d === undefined ? undefined : cl(d)), metadata: { fromCache: false, hasPendingWrites: false } });
+  const docRef = path => ({ id: path.split('/').pop(), path, get: async () => snap(path.split('/').pop(), mem[path]), set: async d => { mem[path] = cl(d); persist(); }, delete: async () => { delete mem[path]; persist(); }, collection: sub => colRef(path + '/' + sub) });
+  const colRef = path => ({ path, doc: id => docRef(path + '/' + id), get: async () => { const docs = Object.keys(mem).filter(k => k.startsWith(path + '/') && !k.slice(path.length + 1).includes('/')).map(k => snap(k.split('/').pop(), mem[k])); return { docs, size: docs.length, empty: !docs.length }; } });
+  return { doc: docRef, collection: colRef };
+}
+
 export async function init() {
   const c = window.claude;
-  if (!c?.use) { status.mode = 'memory'; loaded = true; emit(); return; }
+  if (!c?.use) {
+    db = browserDB();
+    if (!db) { status.mode = 'memory'; loaded = true; emit(); return; }
+    saveMode = 'local'; root = db.doc('data/users/local/profile');
+    try { navigator.storage?.persist?.(); } catch { }
+    await load(); return;
+  }
   try {
     const [user, dbx] = await Promise.all([c.use('user'), c.use('db')]);
     const id = user ? await user.id() : null;
@@ -34,7 +55,7 @@ export async function load() {
     const [p, ...snaps] = await withTimeout(Promise.all([root.get(), ...cols.map(k => root.collection(k).get())]), 10000);
     S.profile = p.exists ? { ...p.data() } : null;
     cols.forEach((k, i) => { S[k] = {}; for (const d of snaps[i].docs) S[k][d.id] = JSON.parse(JSON.stringify(d.data())); });
-    loaded = true; status.mode = 'db';
+    loaded = true; status.mode = saveMode;
   } catch (e) {
     status.mode = 'error';
     status.error = e?.code === 'timeout' ? 'No se ha podido conectar con tu progreso en 10 segundos.' : (e?.message || 'Error al leer tu progreso.');
@@ -42,7 +63,7 @@ export async function load() {
   emit();
 }
 
-export const canSave = () => status.mode === 'db';
+export const canSave = () => status.mode === 'db' || status.mode === 'local';
 export const isLoaded = () => loaded;
 
 async function write(key, ref, data) {
@@ -86,4 +107,11 @@ export async function resetAll() {
     try { await root.delete(); } catch (e) { report(e); }
   }
   S.profile = null; S.progress = {}; S.vocab = {}; S.weeks = {}; S.errors = {};
+}
+// Sustituye todo el progreso por otro estado (restauración desde un código).
+export async function replaceAll(next) {
+  await resetAll();
+  Object.assign(S, next);
+  save('profile');
+  for (const k of ['progress', 'vocab', 'weeks', 'errors']) for (const id of Object.keys(S[k])) save(k, id);
 }

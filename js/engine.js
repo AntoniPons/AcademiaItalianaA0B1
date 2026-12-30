@@ -270,7 +270,7 @@ export function progressSummary(C, S, day) {
   const st = moduleStatuses(C, S.progress);
   const total = C.modules.reduce((a, m) => a + m.hours, 0);
   const doneH = C.modules.filter(m => st[m.id] === 'done' || st[m.id] === 'review').reduce((a, m) => a + m.hours, 0);
-  const studied = Object.values(S.weeks).reduce((a, w) => a + weekMinutes(w), 0) / 60;
+  const studied = (Object.values(S.weeks).reduce((a, w) => a + weekMinutes(w), 0) + (S.profile?.priorMinutes || 0)) / 60;
   const cur = currentModule(C, S.progress);
   const level = cur?.level || (C.modules.find(m => st[m.id] !== 'done')?.level) || 'B1';
   const lvMods = C.modules.filter(m => m.level === level);

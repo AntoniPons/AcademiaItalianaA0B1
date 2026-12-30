@@ -1,0 +1,75 @@
+# Prueba de la versión web (fuera de Claude): guardado en el navegador y recuperación con código de progreso.
+import json, os, re, subprocess, sys, time
+from playwright.sync_api import sync_playwright
+HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
+CHROME=os.environ.get('CHROME_PATH')
+R=os.path.join(ROOT,'data')+'/'
+SH=os.path.join(HERE,'shots')+'/'; os.makedirs(SH,exist_ok=True)
+srv=subprocess.Popen([sys.executable,'-m','http.server','8766','-d',ROOT],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
+URL='http://localhost:8766/index.html'
+kid=lambda k:'x'+re.sub('[^a-z0-9]','_',k,flags=re.I)
+errors=[]; fails=[]
+def ok(c,m):
+    print(('OK   ' if c else 'FAIL ')+m)
+    if not c: fails.append(m)
+def answer(page, ctx, ex, immediate=True):
+    i=kid(f'{ctx}|{ex["id"]}'); box=page.locator('#'+i); t=ex['type']
+    if t=='mc': box.get_by_role('button',name=ex['options'][ex['answer']],exact=True).click()
+    elif t=='error': box.locator('.tok button').nth(ex['answer']).click()
+    elif t=='order':
+        for w in ex['answer'][0].split(' '): box.locator('.chips button:not([disabled])',has_text=re.compile('^'+re.escape(w)+'$')).first.click()
+        if immediate: box.get_by_role('button',name='Comprobar').click()
+    else:
+        page.fill('#'+i+'_in', ex['answer'][0])
+        if immediate: box.get_by_role('button',name='Comprobar').click()
+with sync_playwright() as p:
+    b=p.chromium.launch(**({'executable_path':CHROME} if CHROME else {}))
+    ctx=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2); page=ctx.new_page()
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.on('console',lambda m: errors.append(m.text) if m.type=='error' and '404' not in m.text else None)
+    page.goto(URL); page.wait_for_selector('text=Tu academia de italiano')
+    ok(page.locator('.notice').count()==0,'sin aviso de «no se puede guardar»')
+    ok(page.locator('text=¿Ya tienes un código de progreso?').count()==1,'la bienvenida ofrece recuperar con código')
+    ok('redacción opcional' not in page.inner_text('main'),'sin redacción con IA en la versión web')
+    page.get_by_role('button',name='Empezar desde cero, sin prueba').click(); page.wait_for_selector('.hero')
+    L=json.load(open(R+'lessons/l-a0-pron.json'))
+    page.goto(URL+'#leccion-a0-pron'); page.get_by_role('button',name='Empezar').click()
+    for _ in range(3): page.locator('.lnav').get_by_role('button',name='Continuar').click()
+    for ex in L['guided']: answer(page,'g:a0-pron',ex)
+    page.locator('.lnav').get_by_role('button',name='Continuar').click()
+    for ex in L['autonomous']: answer(page,'a:a0-pron',ex)
+    page.locator('.lnav').get_by_role('button',name='Continuar').click()
+    for ex in L['consolidation']['items']: answer(page,'c:a0-pron:1',ex,immediate=False)
+    page.get_by_role('button',name='Corregir la prueba').click(); page.wait_for_selector('text=Nuevo código de progreso')
+    code=page.inner_text('.codecard .code').strip(); print('código:',code)
+    page.locator('.codecard').scroll_into_view_if_needed(); page.screenshot(path=SH+'web-01-code.png')
+    ok(re.fullmatch(r'[0-9A-Z]{4}(-[0-9A-Z]{1,4})+',code) is not None,'formato del código')
+    # recarga: sigue guardado en el navegador
+    page.reload(); page.goto(URL+'#ruta'); page.wait_for_selector('.lvl')
+    ok('Completado' in page.inner_text('main'),'tras recargar, el módulo sigue completado (guardado en el navegador)')
+    page.goto(URL+'#practica'); page.wait_for_selector('h1')
+    ok(page.locator('text=Conversación').count()==0,'sin conversación con IA en la versión web')
+    page.goto(URL+'#escucha-a0-pron'); page.wait_for_selector('h1')
+    ok(page.locator('text=Esta versión no tiene audio').count()==1,'la escucha pasa a lectura sin audio')
+    # borrar el navegador y recuperar con el código
+    page.evaluate('localStorage.clear()'); page.goto(URL+'#inicio'); page.reload(); page.wait_for_selector('text=Tu academia de italiano')
+    ok(True,'datos del navegador borrados: vuelve la bienvenida')
+    page.fill('form[data-act=restore] input','ZZZZ-ZZZZ'); page.get_by_role('button',name='Recuperar').click()
+    page.wait_for_selector('.toast'); ok('no es válido' in page.inner_text('.toast') or 'incompleto' in page.inner_text('.toast'),'código erróneo rechazado: '+page.inner_text('.toast'))
+    page.fill('form[data-act=restore] input',code.lower().replace('-',' ')); page.get_by_role('button',name='Recuperar').click()
+    page.wait_for_selector('text=Código válido'); page.screenshot(path=SH+'web-02-restore.png')
+    ok('Pronunciación y alfabeto' in page.inner_text('.modal'),'el resumen muestra el módulo superado')
+    page.get_by_role('button',name='Recuperar mi progreso').click(); page.wait_for_selector('.hero')
+    page.goto(URL+'#ruta'); page.wait_for_selector('.lvl')
+    ok('Completado' in page.inner_text('main'),'módulo recuperado como completado')
+    page.goto(URL+'#progreso'); page.wait_for_selector('.codecard')
+    code2=page.inner_text('.codecard .code').strip(); ok(code2==code,f'el código regenerado coincide ({code2})')
+    page.screenshot(path=SH+'web-03-progress.png',full_page=True)
+    page.goto(URL+'#tarjetas'); page.wait_for_selector('h1')
+    ok('en aprendizaje' in page.inner_text('main') and not page.inner_text('main').startswith('0 nuevas · 0 en'),'el vocabulario del módulo vuelve a las tarjetas: '+page.inner_text('main .sec p.small')[:60])
+    page.goto(URL+'#plan'); page.wait_for_selector('.cal')
+    ok('Repaso de Pronunciación' in page.inner_text('main'),'se programa un repaso de confirmación')
+    page.reload(); page.goto(URL+'#ruta'); page.wait_for_selector('.lvl'); ok('Completado' in page.inner_text('main'),'lo recuperado persiste tras recargar')
+    b.close()
+srv.terminate()
+print('JS errors:', errors or 'none'); print('RESULT:', 'ALL WEB TESTS PASSED' if not fails and not errors else f'{len(fails)} FAILURES')

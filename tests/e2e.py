@@ -101,7 +101,7 @@ with sync_playwright() as p:
     page.emulate_media(color_scheme='dark'); page.set_viewport_size({'width':390,'height':844}); page.reload(); page.wait_for_selector('.hero'); time.sleep(.3); page.screenshot(path=SH+'16-dark.png')
     # sin capacidades (memoria)
     c2=b.new_context(viewport={'width':390,'height':844}); p2=c2.new_page(); p2.on('pageerror',lambda e:errors.append('mem pageerror: '+str(e)))
-    p2.goto('http://localhost:8765/index.html'); p2.wait_for_selector('text=Tu academia'); print('memory banner:', p2.locator('.notice').count()>0)
+    p2.goto('http://localhost:8765/index.html'); p2.wait_for_selector('text=Tu academia'); print('web mode, sin aviso de memoria:', p2.locator('.notice').count()==0)
     # anchura horizontal
     page.goto('http://localhost:8765/index.html#ruta'); w=page.evaluate('document.documentElement.scrollWidth'); print('scrollWidth @390:', w)
     b.close()
