@@ -16,20 +16,33 @@ Se navega como un **minijuego en pixel art**: un personaje recorre cuatro mundos
 ## Modo RPG
 
 - **El profesor**: la introducción, la teoría (por páginas), los ejemplos y el vocabulario los presenta un vecino del mundo como un diálogo.
-- **Combates**: la práctica guiada es un enemigo común, la autónoma un élite y la consolidación el jefe del mundo (con al menos 10 ejercicios). También son combates los repasos, los puntos débiles y las preguntas de las escuchas. No lo son la prueba de nivel ni las tarjetas (que se autoevalúan).
+- **Combates**: la práctica guiada es un enemigo común, la autónoma un élite y la consolidación el jefe del mundo. También son combates los repasos, los puntos débiles y las preguntas de las escuchas. No lo son la prueba de nivel ni las tarjetas (que se autoevalúan).
 - **Turno**: si aciertas, atacas; una barra de tiempo da un golpe crítico si pulsas en el centro. Si fallas, primero lees la explicación sin prisa y después el enemigo te ataca. «Casi» (tildes o apóstrofos) es medio golpe. «No lo sé» te quita la mitad de vida que un fallo.
-- **Reglas de equilibrio** (`js/rpg.js`): acertar el porcentaje de siempre (80 % contra el jefe) gana siempre, aunque no pulses la barra. Ni el equipo ni los reflejos permiten ganar por debajo de un suelo (70 % contra el jefe). Vencer al jefe es aprobar la lección.
-- **Caer**: en una lección vuelves al mundo y la lección empieza de cero, pero tus errores quedan registrados para repasos y puntos débiles. En la palestra y los repasos no se muere (te quedas con 1 PV).
+- **Reglas de equilibrio** (`js/rpg.js`): el combate dura hasta que cae uno de los dos. Primero salen los ejercicios de la fase; si se acaban, vuelven los fallados y después otros de la misma lección. Para derribar a cualquier enemigo hace falta llevar al menos un **80 % de aciertos**: si lo dejas sin vida por debajo, resiste con 1 PV. Derribarlo termina el combate y abre el siguiente enemigo; vencer al jefe es aprobar la lección.
+- **Daño según el mundo**: los enemigos pegan más fuerte en cada nivel y según su rango. Sin equipo, un fallo quita:
+
+  | Mundo | Común | Élite | Jefe | Tu vida | Fallos que aguantas (común / élite / jefe) |
+  |---|---|---|---|---|---|
+  | A0 Campo | 6 | 8 | 8 | 30 | 5 / 4 / 4 |
+  | A1 Desierto | 10 | 10 | 13 | 39 | 4 / 4 / 3 |
+  | A2 Hielo | 12 | 16 | 16 | 48 | 4 / 3 / 3 |
+  | B1 Infierno | 19 | 19 | 19 | 57 | 3 / 3 / 3 |
+
+  La defensa del equipo reduce ese daño (5 % por punto, como mucho un 40 %).
+- **Caer**: en una lección vuelves al mundo y la lección empieza de cero, pero tus errores quedan registrados para repasos y puntos débiles. En la palestra y los repasos te desmayas y no pierdes nada.
 - **Botín y equipo**: cada victoria en un mundo da la siguiente de sus 6 piezas (2 armas, 2 cascos y 2 armaduras con nombre en italiano). El arma solo ayuda en su mundo y en los anteriores. El equipo cambia los colores del personaje y se elige en «Equipo».
 - **Accesibilidad**: «Barra: no» quita la barra (cada acierto es un buen golpe) y se activa sola con «reducir movimiento». «Rápido» acorta las animaciones.
 - **Recargar no cura**: el estado del combate se guarda en cada turno.
 
 ## Iluminación (estilo HD-2D)
 
-Los mundos combinan pixel art nítido con luz suave en alta resolución: oscuridad ambiental propia de cada mundo (tarde dorada en el Campo, mediodía en el Desierto, anochecer en el Hielo y noche de lava en el Infierno), fuentes de luz en ventanas, puertas, lava, cristales, brasas, la piedra de las contraseñas y el propio personaje, brillo aditivo, rayos de sol, partículas (polen, arena, nieve y brasas), sombras difuminadas, desenfoque de profundidad arriba y abajo y viñeta. Los combates tienen su propia luz por mundo.
+Los mundos, los combates y las explicaciones del profesor combinan pixel art nítido con luz suave en alta resolución: oscuridad ambiental propia de cada mundo (tarde dorada en el Campo, mediodía en el Desierto, anochecer en el Hielo y noche de lava en el Infierno), fuentes de luz en ventanas, puertas, lava, cristales, brasas, la piedra de las contraseñas y el propio personaje, brillo aditivo, rayos de sol, partículas (polen, arena, nieve y brasas), sombras difuminadas, desenfoque de profundidad arriba y abajo y viñeta.
+
+- **Combates**: cada arena es un pequeño decorado del mundo: cielo y montañas lejanas desenfocadas, una fila de árboles, cactus, abetos o rocas desenfocada, el suelo nítido con un sendero entre los dos luchadores, farolas, antorchas, braseros, cristales o un charco de lava que iluminan la escena, sombras suaves y partículas. La luz cae también sobre los personajes, y cada golpe deja un destello (blanco si aciertas, rojo si te dan).
+- **Explicaciones**: el profesor habla delante de una pizarra con «ciao!», con su caseta al fondo, la luz del mundo y el estudiante escuchando. La misma escena sale en «Ver la regla» durante el combate.
 
 - Las luces se calculan a un cuarto de resolución y el lienzo se limita a 2×, para que funcione en el móvil.
-- Si la vista del mundo no llega a unos 22 fps, los efectos se apagan solos en esa sesión. También se pueden quitar en «Equipo» → «Luces y desenfoque».
+- Si la vista del mundo no llega a unos 22 fps, los efectos se apagan solos en esa sesión (también en combates y explicaciones). También se pueden quitar en «Equipo» → «Luces y desenfoque»: los decorados se siguen viendo, sin luces ni desenfoque.
 - Con «reducir movimiento» no hay partículas ni parpadeos de luz.
 - **Prueba de nivel**: 50 preguntas de A0 a B1, con lectura y redacción opcional. Fija el punto de partida y da por superados los módulos que se dominan; esos módulos se confirman con un repaso a los 7 días.
 - **Plan semanal**: cuatro sesiones de 30 minutos (gramática, vocabulario, escucha y conversación, consolidación). El reparto cambia según los resultados y las sesiones no hechas se recolocan dentro de la semana.

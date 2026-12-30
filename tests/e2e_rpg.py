@@ -30,7 +30,7 @@ with sync_playwright() as p:
     # 2) morir: lección a 0
     r = fight(pg, wrong_at=range(0, 20)); ok(r=='dead', 'con muchos fallos caes')
     st = pg.evaluate("JSON.stringify(__app.S.progress['a0-pron'].lessons['l-a0-pron'])"); ok('"phase":0' in st and '"deaths":1' in st, 'la lección vuelve a 0 y cuenta la caída: '+st[:120])
-    errsn = pg.evaluate("Object.values(__app.S.errors).reduce((a,e)=>a+e.n,0)"); ok(errsn >= 6, f'los errores quedan registrados ({errsn})')
+    errsn = pg.evaluate("Object.values(__app.S.errors).reduce((a,e)=>a+e.n,0)"); ok(errsn >= 5, f'los errores quedan registrados ({errsn})')
     pg.screenshot(path=''+SH+'20-dead.png')
     pg.click('.battle [data-act=bdead]'); pg.wait_for_selector('#wroot canvas')
     ok(pg.evaluate('location.hash')=='#mundo-a0', 'vuelves al mundo')
@@ -38,10 +38,11 @@ with sync_playwright() as p:
     ok('Paso 1 de 7' in pg.inner_text('.stepname') and 'Coraggio' in pg.inner_text('.teacher'), 'al volver, el profesor empieza de nuevo con ánimo')
     pg.screenshot(path=''+SH+'21-again.png')
     # 3) palestra: puntos débiles sin muerte
+    pg.evaluate("(()=>{const t=Object.keys(__app.C.byTag)[0]; __app.S.errors[t]={n:3,recent:[],streak:0,last:new Date().toISOString().slice(0,10)};})()")
     pg.goto(U+'#errores'); pg.wait_for_selector('h1'); time.sleep(.3)
     nb = pg.locator('.battle').count(); ok(nb >= 1, f'puntos débiles: {nb} combates')
     r = fight(pg, wrong_at=range(0, 10)); it = pg.evaluate("Object.values(__app.ui.bt).filter(b=>b.spec.kind==='e').map(b=>[b.b.result,b.b.php])")
-    ok(all(x[0] != 'dead' and x[1] >= 1 for x in it), f'en la palestra no se muere: {it}')
+    ok(all(x[0] in ('faint','win') for x in it) and pg.evaluate("__app.S.progress['a0-pron'].lessons['l-a0-pron'].deaths")==1, f'en la palestra no se muere ni se reinicia nada: {it}')
     # 4) equipo y código v2
     pg.evaluate("__app.S.profile.rpg.wins.A0 = 4; __app.S.profile.rpg.eq = {arma:'a0-spada', casco:'a0-cappello', armadura:null}")
     pg.goto(U+'#progreso'); pg.wait_for_selector('.codecard .code'); code = pg.inner_text('.codecard .code'); ok(code.startswith('4'), 'código v2: '+code)

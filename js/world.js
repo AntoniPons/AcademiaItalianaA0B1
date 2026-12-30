@@ -1,4 +1,5 @@
 // world.js — Mapa de cada mundo: casetas (módulos), palestra, examen, piedra de contraseñas y el personaje.
+import { createLight } from './light.js';
 import { T, THEMES, heroFrame, npcFrame, isSideAnimal, shadowSprite, drawGround, drawPath, drawWater, drawDeco, drawObstacle, drawHut, drawGym, drawExam, drawStone, drawSign, rng } from './pixel.js';
 
 const STEP_MS = 150, NPC_STEP_MS = 280, NPC_RANGE = 3;
@@ -140,8 +141,7 @@ export function mountWorld(root, model, cb, startPos) {
   const layer = renderLayer(L), lights = buildLights(L, FX);
   let fxOn = model.fx !== false;
   // capas de luz a baja resolución (las luces son suaves: así cuestan poco en el móvil)
-  const lc = document.createElement('canvas'), lx = lc.getContext('2d'), gc = document.createElement('canvas'), gx = gc.getContext('2d'), LS = 0.25;
-  const parts = [];
+  const light = createLight(FX);
   const cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
   const dlg = root.querySelector('.wdialog');
   const id = (x, y) => y * L.W + x;
@@ -342,7 +342,7 @@ export function mountWorld(root, model, cb, startPos) {
       // bocadillo «…» cuando estás cerca: se puede hablar (se dibuja encima de la luz)
       if (talking !== n && !P.moving && Math.abs(n.x - P.x) + Math.abs(n.y - P.y) <= 2) bubbles.push({ e, bob });
     }
-    if (fxOn) { if (qb0) dyn.push({ x: qb0.x * T + qb0.w * T / 2, y: qb0.y * T - 12, r: 18, c: '255,220,90', a: 0.4, hole: 0.6 }); lightPass(time, cam, dyn); particles(time, cam, vw, vh); }
+    if (fxOn) { if (qb0) dyn.push({ x: qb0.x * T + qb0.w * T / 2, y: qb0.y * T - 12, r: 18, c: '255,220,90', a: 0.4, hole: 0.6 }); const v = view(cam); light.pass(ctx, v, lights.concat(dyn), time, reduce()); light.particles(ctx, v, { x0: Math.max(cam.x, 0), x1: Math.min(cam.x + vw, L.W * T), y0: Math.max(cam.y, 0), y1: Math.min(cam.y + vh, L.H * T) }, time, reduce()); }
     // rótulos
     for (const b of L.buildings) {
       if (b.kind === 'gym') label('PALESTRA', b.x * T + 24, b.y * T + 9, cam, { size: 4.6, bg: '#fff3d6' });
@@ -377,74 +377,7 @@ export function mountWorld(root, model, cb, startPos) {
     softShadow(L.stone.x * T + 9, L.stone.y * T + 15, 7, cam, 0.7); softShadow(L.sign.x * T + 9, L.sign.y * T + 15, 6, cam, 0.6);
     ctx.imageSmoothingEnabled = false;
   }
-  function lightPass(time, cam, dyn) {
-    const W = Math.max(1, Math.ceil(cv.width * LS)), H = Math.max(1, Math.ceil(cv.height * LS));
-    if (lc.width !== W || lc.height !== H) { lc.width = gc.width = W; lc.height = gc.height = H; }
-    const k = S * LS, still = reduce();
-    lx.globalCompositeOperation = 'source-over'; lx.clearRect(0, 0, W, H);
-    lx.fillStyle = `rgba(${FX.amb[0]},${FX.amb[1]},${FX.amb[2]},${FX.amb[3]})`; lx.fillRect(0, 0, W, H);
-    lx.globalCompositeOperation = 'destination-out';
-    gx.globalCompositeOperation = 'source-over'; gx.clearRect(0, 0, W, H); gx.globalCompositeOperation = 'lighter';
-    const draw1 = l => {
-      const x = (l.x - cam.x) * k, y = (l.y - cam.y) * k;
-      const fl = still ? 1 : l.f ? 1 + 0.07 * Math.sin(time / (80 + l.f * 41) + l.x) + 0.05 * Math.sin(time / 47 + l.y) : l.pulse ? 1 + 0.12 * Math.sin(time / 600) : 1;
-      const r = l.r * k * fl;
-      if (x < -r || y < -r || x > W + r || y > H + r) return;
-      let g = lx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(0,0,0,${l.hole})`); g.addColorStop(1, 'rgba(0,0,0,0)');
-      lx.fillStyle = g; lx.fillRect(x - r, y - r, 2 * r, 2 * r);
-      g = gx.createRadialGradient(x, y, 0, x, y, r * 0.85); g.addColorStop(0, `rgba(${l.c},${Math.min(1, l.a * fl)})`); g.addColorStop(1, `rgba(${l.c},0)`);
-      gx.fillStyle = g; gx.fillRect(x - r, y - r, 2 * r, 2 * r);
-    };
-    lights.forEach(draw1); dyn.forEach(draw1);
-    rays(time, gx, W, H);
-    ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(lc, 0, 0, W, H, 0, 0, W / LS, H / LS);
-    ctx.globalCompositeOperation = 'screen'; ctx.drawImage(gc, 0, 0, W, H, 0, 0, W / LS, H / LS);
-    ctx.globalCompositeOperation = 'source-over'; ctx.imageSmoothingEnabled = false;
-  }
-  function rays(time, ctx, W, H) { // haces de luz diagonales (tarde y mediodía), en la capa de brillo
-    if (!FX.rays) return;
-    const still = reduce();
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 3; i++) {
-      const a = FX.rays * (still ? 0.8 : 0.6 + 0.4 * Math.sin(time / 2700 + i * 2.1)), x0 = W * (-0.05 + i * 0.34), bw = W * (0.1 + 0.05 * i);
-      const g = ctx.createLinearGradient(0, 0, 0, H * 0.9); g.addColorStop(0, `rgba(${FX.ray},${a})`); g.addColorStop(1, `rgba(${FX.ray},0)`);
-      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0 + bw, 0); ctx.lineTo(x0 + bw + H * 0.45, H); ctx.lineTo(x0 + H * 0.45, H); ctx.closePath(); ctx.fill();
-    }
-    ctx.restore();
-  }
-  function particles(time, cam, vw, vh) { // polen, arena, nieve o brasas, en coordenadas del mundo
-    if (reduce()) return;
-    const kind = FX.part, N = kind === 'snow' ? 70 : kind === 'sand' ? 40 : 34;
-    // solo dentro del mapa visible (no sobre la franja vacía de los bordes)
-    const x0 = Math.max(cam.x, 0), x1 = Math.min(cam.x + vw, L.W * T), y0 = Math.max(cam.y, 0), y1 = Math.min(cam.y + vh, L.H * T);
-    const spawn = (p, edge) => {
-      p.x = x0 + Math.random() * (x1 - x0); p.y = y0 + Math.random() * (y1 - y0);
-      if (edge && kind === 'snow') p.y = y0 - 2; if (edge && kind === 'embers') p.y = y1 + 2; if (edge && kind === 'sand') p.x = x0 - 2;
-      p.s = Math.random(); p.ph = Math.random() * 6.3;
-    };
-    while (parts.length < N) { const p = {}; spawn(p, false); parts.push(p); }
-    const dt = Math.min(64, time - (parts.t || time)); parts.t = time;
-    ctx.save();
-    for (const p of parts) {
-      if (kind === 'snow') { p.y += (6 + 10 * p.s) * dt / 1000; p.x += Math.sin(time / 900 + p.ph) * 4 * dt / 1000; }
-      if (kind === 'embers') { p.y -= (8 + 14 * p.s) * dt / 1000; p.x += Math.sin(time / 500 + p.ph) * 6 * dt / 1000; }
-      if (kind === 'sand') { p.x += (18 + 26 * p.s) * dt / 1000; p.y += Math.sin(time / 300 + p.ph) * 3 * dt / 1000; }
-      if (kind === 'pollen') { p.x += Math.sin(time / 1800 + p.ph) * 4 * dt / 1000; p.y += Math.cos(time / 2100 + p.ph) * 3 * dt / 1000 - 1.5 * dt / 1000; }
-      if (p.x < x0 - 6 || p.x > x1 + 6 || p.y < y0 - 6 || p.y > y1 + 6) spawn(p, true);
-      const x = (p.x - cam.x) * S, y = (p.y - cam.y) * S, z = S * (0.5 + p.s * 0.8);
-      if (kind === 'snow') { ctx.globalAlpha = 0.55 + 0.4 * p.s; ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, z * 1.4, z * 1.4); }
-      else if (kind === 'sand') { ctx.globalAlpha = 0.35 + 0.3 * p.s; ctx.fillStyle = '#f3d9a0'; ctx.fillRect(x, y, z * 2.2, z * 0.8); }
-      else {
-        const tw = 0.55 + 0.45 * Math.sin(time / (kind === 'pollen' ? 700 : 250) + p.ph * 3), col = kind === 'pollen' ? '255,240,160' : '255,150,50';
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.globalAlpha = 0.22 * tw; ctx.fillStyle = `rgb(${col})`; ctx.beginPath(); ctx.arc(x + z / 2, y + z / 2, z * 2.2, 0, Math.PI * 2); ctx.fill(); // halo redondo (bokeh)
-        ctx.globalAlpha = 0.9 * tw; ctx.fillRect(x, y, z, z);
-        ctx.globalCompositeOperation = 'source-over';
-      }
-    }
-    ctx.restore();
-  }
+  function view(cam) { return { x: cam.x, y: cam.y, s: S, W: cv.width, H: cv.height }; }
   let perfN = 0, perfT = 0;
   function loop(now) {
     if (!alive) return;

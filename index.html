@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
 <title>Italiano B1</title>
 <meta name="claude:search" content="Academia personal de italiano para hispanohablantes, de A0 a B1, con un plan de dos horas semanales. Incluye prueba de nivel, ruta de aprendizaje, lecciones que van de la teoría a la práctica, tarjetas con repetición espaciada, escuchas, conversación y corrección de textos con IA, y códigos de progreso para recuperar el avance en otro dispositivo. Es un minijuego en pixel art: un personaje recorre cuatro mundos (campo, desierto, hielo e infierno) y entra en casetas que son los módulos del curso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -329,6 +330,7 @@ canvas.weapon{position:absolute;width:44px;height:44px;left:62px;top:16px;transf
 .arena.ko .fighter.foe canvas.enemy{filter:grayscale(.8);transform:rotate(-14deg) translateY(10px);opacity:.75;transition:transform .4s}
 .arena.won .fighter.foe{opacity:0;transition:opacity .6s}
 .stars{position:absolute;left:30%;top:-6px;font-size:18px;color:#f2c94c;text-shadow:0 1px 0 var(--edge)}
+.okc{color:#2c6b37}.noc{color:#b3261e}
 .bline{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:10px 0 4px;font-size:14px}
 .bctl{display:flex;gap:6px;flex-wrap:wrap}
 .bctl .btn{min-height:34px;font-size:13.5px;padding:4px 10px}
@@ -369,13 +371,19 @@ canvas.weapon{position:absolute;width:44px;height:44px;left:62px;top:16px;transf
 .fx-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 45%,transparent 58%,rgba(10,5,20,.38) 100%)}
 :root[data-world=A2] .fx-vig{background:radial-gradient(120% 95% at 50% 45%,transparent 55%,rgba(5,15,45,.45) 100%)}
 :root[data-world=B1] .fx-vig{background:radial-gradient(120% 95% at 50% 45%,transparent 50%,rgba(20,0,4,.6) 100%)}
-.a-fx{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(90% 70% at 18% 0%,rgba(255,240,200,.42),transparent 60%),radial-gradient(130% 110% at 50% 55%,transparent 55%,rgba(10,5,20,.34) 100%)}
-.battle[data-world=A2] .a-fx{background:radial-gradient(90% 70% at 18% 0%,rgba(200,235,255,.35),transparent 60%),radial-gradient(130% 110% at 50% 55%,transparent 50%,rgba(5,15,45,.42) 100%)}
-.battle[data-world=B1] .a-fx{background:radial-gradient(70% 60% at 78% 100%,rgba(255,120,40,.45),transparent 65%),radial-gradient(130% 110% at 50% 55%,transparent 45%,rgba(20,0,4,.6) 100%)}
-.a-dof{position:absolute;left:0;right:0;top:0;height:42%;pointer-events:none;z-index:0;-webkit-backdrop-filter:blur(1.6px);backdrop-filter:blur(1.6px);-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+.arena{isolation:isolate}
+.arena canvas.scene{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+.arena .scene-ov{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+.arena .scene-ov.glow{mix-blend-mode:screen}
+.arena.scened:after,.arena.scened .fighter.foe:after{display:none}
 .arena .fighter{z-index:1}.arena .hud{z-index:2}.arena .pop{z-index:3}
-.arena canvas.enemy,.arena canvas.hero{filter:drop-shadow(0 5px 3px rgba(0,0,0,.28))}
-.battle[data-world=B1] .arena canvas.enemy{filter:drop-shadow(0 0 6px rgba(255,120,40,.55)) drop-shadow(0 5px 3px rgba(0,0,0,.3))}
+.arena:not(.scened) canvas.enemy,.arena:not(.scened) canvas.hero{filter:drop-shadow(0 5px 3px rgba(0,0,0,.28))}
+.teacher.lit{display:block}
+.tscene{position:relative;height:150px;border:3px solid var(--edge);border-radius:14px;overflow:hidden;box-shadow:0 4px 0 #2e201933;background:var(--soft)}
+.tscene canvas{display:block;width:100%;height:100%}
+.teacher.lit .tsay{margin-top:14px}
+.teacher.lit .tsay:before{left:calc(var(--tx,30%) - 8px);top:-19px;border-right-color:transparent;border-bottom-color:var(--edge)}
+@media(max-width:520px){.tscene{height:118px}}
 
 
 @media(max-width:520px){.brand small{display:none}.brand{font-size:18px}.where{font-size:13px}}

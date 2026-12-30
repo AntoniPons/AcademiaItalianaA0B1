@@ -51,6 +51,15 @@ Versión 1.4 · 30 dic 2026. Se ejecuta como artefacto de Claude y como web inde
 - Rendimiento: luces a ¼ de resolución, lienzo limitado a 2× y apagado automático por debajo de ~22 fps. Medido en un navegador sin GPU (pantalla 3×): 40-44 fps con efectos y 60 sin ellos; en móviles con GPU debería ir más suelto (pendiente de comprobar en un dispositivo real).
 - Ajuste «Luces y desenfoque» en «Equipo».
 
+## Versión 1.5 (30 dic 2026): combates hasta el final y luz en combates y explicaciones
+
+- **Combate hasta que cae uno de los dos** (petición del estudiante tras probarlo): derribar al enemigo termina el combate y pasa al siguiente (común → élite → jefe). Si se acaban los ejercicios de la fase, vuelven los fallados (nunca en los dos turnos siguientes) y después otros de la lección o del mismo punto débil.
+- **80 % de aciertos para derribar a cualquier enemigo** (antes 50/60/70 %). Por debajo, el enemigo resiste con 1 PV.
+- **Daño según el nivel y el rango**: sin equipo, un fallo quita 6-8 PV en A0, 10-13 en A1, 12-16 en A2 y 19 en B1; se aguantan 5, 4, 3-4 y 3 fallos. Tabla en el README.
+- **Luz HD-2D en los combates**: decorado por mundo dibujado en un lienzo (cielo, montañas y fila del fondo desenfocadas, suelo nítido con sendero, farolas, antorchas, braseros, cristales y charco de lava), y encima de los luchadores tres capas: oscuridad, brillo con mezcla «screen» y partículas. Destello al golpear o recibir, brillo dorado al vencer.
+- **Luz HD-2D en las explicaciones**: escena del profesor ante una pizarra, con su caseta al fondo y el estudiante escuchando; también en «Ver la regla».
+- Código compartido de luces en `js/light.js` (mundo, combates y explicaciones) y escenas en `js/scene.js`. Fondos en caché, luces a ¼ de resolución, 30 fps y apagado automático si dibujar cuesta más de 14 ms por fotograma. En el navegador de pruebas (sin GPU, pantalla 2×): 60 fps en combate y en la explicación.
+
 ## Pendiente (orden previsto)
 
 1. Contenido A1 restante: verbos en -ARE, -ERE/-IRE, irregulares, adjetivos, reflexivos, modales, preposiciones simples y articuladas, preguntas y negación.
@@ -72,7 +81,7 @@ Versión 1.4 · 30 dic 2026. Se ejecuta como artefacto de Claude y como web inde
 - El código no guarda el calendario de cada tarjeta ni el historial de errores: al restaurar se reprograman los repasos.
 - La conversación es escrita: la expresión oral real aún no se evalúa.
 - El casco y la armadura se ven en el personaje como un cambio de color (el casco tiñe el pelo), no como una pieza dibujada encima.
-- Con golpes perfectos o con la mejor arma del mundo, al jefe se le puede ganar con el 70 % de aciertos; sin barra y sin equipo hace falta el 80 %. Contra comunes y élites el suelo es del 50 % y el 60 %.
+- Para derribar a cualquier enemigo hace falta un 80 % de aciertos; el equipo y la barra solo acortan el combate y dan margen de vida. Un combate largo con muchos fallos puede alargarse bastante: el enemigo resiste con 1 PV hasta que el porcentaje vuelve al 80 % o el estudiante cae.
 - El mapa usa un lienzo (canvas); la navegación por teclado funciona, pero la experiencia con lector de pantalla se apoya en una lista alternativa y no se ha probado con usuarios.
 - El calendario semanal se basa en semanas ISO (lunes a domingo).
 - Corregido antes de la v1: las barras de competencias se dibujaban a un tercio de su tamaño (selector CSS); las estadísticas se podían perder si la página se cerraba justo tras una prueba (ahora se guardan al ocultar la página); un usuario nuevo veía sesiones «atrasadas» de días anteriores a su alta.

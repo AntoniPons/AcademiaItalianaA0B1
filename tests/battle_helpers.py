@@ -1,6 +1,6 @@
 # Ayudas para jugar los combates en las pruebas de extremo a extremo.
 import time
-CUR = """() => { const B = Object.values(__app.ui.bt).find(b => b.phase !== 'end' && document.getElementById('bt_x' + b.key.replace(/[^a-z0-9]/gi, '_'))); if (!B) return null; return { key: B.key, phase: B.phase, idx: B.b.idx, n: B.b.n, ex: B.spec.items[B.b.idx], hits: B.b.hits, php: B.b.php, ko: B.b.ko, result: B.b.result }; }"""
+CUR = """() => { const B = Object.values(__app.ui.bt).find(b => b.phase !== 'end' && document.getElementById('bt_x' + b.key.replace(/[^a-z0-9]/gi, '_'))); if (!B) return null; return { key: B.key, phase: B.phase, idx: B.b.turn, ex: B.spec.byId[B.seq[B.b.turn]], hits: B.b.hits, php: B.b.php, result: B.b.result }; }"""
 def cur_item(pg): return pg.evaluate(CUR)
 def answer(pg, correct=True):
     it = cur_item(pg); ex = it['ex']; sel = '.battle .bturn'; t = ex['type']

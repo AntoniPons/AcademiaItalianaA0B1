@@ -1,18 +1,21 @@
 // rpg.js — Reglas del combate por turnos, del equipo y del botín. Sin DOM: se prueba con Node.
 //
-// Principios (acordados con el estudiante y el consejo de revisión):
-// 1. Cada respuesta se registra en los repasos y puntos débiles ANTES de calcular el daño (lo hace app.js).
-// 2. Acertar el porcentaje nominal (r) gana siempre, aunque no pulses la barra: el golpe mínimo es ×1,0.
-// 3. Ni el equipo ni los reflejos permiten ganar por debajo del suelo (floor): el enemigo resiste con 1 PV
-//    hasta que llegas a ese número de aciertos.
-// 4. Un fallo hace un daño fijo, reducido por tu defensa (sin barra de bloqueo). «No lo sé» hace la mitad.
-// 5. «Casi» (tildes o apóstrofos) es medio golpe, no cuenta como acierto y no te hace daño.
+// Reglas (decididas por el estudiante, con salvaguardas del consejo de revisión):
+// 1. El combate dura hasta que cae uno de los dos. Si derribas al enemigo, el combate termina y pasas al siguiente.
+// 2. Para derribarlo hace falta llevar al menos un 80 % de aciertos en ese combate: si le quitas toda la vida
+//    con menos, resiste con 1 PV hasta que tu porcentaje llegue al 80 %. Ni el equipo ni los reflejos lo bajan.
+// 3. Cada fallo te quita vida; los enemigos pegan más fuerte cuanto más alto es el mundo y su rango.
+//    En las lecciones, quedarte sin vida devuelve al mundo con la lección a 0; en la palestra no se pierde nada.
+// 4. Cada respuesta se registra en los repasos y puntos débiles ANTES de calcular el daño (lo hace app.js).
+// 5. «Casi» (tildes o apóstrofos) es medio golpe y cuenta como acierto; «No lo sé» es un fallo con medio daño.
 
+export const FLOOR = 0.8;
+// hits: golpes normales (ataque base, sin crítico) que aguanta. die: fallos que te derriban sin equipo, por mundo A0, A1, A2, B1.
 export const RANKS = {
-  common: { label: 'Enemigo común', r: 0.6, floor: 0.5, dmg: 1 / 6 },
-  elite: { label: 'Enemigo élite', r: 0.7, floor: 0.6, dmg: 1 / 5 },
-  boss: { label: 'Jefe del mundo', r: 0.8, floor: 0.7, dmg: 1 / 4 },
-  review: { label: 'Guardián del repaso', r: 0.8, floor: 0.8, dmg: 1 / 5 } // repasos: mismo 80 % de siempre
+  common: { label: 'Enemigo común', hits: 5, die: [5, 4, 4, 3] },
+  elite: { label: 'Enemigo élite', hits: 6, die: [4, 4, 3, 3] },
+  boss: { label: 'Jefe del mundo', hits: 8, die: [4, 3, 3, 3] },
+  review: { label: 'Guardián del repaso', hits: 4, die: [4, 4, 3, 3] }
 };
 export const TIMING = { perfect: 1.25, good: 1.1, poor: 1.0, none: 1.0, half: 0.5 };
 export const BAR_PERIOD = 1400; // ms de ida y vuelta del cursor
@@ -44,56 +47,50 @@ export function stats(rpg, gear, lv) {
   const rawAtk = 10 + sum('atk'), base = baseAtk(lv);
   return { lv, hp: baseHp(lv) + sum('hp'), atk: Math.max(base, rawAtk), def: sum('def'), base, rawAtk, eq };
 }
-// Daño efectivo de un golpe: nunca por debajo del ataque base del mundo (principio 2).
-export const hitDamage = (st, mult) => Math.round(Math.max(st.base, st.rawAtk) * mult);
-export const enemyAttack = (rank, lv) => Math.round(baseHp(lv) * RANKS[rank].dmg);
+export const hitDamage = (ps, mult) => Math.round(Math.max(ps.base, ps.rawAtk) * mult);
+// Daño de un fallo sin defensa: el que derriba en «die» fallos a un personaje sin equipo de ese mundo.
+export const enemyAttack = (rank, lv) => Math.ceil(baseHp(lv) / RANKS[rank].die[tierOf(lv)]);
 // Cada punto de defensa quita un 5 % del daño, con un máximo del 40 %.
 export const defCut = def => Math.min(0.4, 0.05 * (def || 0));
 
-export function newBattle({ n, rank, lv, stats: ps }) {
-  const R = RANKS[rank];
-  const ehp = Math.max(1, Math.round(R.r * n * baseAtk(lv)));
+export function newBattle({ rank, lv, stats: ps, lethal = true }) {
   return {
-    n, rank, lv, idx: 0, hits: 0, near: 0, wrong: 0, unknown: 0, dmg: 0,
-    ehp, php: ps.hp, phpMax: ps.hp, atkE: enemyAttack(rank, lv),
-    floorHits: Math.ceil(R.floor * n - 1e-9), needHits: Math.ceil(R.r * n - 1e-9),
-    ko: false, dead: false, over: false, result: null
+    rank, lv, lethal, turn: 0, hits: 0, near: 0, wrong: 0, unknown: 0, dmg: 0,
+    ehp: RANKS[rank].hits * baseAtk(lv), php: ps.hp, phpMax: ps.hp, atkE: enemyAttack(rank, lv),
+    over: false, result: null, dead: false
   };
 }
-export const enemyLeft = b => (b.dmg >= b.ehp ? (b.hits >= b.floorHits ? 0 : 1) : b.ehp - b.dmg);
+export const answered = b => b.hits + b.near + b.wrong + b.unknown;
+export const accuracy = b => (answered(b) ? (b.hits + b.near) / answered(b) : 1);
+export const enemyLeft = b => (b.dmg >= b.ehp ? (accuracy(b) >= FLOOR - 1e-9 ? 0 : 1) : b.ehp - b.dmg);
 
 // kind: 'ok' | 'near' | 'wrong' | 'unknown'. mult: multiplicador de la barra (solo en 'ok').
-// Devuelve el evento para animarlo. No avanza el turno: eso lo hace next().
 export function resolve(b, ps, kind, mult = TIMING.good) {
-  const ev = { kind, dmg: 0, hurt: 0, ko: false, dead: false };
+  const ev = { kind, dmg: 0, hurt: 0, win: false, dead: false, held: false };
+  if (b.over) return ev;
   if (kind === 'ok' || kind === 'near') {
     if (kind === 'ok') b.hits++; else b.near++;
     ev.dmg = hitDamage(ps, kind === 'ok' ? mult : TIMING.half);
     b.dmg += ev.dmg;
-    if (!b.ko && enemyLeft(b) === 0) { b.ko = true; ev.ko = true; }
   } else {
     if (kind === 'unknown') b.unknown++; else b.wrong++;
-    if (!b.ko) { // un enemigo KO ya no ataca: los ejercicios restantes son «remate»
-      const raw = kind === 'unknown' ? Math.ceil(b.atkE / 2) : b.atkE;
-      ev.hurt = Math.max(1, Math.round(raw * (1 - defCut(ps.def))));
-      b.php = Math.max(0, b.php - ev.hurt);
-      if (b.php === 0) { b.dead = true; ev.dead = true; }
-    }
+    const raw = kind === 'unknown' ? Math.ceil(b.atkE / 2) : b.atkE;
+    ev.hurt = Math.max(1, Math.round(raw * (1 - defCut(ps.def))));
+    b.php = Math.max(0, b.php - ev.hurt);
   }
+  if (enemyLeft(b) === 0) { b.over = true; b.result = 'win'; ev.win = true; }
+  else if (b.php === 0) { b.over = true; b.result = b.lethal ? 'dead' : 'faint'; b.dead = b.lethal; ev.dead = true; }
+  else if (b.dmg >= b.ehp) ev.held = true; // le has quitado toda la vida, pero aún no llevas el 80 %
   return ev;
 }
-// Deshace el daño recibido si la IA valida después una traducción que parecía mal.
+// Deshace un fallo si la IA valida después la traducción, y lo convierte en acierto.
 export function overturn(b, ps, ev, mult = TIMING.good) {
   if (ev.kind !== 'wrong') return null;
-  b.wrong--; b.php = Math.min(b.phpMax, b.php + ev.hurt); b.dead = b.php === 0;
+  b.wrong--; b.php = Math.min(b.phpMax, b.php + ev.hurt);
+  if (b.result === 'dead' || b.result === 'faint') { b.over = false; b.result = null; b.dead = false; }
   return resolve(b, ps, 'ok', mult);
 }
-export function next(b) { b.idx++; if (b.idx >= b.n || b.dead) finish(b); return b; }
-export function finish(b) {
-  b.over = true;
-  b.result = b.dead ? 'dead' : b.ko ? 'win' : b.rank === 'boss' || b.rank === 'review' ? 'resist' : 'flee';
-  return b.result;
-}
+export function next(b) { if (!b.over) b.turn++; return b; }
 
 // Barra de tiempo: posición 0..1 en función del tiempo (onda triangular) y su calificación.
 export const barPos = (ms, period = BAR_PERIOD) => { const t = ((ms % period) + period) % period / period; return t < 0.5 ? t * 2 : 2 - t * 2; };
@@ -111,12 +108,9 @@ export function heroPal(rpg, gear) {
   return Object.keys(pal).length ? pal : null;
 }
 
-// Mínimo de aciertos (en %) con el que se puede ganar, según equipo y reflejos: para el informe y las pruebas.
-export function minAccuracy(n, rank, lv, ps, mult) {
-  for (let h = 0; h <= n; h++) {
-    const b = newBattle({ n, rank, lv, stats: ps });
-    for (let i = 0; i < h; i++) resolve(b, ps, 'ok', mult);
-    if (b.ko) return h / n;
-  }
-  return null;
+// Simula un combate con una secuencia de respuestas repetida hasta que acabe. Para pruebas e informes.
+export function simulate(rank, lv, ps, pattern, mult = TIMING.good, lethal = true) {
+  const b = newBattle({ rank, lv, stats: ps, lethal });
+  for (let i = 0; i < 500 && !b.over; i++) { resolve(b, ps, pattern[i % pattern.length], mult); next(b); }
+  return b;
 }
