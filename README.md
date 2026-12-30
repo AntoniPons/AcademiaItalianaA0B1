@@ -23,6 +23,14 @@ Se navega como un **minijuego en pixel art**: un personaje recorre cuatro mundos
 - **Botín y equipo**: cada victoria en un mundo da la siguiente de sus 6 piezas (2 armas, 2 cascos y 2 armaduras con nombre en italiano). El arma solo ayuda en su mundo y en los anteriores. El equipo cambia los colores del personaje y se elige en «Equipo».
 - **Accesibilidad**: «Barra: no» quita la barra (cada acierto es un buen golpe) y se activa sola con «reducir movimiento». «Rápido» acorta las animaciones.
 - **Recargar no cura**: el estado del combate se guarda en cada turno.
+
+## Iluminación (estilo HD-2D)
+
+Los mundos combinan pixel art nítido con luz suave en alta resolución: oscuridad ambiental propia de cada mundo (tarde dorada en el Campo, mediodía en el Desierto, anochecer en el Hielo y noche de lava en el Infierno), fuentes de luz en ventanas, puertas, lava, cristales, brasas, la piedra de las contraseñas y el propio personaje, brillo aditivo, rayos de sol, partículas (polen, arena, nieve y brasas), sombras difuminadas, desenfoque de profundidad arriba y abajo y viñeta. Los combates tienen su propia luz por mundo.
+
+- Las luces se calculan a un cuarto de resolución y el lienzo se limita a 2×, para que funcione en el móvil.
+- Si la vista del mundo no llega a unos 22 fps, los efectos se apagan solos en esa sesión. También se pueden quitar en «Equipo» → «Luces y desenfoque».
+- Con «reducir movimiento» no hay partículas ni parpadeos de luz.
 - **Prueba de nivel**: 50 preguntas de A0 a B1, con lectura y redacción opcional. Fija el punto de partida y da por superados los módulos que se dominan; esos módulos se confirman con un repaso a los 7 días.
 - **Plan semanal**: cuatro sesiones de 30 minutos (gramática, vocabulario, escucha y conversación, consolidación). El reparto cambia según los resultados y las sesiones no hechas se recolocan dentro de la semana.
 - **Ruta A0 → B1**: 43 módulos con prerrequisitos. Un repaso fallado bloquea los módulos que dependen de ese tema.

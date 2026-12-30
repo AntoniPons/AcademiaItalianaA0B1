@@ -1,6 +1,6 @@
 # Italiano B1 — Registro de desarrollo
 
-Versión 1.3 · 30 dic 2026. Se ejecuta como artefacto de Claude y como web independiente (ver README).
+Versión 1.4 · 30 dic 2026. Se ejecuta como artefacto de Claude y como web independiente (ver README).
 
 ## Decisión de arquitectura
 
@@ -44,6 +44,12 @@ Versión 1.3 · 30 dic 2026. Se ejecuta como artefacto de Claude y como web inde
 - **Revisado por un consejo de cinco perspectivas**. Propuestas aceptadas por el estudiante: suelo del 70 % para vencer al jefe, sin muerte en palestra y repasos, y sin barra de bloqueo (un fallo hace un daño fijo reducido por la defensa). Propuesta rechazada: punto de control entre fases.
 - **Otras salvaguardas del consejo**: cada respuesta se registra en repasos y puntos débiles antes de calcular el daño; la explicación de un fallo se lee sin prisa; «casi» es medio golpe y «No lo sé» medio daño; recargar no cura; botín fijo (sin azar); botón «Ver la regla» durante el combate; ajustes «Barra» y «Rápido».
 - **Equipo**: 24 piezas (6 por mundo) con nombre en italiano. Pantalla «Equipo» en el menú. El código de progreso pasa a la versión 2 (incluye victorias, equipo y ajustes) y sigue aceptando los códigos de la versión 1.
+
+## Versión 1.4 (30 dic 2026): iluminación
+
+- Iluminación de estilo HD-2D en los mundos: oscuridad ambiental por mundo, luces en ventanas, lava, cristales, brasas, la piedra y el personaje, brillo aditivo, rayos de sol, partículas por mundo, sombras suaves, desenfoque de profundidad y viñeta. Luz propia en las arenas de combate.
+- Rendimiento: luces a ¼ de resolución, lienzo limitado a 2× y apagado automático por debajo de ~22 fps. Medido en un navegador sin GPU (pantalla 3×): 40-44 fps con efectos y 60 sin ellos; en móviles con GPU debería ir más suelto (pendiente de comprobar en un dispositivo real).
+- Ajuste «Luces y desenfoque» en «Equipo».
 
 ## Pendiente (orden previsto)
 

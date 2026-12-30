@@ -361,6 +361,22 @@ canvas.weapon{position:absolute;width:44px;height:44px;left:62px;top:16px;transf
 .empty-slot{width:40px;height:40px;border:2px dashed var(--edge);border-radius:8px;display:block;opacity:.5}
 @media(max-width:520px){.arena{height:178px}canvas.hero{width:64px;height:64px}canvas.enemy{width:72px;height:72px}.rank-elite canvas.enemy{width:82px;height:82px}.rank-boss canvas.enemy,.rank-review canvas.enemy{width:96px;height:96px}.fighter.foe{top:40px}.fighter.foe.rank-boss{top:30px}.hud{min-width:0;padding:3px 8px 4px}.hud b{font-size:13.5px}.hud small{font-size:11px}canvas.weapon{left:46px;top:12px;width:32px;height:32px}.bline{font-size:13px;margin:8px 0 2px}.bctl .btn{min-height:32px;font-size:12.5px;padding:3px 8px}.turn{margin:6px 0 2px}}
 @media(prefers-reduced-motion:reduce){.arena *,.pop{animation:none!important;transition:none!important}}
+/* ===== Iluminación cinematográfica (mundos y combates) ===== */
+.world.fx canvas{filter:saturate(1.1) contrast(1.06)}
+.fx-dof{position:absolute;left:0;right:0;pointer-events:none;-webkit-backdrop-filter:blur(2.4px);backdrop-filter:blur(2.4px)}
+.fx-dof.fx-up{top:0;height:17%;-webkit-mask-image:linear-gradient(#000 25%,transparent);mask-image:linear-gradient(#000 25%,transparent)}
+.fx-dof.fx-down{bottom:0;height:15%;-webkit-mask-image:linear-gradient(transparent,#000 75%);mask-image:linear-gradient(transparent,#000 75%)}
+.fx-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 45%,transparent 58%,rgba(10,5,20,.38) 100%)}
+:root[data-world=A2] .fx-vig{background:radial-gradient(120% 95% at 50% 45%,transparent 55%,rgba(5,15,45,.45) 100%)}
+:root[data-world=B1] .fx-vig{background:radial-gradient(120% 95% at 50% 45%,transparent 50%,rgba(20,0,4,.6) 100%)}
+.a-fx{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(90% 70% at 18% 0%,rgba(255,240,200,.42),transparent 60%),radial-gradient(130% 110% at 50% 55%,transparent 55%,rgba(10,5,20,.34) 100%)}
+.battle[data-world=A2] .a-fx{background:radial-gradient(90% 70% at 18% 0%,rgba(200,235,255,.35),transparent 60%),radial-gradient(130% 110% at 50% 55%,transparent 50%,rgba(5,15,45,.42) 100%)}
+.battle[data-world=B1] .a-fx{background:radial-gradient(70% 60% at 78% 100%,rgba(255,120,40,.45),transparent 65%),radial-gradient(130% 110% at 50% 55%,transparent 45%,rgba(20,0,4,.6) 100%)}
+.a-dof{position:absolute;left:0;right:0;top:0;height:42%;pointer-events:none;z-index:0;-webkit-backdrop-filter:blur(1.6px);backdrop-filter:blur(1.6px);-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+.arena .fighter{z-index:1}.arena .hud{z-index:2}.arena .pop{z-index:3}
+.arena canvas.enemy,.arena canvas.hero{filter:drop-shadow(0 5px 3px rgba(0,0,0,.28))}
+.battle[data-world=B1] .arena canvas.enemy{filter:drop-shadow(0 0 6px rgba(255,120,40,.55)) drop-shadow(0 5px 3px rgba(0,0,0,.3))}
+
 
 @media(max-width:520px){.brand small{display:none}.brand{font-size:18px}.where{font-size:13px}}
 </style>

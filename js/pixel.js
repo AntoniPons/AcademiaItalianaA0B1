@@ -11,7 +11,8 @@ export const THEMES = {
     water: ['#4aa3df', '#79c3ee', '#2f7fb8'], obstacle: 'tree', deco: ['flower', 'tuft', 'flower', 'bush'],
     hut: { kind: 'cottage', roof: '#c84b3c', roofD: '#9e3a2f', roofL: '#e3735c', wall: '#f2deb2', wallD: '#d8c08e', door: '#7a4a2c' },
     big: { wall: '#f6e7c4', roof: '#3f8f4b', roofD: '#2c6b37', trim: '#7a4a2c', stone: '#b8b2a6' },
-    ui: { accent: '#3f8f4b', accent2: '#2c6b37', soft: '#e4f2da', band: '#24452c', sky: '#cdeeb4' }
+    ui: { accent: '#3f8f4b', accent2: '#2c6b37', soft: '#e4f2da', band: '#24452c', sky: '#cdeeb4' },
+    fx: { amb: [40, 22, 60, 0.20], warm: '255,206,130', ray: '255,236,170', rays: 0.16, part: 'pollen' } // tarde dorada
   },
   A1: {
     key: 'deserto', name: 'Desierto', it: 'Deserto',
@@ -19,7 +20,8 @@ export const THEMES = {
     water: ['#36a6c4', '#6cc6dc', '#23809c'], obstacle: 'cactus', deco: ['pebbles', 'drybush', 'pebbles', 'rock'],
     hut: { kind: 'adobe', wall: '#dc9a63', wallD: '#c07a45', roofL: '#f3e2c6', door: '#6b3f22', beam: '#7a4a2a' },
     big: { wall: '#e8b07a', roof: '#b8622a', roofD: '#8f4a1e', trim: '#6b3f22', stone: '#c9a27a' },
-    ui: { accent: '#b8622a', accent2: '#8f4a1e', soft: '#f8ead2', band: '#5a3216', sky: '#f7dfae' }
+    ui: { accent: '#b8622a', accent2: '#8f4a1e', soft: '#f8ead2', band: '#5a3216', sky: '#f7dfae' },
+    fx: { amb: [90, 40, 10, 0.10], warm: '255,226,160', ray: '255,244,200', rays: 0.20, part: 'sand' } // mediodía abrasador
   },
   A2: {
     key: 'ghiaccio', name: 'Hielo', it: 'Ghiaccio',
@@ -27,7 +29,8 @@ export const THEMES = {
     water: ['#8fcdf0', '#c4e8fa', '#5fa9d6'], obstacle: 'pine', deco: ['snowpile', 'crystal', 'snowpile', 'icerock'],
     hut: { kind: 'igloo', wall: '#eaf6ff', wallD: '#b9daf0', door: '#3b6f9a' },
     big: { wall: '#dceefa', roof: '#2f78ad', roofD: '#225a85', trim: '#3b6f9a', stone: '#c9dceb' },
-    ui: { accent: '#2f78ad', accent2: '#225a85', soft: '#e1f0fa', band: '#1c3a57', sky: '#d9eefb' }
+    ui: { accent: '#2f78ad', accent2: '#225a85', soft: '#e1f0fa', band: '#1c3a57', sky: '#d9eefb' },
+    fx: { amb: [10, 26, 74, 0.38], warm: '255,210,130', cold: '150,220,255', ray: '200,235,255', rays: 0.06, part: 'snow' } // anochecer helado
   },
   B1: {
     key: 'inferno', name: 'Infierno', it: 'Inferno',
@@ -35,7 +38,8 @@ export const THEMES = {
     water: ['#ff7a1a', '#ffc247', '#d9480f'], obstacle: 'spike', deco: ['ember', 'crack', 'ember', 'skullrock'],
     hut: { kind: 'basalt', wall: '#3d2b31', wallD: '#2c1f24', roof: '#8a2329', roofD: '#5e161b', door: '#1a0f12', glow: '#ff8a2a' },
     big: { wall: '#4a343b', roof: '#9e2a2f', roofD: '#6b1a1f', trim: '#1a0f12', stone: '#6a5560' },
-    ui: { accent: '#c83a2c', accent2: '#8e2119', soft: '#f9e3dc', band: '#2b0f12', sky: '#5a2328' }
+    ui: { accent: '#c83a2c', accent2: '#8e2119', soft: '#f9e3dc', band: '#2b0f12', sky: '#5a2328' },
+    fx: { amb: [14, 0, 6, 0.60], warm: '255,140,60', lava: '255,110,30', ray: '255,120,60', rays: 0, part: 'embers' } // noche de lava
   }
 };
 export const LEVELS = ['A0', 'A1', 'A2', 'B1'];
@@ -294,3 +298,16 @@ export const ICON_SHAPES = Object.keys(ICONS);
 export const iconSprite = (shape, key, pal) => sprite('ic-' + key, ICONS[shape], { o: '#2e2019', K: '#2e2019', ...pal });
 for (const [k, v] of Object.entries(ENEMY_ART)) SPRITE_ROWS['en-' + k] = v.rows;
 for (const [k, v] of Object.entries(ICONS)) SPRITE_ROWS['ic-' + k] = v;
+
+/* ---------------- Iluminación (sombra suave reutilizable) ---------------- */
+let SHADOW = null;
+// Elipse de sombra difuminada, dibujada una vez y escalada (barata en cada fotograma).
+export function shadowSprite() {
+  if (SHADOW) return SHADOW;
+  const c = canv(64, 32), x = c.getContext('2d');
+  x.translate(32, 16); x.scale(1, 0.5);
+  const g = x.createRadialGradient(0, 0, 0, 0, 0, 32);
+  g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(0.55, 'rgba(0,0,0,0.32)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.beginPath(); x.arc(0, 0, 32, 0, Math.PI * 2); x.fill();
+  return (SHADOW = c);
+}

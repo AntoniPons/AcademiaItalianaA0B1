@@ -611,7 +611,7 @@ function battleHTML(key) {
   const pop = B.ev && ['hit', 'hurt'].includes(B.phase) ? (B.phase === 'hit' ? `<span class="pop foe">-${B.ev.dmg}</span>` : B.ev.hurt ? `<span class="pop me">-${B.ev.hurt}</span>` : '') : '';
   const arena = `<div class="arena ${anim ? 'hit-' + anim : ''} ${b.ko ? 'ko' : ''} ${B.phase === 'end' && b.result === 'win' ? 'won' : ''}">
       <div class="hud foe"><b>${esc(en.name)}</b><small>${esc(en.es)} · ${esc(RPG.RANKS[sp.rank].label)}</small><div class="hpbar"><i style="width:${Math.round(left / b.ehp * 100)}%"></i></div><small>PV ${left}/${b.ehp}</small></div>
-      <div class="fighter me">${spr('hero:right', 'hero')}${w ? spr('ic:' + w.id, 'weapon') : ''}</div>
+      ${rpgP().fx !== false ? '<i class="a-fx" aria-hidden="true"></i><i class="a-dof" aria-hidden="true"></i>' : ''}<div class="fighter me">${spr('hero:right', 'hero')}${w ? spr('ic:' + w.id, 'weapon') : ''}</div>
       <div class="fighter foe rank-${sp.rank}">${spr('en:' + en.art, 'enemy')}${b.ko ? '<span class="stars" aria-hidden="true">✦ ✦</span>' : ''}</div>${pop}
       <div class="hud me"><b>Tú</b><div class="hpbar me"><i style="width:${Math.round(b.php / b.phpMax * 100)}%"></i></div><small>PV ${b.php}/${b.phpMax} · ATQ ${ps.atk} · DEF ${ps.def}</small></div>
     </div>
@@ -666,7 +666,7 @@ function viewGear() {
   return `<section class="sec"><h1>Equipo</h1><p class="mut">Cada victoria en un mundo te da la siguiente pieza de ese mundo. La vida y la defensa ayudan siempre; el arma, solo en su mundo y en los anteriores (en mundos más difíciles cuenta tu ataque base).</p></section>
     <section class="sec card eqtop"><div class="heroview">${spr('hero:down', 'big')}${spr('hero:right', 'big')}</div><div><p style="margin:0 0 6px"><b>En el mundo ${lv}</b>: PV ${ps.hp} · ATQ ${ps.atk} · DEF ${ps.def}</p>${RPG.SLOTS.map(slot).join('')}</div></section>
     ${LEVELS.map(w => { const list = C.gear.filter(g => g.lv === w), n = R.wins[w] || 0; return `<section class="sec"><h2>${w} · ${esc(THEMES[w].name)} <span class="small mut">${n} victoria${n === 1 ? '' : 's'}</span></h2><div class="gearlist">${list.map((g, i) => have.has(g.id) ? `<div class="gcard">${spr('ic:' + g.id, 'big')}<div><b lang="it">${esc(g.name)}</b><br><span class="small mut">${esc(g.es)} · ${RPG.SLOT_LABEL[g.slot]}</span><br><span class="small">${gearStat(g)}</span></div>${R.eq[g.slot] === g.id ? '<span class="chip done">Equipado</span>' : `<button class="btn sm" data-act="equip" data-id="${g.id}">Equipar</button>`}</div>` : `<div class="gcard locked"><span class="qm">?</span><div><b>Pieza ${i + 1}</b><br><span class="small mut">${i === n ? 'La ganas con tu próxima victoria en este mundo.' : `Faltan ${i + 1 - n} victorias en este mundo.`}</span></div></div>`).join('')}</div></section>`; }).join('')}
-    <section class="sec card"><h3>Ajustes del combate</h3><div class="row"><button class="btn sm" data-act="bbar" aria-pressed="${!R.nobar}">Barra de tiempo: ${R.nobar ? 'no' : 'sí'}</button><button class="btn sm" data-act="bfast" aria-pressed="${!!R.fast}">Rápido: ${R.fast ? 'sí' : 'no'}</button></div><p class="small mut">Sin barra, cada acierto es un «buen golpe» (no hace falta pulsar a tiempo). Con «Rápido», el combate avanza solo tras cada acierto.</p></section>`;
+    <section class="sec card"><h3>Ajustes del combate</h3><div class="row"><button class="btn sm" data-act="bbar" aria-pressed="${!R.nobar}">Barra de tiempo: ${R.nobar ? 'no' : 'sí'}</button><button class="btn sm" data-act="bfast" aria-pressed="${!!R.fast}">Rápido: ${R.fast ? 'sí' : 'no'}</button><button class="btn sm" data-act="bfx" aria-pressed="${R.fx !== false}">Luces y desenfoque: ${R.fx !== false ? 'sí' : 'no'}</button></div><p class="small mut">Sin barra, cada acierto es un «buen golpe» (no hace falta pulsar a tiempo). Con «Rápido», el combate avanza solo tras cada acierto. «Luces y desenfoque» activa la iluminación de los mundos y los combates; quítalo si el móvil va lento.</p></section>`;
 }
 
 /* ---------- Lección: TEORÍA → PRÁCTICA ---------- */
@@ -1011,7 +1011,7 @@ const ST_TEXT = { locked: 'Cerrada', available: 'Abierta', progress: 'En curso',
 function worldModel(lv) {
   const st = E.moduleStatuses(C, S.progress), cur = E.currentModule(C, S.progress);
   const mods = C.modules.filter(m => m.level === lv).map((m, i) => ({ id: m.id, type: m.type || 'module', num: i + 1, title: m.title, it: m.it, status: st[m.id], missing: m.prereq.filter(p => st[p] !== 'done').map(p => C.mod[p].title) }));
-  return { level: lv, mods, questId: cur && cur.level === lv ? cur.id : null, npcs: C.npcs[lv] || [], heroPal: heroPalNow() };
+  return { level: lv, mods, questId: cur && cur.level === lv ? cur.id : null, npcs: C.npcs[lv] || [], heroPal: heroPalNow(), fx: rpgP().fx !== false && !ui.fxSlow };
 }
 const wdlg = (title, body, action) => `<div class="wd-t">${esc(title)}</div><div class="wd-b">${esc(body)}</div>${action ? `<button class="btn pri sm" data-wact="enter">${esc(action)} <kbd>A</kbd></button>` : ''}`;
 function worldDescribe(t) {
@@ -1041,8 +1041,9 @@ function viewWorld(arg) {
   ui.world = lv;
   const th = THEMES[lv], wm = worldModel(lv), done = wm.mods.filter(m => m.status === 'done' || m.status === 'review').length;
   const arrow = d => `<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${{ up: 'M5 2 9 7H1z', down: 'M5 8 1 3h8z', left: 'M2 5 7 1v8z', right: 'M8 5 3 9V1z' }[d]}" fill="currentColor"/></svg>`;
-  return `<section class="world" id="wroot" data-level="${lv}">
-    <canvas aria-label="Mapa del mundo ${lv}, ${esc(th.name)}. Muévete con las flechas y entra con Enter."></canvas>
+  const fx = rpgP().fx !== false && !ui.fxSlow;
+  return `<section class="world ${fx ? 'fx' : ''}" id="wroot" data-level="${lv}">
+    <canvas aria-label="Mapa del mundo ${lv}, ${esc(th.name)}. Muévete con las flechas y entra con Enter."></canvas>${fx ? '<i class="fx-dof fx-up" aria-hidden="true"></i><i class="fx-dof fx-down" aria-hidden="true"></i><i class="fx-vig" aria-hidden="true"></i>' : ''}
     <div class="wtop"><span class="wtitle"><b>Mundo ${lv}</b> ${esc(th.name)} · ${done}/${wm.mods.length}</span>${banner('mundo')}</div>
     <div class="wdialog" hidden aria-live="polite"></div>
     <div class="wpad"><div class="dpad">${['up', 'left', 'right', 'down'].map(d => `<button data-dir="${d}" class="d-${d}" aria-label="${{ up: 'Arriba', down: 'Abajo', left: 'Izquierda', right: 'Derecha' }[d]}">${arrow(d)}</button>`).join('')}</div><button class="abtn" data-a="1" aria-label="Entrar o hablar">A</button></div>
@@ -1052,7 +1053,7 @@ function viewWorld(arg) {
 }
 function mountWorldView(lv) {
   const root = $('#wroot'); if (!root) return;
-  WV = mountWorld(root, worldModel(lv), { enter: worldEnter, describe: worldDescribe, moved: p => { ui.wpos[lv] = p; try { sessionStorage.setItem('it-wpos', JSON.stringify(ui.wpos)); } catch { } } }, ui.wpos[lv]);
+  WV = mountWorld(root, worldModel(lv), { slow: () => { ui.fxSlow = true; root.classList.remove('fx'); root.querySelectorAll('.fx-dof,.fx-vig').forEach(e => e.remove()); toast('Luces y desenfoque desactivados: este dispositivo iba lento.'); }, enter: worldEnter, describe: worldDescribe, moved: p => { ui.wpos[lv] = p; try { sessionStorage.setItem('it-wpos', JSON.stringify(ui.wpos)); } catch { } } }, ui.wpos[lv]);
   window.__world = WV;
 }
 function renderMenu() {
@@ -1322,6 +1323,7 @@ const ACTS = {
   bteach: d => { const B = ui.bt[d.b]; if (!B?.spec.L) return; modal(`${teacherHTML(B.spec.lv, { it: 'Certo! Ecco di nuovo la regola.', es: '¡Claro! Aquí tienes otra vez la regla.' })}${B.spec.L.theory.map(theoryHTML).join('')}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="closemodal">Volver al combate</button></div>`); },
   bbar: () => { const R = rpgP(); R.nobar = !R.nobar; save('profile'); for (const B of Object.values(ui.bt)) if (B.phase === 'bar' && R.nobar) { const ps = RPG.stats(R, C.gear, B.spec.lv); B.ev = RPG.resolve(B.b, ps, 'ok', RPG.TIMING.good); B.ev.grade = 'auto'; B.phase = 'hit'; persistBattle(B, true); } render(); },
   bfast: () => { const R = rpgP(); R.fast = !R.fast; save('profile'); render(); },
+  bfx: () => { const R = rpgP(); R.fx = R.fx === false; ui.fxSlow = false; save('profile'); if (WV) { WV.destroy(); WV = null; } render(); },
   equip: d => { const g = C.gear.find(x => x.id === d.id); if (!g) return; rpgP().eq[g.slot] = g.id; save('profile'); toast(`Equipado: ${g.name}`); if ($('#layer .modal')) closeModal(); render(); },
   unequip: d => { rpgP().eq[d.s] = null; save('profile'); render(); }
 };

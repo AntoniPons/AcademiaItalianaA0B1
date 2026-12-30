@@ -1,5 +1,5 @@
 // world.js — Mapa de cada mundo: casetas (módulos), palestra, examen, piedra de contraseñas y el personaje.
-import { T, THEMES, heroFrame, npcFrame, isSideAnimal, drawGround, drawPath, drawWater, drawDeco, drawObstacle, drawHut, drawGym, drawExam, drawStone, drawSign, rng } from './pixel.js';
+import { T, THEMES, heroFrame, npcFrame, isSideAnimal, shadowSprite, drawGround, drawPath, drawWater, drawDeco, drawObstacle, drawHut, drawGym, drawExam, drawStone, drawSign, rng } from './pixel.js';
 
 const STEP_MS = 150, NPC_STEP_MS = 280, NPC_RANGE = 3;
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
@@ -102,22 +102,46 @@ function renderLayer(L) {
     else drawGround(x, th, tx, ty);
   }
   for (const d of L.deco) drawDeco(x, th, d.kind, d.x, d.y);
+  // Los objetos van en una capa aparte para meter las sombras suaves entre el suelo y ellos.
+  const o = document.createElement('canvas'); o.width = c.width; o.height = c.height;
+  const base = x; { const xo = o.getContext('2d'); xo.imageSmoothingEnabled = false; var oc = xo; }
   const things = [];
-  for (let ty = 0; ty < L.H; ty++) for (let tx = 0; tx < L.W; tx++) if (L.border[ty * L.W + tx]) things.push({ y: ty, draw: () => drawObstacle(x, th, tx, ty) });
-  for (const o of L.obst) things.push({ y: o.y, draw: () => drawObstacle(x, th, o.x, o.y) });
-  for (const b of L.buildings) things.push({ y: b.y + b.h, draw: () => (b.kind === 'gym' ? drawGym : b.kind === 'exam' ? drawExam : drawHut)(x, th, b.x * T, b.y * T) });
-  things.push({ y: L.stone.y, draw: () => drawStone(x, L.stone.x * T, L.stone.y * T - 8) });
-  things.push({ y: L.sign.y, draw: () => drawSign(x, L.sign.x * T, L.sign.y * T) });
+  for (let ty = 0; ty < L.H; ty++) for (let tx = 0; tx < L.W; tx++) if (L.border[ty * L.W + tx]) things.push({ y: ty, draw: () => drawObstacle(oc, th, tx, ty) });
+  for (const ob of L.obst) things.push({ y: ob.y, draw: () => drawObstacle(oc, th, ob.x, ob.y) });
+  for (const b of L.buildings) things.push({ y: b.y + b.h, draw: () => (b.kind === 'gym' ? drawGym : b.kind === 'exam' ? drawExam : drawHut)(oc, th, b.x * T, b.y * T) });
+  things.push({ y: L.stone.y, draw: () => drawStone(oc, L.stone.x * T, L.stone.y * T - 8) });
+  things.push({ y: L.sign.y, draw: () => drawSign(oc, L.sign.x * T, L.sign.y * T) });
   things.sort((a, b) => a.y - b.y).forEach(t => t.draw());
-  return c;
+  void base;
+  return { base: c, objs: o };
+}
+
+/* ---------- Luces del mundo (fuentes fijas) ---------- */
+function buildLights(L, fx) {
+  const out = [], at = (arr, x, y) => arr[y * L.W + x];
+  for (const b of L.buildings) out.push({ x: b.fx * T + 8, y: (b.y + b.h) * T - 7, r: b.kind === 'hut' ? 34 : 50, c: fx.warm, a: 0.5, hole: 0.95, f: 1 });
+  for (let y = 0; y < L.H; y++) for (let x = 0; x < L.W; x++) if (at(L.water, x, y)) {
+    if (fx.lava) out.push({ x: x * T + 8, y: y * T + 8, r: 34, c: fx.lava, a: 0.5, hole: 0.95, f: 2 });
+    else if (fx.cold) out.push({ x: x * T + 8, y: y * T + 8, r: 16, c: fx.cold, a: 0.12, hole: 0.4 });
+  }
+  for (const d of L.deco) {
+    if (d.kind === 'crystal' && fx.cold) out.push({ x: d.x * T + 8, y: d.y * T + 8, r: 14, c: fx.cold, a: 0.45, hole: 0.7, f: 3 });
+    if ((d.kind === 'ember' || d.kind === 'crack') && fx.lava) out.push({ x: d.x * T + 8, y: d.y * T + 9, r: d.kind === 'crack' ? 18 : 12, c: fx.lava, a: 0.45, hole: 0.75, f: 3 });
+  }
+  out.push({ x: L.stone.x * T + 8, y: L.stone.y * T - 2, r: 22, c: '190,170,255', a: 0.42, hole: 0.75, pulse: 1 });
+  return out;
 }
 
 /* ---------- Montaje ---------- */
 // model: {level, mods: [{id, type, num, title, status}], quest}; cb: {enter(target), moved(pos), describe(target)}
 export function mountWorld(root, model, cb, startPos) {
   let M = model;
-  const L = buildLayout(model.level, model.mods), th = THEMES[model.level];
-  const layer = renderLayer(L);
+  const L = buildLayout(model.level, model.mods), th = THEMES[model.level], FX = th.fx;
+  const layer = renderLayer(L), lights = buildLights(L, FX);
+  let fxOn = model.fx !== false;
+  // capas de luz a baja resolución (las luces son suaves: así cuestan poco en el móvil)
+  const lc = document.createElement('canvas'), lx = lc.getContext('2d'), gc = document.createElement('canvas'), gx = gc.getContext('2d'), LS = 0.25;
+  const parts = [];
   const cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
   const dlg = root.querySelector('.wdialog');
   const id = (x, y) => y * L.W + x;
@@ -133,7 +157,7 @@ export function mountWorld(root, model, cb, startPos) {
   const modOf = b => (b.id ? M.mods.find(m => m.id === b.id) : null);
 
   function resize() {
-    const r = root.getBoundingClientRect(), dpr = Math.min(3, window.devicePixelRatio || 1);
+    const r = root.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); // con 2× el pixel art ya es nítido y se ahorra mucho trabajo
     cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
     cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
     S = Math.max(2, Math.min(4, Math.round(r.width / (T * 13)))) * dpr;
@@ -289,22 +313,18 @@ export function mountWorld(root, model, cb, startPos) {
     ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = th.ui.band; ctx.fillRect(0, 0, cv.width, cv.height);
     const sx0 = Math.max(0, Math.floor(cam.x)), sy0 = Math.max(0, Math.floor(cam.y)), sw = Math.min(mw - sx0, Math.ceil(vw) + 2), sh = Math.min(mh - sy0, Math.ceil(vh) + 2);
-    ctx.drawImage(layer, sx0, sy0, sw, sh, Math.round((sx0 - cam.x) * S), Math.round((sy0 - cam.y) * S), sw * S, sh * S);
+    const dx0 = Math.round((sx0 - cam.x) * S), dy0 = Math.round((sy0 - cam.y) * S);
+    ctx.drawImage(layer.base, sx0, sy0, sw, sh, dx0, dy0, sw * S, sh * S);
+    if (fxOn) objShadows(cam, vw, vh);
+    ctx.drawImage(layer.objs, sx0, sy0, sw, sh, dx0, dy0, sw * S, sh * S);
     for (const b of L.buildings) { const m = modOf(b); if (m) drawStatus(b, m.status, time, cam); }
-    // rótulos
-    for (const b of L.buildings) {
-      if (b.kind === 'gym') label('PALESTRA', b.x * T + 24, b.y * T + 9, cam, { size: 4.6, bg: '#fff3d6' });
-      else if (b.kind === 'exam') label('ESAME ' + M.level, b.x * T + 24, b.y * T - 2, cam, { size: 4.6, bg: th.ui.soft });
-      else { const m = modOf(b); if (m) label(String(m.num), b.x * T + 6, b.y * T + 4, cam, { size: 4.4, bg: m.status === 'done' ? '#d8f0cf' : '#fff3d6' }); }
-    }
-    // marcador de la caseta que toca
-    const qb = M.questId && L.buildings.find(b => b.id === M.questId);
-    if (qb) { const bob = reduce() ? 0 : Math.sin(time / 260) * 2.5, cx = (qb.x * T + qb.w * T / 2 - cam.x) * S, cy = (qb.y * T - 14 + bob - cam.y) * S, u = S; ctx.fillStyle = '#2e2019'; ctx.beginPath(); ctx.moveTo(cx - 5 * u, cy - 4 * u); ctx.lineTo(cx + 5 * u, cy - 4 * u); ctx.lineTo(cx, cy + 3 * u); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#f2c94c'; ctx.beginPath(); ctx.moveTo(cx - 3.5 * u, cy - 3.2 * u); ctx.lineTo(cx + 3.5 * u, cy - 3.2 * u); ctx.lineTo(cx, cy + 1.6 * u); ctx.closePath(); ctx.fill(); }
     // personaje y vecinos, ordenados por profundidad
+    const qb0 = M.questId && L.buildings.find(b => b.id === M.questId);
     const ents = npcs.map(n => { const pr = n.moving ? Math.min(1, n.t) : 1; return { n, x: (n.fromX + (n.x - n.fromX) * pr) * T, y: (n.fromY + (n.y - n.fromY) * pr) * T }; });
     ents.push({ hero: true, x: wx, y: wy });
     ents.sort((a, b) => a.y - b.y);
-    const shadow = (x, y) => { ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(Math.round((x + 3 - cam.x) * S), Math.round((y + 14 - cam.y) * S), 10 * S, 2 * S); };
+    const shadow = (x, y) => { if (fxOn) softShadow(x + 8, y + 15, 7, cam, 0.85); else { ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(Math.round((x + 3 - cam.x) * S), Math.round((y + 14 - cam.y) * S), 10 * S, 2 * S); } };
+    const bubbles = [], dyn = [{ x: wx + 8, y: wy + 7, r: 58, c: '255,238,205', a: 0.16, hole: 0.9 }];
     for (const e of ents) {
       if (e.hero) {
         const frame = P.moving ? (P.steps % 2 ? 1 : 3) : 0;
@@ -318,8 +338,22 @@ export function mountWorld(root, model, cb, startPos) {
       const bob = look.type === 'flame' && !reduce() ? Math.round(Math.sin(time / 300) * 1.5) - 2 : 0;
       shadow(e.x, e.y);
       ctx.drawImage(npcFrame(look, n.def.id, dir, fr), Math.round((e.x - cam.x) * S), Math.round((e.y - 1 + bob - cam.y) * S), T * S, T * S);
-      // bocadillo «…» cuando estás cerca: se puede hablar
-      if (talking !== n && !P.moving && Math.abs(n.x - P.x) + Math.abs(n.y - P.y) <= 2) {
+      if (look.type === 'flame') dyn.push({ x: e.x + 8, y: e.y + 8 + bob, r: 36, c: '255,150,60', a: 0.5, hole: 0.95, f: 2 });
+      // bocadillo «…» cuando estás cerca: se puede hablar (se dibuja encima de la luz)
+      if (talking !== n && !P.moving && Math.abs(n.x - P.x) + Math.abs(n.y - P.y) <= 2) bubbles.push({ e, bob });
+    }
+    if (fxOn) { if (qb0) dyn.push({ x: qb0.x * T + qb0.w * T / 2, y: qb0.y * T - 12, r: 18, c: '255,220,90', a: 0.4, hole: 0.6 }); lightPass(time, cam, dyn); particles(time, cam, vw, vh); }
+    // rótulos
+    for (const b of L.buildings) {
+      if (b.kind === 'gym') label('PALESTRA', b.x * T + 24, b.y * T + 9, cam, { size: 4.6, bg: '#fff3d6' });
+      else if (b.kind === 'exam') label('ESAME ' + M.level, b.x * T + 24, b.y * T - 2, cam, { size: 4.6, bg: th.ui.soft });
+      else { const m = modOf(b); if (m) label(String(m.num), b.x * T + 6, b.y * T + 4, cam, { size: 4.4, bg: m.status === 'done' ? '#d8f0cf' : '#fff3d6' }); }
+    }
+    // marcador de la caseta que toca
+    const qb = qb0;
+    if (qb) { const bob = reduce() ? 0 : Math.sin(time / 260) * 2.5, cx = (qb.x * T + qb.w * T / 2 - cam.x) * S, cy = (qb.y * T - 14 + bob - cam.y) * S, u = S; ctx.fillStyle = '#2e2019'; ctx.beginPath(); ctx.moveTo(cx - 5 * u, cy - 4 * u); ctx.lineTo(cx + 5 * u, cy - 4 * u); ctx.lineTo(cx, cy + 3 * u); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#f2c94c'; ctx.beginPath(); ctx.moveTo(cx - 3.5 * u, cy - 3.2 * u); ctx.lineTo(cx + 3.5 * u, cy - 3.2 * u); ctx.lineTo(cx, cy + 1.6 * u); ctx.closePath(); ctx.fill(); }
+    for (const { e, bob } of bubbles) {
+      {
         const bx = Math.round((e.x + 9 - cam.x) * S), by = Math.round((e.y - 7 + bob - cam.y) * S), u = S;
         ctx.fillStyle = '#2e2019'; ctx.fillRect(bx - u, by - u, 11 * u, 7 * u); ctx.fillRect(bx + u, by + 5 * u, 2 * u, 2 * u);
         ctx.fillStyle = '#fffaf0'; ctx.fillRect(bx, by, 9 * u, 5 * u);
@@ -327,9 +361,96 @@ export function mountWorld(root, model, cb, startPos) {
       }
     }
   }
+  /* ---------- Iluminación ---------- */
+  function softShadow(wx2, wy2, rx, cam, a = 1) {
+    const w = rx * 2 * S, h = rx * 0.9 * S;
+    ctx.globalAlpha = a; ctx.drawImage(shadowSprite(), Math.round((wx2 - cam.x) * S - w / 2), Math.round((wy2 - cam.y) * S - h / 2), w, h); ctx.globalAlpha = 1;
+  }
+  function objShadows(cam, vw, vh) { // luz desde arriba a la izquierda: las sombras caen abajo a la derecha
+    ctx.imageSmoothingEnabled = true;
+    const vis = (x, y) => x > cam.x - 64 && x < cam.x + vw + 64 && y > cam.y - 64 && y < cam.y + vh + 64;
+    for (const b of L.buildings) { const cx = b.x * T + b.w * T / 2 + 5, cy = (b.y + b.h) * T - 1; if (vis(cx, cy)) softShadow(cx, cy, b.w * T * 0.58, cam, 0.8); }
+    const tree = (tx, ty) => { const cx = tx * T + 10, cy = ty * T + 15; if (vis(cx, cy)) softShadow(cx, cy, 8, cam, 0.7); };
+    for (const o of L.obst) tree(o.x, o.y);
+    for (let x = 0; x < L.W; x++) { tree(x, 0); tree(x, L.H - 1); }
+    for (let y = 1; y < L.H - 1; y++) { tree(0, y); tree(L.W - 1, y); }
+    softShadow(L.stone.x * T + 9, L.stone.y * T + 15, 7, cam, 0.7); softShadow(L.sign.x * T + 9, L.sign.y * T + 15, 6, cam, 0.6);
+    ctx.imageSmoothingEnabled = false;
+  }
+  function lightPass(time, cam, dyn) {
+    const W = Math.max(1, Math.ceil(cv.width * LS)), H = Math.max(1, Math.ceil(cv.height * LS));
+    if (lc.width !== W || lc.height !== H) { lc.width = gc.width = W; lc.height = gc.height = H; }
+    const k = S * LS, still = reduce();
+    lx.globalCompositeOperation = 'source-over'; lx.clearRect(0, 0, W, H);
+    lx.fillStyle = `rgba(${FX.amb[0]},${FX.amb[1]},${FX.amb[2]},${FX.amb[3]})`; lx.fillRect(0, 0, W, H);
+    lx.globalCompositeOperation = 'destination-out';
+    gx.globalCompositeOperation = 'source-over'; gx.clearRect(0, 0, W, H); gx.globalCompositeOperation = 'lighter';
+    const draw1 = l => {
+      const x = (l.x - cam.x) * k, y = (l.y - cam.y) * k;
+      const fl = still ? 1 : l.f ? 1 + 0.07 * Math.sin(time / (80 + l.f * 41) + l.x) + 0.05 * Math.sin(time / 47 + l.y) : l.pulse ? 1 + 0.12 * Math.sin(time / 600) : 1;
+      const r = l.r * k * fl;
+      if (x < -r || y < -r || x > W + r || y > H + r) return;
+      let g = lx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(0,0,0,${l.hole})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+      lx.fillStyle = g; lx.fillRect(x - r, y - r, 2 * r, 2 * r);
+      g = gx.createRadialGradient(x, y, 0, x, y, r * 0.85); g.addColorStop(0, `rgba(${l.c},${Math.min(1, l.a * fl)})`); g.addColorStop(1, `rgba(${l.c},0)`);
+      gx.fillStyle = g; gx.fillRect(x - r, y - r, 2 * r, 2 * r);
+    };
+    lights.forEach(draw1); dyn.forEach(draw1);
+    rays(time, gx, W, H);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(lc, 0, 0, W, H, 0, 0, W / LS, H / LS);
+    ctx.globalCompositeOperation = 'screen'; ctx.drawImage(gc, 0, 0, W, H, 0, 0, W / LS, H / LS);
+    ctx.globalCompositeOperation = 'source-over'; ctx.imageSmoothingEnabled = false;
+  }
+  function rays(time, ctx, W, H) { // haces de luz diagonales (tarde y mediodía), en la capa de brillo
+    if (!FX.rays) return;
+    const still = reduce();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 3; i++) {
+      const a = FX.rays * (still ? 0.8 : 0.6 + 0.4 * Math.sin(time / 2700 + i * 2.1)), x0 = W * (-0.05 + i * 0.34), bw = W * (0.1 + 0.05 * i);
+      const g = ctx.createLinearGradient(0, 0, 0, H * 0.9); g.addColorStop(0, `rgba(${FX.ray},${a})`); g.addColorStop(1, `rgba(${FX.ray},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0 + bw, 0); ctx.lineTo(x0 + bw + H * 0.45, H); ctx.lineTo(x0 + H * 0.45, H); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
+  function particles(time, cam, vw, vh) { // polen, arena, nieve o brasas, en coordenadas del mundo
+    if (reduce()) return;
+    const kind = FX.part, N = kind === 'snow' ? 70 : kind === 'sand' ? 40 : 34;
+    // solo dentro del mapa visible (no sobre la franja vacía de los bordes)
+    const x0 = Math.max(cam.x, 0), x1 = Math.min(cam.x + vw, L.W * T), y0 = Math.max(cam.y, 0), y1 = Math.min(cam.y + vh, L.H * T);
+    const spawn = (p, edge) => {
+      p.x = x0 + Math.random() * (x1 - x0); p.y = y0 + Math.random() * (y1 - y0);
+      if (edge && kind === 'snow') p.y = y0 - 2; if (edge && kind === 'embers') p.y = y1 + 2; if (edge && kind === 'sand') p.x = x0 - 2;
+      p.s = Math.random(); p.ph = Math.random() * 6.3;
+    };
+    while (parts.length < N) { const p = {}; spawn(p, false); parts.push(p); }
+    const dt = Math.min(64, time - (parts.t || time)); parts.t = time;
+    ctx.save();
+    for (const p of parts) {
+      if (kind === 'snow') { p.y += (6 + 10 * p.s) * dt / 1000; p.x += Math.sin(time / 900 + p.ph) * 4 * dt / 1000; }
+      if (kind === 'embers') { p.y -= (8 + 14 * p.s) * dt / 1000; p.x += Math.sin(time / 500 + p.ph) * 6 * dt / 1000; }
+      if (kind === 'sand') { p.x += (18 + 26 * p.s) * dt / 1000; p.y += Math.sin(time / 300 + p.ph) * 3 * dt / 1000; }
+      if (kind === 'pollen') { p.x += Math.sin(time / 1800 + p.ph) * 4 * dt / 1000; p.y += Math.cos(time / 2100 + p.ph) * 3 * dt / 1000 - 1.5 * dt / 1000; }
+      if (p.x < x0 - 6 || p.x > x1 + 6 || p.y < y0 - 6 || p.y > y1 + 6) spawn(p, true);
+      const x = (p.x - cam.x) * S, y = (p.y - cam.y) * S, z = S * (0.5 + p.s * 0.8);
+      if (kind === 'snow') { ctx.globalAlpha = 0.55 + 0.4 * p.s; ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, z * 1.4, z * 1.4); }
+      else if (kind === 'sand') { ctx.globalAlpha = 0.35 + 0.3 * p.s; ctx.fillStyle = '#f3d9a0'; ctx.fillRect(x, y, z * 2.2, z * 0.8); }
+      else {
+        const tw = 0.55 + 0.45 * Math.sin(time / (kind === 'pollen' ? 700 : 250) + p.ph * 3), col = kind === 'pollen' ? '255,240,160' : '255,150,50';
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = 0.22 * tw; ctx.fillStyle = `rgb(${col})`; ctx.beginPath(); ctx.arc(x + z / 2, y + z / 2, z * 2.2, 0, Math.PI * 2); ctx.fill(); // halo redondo (bokeh)
+        ctx.globalAlpha = 0.9 * tw; ctx.fillRect(x, y, z, z);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    }
+    ctx.restore();
+  }
+  let perfN = 0, perfT = 0;
   function loop(now) {
     if (!alive) return;
-    const dt = Math.min(64, now - last); last = now;
+    const raw = now - last, dt = Math.min(64, raw); last = now;
+    // si el dispositivo no puede con la iluminación (menos de ~22 fps), se apaga sola en esta sesión
+    if (fxOn && perfN < 90 && !document.hidden) { perfN++; if (perfN > 15) perfT += raw; if (perfN === 90 && perfT / 75 > 45) { fxOn = false; cb.slow?.(); } }
     update(dt); updateNPCs(dt, now); draw(now);
     raf = requestAnimationFrame(loop);
   }
@@ -366,7 +487,7 @@ export function mountWorld(root, model, cb, startPos) {
   updateDialog();
   const api = {
     level: model.level,
-    update(m) { M = m; dlgKey = ''; updateDialog(); },
+    update(m) { M = m; fxOn = m.fx !== false; dlgKey = ''; updateDialog(); },
     state: () => ({ x: P.x, y: P.y, dir: P.dir, level: M.level, moving: P.moving, at: here()?.b.id || here()?.b.kind || null, talking: talking?.def.id || null, npcs: npcs.map(n => ({ id: n.def.id, x: n.x, y: n.y, hx: n.hx, hy: n.hy, moving: n.moving })) }),
     talkTo(npcId) { const n = npcs.find(k => k.def.id === npcId); return n ? approach(n) : false; },
     walkTo(target) { const b = target === 'gym' || target === 'stone' || target === 'sign' ? (target === 'gym' ? L.buildings.find(x => x.kind === 'gym') : L[target]) : L.buildings.find(x => x.id === target); if (b) walkToTarget(b); return !!b; },
