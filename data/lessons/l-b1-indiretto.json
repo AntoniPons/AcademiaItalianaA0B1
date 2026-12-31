@@ -1,0 +1,530 @@
+{
+ "id": "l-b1-indiretto",
+ "module": "b1-indiretto",
+ "level": "B1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Discurso indirecto",
+ "it": "Il discorso indiretto",
+ "intro": {
+  "what": "Cómo contar lo que otra persona ha dicho: cambio de personas y de expresiones de tiempo y lugar, cambio de tiempos verbales cuando el verbo introductor está en pasado, imperativos (mi ha detto di…) y preguntas indirectas (mi ha chiesto se…).",
+  "why": "Lo usas a diario para resumir conversaciones, noticias o reuniones. Y es la parte del B1 donde se juntan imperfetto, trapassato y condizionale passato.",
+  "prior": "Trapassato prossimo, condizionale passato y congiuntivo.",
+  "minutes": 55
+ },
+ "objectives": [
+  "Pasar del discurso directo al indirecto con verbo introductor en presente y en pasado",
+  "Transformar expresiones de tiempo y lugar",
+  "Transformar órdenes y preguntas"
+ ],
+ "theory": [
+  {
+   "t": "rule",
+   "title": "Verbo introduttivo al presente",
+   "text": "Solo cambian las personas: *Marco dice: «Sono stanco»* → *Marco dice che **è** stanco*."
+  },
+  {
+   "t": "table",
+   "caption": "Verbo introduttivo al passato",
+   "head": [
+    "Discurso directo",
+    "Discurso indirecto",
+    "Ejemplo"
+   ],
+   "rows": [
+    [
+     "presente",
+     "imperfetto",
+     "«Sono stanco» → *Ha detto che era stanco.*"
+    ],
+    [
+     "passato prossimo",
+     "trapassato prossimo",
+     "«Ho finito» → *Ha detto che aveva finito.*"
+    ],
+    [
+     "futuro",
+     "condizionale passato",
+     "«Verrò» → *Ha detto che sarebbe venuto.*"
+    ],
+    [
+     "imperativo",
+     "di + infinito",
+     "«Aspetta!» → *Mi ha detto di aspettare.*"
+    ],
+    [
+     "imperfetto",
+     "no cambia",
+     "«Ero malato» → *Ha detto che era malato.*"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "caption": "Tempo e luogo",
+   "head": [
+    "Directo",
+    "Indirecto"
+   ],
+   "rows": [
+    [
+     "oggi",
+     "quel giorno"
+    ],
+    [
+     "ieri",
+     "il giorno prima"
+    ],
+    [
+     "domani",
+     "il giorno dopo / l'indomani"
+    ],
+    [
+     "adesso",
+     "allora, in quel momento"
+    ],
+    [
+     "qui / qua",
+     "lì / là"
+    ],
+    [
+     "questo",
+     "quello"
+    ],
+    [
+     "la settimana prossima",
+     "la settimana dopo / successiva"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Domande indirette",
+   "text": "Con *se* para las preguntas de sí o no: *«Vuoi un caffè?»* → *Mi ha chiesto **se** volevo un caffè*. Con el interrogativo para las demás: *«Dove abiti?»* → *Mi ha chiesto **dove** abitavo*. En registro cuidado, la pregunta indirecta puede llevar congiuntivo: *Mi ha chiesto dove **abitassi***."
+  },
+  {
+   "t": "compare",
+   "title": "Confronto con lo spagnolo",
+   "items": [
+    "Dijo que vendría = *ha detto che sarebbe venuto* (condizionale passato, no «verrebbe»).",
+    "Me dijo que esperara = *mi ha detto di aspettare* (di + infinitivo, no subjuntivo).",
+    "Me preguntó si quería… = *mi ha chiesto se volevo…*"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**In breve:** nel discorso indiretto cambiano le persone, le espressioni di tempo e luogo e, se il verbo introduttivo è al passato, anche i tempi verbali: presente → imperfetto, passato prossimo → trapassato, futuro → condizionale passato."
+  }
+ ],
+ "examples": [
+  {
+   "it": "Laura dice che arriva alle otto.",
+   "es": "Laura dice que llega a las ocho.",
+   "how": "introductor en presente: sin cambios.",
+   "when": "Transmitiendo un mensaje."
+  },
+  {
+   "it": "Laura ha detto che arrivava alle otto.",
+   "es": "Laura dijo que llegaba a las ocho.",
+   "how": "presente → imperfetto.",
+   "when": "Contando lo que dijo."
+  },
+  {
+   "it": "Mi ha detto che aveva già mangiato.",
+   "es": "Me dijo que ya había comido.",
+   "how": "passato prossimo → trapassato.",
+   "when": "Explicando por qué no cenó."
+  },
+  {
+   "it": "Il ministro ha promesso che avrebbe abbassato le tasse.",
+   "es": "El ministro prometió que bajaría los impuestos.",
+   "how": "futuro → condizionale passato.",
+   "when": "Comentando una promesa electoral."
+  },
+  {
+   "it": "Il medico mi ha detto di riposare.",
+   "es": "El médico me dijo que descansara.",
+   "how": "imperativo → di + infinitivo.",
+   "when": "Contando una visita médica."
+  },
+  {
+   "it": "Mi ha chiesto se volevo uscire con lui.",
+   "es": "Me preguntó si quería salir con él.",
+   "how": "pregunta sí/no → se.",
+   "when": "Contando una cita."
+  },
+  {
+   "it": "Mi hanno chiesto dove lavoravo.",
+   "es": "Me preguntaron dónde trabajaba.",
+   "how": "pregunta con interrogativo.",
+   "when": "Después de una entrevista."
+  },
+  {
+   "it": "Ha detto che sarebbe tornato il giorno dopo.",
+   "es": "Dijo que volvería al día siguiente.",
+   "how": "domani → il giorno dopo.",
+   "when": "Contando un viaje."
+  }
+ ],
+ "vocab": [
+  "promettere-che",
+  "rispondere-che",
+  "spiegare-che",
+  "dichiarare",
+  "annunciare",
+  "affermare",
+  "l-indomani",
+  "intervista",
+  "colloquio",
+  "crisi"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "Marco: «Sono stanco». → Marco ha detto che ___ stanco.",
+   "options": [
+    "era",
+    "è stato",
+    "sarebbe"
+   ],
+   "answer": 0,
+   "explain": "Presente → imperfetto.",
+   "tag": "indiretto-tempi",
+   "hint": "Introductor en pasado."
+  },
+  {
+   "id": "g2",
+   "type": "fill",
+   "prompt": "Anna: «Ho finito». → Anna ha detto che ___ (finire).",
+   "answer": [
+    "aveva finito"
+   ],
+   "explain": "Passato prossimo → trapassato prossimo.",
+   "tag": "indiretto-tempi",
+   "hint": "Trapassato."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Luca: «Verrò domani». → Luca ha detto che ___ il giorno dopo.",
+   "options": [
+    "sarebbe venuto",
+    "verrebbe",
+    "verrà"
+   ],
+   "answer": 0,
+   "explain": "Futuro → condizionale passato.",
+   "tag": "indiretto-tempi",
+   "hint": "Futuro en el pasado."
+  },
+  {
+   "id": "g4",
+   "type": "fill",
+   "prompt": "Il professore: «Aspettate!». → Ci ha detto ___ aspettare.",
+   "answer": [
+    "di"
+   ],
+   "explain": "Imperativo → di + infinitivo.",
+   "tag": "indiretto-imperativo",
+   "hint": "di + infinitivo."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "«Vuoi un caffè?» → Mi ha chiesto ___ volevo un caffè.",
+   "options": [
+    "se",
+    "che",
+    "cosa"
+   ],
+   "answer": 0,
+   "explain": "Pregunta sí/no → se.",
+   "tag": "indiretto-domande",
+   "hint": "Sí o no."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Me preguntó dónde vivía».",
+   "words": [
+    "Mi",
+    "dove",
+    "ha",
+    "chiesto",
+    "abitavo"
+   ],
+   "answer": [
+    "Mi ha chiesto dove abitavo"
+   ],
+   "explain": "pregunta indirecta.",
+   "tag": "indiretto-domande",
+   "hint": "Mi ha chiesto…"
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Dijo que llamaría al día siguiente.",
+   "answer": [
+    "Ha detto che avrebbe chiamato il giorno dopo.",
+    "Ha detto che avrebbe chiamato l'indomani.",
+    "Disse che avrebbe chiamato il giorno dopo."
+   ],
+   "explain": "futuro → condizionale passato; domani → il giorno dopo.",
+   "tag": "indiretto-tempi"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Giulia: «Oggi non lavoro». → Giulia ha detto che quel giorno non ___ (lavorare).",
+   "answer": [
+    "lavorava"
+   ],
+   "explain": "Presente → imperfetto.",
+   "tag": "indiretto-tempi"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Mi ha detto che verrebbe alla festa.",
+   "answer": 4,
+   "wrong": "verrebbe",
+   "fix": "sarebbe venuto",
+   "explain": "Futuro en el pasado: «sarebbe venuto».",
+   "tag": "indiretto-tempi"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "«Dove sei stato?» → Mi ha chiesto dove ___.",
+   "options": [
+    "ero stato",
+    "sono stato",
+    "sarò stato"
+   ],
+   "answer": 0,
+   "explain": "Passato prossimo → trapassato.",
+   "tag": "indiretto-domande"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "«Ci vediamo qui». → Ha detto che ci saremmo visti ___.",
+   "answer": [
+    "lì",
+    "là"
+   ],
+   "explain": "qui → lì / là.",
+   "tag": "indiretto-tempo-luogo"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "El médico me dijo que no fumara.",
+   "answer": [
+    "Il medico mi ha detto di non fumare."
+   ],
+   "explain": "Imperativo negativo → di non + infinitivo.",
+   "tag": "indiretto-imperativo"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Marco dice: «Sono a casa». → Marco dice che…",
+   "options": [
+    "è a casa.",
+    "era a casa.",
+    "sarebbe stato a casa."
+   ],
+   "answer": 0,
+   "explain": "Introductor en presente: no cambia el tiempo.",
+   "tag": "indiretto-tempi"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "«Ieri sono andata al cinema». → Ha detto che il giorno ___ era andata al cinema.",
+    "answer": [
+     "prima"
+    ],
+    "explain": "ieri → il giorno prima.",
+    "tag": "indiretto-tempo-luogo"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "«Chiudi la porta!» → Mi ha detto ___.",
+    "options": [
+     "di chiudere la porta",
+     "che chiudo la porta",
+     "chiudi la porta"
+    ],
+    "answer": 0,
+    "explain": "Imperativo → di + infinitivo.",
+    "tag": "indiretto-imperativo"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Me preguntó si tenía hambre.",
+    "answer": [
+     "Mi ha chiesto se avevo fame.",
+     "Mi chiese se avevo fame."
+    ],
+    "explain": "se + imperfetto.",
+    "tag": "indiretto-domande"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Due settimane fa mi ha detto che domani sarebbe partito.",
+    "answer": 7,
+    "wrong": "domani",
+    "fix": "il giorno dopo",
+    "explain": "En el indirecto en pasado: «il giorno dopo» (o l'indomani).",
+    "tag": "indiretto-tempo-luogo"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "«Questo libro è mio». → Ha detto che ___ libro era suo.",
+    "answer": [
+     "quel"
+    ],
+    "explain": "questo → quello (quel libro).",
+    "tag": "indiretto-tempo-luogo"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "El presidente declaró que la crisis había terminado:",
+    "options": [
+     "Il presidente ha dichiarato che la crisi era finita.",
+     "Il presidente ha dichiarato che la crisi finiva domani.",
+     "Il presidente ha dichiarato che la crisi finirebbe."
+    ],
+    "answer": 0,
+    "explain": "Passato prossimo → trapassato.",
+    "tag": "indiretto-tempi"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Me dijo que esperara».",
+    "words": [
+     "aspettare",
+     "ha",
+     "detto",
+     "Mi",
+     "di"
+    ],
+    "answer": [
+     "Mi ha detto di aspettare"
+    ],
+    "explain": "di + infinitivo.",
+    "tag": "indiretto-imperativo"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Dopo il colloquio",
+  "context": "Elena le cuenta a su compañero de piso cómo le ha ido una entrevista de trabajo.",
+  "lines": [
+   {
+    "who": "Pietro",
+    "voice": "rounded",
+    "text": "Allora, com'è andato il colloquio?"
+   },
+   {
+    "who": "Elena",
+    "voice": "airy",
+    "text": "Bene, credo. Mi hanno chiesto perché volevo lavorare da loro e che cosa avevo studiato."
+   },
+   {
+    "who": "Pietro",
+    "voice": "rounded",
+    "text": "E tu che cosa hai risposto?"
+   },
+   {
+    "who": "Elena",
+    "voice": "airy",
+    "text": "Ho detto che mi interessava molto il settore e che avevo già fatto uno stage simile."
+   },
+   {
+    "who": "Pietro",
+    "voice": "rounded",
+    "text": "E alla fine?"
+   },
+   {
+    "who": "Elena",
+    "voice": "airy",
+    "text": "La direttrice ha detto che mi avrebbe chiamato entro una settimana e mi ha chiesto di mandarle il certificato di laurea."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Qué le preguntaron a Elena?",
+    "options": [
+     "Por qué quería trabajar allí y qué había estudiado",
+     "Cuánto quería cobrar",
+     "Dónde vivía"
+    ],
+    "answer": 0,
+    "explain": "«Mi hanno chiesto perché volevo lavorare da loro e che cosa avevo studiato.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué respondió Elena?",
+    "options": [
+     "Que le interesaba el sector y que ya había hecho unas prácticas parecidas",
+     "Que necesitaba el dinero",
+     "Que no sabía qué decir"
+    ],
+    "answer": 0,
+    "explain": "«Mi interessava molto il settore e… avevo già fatto uno stage simile.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué le pidió la directora?",
+    "options": [
+     "Que le mandara el certificado de la carrera",
+     "Que volviera al día siguiente",
+     "Que llamara ella"
+    ],
+    "answer": 0,
+    "explain": "«Mi ha chiesto di mandarle il certificato di laurea.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "settore",
+   "stage",
+   "certificato"
+  ]
+ },
+ "production": {
+  "prompt": "Cuenta en 6 frases una conversación reciente (real o inventada) en discurso indirecto: qué te dijo la otra persona, qué te preguntó, qué te pidió que hicieras y qué le respondiste tú.",
+  "min": 6
+ },
+ "summary": [
+  "Introductor en presente: sin cambios de tiempo",
+  "Introductor en pasado: presente → imperfetto · pp → trapassato · futuro → condizionale passato",
+  "Imperativo → di + infinitivo · preguntas → se / dove / perché…",
+  "oggi → quel giorno · domani → il giorno dopo · qui → lì · questo → quello"
+ ]
+}

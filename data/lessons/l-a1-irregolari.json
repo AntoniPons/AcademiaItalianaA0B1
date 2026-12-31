@@ -1,0 +1,597 @@
+{
+ "id": "l-a1-irregolari",
+ "module": "a1-irregolari",
+ "level": "A1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Verbos irregulares frecuentes",
+ "it": "Verbi irregolari frequenti",
+ "intro": {
+  "what": "El presente de los irregulares que más se usan: andare, fare, venire, uscire, dire, bere, stare, dare y sapere, con sus expresiones más útiles.",
+  "why": "Son pocos, pero aparecen en casi todas las frases del día a día: ir, hacer, venir, salir, decir, beber, estar, dar y saber.",
+  "prior": "El presente regular (-are, -ere, -ire).",
+  "minutes": 45
+ },
+ "objectives": [
+  "Conjugar en presente los nueve irregulares de la caseta",
+  "Usar andare a / andare in y las expresiones con fare",
+  "Elegir entre sapere y conoscere"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "ANDARE, FARE, VENIRE",
+   "head": [
+    "Pronombre",
+    "andare (ir)",
+    "fare (hacer)",
+    "venire (venir)"
+   ],
+   "rows": [
+    [
+     "io",
+     "vado",
+     "faccio",
+     "vengo"
+    ],
+    [
+     "tu",
+     "vai",
+     "fai",
+     "vieni"
+    ],
+    [
+     "lui, lei, Lei",
+     "va",
+     "fa",
+     "viene"
+    ],
+    [
+     "noi",
+     "andiamo",
+     "facciamo",
+     "veniamo"
+    ],
+    [
+     "voi",
+     "andate",
+     "fate",
+     "venite"
+    ],
+    [
+     "loro",
+     "vanno",
+     "fanno",
+     "vengono"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "caption": "USCIRE, DIRE, BERE",
+   "head": [
+    "Pronombre",
+    "uscire (salir)",
+    "dire (decir)",
+    "bere (beber)"
+   ],
+   "rows": [
+    [
+     "io",
+     "esco",
+     "dico",
+     "bevo"
+    ],
+    [
+     "tu",
+     "esci",
+     "dici",
+     "bevi"
+    ],
+    [
+     "lui, lei, Lei",
+     "esce",
+     "dice",
+     "beve"
+    ],
+    [
+     "noi",
+     "usciamo",
+     "diciamo",
+     "beviamo"
+    ],
+    [
+     "voi",
+     "uscite",
+     "dite",
+     "bevete"
+    ],
+    [
+     "loro",
+     "escono",
+     "dicono",
+     "bevono"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "caption": "STARE, DARE, SAPERE",
+   "head": [
+    "Pronombre",
+    "stare (estar)",
+    "dare (dar)",
+    "sapere (saber)"
+   ],
+   "rows": [
+    [
+     "io",
+     "sto",
+     "do",
+     "so"
+    ],
+    [
+     "tu",
+     "stai",
+     "dai",
+     "sai"
+    ],
+    [
+     "lui, lei, Lei",
+     "sta",
+     "dà",
+     "sa"
+    ],
+    [
+     "noi",
+     "stiamo",
+     "diamo",
+     "sappiamo"
+    ],
+    [
+     "voi",
+     "state",
+     "date",
+     "sapete"
+    ],
+    [
+     "loro",
+     "stanno",
+     "danno",
+     "sanno"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Andare a / andare in",
+   "text": "**a** con ciudades y con *casa, scuola, letto, piedi*: *vado a Roma, vado a casa*. **in** con países, regiones, medios de transporte y lugares en -ia/-eria: *vado in Spagna, in treno, in biblioteca, in pizzeria*. Con algunos lugares, **a + artículo**: *al cinema, al mare, al bar*."
+  },
+  {
+   "t": "rule",
+   "title": "Expresiones con FARE",
+   "text": "*fare colazione* (desayunar), *fare la doccia* (ducharse), *fare la spesa* (hacer la compra), *fare due passi* (dar un paseo), *fare una foto* (hacer una foto). Y el tiempo: *fa caldo, fa freddo*."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "*Sapere* = saber (algo o hacer algo): *so nuotare*. *Conoscere* = conocer (personas, lugares): *conosco Roma*.",
+    "*Dà* (da) lleva tilde para no confundirse con la preposición *da*.",
+    "Salir = *uscire*; *salire* significa subir.",
+    "*Stare* = estar en el sentido de encontrarse: *Come stai? Sto bene*. La ubicación suele ir con essere: *Dove sei?*"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Stasera vado al cinema con Sara.",
+   "es": "Esta noche voy al cine con Sara.",
+   "how": "andare → vado; andare al cinema.",
+   "when": "Contando planes."
+  },
+  {
+   "it": "Che cosa fai nel fine settimana?",
+   "es": "¿Qué haces el fin de semana?",
+   "how": "fare → fai.",
+   "when": "Hablando de tiempo libre."
+  },
+  {
+   "it": "Vieni anche tu alla festa?",
+   "es": "¿Vienes tú también a la fiesta?",
+   "how": "venire → vieni.",
+   "when": "Invitando a alguien."
+  },
+  {
+   "it": "Il sabato esco con i miei amici.",
+   "es": "Los sábados salgo con mis amigos.",
+   "how": "uscire → esco (la u pasa a e).",
+   "when": "Hablando de costumbres."
+  },
+  {
+   "it": "Non so dove abita.",
+   "es": "No sé dónde vive.",
+   "how": "sapere → so.",
+   "when": "Cuando te falta un dato."
+  },
+  {
+   "it": "Beviamo qualcosa?",
+   "es": "¿Tomamos algo?",
+   "how": "bere → beviamo.",
+   "when": "Proponiendo un plan."
+  },
+  {
+   "it": "Come stai? — Sto bene, grazie.",
+   "es": "¿Cómo estás? — Estoy bien, gracias.",
+   "how": "stare → stai, sto.",
+   "when": "Al saludar."
+  },
+  {
+   "it": "Che cosa dici? Non sento niente!",
+   "es": "¿Qué dices? ¡No oigo nada!",
+   "how": "dire → dici; sentire = oír.",
+   "when": "En un sitio con ruido."
+  }
+ ],
+ "vocab": [
+  "andare",
+  "fare",
+  "venire",
+  "uscire",
+  "dire",
+  "bere",
+  "sapere",
+  "festa",
+  "fine-settimana",
+  "colazione",
+  "spesa",
+  "cinema"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Io ___ (andare) all'università in autobus.",
+   "answer": [
+    "vado"
+   ],
+   "explain": "andare → io vado.",
+   "tag": "irregolari-andare-fare",
+   "hint": "Empieza por v."
+  },
+  {
+   "id": "g2",
+   "type": "fill",
+   "prompt": "Noi ___ (fare) colazione al bar.",
+   "answer": [
+    "facciamo"
+   ],
+   "explain": "fare → noi facciamo (doble c).",
+   "tag": "irregolari-andare-fare",
+   "hint": "Doble c."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Loro ___ da Napoli.",
+   "options": [
+    "vengono",
+    "venono",
+    "vengano"
+   ],
+   "answer": 0,
+   "explain": "venire → loro vengono.",
+   "tag": "irregolari-venire-uscire",
+   "hint": "Como io vengo."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "¿Sabes nadar?",
+   "options": [
+    "Sai nuotare?",
+    "Conosci nuotare?",
+    "Sei nuotare?"
+   ],
+   "answer": 0,
+   "explain": "Saber hacer algo = sapere: «Sai nuotare?».",
+   "tag": "sapere-conoscere",
+   "hint": "Saber hacer algo."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "Tu ___ (uscire) stasera?",
+   "answer": [
+    "esci"
+   ],
+   "explain": "uscire cambia la u por e: esco, esci, esce, escono.",
+   "tag": "irregolari-venire-uscire",
+   "hint": "La u se convierte en e."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Hago la compra los sábados».",
+   "words": [
+    "spesa",
+    "Faccio",
+    "la",
+    "il",
+    "sabato"
+   ],
+   "answer": [
+    "Faccio la spesa il sabato"
+   ],
+   "explain": "fare la spesa = hacer la compra; «il sabato» = los sábados.",
+   "tag": "irregolari-andare-fare",
+   "hint": "Verbo + la spesa + il sabato."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Vamos a la playa.",
+   "answer": [
+    "Andiamo al mare.",
+    "Noi andiamo al mare."
+   ],
+   "explain": "Ir a la playa = andare al mare.",
+   "tag": "irregolari-andare-fare"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Voi ___ (bere) vino?",
+   "answer": [
+    "bevete"
+   ],
+   "explain": "bere → voi bevete.",
+   "tag": "irregolari-dire-bere"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Io dici sempre la verità.",
+   "answer": 1,
+   "wrong": "dici",
+   "fix": "dico",
+   "explain": "dire → io dico; «dici» es tú.",
+   "tag": "irregolari-dire-bere"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Conozco un buen restaurante:",
+   "options": [
+    "Conosco un buon ristorante.",
+    "So un buon ristorante.",
+    "Conosco un bene ristorante."
+   ],
+   "answer": 0,
+   "explain": "Conocer un lugar = conoscere; «buon» delante del sustantivo.",
+   "tag": "sapere-conoscere"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Lui ___ (dare) un libro a Maria.",
+   "answer": [
+    "dà"
+   ],
+   "explain": "dare → lui dà, con tilde para distinguirlo de la preposición «da».",
+   "tag": "irregolari-stare-dare"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "¿Qué haces esta noche?",
+   "answer": [
+    "Che cosa fai stasera?",
+    "Cosa fai stasera?",
+    "Che fai stasera?",
+    "Che cosa fai questa sera?",
+    "Cosa fai questa sera?"
+   ],
+   "explain": "fare → fai; «stasera» = esta noche.",
+   "tag": "irregolari-andare-fare"
+  },
+  {
+   "id": "a7",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Domani salgo con Luca: andiamo a ballare.",
+   "answer": 1,
+   "wrong": "salgo",
+   "fix": "esco",
+   "explain": "Salir = uscire (esco). «Salgo» es del verbo salire, subir.",
+   "tag": "irregolari-venire-uscire"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Loro ___ (andare) in Spagna in agosto.",
+    "answer": [
+     "vanno"
+    ],
+    "explain": "andare → loro vanno.",
+    "tag": "irregolari-andare-fare"
+   },
+   {
+    "id": "c2",
+    "type": "fill",
+    "prompt": "Che cosa ___ (tu, dire)?",
+    "answer": [
+     "dici"
+    ],
+    "explain": "dire → tu dici.",
+    "tag": "irregolari-dire-bere"
+   },
+   {
+    "id": "c3",
+    "type": "mc",
+    "prompt": "Nosotros sabemos la respuesta:",
+    "options": [
+     "Sappiamo la risposta.",
+     "Sapiamo la risposta.",
+     "Conosciamo la risposta."
+    ],
+    "answer": 0,
+    "explain": "sapere → noi sappiamo (doble p).",
+    "tag": "sapere-conoscere"
+   },
+   {
+    "id": "c4",
+    "type": "translate",
+    "prompt": "Vengo de Barcelona.",
+    "answer": [
+     "Vengo da Barcellona.",
+     "Io vengo da Barcellona."
+    ],
+    "explain": "venire da + ciudad; en italiano, «Barcellona».",
+    "tag": "irregolari-venire-uscire"
+   },
+   {
+    "id": "c5",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Loro bevano solo acqua.",
+    "answer": 1,
+    "wrong": "bevano",
+    "fix": "bevono",
+    "explain": "bere → loro bevono.",
+    "tag": "irregolari-dire-bere"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "¿Cómo estáis?",
+    "options": [
+     "Come state?",
+     "Come siete?",
+     "Come stiate?"
+    ],
+    "answer": 0,
+    "explain": "Estar (encontrarse) = stare: «Come state?».",
+    "tag": "irregolari-stare-dare"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Salimos a dar un paseo».",
+    "words": [
+     "due",
+     "passi",
+     "Usciamo",
+     "fare",
+     "a"
+    ],
+    "answer": [
+     "Usciamo a fare due passi"
+    ],
+    "explain": "uscire → usciamo; fare due passi = dar un paseo.",
+    "tag": "irregolari-venire-uscire"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Programmi per il sabato",
+  "context": "Dos amigos hablan por teléfono el viernes por la tarde.",
+  "lines": [
+   {
+    "who": "Paolo",
+    "voice": "rounded",
+    "text": "Ciao Anna! Che fai domani?"
+   },
+   {
+    "who": "Anna",
+    "voice": "airy",
+    "text": "La mattina faccio la spesa, poi vado in palestra. Perché?"
+   },
+   {
+    "who": "Paolo",
+    "voice": "rounded",
+    "text": "Stasera c'è una festa a casa di Luca. Vieni?"
+   },
+   {
+    "who": "Anna",
+    "voice": "airy",
+    "text": "Stasera non posso, esco con mia sorella. Ma domani sera sì!"
+   },
+   {
+    "who": "Paolo",
+    "voice": "rounded",
+    "text": "Allora domani andiamo al cinema? Danno un film di Sorrentino."
+   },
+   {
+    "who": "Anna",
+    "voice": "airy",
+    "text": "Perfetto! Sai a che ora comincia?"
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Qué hace Anna mañana por la mañana?",
+    "options": [
+     "La compra y luego va al gimnasio",
+     "Va a la fiesta",
+     "Va al cine"
+    ],
+    "answer": 0,
+    "explain": "«Faccio la spesa, poi vado in palestra.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Por qué no va Anna a la fiesta?",
+    "options": [
+     "Sale con su hermana",
+     "Está cansada",
+     "Trabaja"
+    ],
+    "answer": 0,
+    "explain": "«Stasera non posso, esco con mia sorella.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué significa «danno un film»?",
+    "options": [
+     "Ponen una película",
+     "Regalan una película",
+     "Hacen una película"
+    ],
+    "answer": 0,
+    "explain": "«Dare un film» = poner (proyectar) una película.",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "palestra",
+   "programma",
+   "telefonare"
+  ]
+ },
+ "production": {
+  "prompt": "Cuenta en 5 frases qué haces un sábado normal: adónde vas, con quién sales, qué haces y qué bebes.",
+  "min": 5
+ },
+ "summary": [
+  "vado, faccio, vengo, esco, dico, bevo, sto, do, so",
+  "andare a + ciudad/casa · andare in + país/medio de transporte",
+  "fare colazione, la doccia, la spesa, due passi",
+  "sapere (algo, hacer algo) · conoscere (personas, lugares)",
+  "uscire = salir · salire = subir"
+ ]
+}

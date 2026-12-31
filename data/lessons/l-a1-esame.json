@@ -1,0 +1,588 @@
+{
+ "id": "l-a1-esame",
+ "module": "a1-esame",
+ "level": "A1",
+ "competences": [
+  "reading",
+  "grammar",
+  "listening",
+  "writing"
+ ],
+ "title": "Examen A1",
+ "it": "Esame A1",
+ "intro": {
+  "what": "Una prueba de todo el nivel A1 en tres combates: comprensión de un texto, gramática y vocabulario, y un examen final contra el jefe del castillo. Después, una escucha y una redacción.",
+  "why": "El nivel A1 solo se reconoce al aprobar este examen. Si lo superas, se abre el mundo del hielo (A2).",
+  "prior": "Todas las casetas del mundo A1.",
+  "minutes": 60
+ },
+ "objectives": [
+  "Comprensión lectora: entender un texto sencillo sobre la vida diaria",
+  "Gramática y vocabulario: presente, artículos, preposiciones, adjetivos, reflexivos, modales y negación",
+  "Comprensión auditiva: entender un diálogo corto y lento",
+  "Expresión escrita: escribir un mensaje sencillo sobre ti"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "El presente, de un vistazo",
+   "head": [
+    "",
+    "-are (parlare)",
+    "-ere (prendere)",
+    "-ire (dormire / capire)"
+   ],
+   "rows": [
+    [
+     "io",
+     "parlo",
+     "prendo",
+     "dormo / capisco"
+    ],
+    [
+     "tu",
+     "parli",
+     "prendi",
+     "dormi / capisci"
+    ],
+    [
+     "lui, lei",
+     "parla",
+     "prende",
+     "dorme / capisce"
+    ],
+    [
+     "noi",
+     "parliamo",
+     "prendiamo",
+     "dormiamo / capiamo"
+    ],
+    [
+     "voi",
+     "parlate",
+     "prendete",
+     "dormite / capite"
+    ],
+    [
+     "loro",
+     "parlano",
+     "prendono",
+     "dormono / capiscono"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "caption": "Irregulares imprescindibles",
+   "head": [
+    "Verbo",
+    "io",
+    "tu",
+    "lui/lei",
+    "noi",
+    "loro"
+   ],
+   "rows": [
+    [
+     "essere",
+     "sono",
+     "sei",
+     "è",
+     "siamo",
+     "sono"
+    ],
+    [
+     "avere",
+     "ho",
+     "hai",
+     "ha",
+     "abbiamo",
+     "hanno"
+    ],
+    [
+     "andare",
+     "vado",
+     "vai",
+     "va",
+     "andiamo",
+     "vanno"
+    ],
+    [
+     "fare",
+     "faccio",
+     "fai",
+     "fa",
+     "facciamo",
+     "fanno"
+    ],
+    [
+     "potere",
+     "posso",
+     "puoi",
+     "può",
+     "possiamo",
+     "possono"
+    ],
+    [
+     "volere",
+     "voglio",
+     "vuoi",
+     "vuole",
+     "vogliamo",
+     "vogliono"
+    ],
+    [
+     "dovere",
+     "devo",
+     "devi",
+     "deve",
+     "dobbiamo",
+     "devono"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Artículos y preposiciones",
+   "text": "Artículos: *il, lo, l', la, i, gli, le* · *un, uno, una, un'*. Preposiciones: *a* + ciudad, *in* + país y transporte, *da* = procedencia, casa de alguien y «desde hace». Con artículo: *al cinema, alle otto, dal medico, nella borsa, sul tavolo*."
+  },
+  {
+   "t": "rule",
+   "title": "Adjetivos, reflexivos y negación",
+   "text": "El adjetivo concuerda: *una casa piccola, due case piccole* (blu y rosa no cambian). Reflexivos: *mi alzo, ti alzi, si alza…* (quedarse = *restare*). Negación doble: *non… mai, niente, nessuno, più*."
+  },
+  {
+   "t": "list",
+   "title": "Antes de empezar",
+   "items": [
+    "Parte 1: lee el texto con calma; durante el combate puedes volver a verlo con la tecla R o desde el menú.",
+    "Parte 2 y Parte 3: necesitas al menos un 80 % de aciertos en cada combate, como siempre.",
+    "Después del examen final, completa la escucha y, si estás en Claude, la redacción."
+   ]
+  }
+ ],
+ "examples": [],
+ "vocab": [
+  "mercato",
+  "collega",
+  "diverso",
+  "pieno",
+  "preparare"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "¿De dónde es Laura?",
+   "options": [
+    "De Valencia",
+    "De Bolonia",
+    "De Madrid"
+   ],
+   "answer": 0,
+   "explain": "«Sono di Valencia.»",
+   "tag": "otro"
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "¿Con quién vive?",
+   "options": [
+    "Con dos chicas italianas",
+    "Sola",
+    "Con su familia"
+   ],
+   "answer": 0,
+   "explain": "«Abito in un appartamento in centro con due ragazze italiane.»",
+   "tag": "otro"
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "¿Qué hace por la tarde?",
+   "options": [
+    "Estudia en la biblioteca o trabaja en un bar",
+    "Va a clase",
+    "Duerme"
+   ],
+   "answer": 0,
+   "explain": "«Il pomeriggio studio in biblioteca o vado in un bar… dove lavoro tre ore al giorno.»",
+   "tag": "otro"
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "¿Cómo son sus compañeros de trabajo?",
+   "options": [
+    "Muy simpáticos",
+    "Antipáticos",
+    "No tiene compañeros"
+   ],
+   "answer": 0,
+   "explain": "«I colleghi sono molto simpatici.»",
+   "tag": "otro"
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "¿Qué hacen el sábado por la mañana?",
+   "options": [
+    "La compra en el mercado",
+    "Salen con los amigos",
+    "Descansan"
+   ],
+   "answer": 0,
+   "explain": "«Il sabato mattina facciamo la spesa al mercato.»",
+   "tag": "otro"
+  },
+  {
+   "id": "g6",
+   "type": "mc",
+   "prompt": "¿Qué hace Laura los domingos?",
+   "options": [
+    "Descansa, llama a su familia y prepara las clases",
+    "Trabaja en el bar",
+    "Va al mercado"
+   ],
+   "answer": 0,
+   "explain": "«La domenica di solito mi riposo, telefono alla mia famiglia e preparo le lezioni.»",
+   "tag": "otro"
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "fill",
+   "prompt": "Loro ___ (abitare) a Torino.",
+   "answer": [
+    "abitano"
+   ],
+   "explain": "abitare → loro abitano (À-bi-ta-no).",
+   "tag": "are-presente"
+  },
+  {
+   "id": "a2",
+   "type": "mc",
+   "prompt": "Tu ___ l'inglese?",
+   "options": [
+    "capisci",
+    "capi",
+    "capisce"
+   ],
+   "answer": 0,
+   "explain": "capire → tu capisci.",
+   "tag": "ire-isc"
+  },
+  {
+   "id": "a3",
+   "type": "fill",
+   "prompt": "Noi ___ (fare) la spesa il sabato.",
+   "answer": [
+    "facciamo"
+   ],
+   "explain": "fare → noi facciamo.",
+   "tag": "irregolari-andare-fare"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Le mie sorelle sono ___.",
+   "options": [
+    "simpatiche",
+    "simpatici",
+    "simpatica"
+   ],
+   "answer": 0,
+   "explain": "Femenino plural: simpatiche.",
+   "tag": "aggettivi-co-go"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "A che ora ___ (tu, alzarsi)?",
+   "answer": [
+    "ti alzi"
+   ],
+   "explain": "tu → ti alzi.",
+   "tag": "riflessivi-presente"
+  },
+  {
+   "id": "a6",
+   "type": "mc",
+   "prompt": "Vado ___ Spagna in agosto.",
+   "options": [
+    "in",
+    "a",
+    "da"
+   ],
+   "answer": 0,
+   "explain": "Con países: in.",
+   "tag": "prep-a-in"
+  },
+  {
+   "id": "a7",
+   "type": "fill",
+   "prompt": "Il libro è ___ (su + il) tavolo.",
+   "answer": [
+    "sul"
+   ],
+   "explain": "su + il = sul.",
+   "tag": "prepart-su-in"
+  },
+  {
+   "id": "a8",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Marco e Laura è italiani.",
+   "answer": 3,
+   "wrong": "è",
+   "fix": "sono",
+   "explain": "Dos personas: «Marco e Laura sono italiani».",
+   "tag": "essere-presente"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "translate",
+    "prompt": "Tengo veinte años y vivo en Palma.",
+    "answer": [
+     "Ho vent'anni e abito a Palma.",
+     "Ho venti anni e abito a Palma.",
+     "Ho vent'anni e vivo a Palma.",
+     "Ho venti anni e vivo a Palma."
+    ],
+    "explain": "Edad con avere; a + ciudad.",
+    "tag": "avere-eta"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Hay dos bancos en mi calle:",
+    "options": [
+     "Ci sono due banche nella mia strada.",
+     "Ha due banche nella mia strada.",
+     "C'è due banche nella mia strada."
+    ],
+    "answer": 0,
+    "explain": "Hay + plural = ci sono.",
+    "tag": "c-e"
+   },
+   {
+    "id": "c3",
+    "type": "fill",
+    "prompt": "Domani ___ (io, dovere) lavorare.",
+    "answer": [
+     "devo"
+    ],
+    "explain": "dovere → io devo.",
+    "tag": "modali-presente"
+   },
+   {
+    "id": "c4",
+    "type": "mc",
+    "prompt": "Esta noche me quedo en casa:",
+    "options": [
+     "Stasera resto a casa.",
+     "Stasera mi resto a casa.",
+     "Stasera sto a la casa."
+    ],
+    "answer": 0,
+    "explain": "Quedarse = restare (sin pronombre).",
+    "tag": "riflessivi-falsi"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Voi ___ (venire) alla festa?",
+    "answer": [
+     "venite"
+    ],
+    "explain": "venire → voi venite.",
+    "tag": "irregolari-venire-uscire"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Vengo ___ Barcellona.",
+    "options": [
+     "da",
+     "di",
+     "in"
+    ],
+    "answer": 0,
+    "explain": "Procedencia con venire: da.",
+    "tag": "prep-da"
+   },
+   {
+    "id": "c7",
+    "type": "translate",
+    "prompt": "No entiendo, ¿puede repetir?",
+    "answer": [
+     "Non capisco, può ripetere?",
+     "Non capisco, potrebbe ripetere?",
+     "Scusi, non capisco, può ripetere?"
+    ],
+    "explain": "capire → capisco; potere → può (Lei).",
+    "tag": "ire-isc"
+   },
+   {
+    "id": "c8",
+    "type": "fill",
+    "prompt": "___ fratelli hai?",
+    "answer": [
+     "Quanti"
+    ],
+    "explain": "Quanti concuerda con fratelli.",
+    "tag": "domande-interrogativi"
+   },
+   {
+    "id": "c9",
+    "type": "mc",
+    "prompt": "Compro ___ uova.",
+    "options": [
+     "delle",
+     "dei",
+     "degli"
+    ],
+    "answer": 0,
+    "explain": "Partitivo: le uova → delle uova.",
+    "tag": "prepart-di"
+   },
+   {
+    "id": "c10",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Lo studenti nuovo è spagnolo.",
+    "answer": 1,
+    "wrong": "studenti",
+    "fix": "studente",
+    "explain": "Singular: «lo studente nuovo».",
+    "tag": "art-det-lo"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Al telefono con la nonna",
+  "context": "Laura, la estudiante del texto, llama a su abuela italiana, que vive en Nápoles.",
+  "lines": [
+   {
+    "who": "Nonna",
+    "voice": "glassy",
+    "text": "Pronto? Laura, sei tu? Come stai, tesoro?"
+   },
+   {
+    "who": "Laura",
+    "voice": "airy",
+    "text": "Ciao nonna! Sto bene, grazie. E tu?"
+   },
+   {
+    "who": "Nonna",
+    "voice": "glassy",
+    "text": "Bene, bene. Mangi abbastanza? Fa freddo a Bologna?"
+   },
+   {
+    "who": "Laura",
+    "voice": "airy",
+    "text": "Sì, mangio benissimo! E sì, fa un po' freddo, ma la casa è calda."
+   },
+   {
+    "who": "Nonna",
+    "voice": "glassy",
+    "text": "Quando vieni a Napoli? Ti preparo le lasagne!"
+   },
+   {
+    "who": "Laura",
+    "voice": "airy",
+    "text": "A Natale, nonna. Prendo il treno il ventidue dicembre."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Dónde vive la abuela?",
+    "options": [
+     "En Nápoles",
+     "En Bolonia",
+     "En Valencia"
+    ],
+    "answer": 0,
+    "explain": "Lo dice el contexto y «Quando vieni a Napoli?».",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué tiempo hace en Bolonia?",
+    "options": [
+     "Hace un poco de frío",
+     "Hace mucho calor",
+     "Llueve mucho"
+    ],
+    "answer": 0,
+    "explain": "«Fa un po' freddo.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Cuándo va Laura a Nápoles?",
+    "options": [
+     "En Navidad, en tren",
+     "En verano, en avión",
+     "Mañana, en coche"
+    ],
+    "answer": 0,
+    "explain": "«A Natale… Prendo il treno il ventidue dicembre.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q4",
+    "type": "mc",
+    "prompt": "¿Qué le va a preparar la abuela?",
+    "options": [
+     "Lasaña",
+     "Pizza",
+     "Tortellini"
+    ],
+    "answer": 0,
+    "explain": "«Ti preparo le lasagne!»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "pronto",
+   "natale",
+   "tesoro"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe un mensaje de 60-80 palabras a un amigo italiano: preséntate, cuenta dónde vives y qué estudias, describe tu semana (con horas y frecuencia) y propón un plan para el sábado.",
+  "min": 6
+ },
+ "summary": [
+  "Presente regular e irregular (essere, avere, andare, fare, potere, volere, dovere)",
+  "Artículos, preposiciones simples y articuladas",
+  "Concordancia del adjetivo y reflexivos",
+  "Preguntas, negación doble y frecuencia"
+ ],
+ "reading": {
+  "title": "Una settimana a Bologna",
+  "text": [
+   "Mi chiamo Laura, ho ventidue anni e sono di Valencia. Da settembre studio economia all'Università di Bologna con il programma Erasmus. Abito in un appartamento in centro con due ragazze italiane, Sara e Francesca.",
+   "Il lunedì e il mercoledì ho lezione dalle nove all'una. Il pomeriggio studio in biblioteca o vado in un bar vicino a casa, dove lavoro tre ore al giorno. Il lavoro non è difficile e i colleghi sono molto simpatici.",
+   "Il fine settimana è diverso: il sabato mattina facciamo la spesa al mercato e la sera usciamo con gli amici. La domenica di solito mi riposo, telefono alla mia famiglia e preparo le lezioni della settimana.",
+   "Bologna mi piace molto: è una città piccola, antica e piena di studenti. L'unico problema? Non posso mangiare tutti i giorni tortellini e lasagne!"
+  ],
+  "es": [
+   "Me llamo Laura, tengo veintidós años y soy de Valencia. Desde septiembre estudio economía en la Universidad de Bolonia con el programa Erasmus. Vivo en un piso en el centro con dos chicas italianas, Sara y Francesca.",
+   "Los lunes y los miércoles tengo clase de nueve a una. Por la tarde estudio en la biblioteca o voy a un bar cerca de casa, donde trabajo tres horas al día. El trabajo no es difícil y los compañeros son muy simpáticos.",
+   "El fin de semana es distinto: el sábado por la mañana hacemos la compra en el mercado y por la noche salimos con los amigos. El domingo normalmente descanso, llamo a mi familia y preparo las clases de la semana.",
+   "Bolonia me gusta mucho: es una ciudad pequeña, antigua y llena de estudiantes. ¿El único problema? ¡No puedo comer tortellini y lasaña todos los días!"
+  ]
+ },
+ "exam": true
+}

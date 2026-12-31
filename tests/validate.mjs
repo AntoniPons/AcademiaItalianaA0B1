@@ -33,7 +33,8 @@ for (const m of cur.modules) for (const lid of m.lessons) {
   for (const e of L.listening.questions) checkEx(e, lid + '/listen');
   for (const w of [...L.vocab, ...L.listening.vocab]) { if (!words.has(w)) errs.push(`${lid} vocab ${w} missing`); if (usedWords.has(w)) errs.push(`${lid} vocab ${w} reused`); usedWords.add(w); }
   for (const b of L.theory) if (!['p', 'rule', 'table', 'compare', 'warn', 'list'].includes(b.t)) errs.push(lid + ' theory type ' + b.t);
-  if (L.examples.length < 5 || L.examples.length > 10) errs.push(lid + ' examples count');
+  if (L.exam) { if (!L.reading?.text?.length || L.reading.text.length !== L.reading.es?.length) errs.push(lid + ' reading'); }
+  else if (L.examples.length < 5 || L.examples.length > 10) errs.push(lid + ' examples count');
   for (const l of L.listening.lines) if (!['buttery', 'airy', 'glassy', 'rounded'].includes(l.voice)) errs.push(lid + ' voice');
 }
 for (const w of words.keys()) if (!usedWords.has(w)) errs.push('word unused ' + w);

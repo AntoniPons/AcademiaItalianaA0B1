@@ -1,0 +1,500 @@
+{
+ "id": "l-b1-cond-passato",
+ "module": "b1-cond-passato",
+ "level": "B1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Condizionale passato",
+ "it": "Il condizionale passato",
+ "intro": {
+  "what": "El condizionale passato (avrei fatto, sarei andato): lo que habrías hecho y no hiciste, los consejos sobre el pasado («avresti dovuto»), el futuro en el pasado («ha detto che sarebbe venuto») y la noticia no confirmada.",
+  "why": "Es uno de los grandes contrastes con el español: «dijo que vendría» se dice «ha detto che sarebbe venuto». Además, lo necesitarás para el periodo hipotético.",
+  "prior": "Condizionale presente y passato prossimo.",
+  "minutes": 50
+ },
+ "objectives": [
+  "Formar el condizionale passato",
+  "Expresar deseos y posibilidades que no se cumplieron",
+  "Expresar el futuro desde un punto del pasado",
+  "Reconocer el condicional de la prensa para hechos no confirmados"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Forma: condizionale di avere / essere + participio",
+   "head": [
+    "Persona",
+    "fare",
+    "venire"
+   ],
+   "rows": [
+    [
+     "io",
+     "avrei fatto",
+     "sarei venuto/a"
+    ],
+    [
+     "tu",
+     "avresti fatto",
+     "saresti venuto/a"
+    ],
+    [
+     "lui, lei",
+     "avrebbe fatto",
+     "sarebbe venuto/a"
+    ],
+    [
+     "noi",
+     "avremmo fatto",
+     "saremmo venuti/e"
+    ],
+    [
+     "voi",
+     "avreste fatto",
+     "sareste venuti/e"
+    ],
+    [
+     "loro",
+     "avrebbero fatto",
+     "sarebbero venuti/e"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Desiderio non realizzato",
+   "text": "Lo que habrías querido o hecho, pero no fue: ***Sarei venuto** volentieri, ma ero malato*. ***Avrei voluto** studiare medicina*. Consejos y reproches sobre el pasado: ***Avresti dovuto** dirmelo prima!*, ***Avresti potuto** chiamare*."
+  },
+  {
+   "t": "warn",
+   "title": "Il futuro nel passato",
+   "text": "Para hablar del futuro visto desde el pasado, el italiano usa el **condizionale passato**, no el presente: *Mi ha detto che **sarebbe venuto*** (me dijo que vendría). *Pensavo che **avrebbe piovuto*** (pensaba que llovería). Decir «ha detto che verrebbe» es un error típico de hispanohablantes."
+  },
+  {
+   "t": "rule",
+   "title": "Notizie non confermate",
+   "text": "La prensa lo usa para hechos pasados que no están confirmados: *Secondo alcune fonti, il ministro **avrebbe incontrato** i sindacati* (habría reunido). Al leer noticias, indica que el periódico no garantiza el dato."
+  },
+  {
+   "t": "compare",
+   "title": "Confronto con lo spagnolo",
+   "items": [
+    "Habría ido = *sarei andato* · Habrías debido / deberías haber = *avresti dovuto*.",
+    "Dijo que vendría = *ha detto che sarebbe venuto* (¡condizionale passato!).",
+    "Me habría gustado = *mi sarebbe piaciuto* (piacere va con essere)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**In breve:** il condizionale passato esprime ciò che non si è realizzato (*avrei voluto*), il futuro nel passato (*ha detto che sarebbe venuto*) e le notizie non confermate."
+  }
+ ],
+ "examples": [
+  {
+   "it": "Sarei venuto alla festa, ma dovevo lavorare.",
+   "es": "Habría ido a la fiesta, pero tenía que trabajar.",
+   "how": "deseo no realizado.",
+   "when": "Disculpándote."
+  },
+  {
+   "it": "Avrei voluto studiare all'estero.",
+   "es": "Me habría gustado estudiar en el extranjero.",
+   "how": "avrei voluto = habría querido.",
+   "when": "Hablando de tu pasado."
+  },
+  {
+   "it": "Avresti dovuto dirmelo prima!",
+   "es": "¡Me lo tendrías que haber dicho antes!",
+   "how": "reproche sobre el pasado.",
+   "when": "En una discusión."
+  },
+  {
+   "it": "Mi ha detto che mi avrebbe chiamato.",
+   "es": "Me dijo que me llamaría.",
+   "how": "futuro en el pasado.",
+   "when": "Esperando una llamada."
+  },
+  {
+   "it": "Pensavo che il treno sarebbe arrivato in orario.",
+   "es": "Pensaba que el tren llegaría puntual.",
+   "how": "futuro en el pasado con essere.",
+   "when": "Quejándote de un retraso."
+  },
+  {
+   "it": "Mi sarebbe piaciuto vivere a Napoli.",
+   "es": "Me habría gustado vivir en Nápoles.",
+   "how": "piacere con essere.",
+   "when": "Hablando de deseos."
+  },
+  {
+   "it": "Al posto tuo, non avrei accettato.",
+   "es": "Yo en tu lugar no habría aceptado.",
+   "how": "opinión sobre una decisión pasada.",
+   "when": "Comentando una decisión."
+  },
+  {
+   "it": "Secondo la stampa, l'azienda avrebbe licenziato duecento dipendenti.",
+   "es": "Según la prensa, la empresa habría despedido a doscientos empleados.",
+   "how": "noticia no confirmada.",
+   "when": "Leyendo un periódico."
+  }
+ ],
+ "vocab": [
+  "estero",
+  "azienda",
+  "licenziare",
+  "dipendente",
+  "sindacato",
+  "fonte",
+  "in-orario",
+  "pentirsi",
+  "occasione",
+  "sciopero"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Io ___ (venire) volentieri, ma ero stanco.",
+   "answer": [
+    "sarei venuto"
+   ],
+   "explain": "venire con essere: sarei venuto.",
+   "tag": "cond-passato-forme",
+   "hint": "Condizionale de essere + participio."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "Tu ___ dovuto chiamarmi!",
+   "options": [
+    "avresti",
+    "saresti",
+    "avrai"
+   ],
+   "answer": 0,
+   "explain": "dovere + infinitivo (chiamare va con avere): avresti dovuto.",
+   "tag": "cond-passato-forme",
+   "hint": "Reproche."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Mi ha detto che ___ il giorno dopo.",
+   "options": [
+    "sarebbe partito",
+    "partirebbe",
+    "partirà"
+   ],
+   "answer": 0,
+   "explain": "Futuro en el pasado: condizionale passato.",
+   "tag": "cond-passato-futuro",
+   "hint": "Futuro visto desde el pasado."
+  },
+  {
+   "id": "g4",
+   "type": "fill",
+   "prompt": "Mi ___ (piacere) vederti, ma non ho potuto.",
+   "answer": [
+    "sarebbe piaciuto"
+   ],
+   "explain": "piacere con essere.",
+   "tag": "cond-passato-forme",
+   "hint": "piacere → essere."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "Yo en tu lugar no lo habría hecho:",
+   "options": [
+    "Al posto tuo, non l'avrei fatto.",
+    "Al posto tuo, non lo farei stato.",
+    "Al posto tuo, non l'avessi fatto."
+   ],
+   "answer": 0,
+   "explain": "condizionale passato: avrei fatto.",
+   "tag": "cond-passato-desiderio",
+   "hint": "avrei + participio."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Me habría gustado estudiar medicina».",
+   "words": [
+    "medicina",
+    "Avrei",
+    "studiare",
+    "voluto"
+   ],
+   "answer": [
+    "Avrei voluto studiare medicina"
+   ],
+   "explain": "avrei voluto + infinitivo.",
+   "tag": "cond-passato-desiderio",
+   "hint": "Avrei…"
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Dijo que vendría a las ocho.",
+   "answer": [
+    "Ha detto che sarebbe venuto alle otto.",
+    "Ha detto che sarebbe venuta alle otto.",
+    "Disse che sarebbe venuto alle otto."
+   ],
+   "explain": "Futuro en el pasado: sarebbe venuto.",
+   "tag": "cond-passato-futuro"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Noi ___ (comprare) la casa, ma era troppo cara.",
+   "answer": [
+    "avremmo comprato"
+   ],
+   "explain": "Deseo no realizado: avremmo comprato (doble m).",
+   "tag": "cond-passato-forme"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Mi ha promesso che mi aiuterebbe con il trasloco.",
+   "answer": 5,
+   "wrong": "aiuterebbe",
+   "fix": "avrebbe aiutato",
+   "explain": "Futuro en el pasado: «mi avrebbe aiutato».",
+   "tag": "cond-passato-futuro"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Según algunas fuentes, el ministro habría dimitido:",
+   "options": [
+    "Secondo alcune fonti, il ministro si sarebbe dimesso.",
+    "Secondo alcune fonti, il ministro si dimetterà.",
+    "Secondo alcune fonti, il ministro si è dimesso di sicuro."
+   ],
+   "answer": 0,
+   "explain": "Noticia no confirmada: condizionale passato.",
+   "tag": "cond-passato-giornalistico"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Pensavo che ___ (piovere), invece c'è il sole.",
+   "answer": [
+    "sarebbe piovuto",
+    "avrebbe piovuto"
+   ],
+   "explain": "Futuro en el pasado; con piovere valen essere y avere.",
+   "tag": "cond-passato-futuro"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Tendrías que haber estudiado más.",
+   "answer": [
+    "Avresti dovuto studiare di più."
+   ],
+   "explain": "Reproche: avresti dovuto + infinitivo.",
+   "tag": "cond-passato-desiderio"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Los chicos habrían ido, pero llovía:",
+   "options": [
+    "I ragazzi sarebbero andati, ma pioveva.",
+    "I ragazzi avrebbero andato, ma pioveva.",
+    "I ragazzi sarebbero andato, ma pioveva."
+   ],
+   "answer": 0,
+   "explain": "andare con essere; concordancia en plural.",
+   "tag": "cond-passato-forme"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Sapevo che lui ___ (arrivare) in ritardo.",
+    "answer": [
+     "sarebbe arrivato"
+    ],
+    "explain": "Futuro en el pasado.",
+    "tag": "cond-passato-futuro"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "¿Qué frase es correcta?",
+    "options": [
+     "Ero sicuro che avresti capito.",
+     "Ero sicuro che capiresti.",
+     "Ero sicuro che capirai."
+    ],
+    "answer": 0,
+    "explain": "Desde el pasado (ero sicuro) se usa el condizionale passato.",
+    "tag": "cond-passato-futuro"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Me habría gustado conocerte antes.",
+    "answer": [
+     "Mi sarebbe piaciuto conoscerti prima.",
+     "Avrei voluto conoscerti prima."
+    ],
+    "explain": "mi sarebbe piaciuto / avrei voluto.",
+    "tag": "cond-passato-desiderio"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Al posto tuo, sarei accettato l'offerta.",
+    "answer": 3,
+    "wrong": "sarei",
+    "fix": "avrei",
+    "explain": "accettare va con avere: «avrei accettato».",
+    "tag": "cond-passato-forme"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Secondo il giornale, la polizia ___ (arrestare) tre persone.",
+    "answer": [
+     "avrebbe arrestato"
+    ],
+    "explain": "Noticia no confirmada.",
+    "tag": "cond-passato-giornalistico"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Podrías haberme avisado:",
+    "options": [
+     "Avresti potuto avvisarmi.",
+     "Potresti avvisarmi stato.",
+     "Avevi potuto avvisarmi."
+    ],
+    "answer": 0,
+    "explain": "avresti potuto + infinitivo.",
+    "tag": "cond-passato-desiderio"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Me prometió que me escribiría».",
+    "words": [
+     "ha",
+     "che",
+     "avrebbe",
+     "mi",
+     "Mi",
+     "scritto",
+     "promesso"
+    ],
+    "answer": [
+     "Mi ha promesso che mi avrebbe scritto"
+    ],
+    "explain": "futuro en el pasado.",
+    "tag": "cond-passato-futuro"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Un'occasione persa",
+  "context": "Dos antiguos compañeros de clase se encuentran por casualidad en una estación.",
+  "lines": [
+   {
+    "who": "Andrea",
+    "voice": "rounded",
+    "text": "Elena! Che sorpresa! Mi avevi detto che saresti tornata in Italia, ma non sapevo quando."
+   },
+   {
+    "who": "Elena",
+    "voice": "airy",
+    "text": "Sono tornata il mese scorso. Ti avrei scritto, ma ho cambiato numero."
+   },
+   {
+    "who": "Andrea",
+    "voice": "rounded",
+    "text": "E il lavoro a Londra? Pensavo che saresti rimasta lì per sempre."
+   },
+   {
+    "who": "Elena",
+    "voice": "airy",
+    "text": "Anch'io! Ma l'azienda ha chiuso. Avrei potuto cercare un altro lavoro lì, però mi mancava la famiglia."
+   },
+   {
+    "who": "Andrea",
+    "voice": "rounded",
+    "text": "Hai fatto bene. Al posto tuo, avrei fatto lo stesso."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Por qué no le había escrito Elena?",
+    "options": [
+     "Había cambiado de número",
+     "Estaba enfadada",
+     "No tenía tiempo"
+    ],
+    "answer": 0,
+    "explain": "«Ti avrei scritto, ma ho cambiato numero.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué pensaba Andrea?",
+    "options": [
+     "Que Elena se quedaría en Londres para siempre",
+     "Que Elena volvería pronto",
+     "Que Elena se había casado"
+    ],
+    "answer": 0,
+    "explain": "«Pensavo che saresti rimasta lì per sempre.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Por qué volvió Elena?",
+    "options": [
+     "Cerró la empresa y echaba de menos a su familia",
+     "La despidieron por llegar tarde",
+     "Encontró trabajo en Italia"
+    ],
+    "answer": 0,
+    "explain": "«L'azienda ha chiuso… mi mancava la famiglia.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "per-sempre",
+   "lo-stesso",
+   "cambiare"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 frases sobre decisiones de tu pasado: qué habrías hecho de otra manera (avrei…, sarei…), un reproche a ti mismo (avrei dovuto…) y dos promesas que alguien te hizo («mi ha detto che sarebbe…»).",
+  "min": 6
+ },
+ "summary": [
+  "avrei / sarei + participio",
+  "Deseos no realizados: sarei venuto, avrei voluto, mi sarebbe piaciuto",
+  "Reproches: avresti dovuto, avresti potuto",
+  "Futuro en el pasado: ha detto che sarebbe venuto",
+  "Prensa: il ministro avrebbe incontrato… (no confirmado)"
+ ]
+}

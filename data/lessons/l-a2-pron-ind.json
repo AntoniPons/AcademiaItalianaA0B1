@@ -1,0 +1,514 @@
+{
+ "id": "l-a2-pron-ind",
+ "module": "a2-pron-ind",
+ "level": "A2",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Pronombres indirectos y PIACERE",
+ "it": "Pronomi indiretti e il verbo piacere",
+ "intro": {
+  "what": "Los pronombres de objeto indirecto (mi, ti, gli, le, Le, ci, vi, gli), las formas tónicas (a me, a te…) y los verbos que funcionan como piacere: mancare, servire, sembrare, interessare.",
+  "why": "Para decir qué te gusta, qué echas de menos o qué necesitas, y para hablar con o de otras personas («le digo», «les escribo»).",
+  "prior": "Pronombres directos.",
+  "minutes": 45
+ },
+ "objectives": [
+  "Elegir entre gli y le (a él / a ella)",
+  "Usar piacere en singular, plural y passato prossimo",
+  "Usar mancare, servire y sembrare con la estructura de piacere"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Pronombres indirectos",
+   "head": [
+    "A quién",
+    "Átono",
+    "Tónico"
+   ],
+   "rows": [
+    [
+     "a me",
+     "mi",
+     "a me"
+    ],
+    [
+     "a te",
+     "ti",
+     "a te"
+    ],
+    [
+     "a lui",
+     "gli",
+     "a lui"
+    ],
+    [
+     "a lei",
+     "le",
+     "a lei"
+    ],
+    [
+     "a Lei (usted)",
+     "Le",
+     "a Lei"
+    ],
+    [
+     "a noi",
+     "ci",
+     "a noi"
+    ],
+    [
+     "a voi",
+     "vi",
+     "a voi"
+    ],
+    [
+     "a loro",
+     "gli (o loro, formal)",
+     "a loro"
+    ]
+   ]
+  },
+  {
+   "t": "warn",
+   "title": "El «le» español se divide en dos",
+   "text": "A él = **gli**: *Ho visto Marco e gli ho dato il libro*. A ella = **le**: *Telefono a mia madre e le racconto tutto*. A ellos o ellas = **gli**: *Ai miei genitori gli scrivo* → *Gli scrivo*."
+  },
+  {
+   "t": "rule",
+   "title": "PIACERE",
+   "text": "Lo que gusta es el sujeto: *Mi piace* + singular o infinitivo (*mi piace il mare, mi piace leggere*); *mi piacciono* + plural (*mi piacciono i gatti*). En passato prossimo va con essere y concuerda: *Mi è piaciuto il film; mi sono piaciute le canzoni*."
+  },
+  {
+   "t": "rule",
+   "title": "Verbos como piacere",
+   "text": "*Mancare*: *Mi manchi* (te echo de menos; literalmente, «tú me faltas»). *Servire*: *Mi serve una penna* (necesito un boli). *Sembrare*: *Mi sembra giusto* (me parece justo). *Interessare*: *Ti interessa la politica?*"
+  },
+  {
+   "t": "rule",
+   "title": "Formas tónicas",
+   "text": "Para contrastar o responder: *A me piace il mare, a lui la montagna*. *Anche a me* (a mí también), *neanche a me* (a mí tampoco). No se usan las dos a la vez: «a me mi piace» es coloquial y se evita al escribir."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "Le digo a Marco = *dico a Marco* / *gli dico*; le digo a Ana = *le dico*.",
+    "Les escribo = *gli scrivo* (o *scrivo loro*, formal).",
+    "Me gustan los gatos = *Mi piacciono i gatti*.",
+    "Te echo de menos = *Mi manchi* (la estructura va al revés)."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Mi piace molto la cucina siciliana.",
+   "es": "Me gusta mucho la cocina siciliana.",
+   "how": "mi piace + singular.",
+   "when": "Hablando de comida."
+  },
+  {
+   "it": "Ti piacciono i film italiani?",
+   "es": "¿Te gustan las películas italianas?",
+   "how": "piacciono + plural.",
+   "when": "Preguntando gustos."
+  },
+  {
+   "it": "Ho visto Marco e gli ho dato il libro.",
+   "es": "He visto a Marco y le he dado el libro.",
+   "how": "a lui = gli.",
+   "when": "Contando lo que has hecho."
+  },
+  {
+   "it": "Telefono a mia madre e le racconto tutto.",
+   "es": "Llamo a mi madre y le cuento todo.",
+   "how": "a lei = le.",
+   "when": "Hablando de la familia."
+  },
+  {
+   "it": "Signor Rossi, Le mando i documenti domani.",
+   "es": "Señor Rossi, le mando los documentos mañana.",
+   "how": "a Lei (usted) = Le.",
+   "when": "En un correo formal."
+  },
+  {
+   "it": "Mi manchi tanto!",
+   "es": "¡Te echo mucho de menos!",
+   "how": "mancare: tú me faltas.",
+   "when": "Escribiendo a alguien lejos."
+  },
+  {
+   "it": "A me piace il mare, a lui la montagna.",
+   "es": "A mí me gusta el mar; a él, la montaña.",
+   "how": "formas tónicas para contrastar.",
+   "when": "Comparando gustos."
+  },
+  {
+   "it": "Ci serve una macchina più grande.",
+   "es": "Necesitamos un coche más grande.",
+   "how": "servire: ci serve.",
+   "when": "Hablando de necesidades."
+  }
+ ],
+ "vocab": [
+  "piacere-v",
+  "mancare",
+  "servire",
+  "sembrare",
+  "interessare",
+  "raccontare",
+  "mandare",
+  "prestare",
+  "regalare",
+  "neanche"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "A Marco ___ piace il calcio.",
+   "options": [
+    "gli",
+    "le",
+    "lo"
+   ],
+   "answer": 0,
+   "explain": "A lui (indirecto) = gli.",
+   "tag": "pron-ind-forme",
+   "hint": "A él."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "A Giulia ___ scrivo un messaggio.",
+   "options": [
+    "le",
+    "gli",
+    "la"
+   ],
+   "answer": 0,
+   "explain": "A lei (indirecto) = le.",
+   "tag": "pron-ind-forme",
+   "hint": "A ella."
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "Mi ___ (piacere) i gatti.",
+   "answer": [
+    "piacciono"
+   ],
+   "explain": "Lo que gusta es plural: piacciono.",
+   "tag": "piacere",
+   "hint": "Plural."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "Me gusta leer:",
+   "options": [
+    "Mi piace leggere.",
+    "Mi piacciono leggere.",
+    "Io piace leggere."
+   ],
+   "answer": 0,
+   "explain": "Con infinitivo, singular: mi piace.",
+   "tag": "piacere",
+   "hint": "Infinitivo = singular."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "Ti ___ (mancare) la tua famiglia?",
+   "answer": [
+    "manca"
+   ],
+   "explain": "Lo que falta es «la tua famiglia» (singular): manca.",
+   "tag": "piacere",
+   "hint": "Concuerda con «la famiglia»."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Le he regalado un libro (a ella)».",
+   "words": [
+    "regalato",
+    "libro",
+    "un",
+    "Le",
+    "ho"
+   ],
+   "answer": [
+    "Le ho regalato un libro"
+   ],
+   "explain": "a lei = le; con indirectos, el participio no concuerda.",
+   "tag": "pron-ind-forme",
+   "hint": "Pronombre + ho + participio."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Me gustan los idiomas.",
+   "answer": [
+    "Mi piacciono le lingue."
+   ],
+   "explain": "Plural: mi piacciono.",
+   "tag": "piacere"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Ai miei genitori ___ telefono ogni domenica.",
+   "answer": [
+    "gli"
+   ],
+   "explain": "A loro = gli.",
+   "tag": "pron-ind-forme"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "A Laura gli piace il cioccolato.",
+   "answer": 2,
+   "wrong": "gli",
+   "fix": "le",
+   "explain": "A ella = le: «A Laura piace…» o «Le piace…».",
+   "tag": "pron-ind-forme"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Te echo de menos:",
+   "options": [
+    "Mi manchi.",
+    "Ti manco.",
+    "Ti mancare."
+   ],
+   "answer": 0,
+   "explain": "Con mancare, lo que falta es el sujeto: tú me faltas = mi manchi.",
+   "tag": "piacere"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Signora, ___ posso offrire un caffè?",
+   "answer": [
+    "Le"
+   ],
+   "explain": "A usted (indirecto) = Le.",
+   "tag": "pron-ind-forme"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "¿Te ha gustado la película?",
+   "answer": [
+    "Ti è piaciuto il film?"
+   ],
+   "explain": "piacere con essere; concuerda con «il film».",
+   "tag": "piacere"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "—Me gusta el jazz. —A mí también:",
+   "options": [
+    "Anche a me.",
+    "Anch'io.",
+    "Anche me."
+   ],
+   "answer": 0,
+   "explain": "Con piacere: anche a me / neanche a me.",
+   "tag": "piacere"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "A noi ___ (piacere) viaggiare.",
+    "answer": [
+     "piace"
+    ],
+    "explain": "Con infinitivo: piace.",
+    "tag": "piacere"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Ho incontrato Marco e ___ ho chiesto il numero.",
+    "options": [
+     "gli",
+     "lo",
+     "le"
+    ],
+    "answer": 0,
+    "explain": "Chiedere a qualcuno: a lui = gli.",
+    "tag": "pron-ind-forme"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Les escribo un correo (a ellos).",
+    "answer": [
+     "Gli scrivo un'email.",
+     "Scrivo loro un'email.",
+     "Gli scrivo una mail."
+    ],
+    "explain": "A loro = gli (o loro, formal).",
+    "tag": "pron-ind-forme"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Mi piace molto questi biscotti.",
+    "answer": 1,
+    "wrong": "piace",
+    "fix": "piacciono",
+    "explain": "Lo que gusta es plural: «Mi piacciono questi biscotti».",
+    "tag": "piacere"
+   },
+   {
+    "id": "c5",
+    "type": "mc",
+    "prompt": "No me ha gustado la comida:",
+    "options": [
+     "Non mi è piaciuto il cibo.",
+     "Non mi ha piaciuto il cibo.",
+     "Non mi è piaciuta il cibo."
+    ],
+    "answer": 0,
+    "explain": "piacere con essere; «il cibo» es masculino.",
+    "tag": "piacere"
+   },
+   {
+    "id": "c6",
+    "type": "fill",
+    "prompt": "Mi ___ (servire) il tuo aiuto.",
+    "answer": [
+     "serve"
+    ],
+    "explain": "Lo que necesito es singular: serve.",
+    "tag": "piacere"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «A él no le gusta el café».",
+    "words": [
+     "caffè",
+     "A",
+     "il",
+     "lui",
+     "piace",
+     "non"
+    ],
+    "answer": [
+     "A lui non piace il caffè"
+    ],
+    "explain": "Forma tónica (a lui) sin repetir gli.",
+    "tag": "piacere"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Il regalo per Luca",
+  "context": "Dos hermanos eligen el regalo de cumpleaños para su amigo Luca.",
+  "lines": [
+   {
+    "who": "Sofia",
+    "voice": "airy",
+    "text": "Che cosa regaliamo a Luca per il compleanno?"
+   },
+   {
+    "who": "Andrea",
+    "voice": "rounded",
+    "text": "Gli piacciono molto i libri di viaggi. Gli compriamo una guida?"
+   },
+   {
+    "who": "Sofia",
+    "voice": "airy",
+    "text": "Ne ha già tante… A me sembra meglio un biglietto per un concerto."
+   },
+   {
+    "who": "Andrea",
+    "voice": "rounded",
+    "text": "Buona idea! Gli piace il jazz, vero?"
+   },
+   {
+    "who": "Sofia",
+    "voice": "airy",
+    "text": "Sì, moltissimo. E alla sua ragazza? Le prendiamo un biglietto anche per lei?"
+   },
+   {
+    "who": "Andrea",
+    "voice": "rounded",
+    "text": "Certo, così vanno insieme!"
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Qué le gusta a Luca?",
+    "options": [
+     "Los libros de viajes y el jazz",
+     "El fútbol",
+     "La cocina"
+    ],
+    "answer": 0,
+    "explain": "«Gli piacciono molto i libri di viaggi… Gli piace il jazz.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué le regalan al final?",
+    "options": [
+     "Entradas para un concierto",
+     "Una guía de viajes",
+     "Un libro"
+    ],
+    "answer": 0,
+    "explain": "«Un biglietto per un concerto.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Por qué compran también una entrada para la novia?",
+    "options": [
+     "Para que vayan juntos",
+     "Porque ella se lo pidió",
+     "Porque sobraba una"
+    ],
+    "answer": 0,
+    "explain": "«Così vanno insieme!»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "compleanno",
+   "guida",
+   "regalo"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 frases sobre tus gustos y los de tu familia (mi piace / mi piacciono, a lui / a lei) y sobre algo que echas de menos o que necesitas (mi manca, mi serve).",
+  "min": 6
+ },
+ "summary": [
+  "mi, ti, gli (a lui / a loro), le (a lei), Le (usted), ci, vi",
+  "Mi piace + singular o infinitivo · mi piacciono + plural",
+  "Mi è piaciuto il film · mi è piaciuta la pizza",
+  "Mi manchi = te echo de menos · mi serve = necesito",
+  "Anche a me / neanche a me"
+ ]
+}

@@ -6,7 +6,7 @@ Se navega como un **minijuego en pixel art**: un personaje recorre cuatro mundos
 
 ## Funcionalidades
 
-- **Mundos**: A0 Campo, A1 Desierto, A2 Hielo y B1 Infierno. Cada módulo es una caseta numerada en orden; el examen del nivel es un castillo. El estado se ve en el mapa: bandera (superado), humo (en curso), tablones con candado (bloqueado), valla (en preparación), exclamación (necesita repaso) y una flecha sobre la caseta que toca.
+- **Mundos**: A0 Campo, A1 Desierto, A2 Hielo y B1 Infierno. Cada módulo es una caseta numerada en orden; el examen del nivel es un castillo. El estado se ve en el mapa: bandera (superado), humo (en curso), tablones con candado (bloqueado), exclamación (necesita repaso) y una flecha sobre la caseta que toca.
 - **Controles**: flechas o WASD y Enter/Espacio en el ordenador; cruceta y botón A en el móvil; o tocar una caseta para que el personaje vaya andando. Las lecciones se abren al entrar en la caseta y «Volver al mundo» devuelve al personaje a su puerta.
 - **Palestra**: el gimnasio de cada mundo reúne la práctica de ese nivel (tarjetas, repaso de gramática, puntos débiles, escuchas y conversación).
 - **Piedra de las contraseñas**: junto a la salida de cada mundo; muestra el código de progreso y permite introducir uno.
@@ -17,8 +17,8 @@ Se navega como un **minijuego en pixel art**: un personaje recorre cuatro mundos
 
 - **El profesor**: la introducción, la teoría (por páginas), los ejemplos y el vocabulario los presenta un vecino del mundo como un diálogo.
 - **Combates**: la práctica guiada es un enemigo común, la autónoma un élite y la consolidación el jefe del mundo. También son combates los repasos, los puntos débiles y las preguntas de las escuchas. No lo son la prueba de nivel ni las tarjetas (que se autoevalúan).
-- **Turno**: si aciertas, atacas; una barra de tiempo da un golpe crítico si pulsas en el centro. Si fallas, primero lees la explicación sin prisa y después el enemigo te ataca. «Casi» (tildes o apóstrofos) es medio golpe. «No lo sé» te quita la mitad de vida que un fallo.
-- **Reglas de equilibrio** (`js/rpg.js`): el combate dura hasta que cae uno de los dos. Primero salen los ejercicios de la fase; si se acaban, vuelven los fallados y después otros de la misma lección. Para derribar a cualquier enemigo hace falta llevar al menos un **80 % de aciertos**: si lo dejas sin vida por debajo, resiste con 1 PV. Derribarlo termina el combate y abre el siguiente enemigo; vencer al jefe es aprobar la lección.
+- **Turno**: si aciertas, golpeas directamente (ya no hay barra de ritmo). Si fallas, primero lees la explicación sin prisa y después el enemigo te ataca. «Casi» (tildes o apóstrofos) es medio golpe. «No lo sé» te quita la mitad de vida que un fallo. En la web, sin el profesor IA, una traducción que no coincide con las respuestas aceptadas es un **turno que no cuenta** (ni daño ni cura, y el ejercicio vuelve a salir), porque podría ser otra traducción válida; en Claude, la IA la revisa y, si vale, el fallo se convierte en golpe.
+- **Reglas de equilibrio** (`js/rpg.js`): el combate dura hasta que cae uno de los dos. Primero salen los ejercicios de la fase; si se acaban, vuelven los fallados y después ejercicios de los combates **anteriores** de la misma lección (nunca de los posteriores: la práctica guiada no adelanta preguntas del jefe). Para derribar a cualquier enemigo hace falta llevar al menos un **80 % de aciertos**, y la barra de vida lo muestra sin trampas: **cada acierto le quita vida siempre** (no hay inmunidad) y, si un fallo te deja por debajo del 80 %, **el enemigo se cura** justo los golpes que necesitarás para volver al 80 % (cada fallo exige 4 aciertos más); el máximo de la barra crece para que la barra no mienta. Mientras estés por encima del 80 %, los fallos no curan. Derribarlo termina el combate y abre el siguiente enemigo; vencer al jefe es aprobar la lección.
 - **Daño según el mundo**: los enemigos pegan más fuerte en cada nivel y según su rango. Sin equipo, un fallo quita:
 
   | Mundo | Común | Élite | Jefe | Tu vida | Fallos que aguantas (común / élite / jefe) |
@@ -31,7 +31,9 @@ Se navega como un **minijuego en pixel art**: un personaje recorre cuatro mundos
   La defensa del equipo reduce ese daño (5 % por punto, como mucho un 40 %).
 - **Caer**: en una lección vuelves al mundo y la lección empieza de cero, pero tus errores quedan registrados para repasos y puntos débiles. En la palestra y los repasos te desmayas y no pierdes nada.
 - **Botín y equipo**: cada victoria en un mundo da la siguiente de sus 6 piezas (2 armas, 2 cascos y 2 armaduras con nombre en italiano). El arma solo ayuda en su mundo y en los anteriores. El equipo cambia los colores del personaje y se elige en «Equipo».
-- **Accesibilidad**: «Barra: no» quita la barra (cada acierto es un buen golpe) y se activa sola con «reducir movimiento». «Rápido» acorta las animaciones.
+- **Animaciones**: al golpear, el personaje embiste, sale un tajo y el enemigo retrocede con el número de daño; al recibir un golpe, el enemigo embiste, aparece un zarpazo, la pantalla se tiñe de rojo y tiembla; si el enemigo se cura, brilla en verde con «+N»; al derrotarlo, destella, estalla en píxeles de sus colores y se desvanece.
+- **Minidiálogos**: cada enemigo comenta los momentos clave (mitad de vida, racha de aciertos, cuando se cura, cuando te queda poca vida, a punto de caer y al ser derrotado) y tu personaje le contesta. Salen como bocadillos sobre los luchadores y, con traducción, en el panel del turno; nunca durante la pregunta. El italiano sube de nivel con cada mundo.
+- **Accesibilidad**: con «reducir movimiento» del sistema se quitan las animaciones. «Rápido» pasa solo al turno siguiente, salvo si hay un diálogo que leer.
 - **Recargar no cura**: el estado del combate se guarda en cada turno.
 
 ## Pantalla de combate y teclado
@@ -47,11 +49,10 @@ Se navega como un **minijuego en pixel art**: un personaje recorre cuatro mundos
   | Combate | <kbd>⏎</kbd> | El botón principal (empezar, comprobar, siguiente, entendido…) |
   | Combate | <kbd>1</kbd>-<kbd>9</kbd> (<kbd>0</kbd> = 10) | Elegir opción, palabra o la palabra incorrecta |
   | Combate | <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> | Moverse entre opciones y botones |
-  | Combate | <kbd>Espacio</kbd> | Golpear en la barra de tiempo |
   | Combate | <kbd>N</kbd> · <kbd>P</kbd> · <kbd>R</kbd> · <kbd>⌫</kbd> | No lo sé · pista · ver la regla · borrar la última palabra |
   | Combate | <kbd>L</kbd> · <kbd>E</kbd> · <kbd>C</kbd> | Escuchar (o leer) el diálogo · equipar el botín · copiar el código |
 
-- **Menú del combate** (<kbd>Esc</kbd> o «☰ Menú»): seguir luchando, ver la regla, escuchar o leer el diálogo (en las escuchas), barra de tiempo, rápido, luces, repasar la explicación, volver al mundo o cerrar el combate. El combate queda guardado al salir.
+- **Menú del combate** (<kbd>Esc</kbd> o «☰ Menú»): seguir luchando, ver la regla, escuchar o leer el diálogo (en las escuchas), rápido, luces, repasar la explicación, volver al mundo o cerrar el combate. El combate queda guardado al salir.
 - **Menú de la lección** (<kbd>Esc</kbd>): saltar a cualquiera de los 7 pasos ya alcanzados o volver al mundo.
 - Fuera de las lecciones (repasos, puntos débiles y escuchas), cada combate aparece como una tarjeta con su enemigo y se abre a pantalla completa con «¡A luchar!».
 
@@ -135,12 +136,17 @@ tests/              Validador de contenido, pruebas del motor y prueba de extrem
 docs/REGISTRO.md    Implementado, pendiente y problemas detectados
 ```
 
-## Añadir una lección
+## Contenidos
 
-1. Crea `data/lessons/<id>.json` con el mismo esquema que las existentes: `intro`, `objectives`, `theory`, `examples`, `vocab`, `guided`, `autonomous`, `consolidation`, `listening`, `production` y `summary`.
-2. Añade el `id` al array `lessons` del módulo en `data/curriculum.json`.
-3. Añade las palabras nuevas a `data/vocab.json` y, si hace falta, nuevas etiquetas de error en `tags`.
-4. Ejecuta `npm run validate`.
+Las 43 casetas tienen lección (ya no queda ninguna «en obras»): A0 (2), A1 (13 + examen), A2 (12 + examen) y B1 (13 + examen), con 590 palabras de vocabulario. Cada lección tiene objetivos, teoría con tablas y comparación con el español (en B1, con un resumen en italiano), 8 ejemplos, 10 palabras, 20 ejercicios en tres combates, una escucha, una producción escrita y un resumen. Los **exámenes de nivel** añaden un texto de lectura con traducción por párrafos: la Parte 1 son preguntas sobre el texto, la Parte 2 gramática del nivel y la Parte 3 el examen final contra el jefe.
+
+Las horas de cada módulo (5-12 h) incluyen, además de la lección, la escucha, la palestra, las tarjetas y los repasos espaciados. El contenido de A2 y B1 está pendiente de una revisión lingüística completa (ver `docs/REGISTRO.md`).
+
+## Añadir o cambiar una lección
+
+Las lecciones de A1 (salvo las cuatro primeras), A2 y B1 se generan con `tools/content/`: cada archivo `a1_*.py`, `a2_*.py` y `b1_*.py` llama a `lesson(...)` con ayudas cortas (`fill`, `mc`, `tr`, `err`, `order`, `RULE`, `TABLE`, `E`, `W`, `L`…), y `python3 tools/content/build.py` escribe `data/lessons/*.json` y añade vocabulario y etiquetas a `data/vocab.json` y `data/curriculum.json` (a partir de `base_vocab.json` y `base_curriculum.json`). El generador se detiene si hay palabras o etiquetas repetidas, una respuesta que no está entre las opciones o una palabra incorrecta que no aparece en la frase. Después, ejecuta `npm run validate`.
+
+Para una lección escrita a mano: crea `data/lessons/<id>.json` con el mismo esquema (`intro`, `objectives`, `theory`, `examples`, `vocab`, `guided`, `autonomous`, `consolidation`, `listening`, `production`, `summary` y, en los exámenes, `reading` y `exam: true`), añade el `id` al módulo en `data/curriculum.json` y las palabras a `data/vocab.json`.
 
 Tipos de ejercicio: `mc` (opción múltiple), `fill` (completar con `___`), `translate` (español → italiano), `order` (ordenar palabras) y `error` (detectar la palabra incorrecta).
 

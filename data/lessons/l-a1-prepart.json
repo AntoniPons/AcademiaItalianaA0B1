@@ -1,0 +1,521 @@
+{
+ "id": "l-a1-prepart",
+ "module": "a1-prepart",
+ "level": "A1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Preposiciones articuladas",
+ "it": "Preposizioni articolate",
+ "intro": {
+  "what": "Cómo se unen las preposiciones a, di, da, in y su con el artículo determinado (al, del, dal, nel, sul…), cuándo se usan y el partitivo (del pane, dei pomodori).",
+  "why": "En italiano estas contracciones son constantes: alle otto, nel centro, dal medico, sul tavolo. Sin ellas no puedes decir la hora ni situar las cosas.",
+  "prior": "Artículos determinados y preposiciones simples.",
+  "minutes": 40
+ },
+ "objectives": [
+  "Formar las preposiciones articuladas con todos los artículos",
+  "Saber cuándo llevan artículo (la hora, ciertos lugares, profesionales)",
+  "Usar del, della, dei… con el sentido de «algo de»"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Preposición + artículo",
+   "head": [
+    "",
+    "il",
+    "lo",
+    "l'",
+    "la",
+    "i",
+    "gli",
+    "le"
+   ],
+   "rows": [
+    [
+     "**a**",
+     "al",
+     "allo",
+     "all'",
+     "alla",
+     "ai",
+     "agli",
+     "alle"
+    ],
+    [
+     "**di**",
+     "del",
+     "dello",
+     "dell'",
+     "della",
+     "dei",
+     "degli",
+     "delle"
+    ],
+    [
+     "**da**",
+     "dal",
+     "dallo",
+     "dall'",
+     "dalla",
+     "dai",
+     "dagli",
+     "dalle"
+    ],
+    [
+     "**in**",
+     "nel",
+     "nello",
+     "nell'",
+     "nella",
+     "nei",
+     "negli",
+     "nelle"
+    ],
+    [
+     "**su**",
+     "sul",
+     "sullo",
+     "sull'",
+     "sulla",
+     "sui",
+     "sugli",
+     "sulle"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Cuándo hay artículo",
+   "text": "Con la **hora**: *alle otto, all'una, a mezzogiorno* (sin artículo). Con lugares que lo llevan: *al cinema, al bar, al mare, alla stazione*. Con profesionales y tiendas que se nombran por la persona: *dal medico, dal parrucchiere*. Con sustantivos concretos o con complemento: *nella borsa, nel centro storico*."
+  },
+  {
+   "t": "rule",
+   "title": "Con, per y tra no se contraen",
+   "text": "Se escriben separadas: *con il treno, per la stazione, tra le case*. (Existen *col* y *coi*, pero son opcionales.)"
+  },
+  {
+   "t": "rule",
+   "title": "El partitivo: algo de",
+   "text": "**di + artículo** sirve para hablar de una cantidad indeterminada: *Compro del pane* (compro pan), *dei pomodori* (unos tomates), *delle uova* (unos huevos)."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "El español solo contrae *al* y *del*; el italiano contrae a, di, da, in y su con todos los artículos.",
+    "En la mesa (encima) = *sul tavolo*; dentro del cajón = *nel cassetto*.",
+    "A las tres = *alle tre*; a la una = *all'una*.",
+    "*In centro, in biblioteca, in banca* van sin artículo; *nel centro di Roma* lo lleva porque se especifica."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "La lezione comincia alle nove.",
+   "es": "La clase empieza a las nueve.",
+   "how": "a + le = alle (hora).",
+   "when": "Hablando de horarios."
+  },
+  {
+   "it": "Il libro è sul tavolo.",
+   "es": "El libro está en la mesa.",
+   "how": "su + il = sul.",
+   "when": "Indicando dónde está algo."
+  },
+  {
+   "it": "Vado dal medico alle cinque.",
+   "es": "Voy al médico a las cinco.",
+   "how": "da + il = dal (profesional).",
+   "when": "Contando tus planes."
+  },
+  {
+   "it": "Le chiavi sono nella borsa.",
+   "es": "Las llaves están en el bolso.",
+   "how": "in + la = nella.",
+   "when": "Buscando algo."
+  },
+  {
+   "it": "Il treno parte dal binario due.",
+   "es": "El tren sale de la vía dos.",
+   "how": "da + il = dal.",
+   "when": "En la estación."
+  },
+  {
+   "it": "Compro del pane e dei pomodori.",
+   "es": "Compro pan y unos tomates.",
+   "how": "partitivo: del, dei.",
+   "when": "Haciendo la compra."
+  },
+  {
+   "it": "Questo è lo zaino dello studente nuovo.",
+   "es": "Esta es la mochila del estudiante nuevo.",
+   "how": "di + lo = dello (delante de s + consonante).",
+   "when": "En clase."
+  },
+  {
+   "it": "Andiamo al cinema o al teatro?",
+   "es": "¿Vamos al cine o al teatro?",
+   "how": "a + il = al.",
+   "when": "Eligiendo un plan."
+  }
+ ],
+ "vocab": [
+  "teatro",
+  "negozio",
+  "piazza",
+  "strada",
+  "parrucchiere",
+  "farmacia",
+  "supermercato",
+  "borsa",
+  "foglio",
+  "centro"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "La lezione è ___ tre.",
+   "options": [
+    "alle",
+    "a le",
+    "alla"
+   ],
+   "answer": 0,
+   "explain": "Hora: a + le = alle.",
+   "tag": "prepart-a",
+   "hint": "Las horas van en plural."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "Il gatto è ___ divano.",
+   "options": [
+    "sul",
+    "su il",
+    "nel"
+   ],
+   "answer": 0,
+   "explain": "Encima: su + il = sul.",
+   "tag": "prepart-su-in",
+   "hint": "Encima del sofá."
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "Vado ___ medico.",
+   "answer": [
+    "dal"
+   ],
+   "explain": "A un profesional: da + il = dal.",
+   "tag": "prepart-da",
+   "hint": "da + il."
+  },
+  {
+   "id": "g4",
+   "type": "fill",
+   "prompt": "Le chiavi sono ___ zaino.",
+   "answer": [
+    "nello"
+   ],
+   "explain": "in + lo = nello (zaino lleva «lo»).",
+   "tag": "prepart-su-in",
+   "hint": "in + lo."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "Il libro ___ professore.",
+   "options": [
+    "del",
+    "dal",
+    "di il"
+   ],
+   "answer": 0,
+   "explain": "Posesión: di + il = del.",
+   "tag": "prepart-di",
+   "hint": "di + il."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Vamos al cine».",
+   "words": [
+    "cinema",
+    "Andiamo",
+    "al"
+   ],
+   "answer": [
+    "Andiamo al cinema"
+   ],
+   "explain": "a + il = al.",
+   "tag": "prepart-a",
+   "hint": "Verbo + al + lugar."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "El tren sale a las ocho.",
+   "answer": [
+    "Il treno parte alle otto."
+   ],
+   "explain": "Hora: alle otto.",
+   "tag": "prepart-a"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "I bambini giocano ___ (in + il) parco.",
+   "answer": [
+    "nel"
+   ],
+   "explain": "in + il = nel.",
+   "tag": "prepart-su-in"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Il treno arriva allo binario tre.",
+   "answer": 3,
+   "wrong": "allo",
+   "fix": "al",
+   "explain": "«Binario» lleva «il»: a + il = al.",
+   "tag": "prepart-a"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Compro ___ pomodori.",
+   "options": [
+    "dei",
+    "di",
+    "degli"
+   ],
+   "answer": 0,
+   "explain": "Partitivo: pomodori lleva «i» → dei.",
+   "tag": "prepart-di"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Il telefono è ___ (su + la) scrivania.",
+   "answer": [
+    "sulla"
+   ],
+   "explain": "su + la = sulla.",
+   "tag": "prepart-su-in"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Voy a la peluquería.",
+   "answer": [
+    "Vado dal parrucchiere.",
+    "Vado dalla parrucchiera."
+   ],
+   "explain": "A un profesional: da + artículo.",
+   "tag": "prepart-da"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Las gafas están dentro del bolso:",
+   "options": [
+    "Gli occhiali sono nella borsa.",
+    "Gli occhiali sono alla borsa.",
+    "Gli occhiali sono dalla borsa."
+   ],
+   "answer": 0,
+   "explain": "Dentro de: in + la = nella.",
+   "tag": "prepart-su-in"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Ci vediamo ___ (a + l') una.",
+    "answer": [
+     "all'"
+    ],
+    "explain": "a + l' = all': all'una.",
+    "tag": "prepart-a"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "El coche de los vecinos:",
+    "options": [
+     "la macchina dei vicini",
+     "la macchina di vicini",
+     "la macchina dai vicini"
+    ],
+    "answer": 0,
+    "explain": "di + i = dei.",
+    "tag": "prepart-di"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Las llaves están en la mesa.",
+    "answer": [
+     "Le chiavi sono sul tavolo.",
+     "Le chiavi sono sulla tavola."
+    ],
+    "explain": "Encima: su + il = sul.",
+    "tag": "prepart-su-in"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Studio nel biblioteca.",
+    "answer": 1,
+    "wrong": "nel",
+    "fix": "in",
+    "explain": "Se dice «in biblioteca» (sin artículo). Además, biblioteca es femenino.",
+    "tag": "prepart-su-in"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Vengo ___ (da + gli) Stati Uniti.",
+    "answer": [
+     "dagli"
+    ],
+    "explain": "da + gli = dagli.",
+    "tag": "prepart-da"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "A las doce y media:",
+    "options": [
+     "alle dodici e mezza",
+     "a le dodici e mezza",
+     "al dodici e mezza"
+    ],
+    "answer": 0,
+    "explain": "Hora: a + le = alle.",
+    "tag": "prepart-a"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «El libro está en el bolso».",
+    "words": [
+     "libro",
+     "borsa",
+     "è",
+     "nella",
+     "Il"
+    ],
+    "answer": [
+     "Il libro è nella borsa"
+    ],
+    "explain": "in + la = nella.",
+    "tag": "prepart-su-in"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Dove sono le chiavi?",
+  "context": "Por la mañana, en casa: Marco llega tarde y no encuentra sus cosas. Su madre le ayuda.",
+  "lines": [
+   {
+    "who": "Marco",
+    "voice": "rounded",
+    "text": "Mamma, dove sono le chiavi della macchina?"
+   },
+   {
+    "who": "Mamma",
+    "voice": "glassy",
+    "text": "Sono sul tavolo della cucina, vicino al telefono."
+   },
+   {
+    "who": "Marco",
+    "voice": "rounded",
+    "text": "E il portafoglio? Non è nello zaino."
+   },
+   {
+    "who": "Mamma",
+    "voice": "glassy",
+    "text": "Guarda nella giacca, sulla sedia."
+   },
+   {
+    "who": "Marco",
+    "voice": "rounded",
+    "text": "Eccolo! Grazie. Torno alle otto, dopo il lavoro."
+   },
+   {
+    "who": "Mamma",
+    "voice": "glassy",
+    "text": "Va bene. Passi dal supermercato? Mancano il latte e le uova."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Dónde están las llaves?",
+    "options": [
+     "En la mesa de la cocina",
+     "En la mochila",
+     "En la chaqueta"
+    ],
+    "answer": 0,
+    "explain": "«Sono sul tavolo della cucina.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Dónde está la cartera?",
+    "options": [
+     "En la chaqueta, en la silla",
+     "En el coche",
+     "En la mesa"
+    ],
+    "answer": 0,
+    "explain": "«Guarda nella giacca, sulla sedia.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué tiene que comprar?",
+    "options": [
+     "Leche y huevos",
+     "Pan",
+     "Nada"
+    ],
+    "answer": 0,
+    "explain": "«Mancano il latte e le uova.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "portafoglio",
+   "sedia",
+   "latte"
+  ]
+ },
+ "production": {
+  "prompt": "Describe en 5 frases dónde están las cosas en tu habitación o en tu escritorio (sul, nel, sotto…) y a qué hora haces tres actividades del día.",
+  "min": 5
+ },
+ "summary": [
+  "a/di/da/in/su + il, lo, l', la, i, gli, le → al, dello, dall', nella, sui…",
+  "La hora: alle otto, all'una (pero a mezzogiorno)",
+  "dal medico, dal parrucchiere · in centro, in biblioteca (sin artículo)",
+  "Partitivo: del pane, dei pomodori, delle uova",
+  "con, per, tra: sin contracción"
+ ]
+}

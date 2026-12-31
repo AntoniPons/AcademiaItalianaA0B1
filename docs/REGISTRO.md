@@ -69,35 +69,47 @@ Versión 1.4 · 30 dic 2026. Se ejecuta como artefacto de Claude y como web inde
 - Repasos, puntos débiles y escuchas muestran cada combate como una tarjeta que lo abre a pantalla completa (antes se veían varios combates seguidos en la página).
 - Pruebas: los tres recorridos de extremo a extremo pasan con la nueva pantalla; un recorrido nuevo juega una lección entera solo con el teclado (de la introducción al siguiente enemigo) en el móvil (390×844) y en el ordenador (1280×800), con la barra de acciones siempre dentro de la pantalla.
 
+## Versión 1.7 (31 dic 2026): contenidos completos, combate sin barra, animaciones y diálogos
+
+- **Ya no queda ninguna caseta en obras.** 37 lecciones nuevas: A1 (9 + examen), A2 (12 + examen) y B1 (13 + examen); 590 palabras en total y 125 etiquetas de error nuevas. Exámenes de nivel con texto de lectura y traducción por párrafos (Parte 1: lectura; Parte 2: gramática; Parte 3: examen final). Generador en `tools/content/` con comprobaciones (palabras y etiquetas repetidas, respuestas válidas, palabra incorrecta presente en la frase).
+- **Sin barra de ritmo**: cada acierto es un golpe directo.
+- **Barra de vida sin inmunidad**: cada acierto quita vida siempre. Si un fallo deja la precisión por debajo del 80 %, el enemigo se cura los golpes que faltan para volver al 80 % (4 aciertos por fallo) y el máximo de la barra crece. Se mantiene el 80 % para derribar.
+- **Animaciones** de golpe, de daño recibido, de curación y de derrota (partículas con la paleta del enemigo), con «reducir movimiento» respetado.
+- **Minidiálogos** en italiano graduado: 6 momentos por enemigo (mitad, racha, cura, poca vida, a punto de caer, derrota) y respuestas del héroe por mundo, en bocadillos y en un panel bilingüe.
+- **Revisión con agent-browser** (mundos 2-4, exámenes, combates, móvil y escritorio) y corregido: el recuadro «Correcto» salía rojo en el mundo B1 (color del tema; ahora el verde de acierto es fijo en todos los mundos), «te faltan 1 aciertos», números de daño ilegibles («-22» parecía «-88»; ahora con contorno oscuro) y negrita dentro de cursiva mal anidada en la teoría.
+- **Revisión del consejo (llm-council)** y cambios aplicados: el relleno de un combate ya no adelanta ejercicios de combates posteriores (antes la práctica guiada podía sacar preguntas del jefe); en la web, sin IA, una traducción que no coincide es un turno que no cuenta (ni daño ni cura; vuelve a salir); con IA, la caída por una traducción espera a la revisión de la IA; el modo «Rápido» no se salta los diálogos; la pantalla de caída dice qué se pierde y qué se conserva; al superar una caseta se explica que el módulo sigue en la palestra, las tarjetas y los repasos; se aceptan los combates guardados por la versión anterior (con barra). Comprobado que un código y los datos del navegador de la v1.6 se restauran en la v1.7.
+- Revisión lingüística: leído entero el italiano de las 9 lecciones nuevas de A1 y todas las frases de los diálogos de A2 y B1 (un ítem ambiguo corregido: «parte ___ Milano»). **A2 y B1 están pendientes de una revisión completa ítem por ítem.**
+
 ## Pendiente (orden previsto)
 
-1. Contenido A1 restante: verbos en -ARE, -ERE/-IRE, irregulares, adjetivos, reflexivos, modales, preposiciones simples y articuladas, preguntas y negación.
-2. Examen A1 de cinco competencias, con lectura, escucha, escritura y conversación.
-3. Lecturas graduadas propias (la lectura hoy solo se mide en el diagnóstico y en el modo sin audio).
-4. Libreta personal: expresiones, reglas y frases propias convertibles en tarjetas.
-5. Expresión oral por voz (dictado) y, si es viable, evaluación de la pronunciación.
-6. Contenido A2 y B1, y sus exámenes.
-7. Publicar la versión web en GitHub Pages.
-8. Accesibilidad: revisión con lector de pantalla del mapa y de la pantalla de combate (hoy anuncia el turno con `aria-live`, pero no se ha probado con usuarios) y rendimiento.
+1. **Revisión lingüística completa de A2 y B1**, ítem por ítem, en el orden en que el estudiante llegue a cada caseta (y, si es posible, por un nativo).
+2. Propuestas del consejo que cambian reglas pedidas por el estudiante (se le consultan antes): práctica guiada no letal; cura limitada a 1-2 golpes por fallo; que un arma mejor no reduzca el número de ejercicios; que los ejercicios que se saltan al derribar al enemigo pasen a la palestra o a los repasos.
+3. Diálogos graduados por caseta (hoy por mundo: en la primera caseta de B1 ya aparece el congiuntivo trapassato) y traducción que se revela con un toque.
+4. Segunda lección por módulo, empezando por los temas con más fallos registrados; banco de ítems por regla en vez de por lección.
+5. Lecturas graduadas propias y libreta personal convertible en tarjetas.
+6. Expresión oral por voz (dictado) y, si es viable, evaluación de la pronunciación; escucha en la web sin la voz de Claude.
+7. Modo debate («Parlamento») en italiano contra un vecino, con corrección por IA; alinear los exámenes con el formato CILS/CELI B1.
+8. Accesibilidad con lector de pantalla del mapa y del combate, y rendimiento con 43 lecciones cargadas al inicio.
 9. Minijuego: sonido opcional y animación de entrada en las casetas.
-10. Ideas del consejo para más adelante: bestiario de errores (cada punto débil como un monstruo que reaparece con la repetición espaciada) y equipo con afinidad gramatical.
-11. Medir si el juego enseña igual o más: precisión al primer intento en los repasos diferidos y ejercicios por minuto, antes y después del modo RPG.
+10. Medir si el juego enseña igual o más: precisión al primer intento en los repasos diferidos y ejercicios por minuto.
 
 ## Problemas detectados y limitaciones conocidas
 
-- Si el estudiante supera en la prueba todos los módulos con contenido publicado, la ruta muestra «En preparación» hasta que se añadan los siguientes.
 - La IA y la voz solo funcionan dentro de Claude. En la versión web el progreso se guarda en el navegador; Safari puede borrarlo tras siete días de uso de Safari sin abrir la web, y en ese caso se recupera con el código.
 - El código no guarda el calendario de cada tarjeta ni el historial de errores: al restaurar se reprograman los repasos.
 - La conversación es escrita: la expresión oral real aún no se evalúa.
 - El casco y la armadura se ven en el personaje como un cambio de color (el casco tiñe el pelo), no como una pieza dibujada encima.
-- Para derribar a cualquier enemigo hace falta un 80 % de aciertos; el equipo y la barra solo acortan el combate y dan margen de vida. Un combate largo con muchos fallos puede alargarse bastante: el enemigo resiste con 1 PV hasta que el porcentaje vuelve al 80 % o el estudiante cae.
+- Para derribar a cualquier enemigo hace falta un 80 % de aciertos. Con muchos fallos, el enemigo se cura mucho de golpe (en B1, el segundo fallo puede devolverle unos 66 PV): es la regla del 80 % mostrada con honestidad, pero puede sentirse castigadora.
+- Al derribar al enemigo se saltan los ejercicios restantes (petición del estudiante). Como la práctica guiada va en orden, con buen equipo los últimos 1-2 ejercicios casi nunca salen.
+- La IA del artefacto puede dar por buena una traducción que no lo es; en la web, una traducción correcta que no está en la lista no cuenta como acierto (turno neutro).
+- El italiano de A2 y B1 no ha tenido aún una revisión nativa completa.
 - El mapa usa un lienzo (canvas); la navegación por teclado funciona, pero la experiencia con lector de pantalla se apoya en una lista alternativa y no se ha probado con usuarios.
 - El calendario semanal se basa en semanas ISO (lunes a domingo).
 - Corregido antes de la v1: las barras de competencias se dibujaban a un tercio de su tamaño (selector CSS); las estadísticas se podían perder si la página se cerraba justo tras una prueba (ahora se guardan al ocultar la página); un usuario nuevo veía sesiones «atrasadas» de días anteriores a su alta.
 
 ## Verificación
 
-- Validador de contenido: 6 lecciones, 110 palabras, 50 ítems de diagnóstico, 0 errores de coherencia (respuestas, etiquetas, vocabulario y prerrequisitos).
+- Validador de contenido: 43 lecciones, 590 palabras, 50 ítems de diagnóstico, 0 errores de coherencia (respuestas, etiquetas, vocabulario y prerrequisitos).
 - Tests del motor: fechas ISO, corrección (tildes y apóstrofos), SRS, estados, plan, reparto dinámico, previsión y diagnóstico.
 - Tests del código de progreso: 2000 idas y vueltas aleatorias, tolerancia a minúsculas, espacios y O/0, y detección del 99,7 % de los errores de un carácter.
 - Prueba web de extremo a extremo: guardar en el navegador, recargar, borrar los datos, rechazar un código inventado, recuperar con el código real y comprobar que el código regenerado coincide.

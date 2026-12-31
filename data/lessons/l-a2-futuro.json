@@ -1,0 +1,556 @@
+{
+ "id": "l-a2-futuro",
+ "module": "a2-futuro",
+ "level": "A2",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Futuro semplice",
+ "it": "Il futuro semplice",
+ "intro": {
+  "what": "Las formas del futuro (parlerò, prenderò, dormirò), sus irregulares (sarò, avrò, andrò, farò, verrò…) y sus usos: planes, predicciones, promesas, suposiciones y quando / se + futuro.",
+  "why": "Te permite hablar de planes, hacer promesas y suponer cosas («serán las diez»). Además, aquí el italiano y el español se separan: «cuando llegue» se dice «quando arriverò».",
+  "prior": "Presente regular e irregular.",
+  "minutes": 40
+ },
+ "objectives": [
+  "Conjugar el futuro regular, con las grafías de -care/-gare y -ciare/-giare",
+  "Usar los futuros irregulares más frecuentes",
+  "Usar quando / se + futuro y el futuro de suposición"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Futuro regular",
+   "head": [
+    "Pronombre",
+    "parlare",
+    "prendere",
+    "dormire"
+   ],
+   "rows": [
+    [
+     "io",
+     "parl**erò**",
+     "prend**erò**",
+     "dorm**irò**"
+    ],
+    [
+     "tu",
+     "parl**erai**",
+     "prend**erai**",
+     "dorm**irai**"
+    ],
+    [
+     "lui, lei, Lei",
+     "parl**erà**",
+     "prend**erà**",
+     "dorm**irà**"
+    ],
+    [
+     "noi",
+     "parl**eremo**",
+     "prend**eremo**",
+     "dorm**iremo**"
+    ],
+    [
+     "voi",
+     "parl**erete**",
+     "prend**erete**",
+     "dorm**irete**"
+    ],
+    [
+     "loro",
+     "parl**eranno**",
+     "prend**eranno**",
+     "dorm**iranno**"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Grafía",
+   "text": "Los verbos en -are cambian la a por e: *parlare → parlerò*. **-care/-gare** añaden h: *cercherò, pagherò*. **-ciare/-giare** pierden la i: *comincerò, mangerò*. La primera y la tercera persona del singular llevan tilde: *parlerò, parlerà*."
+  },
+  {
+   "t": "table",
+   "caption": "Futuros irregulares",
+   "head": [
+    "Infinitivo",
+    "Futuro (io)",
+    "Infinitivo",
+    "Futuro (io)"
+   ],
+   "rows": [
+    [
+     "essere",
+     "sarò",
+     "avere",
+     "avrò"
+    ],
+    [
+     "andare",
+     "andrò",
+     "fare",
+     "farò"
+    ],
+    [
+     "venire",
+     "verrò",
+     "volere",
+     "vorrò"
+    ],
+    [
+     "potere",
+     "potrò",
+     "dovere",
+     "dovrò"
+    ],
+    [
+     "vedere",
+     "vedrò",
+     "sapere",
+     "saprò"
+    ],
+    [
+     "bere",
+     "berrò",
+     "vivere",
+     "vivrò"
+    ],
+    [
+     "stare / dare",
+     "starò / darò",
+     "rimanere",
+     "rimarrò"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Usos",
+   "text": "Planes y predicciones: *L'anno prossimo farò un master*, *Domani pioverà*. Promesas: *Ti prometto che studierò*. **Suposición** sobre el presente: *Saranno le dieci* (serán las diez), *Sarà stanco* (estará cansado). Para el futuro cercano también vale el presente: *Domani parto*."
+  },
+  {
+   "t": "warn",
+   "title": "Quando y se + futuro",
+   "text": "Donde el español pone subjuntivo, el italiano pone futuro: *Quando arriverò, ti chiamerò* (cuando llegue, te llamaré). *Se avrò tempo, verrò* (si tengo tiempo, iré). En la lengua hablada también se oye el presente en las dos partes: *Quando arrivo, ti chiamo*."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "«Voy a estudiar» no se dice «vado a studiare» con sentido de futuro: usa el futuro o el presente (*studierò, studio*).",
+    "«Cuando termine» = *quando finirò* (nunca «quando finisca»).",
+    "Suposición igual que en español: *¿Dónde estará? = Dove sarà?*"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "L'anno prossimo farò un master a Milano.",
+   "es": "El año que viene haré un máster en Milán.",
+   "how": "fare → farò.",
+   "when": "Hablando de tus planes."
+  },
+  {
+   "it": "Domani pioverà tutto il giorno.",
+   "es": "Mañana lloverá todo el día.",
+   "how": "predicción: pioverà.",
+   "when": "Comentando la previsión del tiempo."
+  },
+  {
+   "it": "Quando arriverò a Roma, ti chiamerò.",
+   "es": "Cuando llegue a Roma, te llamaré.",
+   "how": "quando + futuro (no subjuntivo).",
+   "when": "Antes de un viaje."
+  },
+  {
+   "it": "Che ore sono? — Non so, saranno le dieci.",
+   "es": "¿Qué hora es? — No sé, serán las diez.",
+   "how": "futuro de suposición.",
+   "when": "Cuando no tienes reloj."
+  },
+  {
+   "it": "Ti prometto che studierò di più.",
+   "es": "Te prometo que estudiaré más.",
+   "how": "promesa con futuro.",
+   "when": "Haciendo una promesa."
+  },
+  {
+   "it": "Se avrò tempo, verrò alla festa.",
+   "es": "Si tengo tiempo, iré a la fiesta.",
+   "how": "se + futuro; venire → verrò.",
+   "when": "Respondiendo a una invitación."
+  },
+  {
+   "it": "Dove sarà Marco? Sarà ancora in ufficio.",
+   "es": "¿Dónde estará Marco? Estará todavía en la oficina.",
+   "how": "suposición sobre el presente.",
+   "when": "Cuando alguien tarda."
+  },
+  {
+   "it": "Fra due anni finiremo l'università.",
+   "es": "Dentro de dos años terminaremos la universidad.",
+   "how": "fra + tiempo + futuro.",
+   "when": "Hablando de estudios."
+  }
+ ],
+ "vocab": [
+  "prossimo",
+  "domani",
+  "dopodomani",
+  "promettere",
+  "forse",
+  "progetto",
+  "laurearsi",
+  "previsioni",
+  "master",
+  "sicuro"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Domani io ___ (parlare) con il professore.",
+   "answer": [
+    "parlerò"
+   ],
+   "explain": "-are → -erò: parlerò (con tilde).",
+   "tag": "futuro-forme",
+   "hint": "-are → -er-."
+  },
+  {
+   "id": "g2",
+   "type": "fill",
+   "prompt": "Tu ___ (prendere) il treno?",
+   "answer": [
+    "prenderai"
+   ],
+   "explain": "-ere → -erai.",
+   "tag": "futuro-forme",
+   "hint": "tu → -erai."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Noi ___ a Roma a giugno.",
+   "options": [
+    "andremo",
+    "anderemo",
+    "andaremo"
+   ],
+   "answer": 0,
+   "explain": "andare → andremo (irregular).",
+   "tag": "futuro-irregolari",
+   "hint": "Futuro irregular."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "Loro ___ tardi.",
+   "options": [
+    "arriveranno",
+    "arrivaranno",
+    "arriverano"
+   ],
+   "answer": 0,
+   "explain": "-are → -eranno.",
+   "tag": "futuro-forme",
+   "hint": "Doble n."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "Domani ___ (io, cercare) un lavoro.",
+   "answer": [
+    "cercherò"
+   ],
+   "explain": "-care añade h: cercherò.",
+   "tag": "futuro-forme",
+   "hint": "Mantén el sonido /k/."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Cuando llegue, te llamaré».",
+   "words": [
+    "Quando",
+    "arriverò,",
+    "chiamerò",
+    "ti"
+   ],
+   "answer": [
+    "Quando arriverò, ti chiamerò"
+   ],
+   "explain": "quando + futuro, sin subjuntivo.",
+   "tag": "futuro-quando",
+   "hint": "Empieza por «Quando»."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "El año que viene viviré en Italia.",
+   "answer": [
+    "L'anno prossimo vivrò in Italia.",
+    "L'anno prossimo abiterò in Italia.",
+    "Il prossimo anno vivrò in Italia.",
+    "Il prossimo anno abiterò in Italia."
+   ],
+   "explain": "vivere → vivrò; el año que viene = l'anno prossimo.",
+   "tag": "futuro-irregolari"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Voi ___ (essere) a casa stasera?",
+   "answer": [
+    "sarete"
+   ],
+   "explain": "essere → sarete.",
+   "tag": "futuro-irregolari"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Domani io mangierò con i miei genitori.",
+   "answer": 2,
+   "wrong": "mangierò",
+   "fix": "mangerò",
+   "explain": "-giare pierde la i en el futuro: mangerò.",
+   "tag": "futuro-forme"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Cuando tenga tiempo, te escribiré:",
+   "options": [
+    "Quando avrò tempo, ti scriverò.",
+    "Quando abbia tempo, ti scriverò.",
+    "Quando avrei tempo, ti scriverò."
+   ],
+   "answer": 0,
+   "explain": "quando + futuro (avrò), nunca subjuntivo ni condicional.",
+   "tag": "futuro-quando"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Che ore sono? Non lo so, ___ (essere) le otto.",
+   "answer": [
+    "saranno"
+   ],
+   "explain": "Suposición sobre el presente: saranno.",
+   "tag": "futuro-supposizione"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Mañana iré al médico.",
+   "answer": [
+    "Domani andrò dal medico.",
+    "Domani vado dal medico."
+   ],
+   "explain": "andare → andrò (o presente para el futuro cercano).",
+   "tag": "futuro-irregolari"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Si mañana llueve, nos quedaremos en casa:",
+   "options": [
+    "Se domani pioverà, resteremo a casa.",
+    "Se domani piova, resteremo a casa.",
+    "Se domani pioverebbe, resteremo a casa."
+   ],
+   "answer": 0,
+   "explain": "se + futuro, no subjuntivo ni condicional.",
+   "tag": "futuro-quando"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "L'anno prossimo noi ___ (fare) un viaggio in Sicilia.",
+    "answer": [
+     "faremo"
+    ],
+    "explain": "fare → faremo.",
+    "tag": "futuro-irregolari"
+   },
+   {
+    "id": "c2",
+    "type": "fill",
+    "prompt": "Tu ___ (venire) con noi?",
+    "answer": [
+     "verrai"
+    ],
+    "explain": "venire → verrai (doble r).",
+    "tag": "futuro-irregolari"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Cuando termine la carrera, buscaré trabajo.",
+    "answer": [
+     "Quando finirò l'università, cercherò lavoro.",
+     "Quando finirò l'università, cercherò un lavoro.",
+     "Quando mi laureerò, cercherò lavoro.",
+     "Quando mi laureerò, cercherò un lavoro."
+    ],
+    "explain": "quando + futuro en las dos partes.",
+    "tag": "futuro-quando"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Domani io pagarò il conto.",
+    "answer": 2,
+    "wrong": "pagarò",
+    "fix": "pagherò",
+    "explain": "-gare: pagherò (a → e y h).",
+    "tag": "futuro-forme"
+   },
+   {
+    "id": "c5",
+    "type": "mc",
+    "prompt": "¿Dónde estará Luca? (suposición)",
+    "options": [
+     "Dove sarà Luca?",
+     "Dove sia Luca?",
+     "Dove starebbe Luca?"
+    ],
+    "answer": 0,
+    "explain": "Futuro de suposición: sarà.",
+    "tag": "futuro-supposizione"
+   },
+   {
+    "id": "c6",
+    "type": "fill",
+    "prompt": "Loro ___ (dovere) partire presto.",
+    "answer": [
+     "dovranno"
+    ],
+    "explain": "dovere → dovranno.",
+    "tag": "futuro-irregolari"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Mañana lloverá todo el día».",
+    "words": [
+     "pioverà",
+     "tutto",
+     "Domani",
+     "giorno",
+     "il"
+    ],
+    "answer": [
+     "Domani pioverà tutto il giorno"
+    ],
+    "explain": "piovere → pioverà.",
+    "tag": "futuro-forme"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Piani per l'estate",
+  "context": "Dos estudiantes hablan de sus planes para el verano.",
+  "lines": [
+   {
+    "who": "Matteo",
+    "voice": "rounded",
+    "text": "Che cosa farai quest'estate, Giorgia?"
+   },
+   {
+    "who": "Giorgia",
+    "voice": "airy",
+    "text": "A luglio lavorerò in un campeggio in Toscana. E tu?"
+   },
+   {
+    "who": "Matteo",
+    "voice": "rounded",
+    "text": "Io andrò in Spagna: farò un corso di spagnolo a Valencia."
+   },
+   {
+    "who": "Giorgia",
+    "voice": "airy",
+    "text": "Che bello! Quanto tempo resterai?"
+   },
+   {
+    "who": "Matteo",
+    "voice": "rounded",
+    "text": "Un mese. Quando tornerò, comincerò a scrivere la tesi."
+   },
+   {
+    "who": "Giorgia",
+    "voice": "airy",
+    "text": "Allora ci vedremo a settembre!"
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Dónde trabajará Giorgia?",
+    "options": [
+     "En un camping de Toscana",
+     "En un hotel en Valencia",
+     "En una oficina"
+    ],
+    "answer": 0,
+    "explain": "«Lavorerò in un campeggio in Toscana.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué hará Matteo en Valencia?",
+    "options": [
+     "Un curso de español",
+     "Unas prácticas",
+     "Vacaciones con amigos"
+    ],
+    "answer": 0,
+    "explain": "«Farò un corso di spagnolo a Valencia.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué hará cuando vuelva?",
+    "options": [
+     "Empezará a escribir la tesis",
+     "Buscará trabajo",
+     "Se irá a Toscana"
+    ],
+    "answer": 0,
+    "explain": "«Quando tornerò, comincerò a scrivere la tesi.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "campeggio",
+   "tesi",
+   "corso"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 frases sobre tus planes para el año que viene: qué harás, dónde vivirás, qué estudiarás y qué pasará «quando…» y «se…».",
+  "min": 6
+ },
+ "summary": [
+  "-erò, -erai, -erà, -eremo, -erete, -eranno · dormirò",
+  "cercherò, pagherò · comincerò, mangerò",
+  "sarò, avrò, andrò, farò, verrò, vorrò, potrò, dovrò, vedrò, berrò",
+  "Quando arriverò, ti chiamerò · Se avrò tempo, verrò",
+  "Suposición: saranno le dieci"
+ ]
+}

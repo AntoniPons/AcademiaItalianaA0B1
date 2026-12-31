@@ -1,0 +1,520 @@
+{
+ "id": "l-b1-cong-pass",
+ "module": "b1-cong-pass",
+ "level": "B1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Congiuntivo passato",
+ "it": "Il congiuntivo passato",
+ "intro": {
+  "what": "El congiuntivo passato (abbia fatto, sia arrivato) y la concordancia de tiempos básica: qué forma usar según si la acción de la subordinada es simultánea, anterior o posterior.",
+  "why": "Sirve para opinar o dudar sobre algo que ya ha pasado: «credo che sia già partito», «spero che tu abbia dormito bene».",
+  "prior": "Congiuntivo presente y passato prossimo.",
+  "minutes": 45
+ },
+ "objectives": [
+  "Formar el congiuntivo passato",
+  "Elegir entre congiuntivo presente y passato según el momento de la acción",
+  "Conocer la concordancia con verbo principal en pasado"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Forma: congiuntivo di avere / essere + participio",
+   "head": [
+    "Persona",
+    "fare",
+    "partire"
+   ],
+   "rows": [
+    [
+     "che io",
+     "abbia fatto",
+     "sia partito/a"
+    ],
+    [
+     "che tu",
+     "abbia fatto",
+     "sia partito/a"
+    ],
+    [
+     "che lui, lei",
+     "abbia fatto",
+     "sia partito/a"
+    ],
+    [
+     "che noi",
+     "abbiamo fatto",
+     "siamo partiti/e"
+    ],
+    [
+     "che voi",
+     "abbiate fatto",
+     "siate partiti/e"
+    ],
+    [
+     "che loro",
+     "abbiano fatto",
+     "siano partiti/e"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Contemporaneità o anteriorità",
+   "text": "Con el verbo principal en presente: si la acción es **simultánea o futura**, congiuntivo presente (*Penso che Marco **sia** a casa*); si es **anterior**, congiuntivo passato (*Penso che Marco **sia andato** a casa*). Para lo futuro también se usa el futuro de indicativo: *Penso che **arriverà** domani*."
+  },
+  {
+   "t": "table",
+   "caption": "Concordanza dei tempi (base)",
+   "head": [
+    "Principal",
+    "Simultánea",
+    "Anterior",
+    "Posterior"
+   ],
+   "rows": [
+    [
+     "Penso (presente)",
+     "che sia",
+     "che sia stato",
+     "che sia / che sarà"
+    ],
+    [
+     "Pensavo (pasado)",
+     "che fosse",
+     "che fosse stato",
+     "che sarebbe stato"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Con il verbo principale al passato",
+   "text": "Si el verbo principal está en pasado (*pensavo, volevo, credevo*), se usa el **congiuntivo imperfetto** (*fosse, avesse, andasse*), que verás a fondo en la lección del periodo hipotético: *Pensavo che tu **fossi** spagnolo*. Lo anterior va en **congiuntivo trapassato**: *Pensavo che **fossi** già **partito***."
+  },
+  {
+   "t": "compare",
+   "title": "Confronto con lo spagnolo",
+   "items": [
+    "Espero que hayas dormido bien = *spero che tu **abbia dormito** bene* (igual que el español).",
+    "Creo que ha salido = *credo che **sia uscito*** (el español usa indicativo).",
+    "Pensaba que eras español = *pensavo che **fossi** spagnolo*."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**In breve:** il congiuntivo passato esprime un'azione anteriore rispetto a un verbo principale al presente: *Mi dispiace che tu non sia venuto*."
+  }
+ ],
+ "examples": [
+  {
+   "it": "Spero che tu abbia dormito bene.",
+   "es": "Espero que hayas dormido bien.",
+   "how": "acción anterior → congiuntivo passato.",
+   "when": "Por la mañana con un invitado."
+  },
+  {
+   "it": "Credo che Luca sia già partito.",
+   "es": "Creo que Luca ya se ha ido.",
+   "how": "partire con essere.",
+   "when": "Buscando a alguien."
+  },
+  {
+   "it": "Mi dispiace che non siate venuti alla festa.",
+   "es": "Siento que no vinierais a la fiesta.",
+   "how": "emoción + acción pasada.",
+   "when": "Al día siguiente de una fiesta."
+  },
+  {
+   "it": "È possibile che abbiano chiuso la strada.",
+   "es": "Es posible que hayan cortado la calle.",
+   "how": "impersonal + congiuntivo passato.",
+   "when": "En un atasco."
+  },
+  {
+   "it": "Non sono sicuro che abbia capito.",
+   "es": "No estoy seguro de que lo haya entendido.",
+   "how": "duda sobre algo pasado.",
+   "when": "Después de explicar algo."
+  },
+  {
+   "it": "Benché abbia studiato molto, non ha passato l'esame.",
+   "es": "Aunque ha estudiado mucho, no ha aprobado el examen.",
+   "how": "benché + congiuntivo passato.",
+   "when": "Hablando de un compañero."
+  },
+  {
+   "it": "Pensavo che tu fossi in vacanza.",
+   "es": "Pensaba que estabas de vacaciones.",
+   "how": "principal en pasado → congiuntivo imperfetto.",
+   "when": "Encontrando a alguien por sorpresa."
+  },
+  {
+   "it": "Sembra che il governo abbia cambiato idea.",
+   "es": "Parece que el gobierno ha cambiado de idea.",
+   "how": "sembra che + congiuntivo passato.",
+   "when": "Comentando las noticias."
+  }
+ ],
+ "vocab": [
+  "sembrare-che",
+  "strano",
+  "peccato",
+  "temere",
+  "chiudere-strada",
+  "idea",
+  "vacanza",
+  "elezioni",
+  "vincere",
+  "ammettere"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Spero che voi ___ (divertirsi) alla festa.",
+   "answer": [
+    "vi siate divertiti",
+    "vi siate divertite"
+   ],
+   "explain": "Reflexivo con essere; acción anterior.",
+   "tag": "cong-pass-forme",
+   "hint": "vi + siate + participio."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "Credo che Anna ___ già partita.",
+   "options": [
+    "sia",
+    "abbia",
+    "è"
+   ],
+   "answer": 0,
+   "explain": "partire con essere + congiuntivo: sia partita.",
+   "tag": "cong-pass-forme",
+   "hint": "Auxiliar essere."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Penso che loro ___ (llegarán mañana).",
+   "options": [
+    "arrivino domani",
+    "siano arrivati domani",
+    "fossero arrivati domani"
+   ],
+   "answer": 0,
+   "explain": "Acción posterior: congiuntivo presente (o futuro).",
+   "tag": "cong-pass-concordanza",
+   "hint": "Mañana = posterior."
+  },
+  {
+   "id": "g4",
+   "type": "fill",
+   "prompt": "È strano che Marco non ___ (chiamare).",
+   "answer": [
+    "abbia chiamato"
+   ],
+   "explain": "Acción anterior → congiuntivo passato.",
+   "tag": "cong-pass-forme",
+   "hint": "avere en congiuntivo + participio."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "Pensaba que eras italiano:",
+   "options": [
+    "Pensavo che fossi italiano.",
+    "Pensavo che sia italiano.",
+    "Pensavo che sei italiano."
+   ],
+   "answer": 0,
+   "explain": "Principal en pasado → congiuntivo imperfetto.",
+   "tag": "cong-pass-concordanza",
+   "hint": "Principal en pasado."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Espero que hayas entendido».",
+   "words": [
+    "capito",
+    "Spero",
+    "abbia",
+    "che",
+    "tu"
+   ],
+   "answer": [
+    "Spero che tu abbia capito"
+   ],
+   "explain": "spero che + congiuntivo passato.",
+   "tag": "cong-pass-forme",
+   "hint": "Spero che tu…"
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Es una pena que no hayas venido.",
+   "answer": [
+    "È un peccato che tu non sia venuto.",
+    "È un peccato che tu non sia venuta.",
+    "Peccato che tu non sia venuto.",
+    "Peccato che tu non sia venuta."
+   ],
+   "explain": "Emoción + acción anterior.",
+   "tag": "cong-pass-forme"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Sembra che il governo ___ (cambiare) la legge.",
+   "answer": [
+    "abbia cambiato"
+   ],
+   "explain": "sembra che + congiuntivo passato.",
+   "tag": "cong-pass-forme"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Mi dispiace che non sei potuto venire.",
+   "answer": 4,
+   "wrong": "sei",
+   "fix": "sia",
+   "explain": "Emoción → congiuntivo: «che non sia potuto venire».",
+   "tag": "cong-pass-forme"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Creo que ahora está en casa (simultáneo):",
+   "options": [
+    "Credo che adesso sia a casa.",
+    "Credo che adesso sia stato a casa.",
+    "Credo che adesso fosse a casa."
+   ],
+   "answer": 0,
+   "explain": "Simultáneo con principal en presente → congiuntivo presente.",
+   "tag": "cong-pass-concordanza"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Benché ___ (loro, studiare) tanto, non hanno superato l'esame.",
+   "answer": [
+    "abbiano studiato"
+   ],
+   "explain": "benché + congiuntivo passato.",
+   "tag": "cong-pass-forme"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Me temo que han perdido el tren.",
+   "answer": [
+    "Temo che abbiano perso il treno.",
+    "Ho paura che abbiano perso il treno."
+   ],
+   "explain": "temere che + congiuntivo passato.",
+   "tag": "cong-pass-forme"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "No creía que fuera tan difícil:",
+   "options": [
+    "Non credevo che fosse così difficile.",
+    "Non credevo che sia così difficile.",
+    "Non credevo che è così difficile."
+   ],
+   "answer": 0,
+   "explain": "Principal en pasado → congiuntivo imperfetto.",
+   "tag": "cong-pass-concordanza"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Non sono sicura che lui ___ (leggere) il messaggio.",
+    "answer": [
+     "abbia letto"
+    ],
+    "explain": "Duda sobre algo pasado.",
+    "tag": "cong-pass-forme"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Es posible que hayan ganado:",
+    "options": [
+     "È possibile che abbiano vinto.",
+     "È possibile che hanno vinto.",
+     "È possibile che siano vinti."
+    ],
+    "answer": 0,
+    "explain": "vincere con avere; congiuntivo passato.",
+    "tag": "cong-pass-forme"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Pensaba que ya te habías ido.",
+    "answer": [
+     "Pensavo che fossi già partito.",
+     "Pensavo che fossi già partita.",
+     "Pensavo che te ne fossi già andato.",
+     "Pensavo che te ne fossi già andata."
+    ],
+    "explain": "Principal en pasado + anterior → congiuntivo trapassato.",
+    "tag": "cong-pass-concordanza"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Credo che Laura ha già mangiato.",
+    "answer": 3,
+    "wrong": "ha",
+    "fix": "abbia",
+    "explain": "Opinión → congiuntivo: «abbia già mangiato».",
+    "tag": "cong-pass-forme"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Mi sembra che voi ___ (arrivare) in ritardo anche ieri.",
+    "answer": [
+     "siate arrivati"
+    ],
+    "explain": "arrivare con essere; voi → siate.",
+    "tag": "cong-pass-forme"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "¿Qué frase es correcta?",
+    "options": [
+     "Spero che abbiate trovato casa.",
+     "Spero che avete trovato casa.",
+     "Spero che troviate stato casa."
+    ],
+    "answer": 0,
+    "explain": "spero che + congiuntivo passato.",
+    "tag": "cong-pass-forme"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Parece que ha llovido».",
+    "words": [
+     "che",
+     "piovuto",
+     "sia",
+     "Sembra"
+    ],
+    "answer": [
+     "Sembra che sia piovuto",
+     "Sembra che abbia piovuto"
+    ],
+    "explain": "sembra che + congiuntivo passato.",
+    "tag": "cong-pass-forme"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Dopo le elezioni",
+  "context": "Dos amigos comentan los resultados de unas elecciones municipales.",
+  "lines": [
+   {
+    "who": "Franco",
+    "voice": "rounded",
+    "text": "Hai visto i risultati? Sembra che abbia vinto la lista civica."
+   },
+   {
+    "who": "Paola",
+    "voice": "airy",
+    "text": "Sì, ma credo che abbia votato meno della metà dei cittadini."
+   },
+   {
+    "who": "Franco",
+    "voice": "rounded",
+    "text": "È un peccato che così tanta gente non sia andata a votare."
+   },
+   {
+    "who": "Paola",
+    "voice": "airy",
+    "text": "Penso che molti non si siano sentiti rappresentati dai partiti tradizionali."
+   },
+   {
+    "who": "Franco",
+    "voice": "rounded",
+    "text": "Può darsi. Speriamo almeno che la nuova giunta mantenga le promesse."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Quién parece haber ganado?",
+    "options": [
+     "Una lista cívica",
+     "El partido tradicional",
+     "Nadie todavía"
+    ],
+    "answer": 0,
+    "explain": "«Sembra che abbia vinto la lista civica.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué cree Paola sobre la participación?",
+    "options": [
+     "Que ha votado menos de la mitad",
+     "Que ha votado todo el mundo",
+     "Que ha sido récord"
+    ],
+    "answer": 0,
+    "explain": "«Credo che abbia votato meno della metà dei cittadini.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "Según Paola, ¿por qué no han votado muchos?",
+    "options": [
+     "No se han sentido representados",
+     "Estaban de vacaciones",
+     "No sabían dónde votar"
+    ],
+    "answer": 0,
+    "explain": "«Penso che molti non si siano sentiti rappresentati.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "cittadino",
+   "partito",
+   "mantenere"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 frases reaccionando a noticias recientes de tu ciudad: opina o duda sobre lo que ha pasado (penso che abbia…, sembra che sia…, mi dispiace che…) y añade una frase con el principal en pasado (pensavo che fosse…).",
+  "min": 6
+ },
+ "summary": [
+  "abbia / sia + participio",
+  "Principal en presente: simultánea → presente · anterior → passato",
+  "Principal en pasado → congiuntivo imperfetto (fosse) o trapassato (fosse stato)",
+  "Creo que ha salido = credo che sia uscito"
+ ]
+}

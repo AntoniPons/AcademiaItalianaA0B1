@@ -1,0 +1,531 @@
+{
+ "id": "l-b1-esame",
+ "module": "b1-esame",
+ "level": "B1",
+ "competences": [
+  "reading",
+  "grammar",
+  "listening",
+  "writing"
+ ],
+ "title": "Examen B1",
+ "it": "Esame B1",
+ "intro": {
+  "what": "La prueba final de la academia en tres combates: comprensión de un artículo de opinión, gramática y vocabulario del B1, y un examen final contra el jefe del mundo infernal. Después, una escucha y una redacción argumentativa.",
+  "why": "El nivel B1 se reconoce al aprobar este examen: significa que ya puedes usar el italiano de forma independiente, no solo conocer sus reglas.",
+  "prior": "Todas las casetas del mundo B1.",
+  "minutes": 80
+ },
+ "objectives": [
+  "Comprensión lectora: entender un artículo de opinión y distinguir hechos, argumentos y conclusiones",
+  "Gramática y vocabulario: trapassato, futuro anteriore, condizionale passato, congiuntivo, periodo hipotético, pronombres combinados, relativos, pasiva, gerundio, discurso indirecto e impersonales",
+  "Comprensión auditiva: seguir una conversación con opiniones contrapuestas",
+  "Expresión escrita: defender una opinión con argumentos"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Il congiuntivo, di un vistazo",
+   "head": [
+    "",
+    "Presente",
+    "Passato",
+    "Imperfetto"
+   ],
+   "rows": [
+    [
+     "essere",
+     "sia",
+     "sia stato",
+     "fossi"
+    ],
+    [
+     "avere",
+     "abbia",
+     "abbia avuto",
+     "avessi"
+    ],
+    [
+     "parlare",
+     "parli",
+     "abbia parlato",
+     "parlassi"
+    ],
+    [
+     "fare",
+     "faccia",
+     "abbia fatto",
+     "facessi"
+    ],
+    [
+     "Cuándo",
+     "opinión, deseo, duda, emoción, benché…",
+     "acción anterior",
+     "principal en pasado, se + hipótesis"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "caption": "Il periodo ipotetico",
+   "head": [
+    "Tipo",
+    "Esquema",
+    "Ejemplo"
+   ],
+   "rows": [
+    [
+     "Real",
+     "se + presente → presente / futuro",
+     "*Se piove, resto a casa.*"
+    ],
+    [
+     "Posible",
+     "se + cong. imperfetto → condizionale",
+     "*Se potessi, viaggerei.*"
+    ],
+    [
+     "Irreal",
+     "se + cong. trapassato → condizionale passato",
+     "*Se avessi studiato, avrei passato l'esame.*"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Tempi del passato e del futuro",
+   "text": "*Avevo già mangiato* (trapassato) · *Quando avrò finito* (futuro anteriore) · *Sarei venuto, ma…* (condizionale passato) · *Ha detto che sarebbe venuto* (futuro en el pasado)."
+  },
+  {
+   "t": "rule",
+   "title": "Strutture del B1",
+   "text": "Combinados: *te lo, glielo, me ne vado* · Relativos: *che, cui, il quale, il cui* · Pasiva: *è stato approvato, viene prodotto, va compilato* · Gerundio: *sto studiando, sto per partire* · Indirecto: *mi ha detto di aspettare* · Impersonal: *ci si alza, si è stanchi, è importante che*."
+  },
+  {
+   "t": "list",
+   "title": "Antes de empezar",
+   "items": [
+    "Parte 1: lee el artículo con calma; durante el combate puedes volver a verlo con la tecla R o desde el menú.",
+    "Parte 2 y Parte 3: necesitas al menos un 80 % de aciertos en cada combate, como siempre.",
+    "Después del examen final, completa la escucha y, si estás en Claude, la redacción argumentativa."
+   ]
+  }
+ ],
+ "examples": [],
+ "vocab": [
+  "trappola",
+  "inquinato",
+  "videochiamata",
+  "diritto",
+  "obbligo"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "¿Cuándo empezaron muchos italianos a trabajar desde casa?",
+   "options": [
+    "Durante la pandemia",
+    "Hace veinte años",
+    "Después de una reforma laboral"
+   ],
+   "answer": 0,
+   "explain": "«Durante la pandemia moltissimi italiani hanno cominciato a lavorare da casa.»",
+   "tag": "otro"
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "¿Qué ventajas menciona el autor?",
+   "options": [
+    "No perder horas en el tráfico y ahorrar en transporte",
+    "Cobrar más y trabajar menos",
+    "Viajar más a menudo"
+   ],
+   "answer": 0,
+   "explain": "«Non perde ore nel traffico, risparmia sui trasporti…»",
+   "tag": "otro"
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Según el texto, ¿qué pasaría si las empresas redujeran las oficinas?",
+   "options": [
+    "Las ciudades estarían menos contaminadas",
+    "Subirían los alquileres",
+    "Habría más paro"
+   ],
+   "answer": 0,
+   "explain": "«Se le aziende riducessero gli uffici, le città sarebbero meno inquinate.»",
+   "tag": "otro"
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "¿Qué problemas dicen tener muchos trabajadores?",
+   "options": [
+    "Se sienten solos y no consiguen separar vida privada y trabajo",
+    "No tienen ordenador",
+    "Trabajan menos horas"
+   ],
+   "answer": 0,
+   "explain": "«Affermano di sentirsi soli e di non riuscire a separare la vita privata dal lavoro.»",
+   "tag": "otro"
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "¿Qué propone el autor?",
+   "options": [
+    "Un modelo mixto, con dos o tres días en la oficina",
+    "Volver siempre a la oficina",
+    "Trabajar solo desde casa"
+   ],
+   "answer": 0,
+   "explain": "«La soluzione migliore è un modello misto… due o tre giorni alla settimana.»",
+   "tag": "otro"
+  },
+  {
+   "id": "g6",
+   "type": "mc",
+   "prompt": "¿Quién debería decidir las reglas, según el autor?",
+   "options": [
+    "Las empresas y los sindicatos juntos",
+    "Solo el gobierno",
+    "Cada trabajador"
+   ],
+   "answer": 0,
+   "explain": "«Che le regole vengano decise insieme da aziende e sindacati.»",
+   "tag": "otro"
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "fill",
+   "prompt": "Quando sono arrivato, la riunione ___ (già cominciare).",
+   "answer": [
+    "era già cominciata"
+   ],
+   "explain": "Anterior a otro pasado: trapassato con essere.",
+   "tag": "trapassato-uso"
+  },
+  {
+   "id": "a2",
+   "type": "mc",
+   "prompt": "Penso che il governo ___ cambiare la legge.",
+   "options": [
+    "debba",
+    "deve",
+    "dovrebbe stato"
+   ],
+   "answer": 0,
+   "explain": "Penso che + congiuntivo: debba.",
+   "tag": "cong-pres-uso"
+  },
+  {
+   "id": "a3",
+   "type": "mc",
+   "prompt": "Se ___ più tempo, studierei il cinese.",
+   "options": [
+    "avessi",
+    "avrei",
+    "ho avuto"
+   ],
+   "answer": 0,
+   "explain": "Hipótesis posible: se + congiuntivo imperfetto.",
+   "tag": "ipotetico-possibile"
+  },
+  {
+   "id": "a4",
+   "type": "fill",
+   "prompt": "Mi ha promesso che mi ___ (aiutare).",
+   "answer": [
+    "avrebbe aiutato"
+   ],
+   "explain": "Futuro en el pasado: condizionale passato.",
+   "tag": "cond-passato-futuro"
+  },
+  {
+   "id": "a5",
+   "type": "mc",
+   "prompt": "Il libro? ___ ho prestato ieri (a él).",
+   "options": [
+    "Gliel'",
+    "Gli l'",
+    "Lo gli"
+   ],
+   "answer": 0,
+   "explain": "gli + lo = glielo → gliel'ho.",
+   "tag": "combinati-forme"
+  },
+  {
+   "id": "a6",
+   "type": "fill",
+   "prompt": "È la città in ___ sono nato.",
+   "answer": [
+    "cui"
+   ],
+   "explain": "Tras preposición: in cui.",
+   "tag": "relativi-che-cui"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "La riforma ___ approvata ieri.",
+   "options": [
+    "è stata",
+    "è venuta",
+    "ha stata"
+   ],
+   "answer": 0,
+   "explain": "Pasiva compuesta: è stata approvata.",
+   "tag": "passiva-essere"
+  },
+  {
+   "id": "a8",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Mi ha detto a aspettare qui.",
+   "answer": 3,
+   "wrong": "a",
+   "fix": "di",
+   "explain": "Orden en indirecto: di + infinitivo, «mi ha detto di aspettare qui».",
+   "tag": "indiretto-imperativo"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "translate",
+    "prompt": "Si hubiera sabido la verdad, no habría venido.",
+    "answer": [
+     "Se avessi saputo la verità, non sarei venuto.",
+     "Se avessi saputo la verità, non sarei venuta."
+    ],
+    "explain": "Irreal: congiuntivo trapassato + condizionale passato.",
+    "tag": "ipotetico-irreale"
+   },
+   {
+    "id": "c2",
+    "type": "fill",
+    "prompt": "Quando ___ (io, finire) l'università, farò un master.",
+    "answer": [
+     "avrò finito"
+    ],
+    "explain": "Futuro anteriore + futuro.",
+    "tag": "futuro-ant-uso"
+   },
+   {
+    "id": "c3",
+    "type": "mc",
+    "prompt": "Me voy, es tarde:",
+    "options": [
+     "Me ne vado, è tardi.",
+     "Mi vado, è tardi.",
+     "Me lo vado, è tardi."
+    ],
+    "answer": 0,
+    "explain": "andarsene: me ne vado.",
+    "tag": "combinati-pronominali"
+   },
+   {
+    "id": "c4",
+    "type": "fill",
+    "prompt": "Benché ___ (essere) stanca, ha continuato a lavorare.",
+    "answer": [
+     "fosse"
+    ],
+    "explain": "Principal en pasado + benché → congiuntivo imperfetto.",
+    "tag": "cong-imperfetto-forme"
+   },
+   {
+    "id": "c5",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Ho deciso a cambiare lavoro.",
+    "answer": 2,
+    "wrong": "a",
+    "fix": "di",
+    "explain": "decidere di + infinitivo.",
+    "tag": "infinito-preposizioni"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Cuando uno está cansado, estudia mal:",
+    "options": [
+     "Quando si è stanchi, si studia male.",
+     "Quando si è stanco, si studia male.",
+     "Quando ci si è stanchi, si studia male."
+    ],
+    "answer": 0,
+    "explain": "si impersonal + adjetivo en plural.",
+    "tag": "impersonali-aggettivi"
+   },
+   {
+    "id": "c7",
+    "type": "translate",
+    "prompt": "Es importante que todos participen.",
+    "answer": [
+     "È importante che tutti partecipino."
+    ],
+    "explain": "Impersonal + congiuntivo.",
+    "tag": "impersonali-espressioni"
+   },
+   {
+    "id": "c8",
+    "type": "fill",
+    "prompt": "Mi ha chiesto ___ volevo restare a cena.",
+    "answer": [
+     "se"
+    ],
+    "explain": "Pregunta indirecta sí/no → se.",
+    "tag": "indiretto-domande"
+   },
+   {
+    "id": "c9",
+    "type": "mc",
+    "prompt": "Secondo me, questa proposta ___ dei rischi.",
+    "options": [
+     "ha",
+     "abbia",
+     "avesse"
+    ],
+    "answer": 0,
+    "explain": "Secondo me + indicativo.",
+    "tag": "argomentare-opinione"
+   },
+   {
+    "id": "c10",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Il modulo va compilata in stampatello.",
+    "answer": 3,
+    "wrong": "compilata",
+    "fix": "compilato",
+    "explain": "El participio concuerda con «il modulo»: va compilato.",
+    "tag": "passiva-andare"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Una scelta difficile",
+  "context": "Dos amigos hablan de si Chiara debe aceptar una beca en el extranjero.",
+  "lines": [
+   {
+    "who": "Chiara",
+    "voice": "airy",
+    "text": "Mi hanno offerto una borsa di studio a Lisbona, ma non so se accettarla."
+   },
+   {
+    "who": "Matteo",
+    "voice": "rounded",
+    "text": "Se fossi in te, non ci penserei due volte. È un'occasione che non capita spesso."
+   },
+   {
+    "who": "Chiara",
+    "voice": "airy",
+    "text": "Lo so, però ho paura che il mio ragazzo non la prenda bene. Ieri mi ha detto che avrebbe preferito che restassi qui."
+   },
+   {
+    "who": "Matteo",
+    "voice": "rounded",
+    "text": "Capisco, ma è importante che tu decida pensando al tuo futuro. E poi Lisbona non è così lontana."
+   },
+   {
+    "who": "Chiara",
+    "voice": "airy",
+    "text": "Hai ragione. Quando avrò parlato con lui, ti farò sapere che cosa ho deciso."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Qué le han ofrecido a Chiara?",
+    "options": [
+     "Una beca en Lisboa",
+     "Un trabajo en Madrid",
+     "Un piso en Roma"
+    ],
+    "answer": 0,
+    "explain": "«Mi hanno offerto una borsa di studio a Lisbona.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué haría Matteo?",
+    "options": [
+     "Aceptaría sin pensarlo",
+     "Lo rechazaría",
+     "Esperaría un año"
+    ],
+    "answer": 0,
+    "explain": "«Se fossi in te, non ci penserei due volte.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué le dijo su novio?",
+    "options": [
+     "Que habría preferido que se quedara",
+     "Que se iría con ella",
+     "Que le parecía bien"
+    ],
+    "answer": 0,
+    "explain": "«Mi ha detto che avrebbe preferito che restassi qui.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q4",
+    "type": "mc",
+    "prompt": "¿Cuándo le dirá Chiara lo que ha decidido?",
+    "options": [
+     "Cuando haya hablado con su novio",
+     "Mañana por la mañana",
+     "Cuando llegue a Lisboa"
+    ],
+    "answer": 0,
+    "explain": "«Quando avrò parlato con lui, ti farò sapere…»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "non-pensarci-due-volte",
+   "prenderla-bene",
+   "far-sapere"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe un texto argumentativo de 150-180 palabras: «¿Es mejor estudiar en tu ciudad o en el extranjero?». Presenta tu tesis, dos argumentos con ejemplos, una objeción que reconoces y rebates y una conclusión. Usa congiuntivo, un periodo hipotético y al menos cuatro conectores distintos.",
+  "min": 8
+ },
+ "summary": [
+  "Congiuntivo presente, passato e imperfetto: cuándo y cómo",
+  "Periodo hipotético real, posible e irreal",
+  "Trapassato, futuro anteriore y condizionale passato",
+  "Combinados, relativos, pasiva, gerundio, indirecto e impersonales",
+  "Argumentar: conectores, modo verbal y registro"
+ ],
+ "reading": {
+  "title": "Lavorare da casa: un sogno o una trappola?",
+  "text": [
+   "Durante la pandemia moltissimi italiani hanno cominciato a lavorare da casa. Quella che sembrava una soluzione temporanea è diventata, per molti, una nuova abitudine. Ma si tratta davvero di un progresso?",
+   "I vantaggi sono evidenti. Chi lavora da casa non perde ore nel traffico, risparmia sui trasporti e può organizzare meglio la propria giornata. Inoltre, se le aziende riducessero gli uffici, le città sarebbero meno inquinate.",
+   "Tuttavia, non tutto è così semplice. Molti lavoratori affermano di sentirsi soli e di non riuscire a separare la vita privata dal lavoro. Benché la tecnologia ci permetta di comunicare in ogni momento, una videochiamata non sostituisce una pausa caffè con i colleghi.",
+   "Secondo me, la soluzione migliore è un modello misto, in cui si lavori in ufficio due o tre giorni alla settimana. È importante, però, che le regole vengano decise insieme da aziende e sindacati: solo così il lavoro da casa sarà un diritto e non un obbligo."
+  ],
+  "es": [
+   "Durante la pandemia, muchísimos italianos empezaron a trabajar desde casa. Lo que parecía una solución temporal se ha convertido, para muchos, en una nueva costumbre. Pero ¿se trata realmente de un progreso?",
+   "Las ventajas son evidentes. Quien trabaja desde casa no pierde horas en el tráfico, ahorra en transporte y puede organizar mejor su jornada. Además, si las empresas redujeran las oficinas, las ciudades estarían menos contaminadas.",
+   "Sin embargo, no todo es tan sencillo. Muchos trabajadores afirman sentirse solos y no conseguir separar la vida privada del trabajo. Aunque la tecnología nos permita comunicarnos en cualquier momento, una videollamada no sustituye una pausa para el café con los compañeros.",
+   "En mi opinión, la mejor solución es un modelo mixto, en el que se trabaje en la oficina dos o tres días por semana. Es importante, sin embargo, que las reglas las decidan juntos empresas y sindicatos: solo así el teletrabajo será un derecho y no una obligación."
+  ]
+ },
+ "exam": true
+}

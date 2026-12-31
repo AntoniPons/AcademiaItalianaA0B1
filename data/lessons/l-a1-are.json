@@ -1,0 +1,512 @@
+{
+ "id": "l-a1-are",
+ "module": "a1-are",
+ "level": "A1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Presente: verbos en -ARE",
+ "it": "Presente dei verbi in -are",
+ "intro": {
+  "what": "El presente de los verbos regulares en -are (parlare, abitare, studiare, lavorare) y sus dos familias especiales: -care/-gare (cercare, pagare) e -iare (studiare, mangiare).",
+  "why": "Es el grupo de verbos más numeroso del italiano: con él ya puedes decir dónde vives, qué estudias, en qué trabajas y qué haces en tu tiempo libre.",
+  "prior": "Pronombres sujeto, essere y avere.",
+  "minutes": 40
+ },
+ "objectives": [
+  "Conjugar en presente cualquier verbo regular en -are",
+  "Escribir bien las formas de -care/-gare (cerchi, paghiamo) y de -iare (studi, mangi)",
+  "Pronunciar la tercera persona del plural con el acento en su sitio (PAR-la-no)",
+  "Evitar falsos amigos frecuentes: guardare, imparare, abitare"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Presente de los verbos en -ARE",
+   "head": [
+    "Pronombre",
+    "parlare",
+    "abitare",
+    "studiare"
+   ],
+   "rows": [
+    [
+     "io",
+     "parl**o**",
+     "abit**o**",
+     "studi**o**"
+    ],
+    [
+     "tu",
+     "parl**i**",
+     "abit**i**",
+     "stud**i**"
+    ],
+    [
+     "lui, lei, Lei",
+     "parl**a**",
+     "abit**a**",
+     "studi**a**"
+    ],
+    [
+     "noi",
+     "parl**iamo**",
+     "abit**iamo**",
+     "stud**iamo**"
+    ],
+    [
+     "voi",
+     "parl**ate**",
+     "abit**ate**",
+     "studi**ate**"
+    ],
+    [
+     "loro",
+     "parl**ano**",
+     "abit**ano**",
+     "studi**ano**"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Se quita -are y se añade la terminación",
+   "text": "Raíz + **-o, -i, -a, -iamo, -ate, -ano**. Como en español, el pronombre sujeto se suele omitir: *Parlo italiano* (hablo italiano). Se usa solo para contrastar: *Io lavoro, tu studi*."
+  },
+  {
+   "t": "rule",
+   "title": "El acento de «loro» no se mueve",
+   "text": "La tercera persona del plural lleva el acento en la misma sílaba que la primera del singular: *PAR-lo → PAR-la-no*, *À-bi-to → À-bi-ta-no*, *te-LÈ-fo-no → te-LÈ-fo-na-no*. Nunca «par-LA-no»."
+  },
+  {
+   "t": "rule",
+   "title": "-CARE y -GARE: una h para mantener el sonido",
+   "text": "Delante de **i** se añade una **h** para que la c y la g sigan sonando duras (/k/, /g/): *cercare → cerchi, cerchiamo*; *pagare → paghi, paghiamo*; *giocare → giochi, giochiamo*."
+  },
+  {
+   "t": "rule",
+   "title": "-IARE: una sola i",
+   "text": "Si la raíz acaba en i, no se escriben dos: *studiare → tu studi, noi studiamo*; *mangiare → mangi, mangiamo*; *cominciare → cominci, cominciamo*."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "*Guardare* = mirar, ver (la tele). «Guardar» se dice *mettere via* o *conservare*.",
+    "*Imparare* = aprender; *insegnare* = enseñar.",
+    "*Abitare* = vivir en un sitio (*abito a Palma*); *vivere* es más amplio (*vivere bene*).",
+    "*Giocare a* + deporte, sin artículo: *gioco a tennis*. Tocar un instrumento es *suonare*."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Parlo italiano e un po' di francese.",
+   "es": "Hablo italiano y un poco de francés.",
+   "how": "io → parlo; «un po' di» = un poco de.",
+   "when": "Al presentarte."
+  },
+  {
+   "it": "Dove abiti? — Abito a Valencia.",
+   "es": "¿Dónde vives? — Vivo en Valencia.",
+   "how": "abitare + a + ciudad.",
+   "when": "Conociendo a alguien."
+  },
+  {
+   "it": "Studiamo economia all'Università di Palma.",
+   "es": "Estudiamos economía en la Universidad de Palma.",
+   "how": "noi → studiamo (una sola i).",
+   "when": "Hablando de tus estudios."
+  },
+  {
+   "it": "Lavorate anche il sabato?",
+   "es": "¿Trabajáis también los sábados?",
+   "how": "voi → lavorate; «il sabato» = los sábados.",
+   "when": "Preguntando horarios."
+  },
+  {
+   "it": "I miei amici giocano a calcio la domenica.",
+   "es": "Mis amigos juegan al fútbol los domingos.",
+   "how": "loro → giocano (GIÒ-ca-no); giocare a + deporte.",
+   "when": "Contando planes."
+  },
+  {
+   "it": "Cerchi le chiavi? Sono sul tavolo.",
+   "es": "¿Buscas las llaves? Están en la mesa.",
+   "how": "cercare → cerchi, con h.",
+   "when": "En casa."
+  },
+  {
+   "it": "Mangiamo insieme stasera?",
+   "es": "¿Cenamos juntos esta noche?",
+   "how": "mangiare → mangiamo; «insieme» = juntos.",
+   "when": "Proponiendo un plan."
+  },
+  {
+   "it": "Paghi tu o pago io?",
+   "es": "¿Pagas tú o pago yo?",
+   "how": "pagare → paghi; el pronombre marca el contraste.",
+   "when": "Al pedir la cuenta."
+  }
+ ],
+ "vocab": [
+  "parlare",
+  "abitare",
+  "studiare",
+  "lavorare",
+  "cercare",
+  "pagare",
+  "mangiare",
+  "guardare",
+  "ascoltare",
+  "imparare",
+  "cominciare",
+  "giocare"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Io ___ (parlare) spagnolo e italiano.",
+   "answer": [
+    "parlo"
+   ],
+   "explain": "io → raíz + -o: parlo.",
+   "tag": "are-presente",
+   "hint": "io → -o."
+  },
+  {
+   "id": "g2",
+   "type": "fill",
+   "prompt": "Tu ___ (abitare) vicino alla stazione?",
+   "answer": [
+    "abiti"
+   ],
+   "explain": "tu → raíz + -i: abiti.",
+   "tag": "are-presente",
+   "hint": "tu → -i."
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "Noi ___ (studiare) insieme in biblioteca.",
+   "answer": [
+    "studiamo"
+   ],
+   "explain": "noi → -iamo; la i de la raíz no se repite: studiamo.",
+   "tag": "are-iare",
+   "hint": "Una sola i."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "Loro ___ in un ristorante.",
+   "options": [
+    "lavorano",
+    "lavorono",
+    "lavoran"
+   ],
+   "answer": 0,
+   "explain": "loro → -ano: lavorano (la-VÒ-ra-no).",
+   "tag": "are-presente",
+   "hint": "-are: loro → -ano."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "Tu ___ le chiavi?",
+   "options": [
+    "cerchi",
+    "cerci",
+    "cercai"
+   ],
+   "answer": 0,
+   "explain": "Delante de i se añade h para conservar el sonido /k/: cerchi.",
+   "tag": "are-care-gare",
+   "hint": "¿Cómo suena ci?"
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Pagamos con tarjeta».",
+   "words": [
+    "con",
+    "carta",
+    "Paghiamo",
+    "la"
+   ],
+   "answer": [
+    "Paghiamo con la carta"
+   ],
+   "explain": "pagare → paghiamo (con h); «con la carta» = con tarjeta.",
+   "tag": "are-care-gare",
+   "hint": "Verbo + con + la + carta."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Vivo en Palma.",
+   "answer": [
+    "Abito a Palma.",
+    "Io abito a Palma.",
+    "Vivo a Palma.",
+    "Io vivo a Palma."
+   ],
+   "explain": "abitare (o vivere) + a + ciudad: «Abito a Palma».",
+   "tag": "are-presente"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Voi ___ (mangiare) sempre così tardi?",
+   "answer": [
+    "mangiate"
+   ],
+   "explain": "voi → -ate: mangiate.",
+   "tag": "are-presente"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Tu studii molto per l'esame.",
+   "answer": 1,
+   "wrong": "studii",
+   "fix": "studi",
+   "explain": "Con -iare se escribe una sola i: «tu studi».",
+   "tag": "are-iare"
+  },
+  {
+   "id": "a4",
+   "type": "translate",
+   "prompt": "¿Qué miras?",
+   "answer": [
+    "Che cosa guardi?",
+    "Cosa guardi?",
+    "Che guardi?"
+   ],
+   "explain": "Mirar = guardare. «Mirare» significa apuntar.",
+   "tag": "are-presente"
+  },
+  {
+   "id": "a5",
+   "type": "mc",
+   "prompt": "Ellos juegan al tenis:",
+   "options": [
+    "Giocano a tennis.",
+    "Giocano al tennis.",
+    "Gioccano a tennis."
+   ],
+   "answer": 0,
+   "explain": "giocare a + deporte, sin artículo: «Giocano a tennis».",
+   "tag": "are-care-gare"
+  },
+  {
+   "id": "a6",
+   "type": "fill",
+   "prompt": "Il film ___ (cominciare) alle nove.",
+   "answer": [
+    "comincia"
+   ],
+   "explain": "lui/lei → -a: comincia.",
+   "tag": "are-presente"
+  },
+  {
+   "id": "a7",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Loro parlono molto bene l'inglese.",
+   "answer": 1,
+   "wrong": "parlono",
+   "fix": "parlano",
+   "explain": "Verbos en -are: loro → -ano. «Parlano».",
+   "tag": "are-presente"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Noi ___ (pagare) il conto.",
+    "answer": [
+     "paghiamo"
+    ],
+    "explain": "pagare → paghiamo: la h mantiene el sonido /g/.",
+    "tag": "are-care-gare"
+   },
+   {
+    "id": "c2",
+    "type": "fill",
+    "prompt": "Lei ___ (ascoltare) musica italiana.",
+    "answer": [
+     "ascolta"
+    ],
+    "explain": "lei → -a: ascolta.",
+    "tag": "are-presente"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Aprendemos italiano.",
+    "answer": [
+     "Impariamo l'italiano.",
+     "Impariamo italiano.",
+     "Noi impariamo l'italiano.",
+     "Noi impariamo italiano."
+    ],
+    "explain": "Aprender = imparare: «impariamo».",
+    "tag": "are-presente"
+   },
+   {
+    "id": "c4",
+    "type": "mc",
+    "prompt": "¿Dónde vivís?",
+    "options": [
+     "Dove abitate?",
+     "Dove abitiamo?",
+     "Dove abitano?"
+    ],
+    "answer": 0,
+    "explain": "voi → abitate.",
+    "tag": "are-presente"
+   },
+   {
+    "id": "c5",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Io mangi una pizza.",
+    "answer": 1,
+    "wrong": "mangi",
+    "fix": "mangio",
+    "explain": "io → -o: «Io mangio».",
+    "tag": "are-presente"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Tu ___ un lavoro?",
+    "options": [
+     "cerchi",
+     "cerci",
+     "cerche"
+    ],
+    "answer": 0,
+    "explain": "cercare → cerchi (con h).",
+    "tag": "are-care-gare"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Trabajo en un banco».",
+    "words": [
+     "in",
+     "Lavoro",
+     "una",
+     "banca"
+    ],
+    "answer": [
+     "Lavoro in una banca"
+    ],
+    "explain": "El banco (entidad) es «la banca»; «il banco» es el pupitre o el mostrador.",
+    "tag": "are-presente"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Nuova coinquilina",
+  "context": "En el piso que comparten en Bolonia, dos estudiantes se conocen el primer día.",
+  "lines": [
+   {
+    "who": "Giulia",
+    "voice": "airy",
+    "text": "Ciao, sono Giulia. Anche tu studi qui a Bologna?"
+   },
+   {
+    "who": "Marco",
+    "voice": "rounded",
+    "text": "Sì, studio economia. E tu?"
+   },
+   {
+    "who": "Giulia",
+    "voice": "airy",
+    "text": "Io studio lingue. La mattina lavoro in un bar vicino alla stazione."
+   },
+   {
+    "who": "Marco",
+    "voice": "rounded",
+    "text": "Brava! Io invece la sera gioco a calcetto con gli amici."
+   },
+   {
+    "who": "Giulia",
+    "voice": "airy",
+    "text": "Allora stasera mangiamo insieme? Cucino io!"
+   },
+   {
+    "who": "Marco",
+    "voice": "rounded",
+    "text": "Perfetto, compro io il vino."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Qué estudia Marco?",
+    "options": [
+     "Economía",
+     "Lenguas",
+     "Derecho"
+    ],
+    "answer": 0,
+    "explain": "«Studio economia.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Dónde trabaja Giulia por la mañana?",
+    "options": [
+     "En un bar cerca de la estación",
+     "En una biblioteca",
+     "En la universidad"
+    ],
+    "answer": 0,
+    "explain": "«La mattina lavoro in un bar vicino alla stazione.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué va a comprar Marco?",
+    "options": [
+     "El vino",
+     "La pizza",
+     "El pan"
+    ],
+    "answer": 0,
+    "explain": "«Compro io il vino.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "calcetto",
+   "cucinare",
+   "invece"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 5 frases sobre tu semana con verbos en -are: dónde vives, qué estudias, si trabajas, qué miras o escuchas y a qué juegas.",
+  "min": 5
+ },
+ "summary": [
+  "parlo, parli, parla, parliamo, parlate, parlano",
+  "loro: el acento no se mueve (PAR-la-no, À-bi-ta-no)",
+  "-care/-gare: cerchi, paghiamo (h para el sonido duro)",
+  "-iare: studi, mangi (una sola i)",
+  "Falsos amigos: guardare = mirar; imparare = aprender"
+ ]
+}

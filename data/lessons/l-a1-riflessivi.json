@@ -1,0 +1,545 @@
+{
+ "id": "l-a1-riflessivi",
+ "module": "a1-riflessivi",
+ "level": "A1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Verbos reflexivos y rutina",
+ "it": "Verbi riflessivi e routine",
+ "intro": {
+  "what": "El presente de los verbos reflexivos (alzarsi, svegliarsi, vestirsi) y cómo contar tu rutina diaria, con las diferencias más traicioneras respecto al español.",
+  "why": "Para contar un día normal (me despierto, me levanto, me visto, me acuesto) necesitas los reflexivos, y algunos no coinciden con el español.",
+  "prior": "El presente regular e irregular.",
+  "minutes": 40
+ },
+ "objectives": [
+  "Conjugar verbos reflexivos en presente",
+  "Contar tu rutina con horas y expresiones de tiempo",
+  "Evitar los calcos: quedarse = restare, ducharse = fare la doccia"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Presente de los reflexivos",
+   "head": [
+    "Pronombre",
+    "alzarsi",
+    "vestirsi"
+   ],
+   "rows": [
+    [
+     "io",
+     "**mi** alzo",
+     "**mi** vesto"
+    ],
+    [
+     "tu",
+     "**ti** alzi",
+     "**ti** vesti"
+    ],
+    [
+     "lui, lei, Lei",
+     "**si** alza",
+     "**si** veste"
+    ],
+    [
+     "noi",
+     "**ci** alziamo",
+     "**ci** vestiamo"
+    ],
+    [
+     "voi",
+     "**vi** alzate",
+     "**vi** vestite"
+    ],
+    [
+     "loro",
+     "**si** alzano",
+     "**si** vestono"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "El pronombre va delante del verbo",
+   "text": "Como en español: *mi sveglio* (me despierto), *ti chiami* (te llamas). Con un infinitivo se puede unir al final: *devo alzarmi* o *mi devo alzare* (lo verás con los modales)."
+  },
+  {
+   "t": "table",
+   "caption": "La rutina",
+   "head": [
+    "Italiano",
+    "Español"
+   ],
+   "rows": [
+    [
+     "svegliarsi",
+     "despertarse"
+    ],
+    [
+     "alzarsi",
+     "levantarse"
+    ],
+    [
+     "lavarsi (le mani, i denti)",
+     "lavarse (las manos, los dientes)"
+    ],
+    [
+     "vestirsi",
+     "vestirse"
+    ],
+    [
+     "fare colazione",
+     "desayunar"
+    ],
+    [
+     "fare la doccia",
+     "ducharse"
+    ],
+    [
+     "riposarsi",
+     "descansar"
+    ],
+    [
+     "divertirsi",
+     "divertirse"
+    ],
+    [
+     "andare a letto",
+     "acostarse"
+    ],
+    [
+     "addormentarsi",
+     "dormirse"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Las horas",
+   "text": "*Che ore sono?* — *Sono le otto* (en plural) / *È l'una*, *è mezzogiorno*, *è mezzanotte*. Para decir a qué hora: *alle otto, all'una, a mezzogiorno*. *Le otto e mezza* (y media), *le nove meno un quarto* (menos cuarto)."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "Quedarse = *restare*, sin pronombre: *Stasera resto a casa*.",
+    "Ducharse = *fare la doccia* (coloquial: *farsi la doccia*).",
+    "Acostarse = *andare a letto*; *addormentarsi* es dormirse.",
+    "Con partes del cuerpo se usa el artículo, no el posesivo: *mi lavo le mani* (no «le mie mani»).",
+    "*Sentirsi* = sentirse; *sedersi* = sentarse (*mi siedo*)."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Mi sveglio alle sette, ma mi alzo alle sette e mezza.",
+   "es": "Me despierto a las siete, pero me levanto a las siete y media.",
+   "how": "svegliarsi, alzarsi + alle + hora.",
+   "when": "Contando tu mañana."
+  },
+  {
+   "it": "Come ti chiami? — Mi chiamo Elena.",
+   "es": "¿Cómo te llamas? — Me llamo Elena.",
+   "how": "chiamarsi es reflexivo, como en español.",
+   "when": "Al conocer a alguien."
+  },
+  {
+   "it": "Ci vediamo dopo la lezione.",
+   "es": "Nos vemos después de clase.",
+   "how": "vedersi: reflexivo recíproco.",
+   "when": "Al despedirte de un compañero."
+  },
+  {
+   "it": "Il fine settimana mi riposo.",
+   "es": "El fin de semana descanso.",
+   "how": "riposarsi = descansar (reflexivo en italiano).",
+   "when": "Hablando del tiempo libre."
+  },
+  {
+   "it": "A che ora vi alzate la domenica?",
+   "es": "¿A qué hora os levantáis los domingos?",
+   "how": "voi → vi alzate.",
+   "when": "Preguntando costumbres."
+  },
+  {
+   "it": "Mia madre si arrabbia quando arrivo tardi.",
+   "es": "Mi madre se enfada cuando llego tarde.",
+   "how": "arrabbiarsi = enfadarse.",
+   "when": "Hablando de la familia."
+  },
+  {
+   "it": "Prima faccio la doccia, poi mi vesto.",
+   "es": "Primero me ducho y luego me visto.",
+   "how": "ducharse = fare la doccia; prima… poi = primero… luego.",
+   "when": "Contando la rutina por orden."
+  },
+  {
+   "it": "La sera resto a casa e mi addormento presto.",
+   "es": "Por la noche me quedo en casa y me duermo pronto.",
+   "how": "quedarse = restare (sin pronombre).",
+   "when": "Hablando de un día tranquilo."
+  }
+ ],
+ "vocab": [
+  "svegliarsi",
+  "alzarsi",
+  "vestirsi",
+  "lavarsi",
+  "riposarsi",
+  "addormentarsi",
+  "divertirsi",
+  "sentirsi",
+  "restare",
+  "mattina",
+  "pomeriggio",
+  "mezzogiorno"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Io ___ (svegliarsi) presto.",
+   "answer": [
+    "mi sveglio"
+   ],
+   "explain": "Pronombre + verbo: mi sveglio.",
+   "tag": "riflessivi-presente",
+   "hint": "Pronombre + verbo."
+  },
+  {
+   "id": "g2",
+   "type": "fill",
+   "prompt": "Tu ___ (chiamarsi) Marco?",
+   "answer": [
+    "ti chiami"
+   ],
+   "explain": "tu → ti chiami.",
+   "tag": "riflessivi-presente",
+   "hint": "tu → ti."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Noi ___ alle otto.",
+   "options": [
+    "ci alziamo",
+    "si alziamo",
+    "ci alzamo"
+   ],
+   "answer": 0,
+   "explain": "noi → ci alziamo.",
+   "tag": "riflessivi-presente",
+   "hint": "noi → ci."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "Loro ___ molto alle feste.",
+   "options": [
+    "si divertono",
+    "si diverteno",
+    "ci divertono"
+   ],
+   "answer": 0,
+   "explain": "loro → si divertono.",
+   "tag": "riflessivi-presente",
+   "hint": "loro → si."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "Voi ___ (vestirsi) in fretta.",
+   "answer": [
+    "vi vestite"
+   ],
+   "explain": "voi → vi vestite.",
+   "tag": "riflessivi-presente",
+   "hint": "voi → vi."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Me levanto a las siete».",
+   "words": [
+    "Mi",
+    "sette",
+    "alzo",
+    "alle"
+   ],
+   "answer": [
+    "Mi alzo alle sette"
+   ],
+   "explain": "Pronombre + verbo + alle + hora.",
+   "tag": "riflessivi-presente",
+   "hint": "Empieza por el pronombre."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Me ducho por la mañana.",
+   "answer": [
+    "Faccio la doccia la mattina.",
+    "La mattina faccio la doccia.",
+    "Mi faccio la doccia la mattina.",
+    "La mattina mi faccio la doccia."
+   ],
+   "explain": "Ducharse = fare la doccia.",
+   "tag": "riflessivi-falsi"
+  },
+  {
+   "id": "a2",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Domani si alzo alle sei.",
+   "answer": 1,
+   "wrong": "si",
+   "fix": "mi",
+   "explain": "io → mi alzo.",
+   "tag": "riflessivi-presente"
+  },
+  {
+   "id": "a3",
+   "type": "mc",
+   "prompt": "Esta noche me quedo en casa:",
+   "options": [
+    "Stasera resto a casa.",
+    "Stasera mi resto a casa.",
+    "Stasera mi quedo a casa."
+   ],
+   "answer": 0,
+   "explain": "Quedarse = restare, sin pronombre.",
+   "tag": "riflessivi-falsi"
+  },
+  {
+   "id": "a4",
+   "type": "fill",
+   "prompt": "Lei ___ (sentirsi) stanca.",
+   "answer": [
+    "si sente"
+   ],
+   "explain": "lei → si sente.",
+   "tag": "riflessivi-presente"
+  },
+  {
+   "id": "a5",
+   "type": "translate",
+   "prompt": "¿A qué hora te acuestas?",
+   "answer": [
+    "A che ora vai a letto?",
+    "Tu a che ora vai a letto?"
+   ],
+   "explain": "Acostarse = andare a letto.",
+   "tag": "riflessivi-falsi"
+  },
+  {
+   "id": "a6",
+   "type": "fill",
+   "prompt": "Noi ___ (riposarsi) la domenica.",
+   "answer": [
+    "ci riposiamo"
+   ],
+   "explain": "noi → ci riposiamo.",
+   "tag": "riflessivi-presente"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "¿Cómo os llamáis?",
+   "options": [
+    "Come vi chiamate?",
+    "Come si chiamate?",
+    "Come vi chiamano?"
+   ],
+   "answer": 0,
+   "explain": "voi → vi chiamate. «Come vi chiamano?» significa «¿cómo os llaman?».",
+   "tag": "riflessivi-presente"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "I bambini ___ (addormentarsi) alle nove.",
+    "answer": [
+     "si addormentano"
+    ],
+    "explain": "loro → si addormentano.",
+    "tag": "riflessivi-presente"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Me siento bien:",
+    "options": [
+     "Mi sento bene.",
+     "Mi siedo bene.",
+     "Sono sento bene."
+    ],
+    "answer": 0,
+    "explain": "Sentirse = sentirsi (mi sento). «Mi siedo» = me siento en una silla.",
+    "tag": "riflessivi-falsi"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Nos divertimos mucho.",
+    "answer": [
+     "Ci divertiamo molto.",
+     "Ci divertiamo tanto.",
+     "Noi ci divertiamo molto."
+    ],
+    "explain": "noi → ci divertiamo.",
+    "tag": "riflessivi-presente"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Tu ti alza sempre tardi.",
+    "answer": 2,
+    "wrong": "alza",
+    "fix": "alzi",
+    "explain": "tu → ti alzi.",
+    "tag": "riflessivi-presente"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Io ___ (lavarsi) le mani.",
+    "answer": [
+     "mi lavo"
+    ],
+    "explain": "io → mi lavo; con partes del cuerpo, artículo: le mani.",
+    "tag": "riflessivi-presente"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Me quedo en Roma tres días:",
+    "options": [
+     "Resto a Roma tre giorni.",
+     "Mi resto a Roma tre giorni.",
+     "Resto in Roma tre giorni."
+    ],
+    "answer": 0,
+    "explain": "restare sin pronombre y «a» con ciudades.",
+    "tag": "riflessivi-falsi"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Por la tarde descanso».",
+    "words": [
+     "riposo",
+     "mi",
+     "Il",
+     "pomeriggio"
+    ],
+    "answer": [
+     "Il pomeriggio mi riposo"
+    ],
+    "explain": "il pomeriggio = por la tarde; riposarsi.",
+    "tag": "riflessivi-presente"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Una giornata tipo",
+  "context": "Un periodista de una radio universitaria pregunta a Lucía, estudiante Erasmus, por su rutina.",
+  "lines": [
+   {
+    "who": "Giornalista",
+    "voice": "rounded",
+    "text": "Allora, Lucía, com'è la tua giornata a Bologna?"
+   },
+   {
+    "who": "Lucía",
+    "voice": "airy",
+    "text": "Mi sveglio alle sette e mezza, faccio colazione e vado a lezione."
+   },
+   {
+    "who": "Giornalista",
+    "voice": "rounded",
+    "text": "E il pomeriggio?"
+   },
+   {
+    "who": "Lucía",
+    "voice": "airy",
+    "text": "Studio in biblioteca fino alle sei, poi mi riposo un po'."
+   },
+   {
+    "who": "Giornalista",
+    "voice": "rounded",
+    "text": "E la sera esci?"
+   },
+   {
+    "who": "Lucía",
+    "voice": "airy",
+    "text": "Il venerdì sì, mi diverto con gli amici. Gli altri giorni resto a casa e vado a letto presto."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿A qué hora se despierta Lucía?",
+    "options": [
+     "A las siete y media",
+     "A las seis",
+     "A las ocho"
+    ],
+    "answer": 0,
+    "explain": "«Mi sveglio alle sette e mezza.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Dónde estudia por la tarde?",
+    "options": [
+     "En la biblioteca",
+     "En casa",
+     "En un bar"
+    ],
+    "answer": 0,
+    "explain": "«Studio in biblioteca fino alle sei.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué hace los viernes por la noche?",
+    "options": [
+     "Sale y se divierte con amigos",
+     "Se queda en casa",
+     "Trabaja"
+    ],
+    "answer": 0,
+    "explain": "«Il venerdì sì, mi diverto con gli amici.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "giornata",
+   "biblioteca",
+   "venerdi"
+  ]
+ },
+ "production": {
+  "prompt": "Describe en 6 frases un día de clase normal, con horas y al menos 4 verbos reflexivos.",
+  "min": 6
+ },
+ "summary": [
+  "mi alzo, ti alzi, si alza, ci alziamo, vi alzate, si alzano",
+  "La rutina: svegliarsi, alzarsi, vestirsi, fare colazione, fare la doccia, andare a letto",
+  "Sono le otto · è l'una · alle otto · all'una",
+  "Quedarse = restare (sin pronombre)",
+  "mi lavo le mani (artículo, no posesivo)"
+ ]
+}

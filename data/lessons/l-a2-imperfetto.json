@@ -1,0 +1,552 @@
+{
+ "id": "l-a2-imperfetto",
+ "module": "a2-imperfetto",
+ "level": "A2",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Imperfetto",
+ "it": "L'imperfetto",
+ "intro": {
+  "what": "Las formas del imperfetto (parlavo, leggevo, dormivo), sus pocos irregulares (ero, facevo, bevevo, dicevo) y sus usos: costumbres, descripciones y acciones en curso en el pasado.",
+  "why": "Con el imperfetto describes cómo era tu infancia, cómo era un lugar o qué estabas haciendo. Se parece mucho al imperfecto español: es una buena noticia.",
+  "prior": "Presente; passato prossimo.",
+  "minutes": 40
+ },
+ "objectives": [
+  "Conjugar el imperfetto regular e irregular",
+  "Usarlo para hábitos, descripciones y acciones en curso",
+  "Usar c'era / c'erano para «había»"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Imperfetto regular",
+   "head": [
+    "Pronombre",
+    "parlare",
+    "leggere",
+    "dormire"
+   ],
+   "rows": [
+    [
+     "io",
+     "parl**avo**",
+     "legg**evo**",
+     "dorm**ivo**"
+    ],
+    [
+     "tu",
+     "parl**avi**",
+     "legg**evi**",
+     "dorm**ivi**"
+    ],
+    [
+     "lui, lei, Lei",
+     "parl**ava**",
+     "legg**eva**",
+     "dorm**iva**"
+    ],
+    [
+     "noi",
+     "parl**avamo**",
+     "legg**evamo**",
+     "dorm**ivamo**"
+    ],
+    [
+     "voi",
+     "parl**avate**",
+     "legg**evate**",
+     "dorm**ivate**"
+    ],
+    [
+     "loro",
+     "parl**avano**",
+     "legg**evano**",
+     "dorm**ivano**"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "caption": "Imperfetto irregular",
+   "head": [
+    "Pronombre",
+    "essere",
+    "fare",
+    "bere",
+    "dire"
+   ],
+   "rows": [
+    [
+     "io",
+     "ero",
+     "facevo",
+     "bevevo",
+     "dicevo"
+    ],
+    [
+     "tu",
+     "eri",
+     "facevi",
+     "bevevi",
+     "dicevi"
+    ],
+    [
+     "lui, lei",
+     "era",
+     "faceva",
+     "beveva",
+     "diceva"
+    ],
+    [
+     "noi",
+     "eravamo",
+     "facevamo",
+     "bevevamo",
+     "dicevamo"
+    ],
+    [
+     "voi",
+     "eravate",
+     "facevate",
+     "bevevate",
+     "dicevate"
+    ],
+    [
+     "loro",
+     "erano",
+     "facevano",
+     "bevevano",
+     "dicevano"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Para qué sirve",
+   "text": "1) **Costumbres** del pasado: *Da bambino andavo al mare ogni estate*. 2) **Descripciones** de personas, lugares, tiempo y estados: *Era una giornata bellissima; ero stanco*. 3) **Acciones en curso**: *Mentre studiavo, ascoltavo la radio*."
+  },
+  {
+   "t": "rule",
+   "title": "El acento",
+   "text": "En la tercera persona del plural el acento se queda en la sílaba del imperfetto: *par-LÀ-va-no, leg-GÉ-va-no, dor-MÌ-va-no*."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "Funciona casi igual que el imperfecto español: *hablaba = parlavo*, *comía = mangiavo*.",
+    "Había = *c'era* (singular) / *c'erano* (plural): *C'era molta gente*.",
+    "Cuando era pequeño = *quando ero piccolo* o *da piccolo*.",
+    "El tiempo: *faceva freddo* (hacía frío), *pioveva* (llovía)."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Da bambino passavo l'estate dai nonni.",
+   "es": "De niño pasaba el verano en casa de mis abuelos.",
+   "how": "costumbre en el pasado: passavo.",
+   "when": "Recordando la infancia."
+  },
+  {
+   "it": "Quando abitavo a Madrid, prendevo la metro ogni giorno.",
+   "es": "Cuando vivía en Madrid, cogía el metro cada día.",
+   "how": "abitavo, prendevo: hábito.",
+   "when": "Comparando épocas."
+  },
+  {
+   "it": "Era una sera d'inverno e faceva molto freddo.",
+   "es": "Era una noche de invierno y hacía mucho frío.",
+   "how": "descripción: era, faceva.",
+   "when": "Empezando a contar una historia."
+  },
+  {
+   "it": "La casa dei miei nonni aveva un giardino enorme.",
+   "es": "La casa de mis abuelos tenía un jardín enorme.",
+   "how": "descripción de un lugar: aveva.",
+   "when": "Describiendo un lugar."
+  },
+  {
+   "it": "Mentre cucinavo, ascoltavo la radio.",
+   "es": "Mientras cocinaba, escuchaba la radio.",
+   "how": "dos acciones en curso a la vez.",
+   "when": "Contando qué hacías."
+  },
+  {
+   "it": "C'erano molte persone in piazza.",
+   "es": "Había mucha gente en la plaza.",
+   "how": "c'erano + plural.",
+   "when": "Describiendo una escena."
+  },
+  {
+   "it": "Da piccola ero molto timida.",
+   "es": "De pequeña era muy tímida.",
+   "how": "essere → ero; descripción de la persona.",
+   "when": "Hablando de ti."
+  },
+  {
+   "it": "Che cosa facevate il sabato quando eravate studenti?",
+   "es": "¿Qué hacíais los sábados cuando erais estudiantes?",
+   "how": "fare → facevate; essere → eravate.",
+   "when": "Preguntando por el pasado."
+  }
+ ],
+ "vocab": [
+  "estate",
+  "inverno",
+  "primavera",
+  "autunno",
+  "giardino",
+  "metropolitana",
+  "timido",
+  "mentre",
+  "enorme",
+  "abitudine"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Da bambino io ___ (giocare) a calcio.",
+   "answer": [
+    "giocavo"
+   ],
+   "explain": "-are → -avo: giocavo.",
+   "tag": "imperfetto-forme",
+   "hint": "io → -avo."
+  },
+  {
+   "id": "g2",
+   "type": "fill",
+   "prompt": "Tu ___ (leggere) molto da piccolo?",
+   "answer": [
+    "leggevi"
+   ],
+   "explain": "-ere → -evi: leggevi.",
+   "tag": "imperfetto-forme",
+   "hint": "tu → -evi."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Noi ___ in campagna.",
+   "options": [
+    "abitavamo",
+    "abitavimo",
+    "abitabamo"
+   ],
+   "answer": 0,
+   "explain": "noi → -avamo: abitavamo.",
+   "tag": "imperfetto-forme",
+   "hint": "-avamo."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "Quando ___ piccola, avevo i capelli lunghi.",
+   "options": [
+    "ero",
+    "era",
+    "stavo"
+   ],
+   "answer": 0,
+   "explain": "essere → io ero.",
+   "tag": "imperfetto-irregolari",
+   "hint": "essere, io."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "Loro ___ (fare) colazione al bar.",
+   "answer": [
+    "facevano"
+   ],
+   "explain": "fare → facevano (de facere).",
+   "tag": "imperfetto-irregolari",
+   "hint": "fac- + -evano."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Mientras estudiaba, escuchaba música».",
+   "words": [
+    "Mentre",
+    "la",
+    "studiavo,",
+    "musica",
+    "ascoltavo"
+   ],
+   "answer": [
+    "Mentre studiavo, ascoltavo la musica"
+   ],
+   "explain": "mentre + imperfetto: dos acciones en curso.",
+   "tag": "imperfetto-uso",
+   "hint": "Empieza por «Mentre»."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Cuando era pequeño vivía en Sóller.",
+   "answer": [
+    "Quando ero piccolo abitavo a Sóller.",
+    "Quando ero piccolo vivevo a Sóller.",
+    "Da piccolo abitavo a Sóller.",
+    "Da piccolo vivevo a Sóller."
+   ],
+   "explain": "Descripción y hábito en el pasado: imperfetto.",
+   "tag": "imperfetto-uso"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Voi ___ (bere) il latte la mattina?",
+   "answer": [
+    "bevevate"
+   ],
+   "explain": "bere → bevevate.",
+   "tag": "imperfetto-irregolari"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Quando ero giovane, io eravo molto sportivo.",
+   "answer": 4,
+   "wrong": "eravo",
+   "fix": "ero",
+   "explain": "essere → io ero.",
+   "tag": "imperfetto-irregolari"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Había mucha gente:",
+   "options": [
+    "C'era molta gente.",
+    "Aveva molta gente.",
+    "C'erano molta gente."
+   ],
+   "answer": 0,
+   "explain": "«Gente» es singular: c'era molta gente.",
+   "tag": "imperfetto-uso"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Mio nonno ___ (dire) sempre: «Chi va piano va sano e va lontano».",
+   "answer": [
+    "diceva"
+   ],
+   "explain": "dire → diceva (hábito).",
+   "tag": "imperfetto-irregolari"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Hacía buen tiempo.",
+   "answer": [
+    "Faceva bel tempo.",
+    "C'era bel tempo."
+   ],
+   "explain": "El tiempo con fare: faceva bel tempo.",
+   "tag": "imperfetto-uso"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Antes íbamos al cine cada semana:",
+   "options": [
+    "Prima andavamo al cinema ogni settimana.",
+    "Prima siamo andati al cinema ogni settimana.",
+    "Prima andiamo al cinema ogni settimana."
+   ],
+   "answer": 0,
+   "explain": "Costumbre en el pasado: imperfetto.",
+   "tag": "imperfetto-uso"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "La casa ___ (avere) tre camere.",
+    "answer": [
+     "aveva"
+    ],
+    "explain": "avere → aveva (descripción).",
+    "tag": "imperfetto-forme"
+   },
+   {
+    "id": "c2",
+    "type": "fill",
+    "prompt": "I bambini ___ (dormire) quando sono arrivato.",
+    "answer": [
+     "dormivano"
+    ],
+    "explain": "Acción en curso: dormivano.",
+    "tag": "imperfetto-uso"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Estábamos cansados.",
+    "answer": [
+     "Eravamo stanchi.",
+     "Eravamo stanche.",
+     "Noi eravamo stanchi."
+    ],
+    "explain": "essere → eravamo.",
+    "tag": "imperfetto-irregolari"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Mentre io cucinava, Marco apparecchiava la tavola.",
+    "answer": 2,
+    "wrong": "cucinava",
+    "fix": "cucinavo",
+    "explain": "io → cucinavo.",
+    "tag": "imperfetto-forme"
+   },
+   {
+    "id": "c5",
+    "type": "mc",
+    "prompt": "Ellos eran muy simpáticos:",
+    "options": [
+     "Erano molto simpatici.",
+     "Eravano molto simpatici.",
+     "Stavano molto simpatici."
+    ],
+    "answer": 0,
+    "explain": "essere → erano.",
+    "tag": "imperfetto-irregolari"
+   },
+   {
+    "id": "c6",
+    "type": "fill",
+    "prompt": "Che cosa ___ (fare, voi) da piccoli?",
+    "answer": [
+     "facevate"
+    ],
+    "explain": "fare → facevate.",
+    "tag": "imperfetto-irregolari"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Había mucha gente en la plaza».",
+    "words": [
+     "molta",
+     "gente",
+     "piazza",
+     "in",
+     "C'era"
+    ],
+    "answer": [
+     "C'era molta gente in piazza"
+    ],
+    "explain": "c'era + singular (gente).",
+    "tag": "imperfetto-uso"
+   }
+  ]
+ },
+ "listening": {
+  "title": "La vita del nonno",
+  "context": "Un nieto pregunta a su abuelo cómo era su vida de niño.",
+  "lines": [
+   {
+    "who": "Nipote",
+    "voice": "rounded",
+    "text": "Nonno, com'era la tua vita da bambino?"
+   },
+   {
+    "who": "Nonno",
+    "voice": "buttery",
+    "text": "Era molto diversa. Abitavamo in un piccolo paese di montagna."
+   },
+   {
+    "who": "Nipote",
+    "voice": "rounded",
+    "text": "E andavi a scuola a piedi?"
+   },
+   {
+    "who": "Nonno",
+    "voice": "buttery",
+    "text": "Sì, ogni mattina camminavo un'ora, anche quando nevicava."
+   },
+   {
+    "who": "Nipote",
+    "voice": "rounded",
+    "text": "Che cosa facevi nel tempo libero?"
+   },
+   {
+    "who": "Nonno",
+    "voice": "buttery",
+    "text": "Giocavo a pallone con i miei fratelli e d'estate aiutavo mio padre nei campi."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Dónde vivía el abuelo?",
+    "options": [
+     "En un pueblo de montaña",
+     "En la ciudad",
+     "En la costa"
+    ],
+    "answer": 0,
+    "explain": "«Abitavamo in un piccolo paese di montagna.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Cómo iba al colegio?",
+    "options": [
+     "Andando, una hora cada mañana",
+     "En autobús",
+     "En bicicleta"
+    ],
+    "answer": 0,
+    "explain": "«Ogni mattina camminavo un'ora.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué hacía en verano?",
+    "options": [
+     "Ayudaba a su padre en el campo",
+     "Iba a la playa",
+     "Estudiaba"
+    ],
+    "answer": 0,
+    "explain": "«D'estate aiutavo mio padre nei campi.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "nevicare",
+   "pallone",
+   "aiutare"
+  ]
+ },
+ "production": {
+  "prompt": "Describe en 6 frases cómo era tu vida cuando tenías diez años: dónde vivías, cómo era tu casa, cómo eras tú y qué hacías después del colegio.",
+  "min": 6
+ },
+ "summary": [
+  "-avo, -evo, -ivo · -avamo, -evamo, -ivamo",
+  "ero, facevo, bevevo, dicevo",
+  "Costumbres, descripciones y acciones en curso",
+  "c'era / c'erano = había · faceva freddo"
+ ]
+}

@@ -1,0 +1,542 @@
+{
+ "id": "l-b1-ipotetico",
+ "module": "b1-ipotetico",
+ "level": "B1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Periodo ipotetico y congiuntivo imperfetto",
+ "it": "Il periodo ipotetico",
+ "intro": {
+  "what": "El congiuntivo imperfetto (parlassi, fossi, avessi) y las frases con «se»: hipótesis reales (se piove, resto a casa), posibles (se avessi tempo, viaggerei) y, como avance, imposibles en el pasado (se avessi studiato, avrei passato l'esame).",
+  "why": "Es la estructura clave para hablar de hipótesis, debatir alternativas y dar consejos («se fossi in te…»). El error más típico es poner condicional detrás de «se».",
+  "prior": "Congiuntivo presente y passato, condizionale presente y passato.",
+  "minutes": 60
+ },
+ "objectives": [
+  "Conjugar el congiuntivo imperfetto",
+  "Construir el periodo hipotético de la realidad y de la posibilidad",
+  "Reconocer y empezar a usar el de la irrealidad",
+  "Usar el congiuntivo imperfetto tras vorrei che y con principal en pasado"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Congiuntivo imperfetto",
+   "head": [
+    "Persona",
+    "parlare",
+    "prendere",
+    "dormire",
+    "essere"
+   ],
+   "rows": [
+    [
+     "che io",
+     "parl**assi**",
+     "prend**essi**",
+     "dorm**issi**",
+     "fossi"
+    ],
+    [
+     "che tu",
+     "parl**assi**",
+     "prend**essi**",
+     "dorm**issi**",
+     "fossi"
+    ],
+    [
+     "che lui, lei",
+     "parl**asse**",
+     "prend**esse**",
+     "dorm**isse**",
+     "fosse"
+    ],
+    [
+     "che noi",
+     "parl**assimo**",
+     "prend**essimo**",
+     "dorm**issimo**",
+     "fossimo"
+    ],
+    [
+     "che voi",
+     "parl**aste**",
+     "prend**este**",
+     "dorm**iste**",
+     "foste"
+    ],
+    [
+     "che loro",
+     "parl**assero**",
+     "prend**essero**",
+     "dorm**issero**",
+     "fossero"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Pochi irregolari",
+   "text": "*Avere* es regular (*avessi*). Irregulares: *essere → fossi, fare → facessi, dire → dicessi, bere → bevessi, dare → dessi, stare → stessi*. Se parecen a la raíz del imperfetto de indicativo: *facevo → facessi, dicevo → dicessi*."
+  },
+  {
+   "t": "table",
+   "caption": "I tre tipi di periodo ipotetico",
+   "head": [
+    "Tipo",
+    "Se + …",
+    "Principal",
+    "Ejemplo"
+   ],
+   "rows": [
+    [
+     "Realidad",
+     "presente / futuro",
+     "presente, futuro, imperativo",
+     "*Se piove, resto a casa.*"
+    ],
+    [
+     "Posibilidad",
+     "congiuntivo imperfetto",
+     "condizionale presente",
+     "*Se avessi tempo, viaggerei di più.*"
+    ],
+    [
+     "Irrealidad (pasado)",
+     "congiuntivo trapassato",
+     "condizionale passato",
+     "*Se avessi studiato, avrei passato l'esame.*"
+    ]
+   ]
+  },
+  {
+   "t": "warn",
+   "title": "Mai il condizionale dopo SE",
+   "text": "Detrás de *se* hipotético nunca va condicional: *Se **avessi** soldi* (no «se avrei soldi»). El condicional va en la otra parte de la frase: *Se avessi soldi, **comprerei** una casa*."
+  },
+  {
+   "t": "rule",
+   "title": "Altri usi del congiuntivo imperfetto",
+   "text": "Tras *vorrei che, preferirei che*: *Vorrei che tu **venissi** con me*. Con principal en pasado: *Pensavo che **fosse** facile*. En exclamaciones de deseo: ***Magari** fosse vero!* (¡ojalá fuera verdad!). Para aconsejar: ***Se fossi in te**, accetterei*."
+  },
+  {
+   "t": "compare",
+   "title": "Confronto con lo spagnolo",
+   "items": [
+    "Si tuviera tiempo = *se avessi tempo* (el mismo esquema que el español).",
+    "Si hubiera estudiado, habría aprobado = *se avessi studiato, avrei passato l'esame*.",
+    "Yo que tú = *se fossi in te* o *al posto tuo*.",
+    "Ojalá = *magari* + congiuntivo imperfetto."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**In breve:** *se* + presente per ciò che è reale; *se* + congiuntivo imperfetto + condizionale per ciò che è possibile; *se* + congiuntivo trapassato + condizionale passato per ciò che non è successo."
+  }
+ ],
+ "examples": [
+  {
+   "it": "Se domani piove, restiamo a casa.",
+   "es": "Si mañana llueve, nos quedamos en casa.",
+   "how": "tipo real: se + presente.",
+   "when": "Haciendo planes."
+  },
+  {
+   "it": "Se avessi più tempo, imparerei a suonare il pianoforte.",
+   "es": "Si tuviera más tiempo, aprendería a tocar el piano.",
+   "how": "tipo posible.",
+   "when": "Hablando de deseos."
+  },
+  {
+   "it": "Se fossi in te, accetterei quel lavoro.",
+   "es": "Yo que tú, aceptaría ese trabajo.",
+   "how": "consejo: se fossi in te.",
+   "when": "Aconsejando a un amigo."
+  },
+  {
+   "it": "Se vincessi alla lotteria, smetterei di lavorare.",
+   "es": "Si me tocara la lotería, dejaría de trabajar.",
+   "how": "hipótesis poco probable.",
+   "when": "Conversación informal."
+  },
+  {
+   "it": "Se il governo abbassasse le tasse, i consumi aumenterebbero.",
+   "es": "Si el gobierno bajara los impuestos, el consumo aumentaría.",
+   "how": "hipótesis en un debate económico.",
+   "when": "Debatiendo sobre economía."
+  },
+  {
+   "it": "Se avessi studiato di più, avrei passato l'esame.",
+   "es": "Si hubiera estudiado más, habría aprobado el examen.",
+   "how": "tipo irreal (pasado).",
+   "when": "Lamentándote."
+  },
+  {
+   "it": "Vorrei che tu venissi con me a Roma.",
+   "es": "Me gustaría que vinieras conmigo a Roma.",
+   "how": "vorrei che + congiuntivo imperfetto.",
+   "when": "Invitando a alguien."
+  },
+  {
+   "it": "Magari fosse così facile!",
+   "es": "¡Ojalá fuera tan fácil!",
+   "how": "magari + congiuntivo imperfetto.",
+   "when": "Reaccionando con ironía."
+  }
+ ],
+ "vocab": [
+  "magari",
+  "lotteria",
+  "smettere",
+  "abbassare",
+  "tasse",
+  "consumi",
+  "aumentare",
+  "se-fossi-in-te",
+  "ipotesi",
+  "pianoforte"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Se ___ (io, avere) tempo, verrei con voi.",
+   "answer": [
+    "avessi"
+   ],
+   "explain": "Posibilidad: se + congiuntivo imperfetto.",
+   "tag": "ipotetico-possibile",
+   "hint": "avere es regular."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "Se fossi ricco, ___ il giro del mondo.",
+   "options": [
+    "farei",
+    "faccio",
+    "facessi"
+   ],
+   "answer": 0,
+   "explain": "Principal del tipo posible: condizionale presente.",
+   "tag": "ipotetico-possibile",
+   "hint": "La otra parte, en condicional."
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "Se ___ (essere) in te, non lo farei.",
+   "answer": [
+    "fossi"
+   ],
+   "explain": "essere → fossi.",
+   "tag": "cong-imperfetto-forme",
+   "hint": "Irregular."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "Se domani ___ bel tempo, andiamo al mare.",
+   "options": [
+    "fa",
+    "farebbe",
+    "facesse stato"
+   ],
+   "answer": 0,
+   "explain": "Hipótesis real: se + presente.",
+   "tag": "ipotetico-reale",
+   "hint": "Realidad."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "Vorrei che voi ___ (restare) a cena.",
+   "answer": [
+    "restaste"
+   ],
+   "explain": "vorrei che + congiuntivo imperfetto; voi → -aste.",
+   "tag": "cong-imperfetto-forme",
+   "hint": "voi → -aste."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Si tuviera dinero, compraría una casa».",
+   "words": [
+    "soldi,",
+    "casa",
+    "una",
+    "Se",
+    "avessi",
+    "comprerei"
+   ],
+   "answer": [
+    "Se avessi soldi, comprerei una casa"
+   ],
+   "explain": "se + cong. imperfetto, condizionale.",
+   "tag": "ipotetico-possibile",
+   "hint": "Empieza por «Se»."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Si pudiera, viviría en Italia.",
+   "answer": [
+    "Se potessi, vivrei in Italia.",
+    "Se potessi, abiterei in Italia."
+   ],
+   "explain": "Tipo posible: potessi / vivrei.",
+   "tag": "ipotetico-possibile"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Se loro ___ (fare) più sport, starebbero meglio.",
+   "answer": [
+    "facessero"
+   ],
+   "explain": "fare → facessero.",
+   "tag": "cong-imperfetto-forme"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Se avrei più soldi, viaggerei di più.",
+   "answer": 1,
+   "wrong": "avrei",
+   "fix": "avessi",
+   "explain": "Detrás de «se» nunca va condicional: «se avessi».",
+   "tag": "ipotetico-possibile"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Si hubiera salido antes, no habría perdido el tren:",
+   "options": [
+    "Se fossi uscito prima, non avrei perso il treno.",
+    "Se sarei uscito prima, non avrei perso il treno.",
+    "Se uscivo prima, non perderei il treno."
+   ],
+   "answer": 0,
+   "explain": "Irreal (pasado): congiuntivo trapassato + condizionale passato.",
+   "tag": "ipotetico-irreale"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Magari ___ (essere) vero!",
+   "answer": [
+    "fosse"
+   ],
+   "explain": "magari + congiuntivo imperfetto.",
+   "tag": "cong-imperfetto-forme"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Si me llamas, voy.",
+   "answer": [
+    "Se mi chiami, vengo.",
+    "Se mi chiami, arrivo.",
+    "Se mi chiami, vado."
+   ],
+   "explain": "Hipótesis real: presente + presente.",
+   "tag": "ipotetico-reale"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Si el gobierno bajara los impuestos…",
+   "options": [
+    "Se il governo abbassasse le tasse…",
+    "Se il governo abbasserebbe le tasse…",
+    "Se il governo abbassa stato le tasse…"
+   ],
+   "answer": 0,
+   "explain": "se + congiuntivo imperfetto.",
+   "tag": "ipotetico-possibile"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Se tu ___ (dire) la verità, ti crederebbero.",
+    "answer": [
+     "dicessi"
+    ],
+    "explain": "dire → dicessi.",
+    "tag": "cong-imperfetto-forme"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Pensaba que estabas en Madrid:",
+    "options": [
+     "Pensavo che fossi a Madrid.",
+     "Pensavo che saresti a Madrid.",
+     "Pensavo che sei a Madrid."
+    ],
+    "answer": 0,
+    "explain": "Principal en pasado → congiuntivo imperfetto.",
+    "tag": "cong-imperfetto-forme"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Yo que tú, estudiaría economía.",
+    "answer": [
+     "Se fossi in te, studierei economia.",
+     "Al posto tuo, studierei economia."
+    ],
+    "explain": "Consejo: se fossi in te + condizionale.",
+    "tag": "ipotetico-possibile"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Se facesse bel tempo, andiamo in montagna.",
+    "answer": 4,
+    "wrong": "andiamo",
+    "fix": "andremmo",
+    "explain": "Con se + congiuntivo imperfetto, la principal va en condicional: «andremmo».",
+    "tag": "ipotetico-possibile"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Se ___ (io, sapere) la risposta, te la direi.",
+    "answer": [
+     "sapessi"
+    ],
+    "explain": "sapere → sapessi (regular).",
+    "tag": "cong-imperfetto-forme"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Si hubieras venido, te habrías divertido:",
+    "options": [
+     "Se fossi venuto, ti saresti divertito.",
+     "Se venissi, ti saresti divertito.",
+     "Se saresti venuto, ti divertiresti."
+    ],
+    "answer": 0,
+    "explain": "Irreal (pasado).",
+    "tag": "ipotetico-irreale"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Si llueve, me quedo en casa».",
+    "words": [
+     "a",
+     "Se",
+     "piove,",
+     "casa",
+     "resto"
+    ],
+    "answer": [
+     "Se piove, resto a casa"
+    ],
+    "explain": "Hipótesis real.",
+    "tag": "ipotetico-reale"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Se fossi sindaco…",
+  "context": "En un programa de radio, varios oyentes cuentan qué harían si fueran alcaldes de su ciudad.",
+  "lines": [
+   {
+    "who": "Conduttrice",
+    "voice": "buttery",
+    "text": "Buongiorno! La domanda di oggi è: che cosa fareste se foste sindaci della vostra città?"
+   },
+   {
+    "who": "Giorgio",
+    "voice": "rounded",
+    "text": "Se fossi sindaco, chiuderei il centro alle macchine e metterei più autobus elettrici."
+   },
+   {
+    "who": "Anna",
+    "voice": "airy",
+    "text": "Io investirei nelle scuole. Se le scuole funzionassero meglio, i giovani non andrebbero via."
+   },
+   {
+    "who": "Giorgio",
+    "voice": "rounded",
+    "text": "Sì, ma se chiudessimo il centro, i negozi avrebbero più clienti a piedi."
+   },
+   {
+    "who": "Conduttrice",
+    "voice": "buttery",
+    "text": "Idee interessanti! Se il vero sindaco ci ascolta, speriamo che prenda appunti."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Qué haría Giorgio?",
+    "options": [
+     "Cerrar el centro a los coches y poner más autobuses eléctricos",
+     "Construir más aparcamientos",
+     "Bajar los impuestos"
+    ],
+    "answer": 0,
+    "explain": "«Chiuderei il centro alle macchine e metterei più autobus elettrici.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿En qué invertiría Anna?",
+    "options": [
+     "En las escuelas",
+     "En los museos",
+     "En las carreteras"
+    ],
+    "answer": 0,
+    "explain": "«Io investirei nelle scuole.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "Según Anna, ¿qué pasaría si las escuelas funcionaran mejor?",
+    "options": [
+     "Los jóvenes no se irían",
+     "Bajarían los precios",
+     "Habría menos tráfico"
+    ],
+    "answer": 0,
+    "explain": "«I giovani non andrebbero via.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "sindaco",
+   "investire",
+   "prendere-appunti"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 frases: tres hipótesis posibles sobre tu vida (se avessi…, se potessi…), una propuesta política o económica con «se il governo…», un consejo con «se fossi in te» y una hipótesis irreal sobre tu pasado (se avessi…, avrei…).",
+  "min": 6
+ },
+ "summary": [
+  "Congiuntivo imperfetto: parlassi, prendessi, dormissi · fossi, facessi, dicessi, dessi, stessi",
+  "Real: se + presente → presente / futuro",
+  "Posible: se + congiuntivo imperfetto → condizionale presente",
+  "Irreal: se + congiuntivo trapassato → condizionale passato",
+  "Nunca condicional detrás de «se» · vorrei che + imperfetto · magari fosse vero!"
+ ]
+}

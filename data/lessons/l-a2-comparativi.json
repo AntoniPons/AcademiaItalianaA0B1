@@ -1,0 +1,527 @@
+{
+ "id": "l-a2-comparativi",
+ "module": "a2-comparativi",
+ "level": "A2",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Comparativos y superlativos",
+ "it": "Comparativi e superlativi",
+ "intro": {
+  "what": "Comparar con più / meno / tanto… quanto, elegir entre di y che, formar el superlativo (il più…, -issimo) y usar los irregulares migliore, peggiore, meglio y peggio.",
+  "why": "Comparar es básico para opinar, elegir y describir. El error típico del hispanohablante es traducir «que» siempre por «che».",
+  "prior": "Adjetivos y artículos.",
+  "minutes": 40
+ },
+ "objectives": [
+  "Comparar con più / meno + di o che",
+  "Expresar igualdad con tanto… quanto / così… come",
+  "Formar el superlativo relativo y el absoluto",
+  "Usar migliore / meglio y peggiore / peggio"
+ ],
+ "theory": [
+  {
+   "t": "rule",
+   "title": "Superioridad e inferioridad",
+   "text": "*più* / *meno* + adjetivo + **di** cuando se comparan dos personas o cosas (sustantivos o pronombres): *Roma è più grande di Firenze*, *Luca è meno alto di me*. **Di** se une al artículo: *più alto del fratello*."
+  },
+  {
+   "t": "rule",
+   "title": "¿Cuándo CHE?",
+   "text": "Se usa **che** cuando se comparan dos adjetivos, dos verbos, dos adverbios o dos complementos con preposición: *È più bella che simpatica*, *Mi piace più leggere che guardare la TV*, *Fa più freddo a Milano che a Roma*. También con dos cantidades: *Bevo più acqua che vino*."
+  },
+  {
+   "t": "rule",
+   "title": "Igualdad",
+   "text": "*(tanto)… quanto* o *(così)… come*: *Marco è (tanto) alto quanto Luca*, *Sei (così) bravo come lui*. Lo más frecuente es omitir *tanto* o *così*."
+  },
+  {
+   "t": "table",
+   "caption": "Superlativos",
+   "head": [
+    "Tipo",
+    "Forma",
+    "Ejemplo"
+   ],
+   "rows": [
+    [
+     "Relativo",
+     "il / la più… (di)",
+     "*È il ristorante più caro della città.*"
+    ],
+    [
+     "Absoluto",
+     "-issimo",
+     "*bello → bellissimo, facile → facilissimo*"
+    ],
+    [
+     "Absoluto",
+     "molto + adj.",
+     "*molto bello*"
+    ],
+    [
+     "Absoluto (-co / -go)",
+     "-chissimo / -ghissimo",
+     "*ricco → ricchissimo, lungo → lunghissimo*"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "caption": "Irregulares",
+   "head": [
+    "Base",
+    "Comparativo",
+    "Superlativo absoluto"
+   ],
+   "rows": [
+    [
+     "buono",
+     "migliore (o più buono)",
+     "ottimo (o buonissimo)"
+    ],
+    [
+     "cattivo",
+     "peggiore (o più cattivo)",
+     "pessimo"
+    ],
+    [
+     "grande",
+     "maggiore (o più grande)",
+     "massimo"
+    ],
+    [
+     "piccolo",
+     "minore (o più piccolo)",
+     "minimo"
+    ],
+    [
+     "bene (adv.)",
+     "meglio",
+     "benissimo"
+    ],
+    [
+     "male (adv.)",
+     "peggio",
+     "malissimo"
+    ]
+   ]
+  },
+  {
+   "t": "warn",
+   "title": "MIGLIORE o MEGLIO",
+   "text": "*Migliore* es adjetivo y acompaña a un sustantivo: *un lavoro migliore*. *Meglio* es adverbio y acompaña a un verbo: *Parli meglio di me*, *è meglio partire presto*. Nunca *più migliore*. *Il fratello maggiore / minore* = el hermano mayor / menor."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "«Más alto que Luca» = *più alto **di** Luca* (no «che»).",
+    "«Más que nada» = *più di tutto*; «más de diez» = *più di dieci*.",
+    "«Tan… como» = *(così)… come* o *(tanto)… quanto*.",
+    "El hermano mayor = *il fratello maggiore* o *più grande*."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Roma è più grande di Firenze.",
+   "es": "Roma es más grande que Florencia.",
+   "how": "più + adj. + di.",
+   "when": "Comparando ciudades."
+  },
+  {
+   "it": "Mia sorella è più giovane di me.",
+   "es": "Mi hermana es más joven que yo.",
+   "how": "di + pronombre tónico (me).",
+   "when": "Hablando de la familia."
+  },
+  {
+   "it": "Mi piace più leggere che guardare la televisione.",
+   "es": "Me gusta más leer que ver la tele.",
+   "how": "dos verbos → che.",
+   "when": "Hablando de gustos."
+  },
+  {
+   "it": "Fa più caldo a Palermo che a Milano.",
+   "es": "Hace más calor en Palermo que en Milán.",
+   "how": "dos complementos con preposición → che.",
+   "when": "Hablando del clima."
+  },
+  {
+   "it": "Marco è alto quanto Luca.",
+   "es": "Marco es tan alto como Luca.",
+   "how": "igualdad: quanto.",
+   "when": "Describiendo personas."
+  },
+  {
+   "it": "È il ristorante più caro della città.",
+   "es": "Es el restaurante más caro de la ciudad.",
+   "how": "superlativo relativo: il più… della.",
+   "when": "Eligiendo dónde cenar."
+  },
+  {
+   "it": "Questa pizza è buonissima!",
+   "es": "¡Esta pizza está buenísima!",
+   "how": "superlativo absoluto: -issimo.",
+   "when": "En una pizzería."
+  },
+  {
+   "it": "Parli italiano meglio di me.",
+   "es": "Hablas italiano mejor que yo.",
+   "how": "meglio = adverbio.",
+   "when": "Haciendo un cumplido."
+  }
+ ],
+ "vocab": [
+  "alto",
+  "basso",
+  "difficile",
+  "migliore",
+  "meglio",
+  "peggiore",
+  "peggio",
+  "maggiore",
+  "ottimo",
+  "facile"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "Milano è più cara ___ Napoli.",
+   "options": [
+    "di",
+    "che",
+    "come"
+   ],
+   "answer": 0,
+   "explain": "Dos ciudades (sustantivos) → di.",
+   "tag": "comparativi-di-che",
+   "hint": "Comparas dos cosas."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "Mi piace più nuotare ___ correre.",
+   "options": [
+    "che",
+    "di",
+    "del"
+   ],
+   "answer": 0,
+   "explain": "Dos verbos → che.",
+   "tag": "comparativi-di-che",
+   "hint": "Comparas dos verbos."
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "Luca è alto ___ Marco (igualdad).",
+   "answer": [
+    "quanto"
+   ],
+   "explain": "tanto… quanto (o così… come).",
+   "tag": "comparativi",
+   "hint": "tanto… ___"
+  },
+  {
+   "id": "g4",
+   "type": "fill",
+   "prompt": "Questo gelato è ___ (muy bueno, -issimo).",
+   "answer": [
+    "buonissimo"
+   ],
+   "explain": "buono → buonissimo.",
+   "tag": "superlativi",
+   "hint": "-issimo."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "Parli inglese ___ di me.",
+   "options": [
+    "meglio",
+    "migliore",
+    "più buono"
+   ],
+   "answer": 0,
+   "explain": "Acompaña a un verbo: meglio (adverbio).",
+   "tag": "comparativi-irregolari",
+   "hint": "¿Adjetivo o adverbio?"
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Es la ciudad más bonita de Italia».",
+   "words": [
+    "la",
+    "bella",
+    "d'Italia",
+    "città",
+    "più",
+    "È"
+   ],
+   "answer": [
+    "È la città più bella d'Italia"
+   ],
+   "explain": "superlativo relativo: la più… di.",
+   "tag": "superlativi",
+   "hint": "È la città…"
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Mi hermano es más alto que yo.",
+   "answer": [
+    "Mio fratello è più alto di me."
+   ],
+   "explain": "più… di + pronombre tónico.",
+   "tag": "comparativi"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "A Milano fa più freddo ___ a Roma.",
+   "answer": [
+    "che"
+   ],
+   "explain": "Dos complementos con preposición → che.",
+   "tag": "comparativi-di-che"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Questo libro è più migliore dell'altro.",
+   "answer": 3,
+   "wrong": "più",
+   "fix": "è migliore",
+   "explain": "«Migliore» ya es comparativo: no lleva più.",
+   "tag": "comparativi-irregolari"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Es el mejor restaurante de la ciudad:",
+   "options": [
+    "È il migliore ristorante della città.",
+    "È il meglio ristorante della città.",
+    "È il più bene ristorante della città."
+   ],
+   "answer": 0,
+   "explain": "Con sustantivo, adjetivo: il migliore.",
+   "tag": "comparativi-irregolari"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "È il ristorante più caro ___ città.",
+   "answer": [
+    "della"
+   ],
+   "explain": "superlativo relativo + di + artículo: della città.",
+   "tag": "superlativi"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Hoy estoy mejor.",
+   "answer": [
+    "Oggi sto meglio."
+   ],
+   "explain": "stare bene → stare meglio.",
+   "tag": "comparativi-irregolari"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Leo más novelas que periódicos:",
+   "options": [
+    "Leggo più romanzi che giornali.",
+    "Leggo più romanzi di giornali.",
+    "Leggo più romanzi come giornali."
+   ],
+   "answer": 0,
+   "explain": "Dos cantidades del mismo verbo → che.",
+   "tag": "comparativi-di-che"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Mia sorella è meno timida ___ me.",
+    "answer": [
+     "di"
+    ],
+    "explain": "Comparas dos personas: di + me.",
+    "tag": "comparativi-di-che"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Es facilísimo:",
+    "options": [
+     "È facilissimo.",
+     "È molto facilissimo.",
+     "È il più facilissimo."
+    ],
+    "answer": 0,
+    "explain": "-issimo ya es superlativo: no se combina con molto.",
+    "tag": "superlativi"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Es más útil que bonito.",
+    "answer": [
+     "È più utile che bello."
+    ],
+    "explain": "Dos adjetivos → che.",
+    "tag": "comparativi-di-che"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Oggi mi sento migliore di ieri.",
+    "answer": 3,
+    "wrong": "migliore",
+    "fix": "meglio",
+    "explain": "Con sentirsi se usa el adverbio: «mi sento meglio».",
+    "tag": "comparativi-irregolari"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "È la giornata ___ calda dell'anno (la más calurosa).",
+    "answer": [
+     "più"
+    ],
+    "explain": "superlativo relativo: la più calda.",
+    "tag": "superlativi"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Marco es tan simpático como su hermana:",
+    "options": [
+     "Marco è simpatico come sua sorella.",
+     "Marco è tanto simpatico che sua sorella.",
+     "Marco è così simpatico di sua sorella."
+    ],
+    "answer": 0,
+    "explain": "Igualdad: (così)… come / (tanto)… quanto.",
+    "tag": "comparativi"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Hablas mejor que yo».",
+    "words": [
+     "di",
+     "me",
+     "meglio",
+     "Parli"
+    ],
+    "answer": [
+     "Parli meglio di me"
+    ],
+    "explain": "meglio + di + pronombre.",
+    "tag": "comparativi-irregolari"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Quale appartamento?",
+  "context": "Dos estudiantes comparan dos pisos para alquilar en Padua.",
+  "lines": [
+   {
+    "who": "Chiara",
+    "voice": "airy",
+    "text": "Allora, quale appartamento preferisci? Quello in centro o quello vicino all'università?"
+   },
+   {
+    "who": "Davide",
+    "voice": "rounded",
+    "text": "Quello in centro è più grande, ma è anche più caro: costa cento euro in più."
+   },
+   {
+    "who": "Chiara",
+    "voice": "airy",
+    "text": "Sì, però quello vicino all'università è più luminoso e più silenzioso."
+   },
+   {
+    "who": "Davide",
+    "voice": "rounded",
+    "text": "È vero. E per andare a lezione è molto meglio: ci mettiamo cinque minuti."
+   },
+   {
+    "who": "Chiara",
+    "voice": "airy",
+    "text": "Allora prendiamo il più economico. È la scelta migliore!"
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Qué ventaja tiene el piso del centro?",
+    "options": [
+     "Es más grande",
+     "Es más barato",
+     "Es más luminoso"
+    ],
+    "answer": 0,
+    "explain": "«Quello in centro è più grande.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Cuánto más cuesta el del centro?",
+    "options": [
+     "Cien euros",
+     "Cincuenta euros",
+     "Lo mismo"
+    ],
+    "answer": 0,
+    "explain": "«Costa cento euro in più.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué piso eligen?",
+    "options": [
+     "El que está cerca de la universidad",
+     "El del centro",
+     "Ninguno"
+    ],
+    "answer": 0,
+    "explain": "«Prendiamo il più economico», el que está junto a la universidad.",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "silenzioso",
+   "scelta",
+   "appartamento"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 frases comparando dos ciudades que conozcas (por ejemplo, Palma y otra): tamaño, precio, clima, comida. Usa più… di, più… che, quanto, un superlativo y migliore o meglio.",
+  "min": 6
+ },
+ "summary": [
+  "più / meno… di (dos personas o cosas) · che (dos adjetivos, verbos o complementos)",
+  "alto quanto / come (igualdad)",
+  "il più caro della città · bellissimo, ricchissimo",
+  "migliore (adj.) / meglio (adv.) · peggiore / peggio · maggiore / minore"
+ ]
+}

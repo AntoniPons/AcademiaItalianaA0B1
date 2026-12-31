@@ -1,0 +1,505 @@
+{
+ "id": "l-a1-modali",
+ "module": "a1-modali",
+ "level": "A1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "POTERE, VOLERE, DOVERE",
+ "it": "I verbi modali",
+ "intro": {
+  "what": "El presente de potere (poder), volere (querer) y dovere (deber, tener que), cómo se combinan con un infinitivo y con los reflexivos, y cómo pedir algo con educación.",
+  "why": "Con los modales pides permiso, dices lo que quieres y lo que tienes que hacer. Son imprescindibles en tiendas, bares y clases.",
+  "prior": "Presente regular, irregulares y reflexivos.",
+  "minutes": 40
+ },
+ "objectives": [
+  "Conjugar potere, volere y dovere en presente",
+  "Combinarlos con un infinitivo y con un reflexivo",
+  "Distinguir potere / sapere y pedir con «vorrei»"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Presente de los modales",
+   "head": [
+    "Pronombre",
+    "potere",
+    "volere",
+    "dovere"
+   ],
+   "rows": [
+    [
+     "io",
+     "posso",
+     "voglio",
+     "devo"
+    ],
+    [
+     "tu",
+     "puoi",
+     "vuoi",
+     "devi"
+    ],
+    [
+     "lui, lei, Lei",
+     "può",
+     "vuole",
+     "deve"
+    ],
+    [
+     "noi",
+     "possiamo",
+     "vogliamo",
+     "dobbiamo"
+    ],
+    [
+     "voi",
+     "potete",
+     "volete",
+     "dovete"
+    ],
+    [
+     "loro",
+     "possono",
+     "vogliono",
+     "devono"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Modal + infinitivo",
+   "text": "Igual que en español: *Posso entrare?* (¿puedo pasar?), *Voglio imparare* (quiero aprender), *Devo studiare* (tengo que estudiar). La negación va delante del modal: *Non posso venire*."
+  },
+  {
+   "t": "rule",
+   "title": "Con reflexivos, dos posiciones",
+   "text": "El pronombre puede ir delante del modal o pegado al infinitivo: *Mi devo alzare* = *Devo alzarmi*. Nunca en los dos sitios a la vez."
+  },
+  {
+   "t": "rule",
+   "title": "Pedir con educación",
+   "text": "*Voglio* suena brusco para pedir. En bares y tiendas se usa **vorrei** (querría): *Vorrei un caffè*. Para pedir un favor: *Puoi…? / Può…?* (más adelante, *potrebbe…?*)."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "Tener que = *dovere*: *Devo lavorare* (no «ho che lavorare»).",
+    "Saber hacer algo = *sapere*: *So guidare* (sé conducir). *Posso guidare* = puedo conducir (me dejan, tengo coche).",
+    "Querer a una persona = *voler bene a*: *Ti voglio bene*. *Ti amo* se reserva a la pareja.",
+    "*Può* lleva tilde: es la tercera persona de potere."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Posso aprire la finestra?",
+   "es": "¿Puedo abrir la ventana?",
+   "how": "potere + infinitivo para pedir permiso.",
+   "when": "En clase o en casa ajena."
+  },
+  {
+   "it": "Vuoi un caffè?",
+   "es": "¿Quieres un café?",
+   "how": "volere → vuoi.",
+   "when": "Ofreciendo algo."
+  },
+  {
+   "it": "Domani devo lavorare fino a tardi.",
+   "es": "Mañana tengo que trabajar hasta tarde.",
+   "how": "dovere → devo + infinitivo.",
+   "when": "Explicando una obligación."
+  },
+  {
+   "it": "Non possiamo venire, mi dispiace.",
+   "es": "No podemos venir, lo siento.",
+   "how": "non + modal; «mi dispiace» = lo siento.",
+   "when": "Rechazando una invitación."
+  },
+  {
+   "it": "Che cosa volete fare stasera?",
+   "es": "¿Qué queréis hacer esta noche?",
+   "how": "volere → volete + infinitivo.",
+   "when": "Organizando un plan."
+  },
+  {
+   "it": "Devi studiare di più!",
+   "es": "¡Tienes que estudiar más!",
+   "how": "dovere → devi; di più = más.",
+   "when": "Dando un consejo."
+  },
+  {
+   "it": "Ti voglio bene, nonna.",
+   "es": "Te quiero, abuela.",
+   "how": "voler bene = querer (cariño).",
+   "when": "Con la familia o los amigos."
+  },
+  {
+   "it": "Mi devo svegliare presto.",
+   "es": "Tengo que despertarme pronto.",
+   "how": "reflexivo con modal: mi devo svegliare = devo svegliarmi.",
+   "when": "Hablando de mañana."
+  }
+ ],
+ "vocab": [
+  "potere",
+  "volere",
+  "dovere",
+  "voler-bene",
+  "mi-dispiace",
+  "finestra",
+  "entrare",
+  "permesso",
+  "guidare",
+  "piano",
+  "insieme"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Io ___ (potere) entrare?",
+   "answer": [
+    "posso"
+   ],
+   "explain": "potere → io posso.",
+   "tag": "modali-presente",
+   "hint": "Doble s."
+  },
+  {
+   "id": "g2",
+   "type": "fill",
+   "prompt": "Tu ___ (volere) un gelato?",
+   "answer": [
+    "vuoi"
+   ],
+   "explain": "volere → tu vuoi.",
+   "tag": "modali-presente",
+   "hint": "Empieza por vu-."
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "Noi ___ (dovere) partire presto.",
+   "answer": [
+    "dobbiamo"
+   ],
+   "explain": "dovere → noi dobbiamo.",
+   "tag": "modali-presente",
+   "hint": "Doble b."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "Loro non ___ venire stasera.",
+   "options": [
+    "possono",
+    "puonno",
+    "potono"
+   ],
+   "answer": 0,
+   "explain": "potere → loro possono.",
+   "tag": "modali-presente",
+   "hint": "Como io posso."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "Sé conducir:",
+   "options": [
+    "So guidare.",
+    "Posso guidare.",
+    "Conosco guidare."
+   ],
+   "answer": 0,
+   "explain": "Saber hacer algo = sapere.",
+   "tag": "modali-sapere-potere",
+   "hint": "Una habilidad aprendida."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Tengo que estudiar más».",
+   "words": [
+    "studiare",
+    "Devo",
+    "più",
+    "di"
+   ],
+   "answer": [
+    "Devo studiare di più"
+   ],
+   "explain": "dovere + infinitivo; di più = más.",
+   "tag": "modali-presente",
+   "hint": "Modal + infinitivo + di più."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "¿Puedo pagar con tarjeta?",
+   "answer": [
+    "Posso pagare con la carta?",
+    "Posso pagare con carta?"
+   ],
+   "explain": "potere + infinitivo; con la carta.",
+   "tag": "modali-presente"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Voi ___ (volere) mangiare qui?",
+   "answer": [
+    "volete"
+   ],
+   "explain": "volere → voi volete.",
+   "tag": "modali-presente"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Lui vole andare al mare.",
+   "answer": 1,
+   "wrong": "vole",
+   "fix": "vuole",
+   "explain": "volere → lui vuole.",
+   "tag": "modali-presente"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Te quiero (a un amigo o familiar):",
+   "options": [
+    "Ti voglio bene.",
+    "Ti voglio.",
+    "Ti amo bene."
+   ],
+   "answer": 0,
+   "explain": "Cariño = voler bene; «ti amo» es para la pareja.",
+   "tag": "modali-volere-bene"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Lei ___ (dovere) lavorare sabato.",
+   "answer": [
+    "deve"
+   ],
+   "explain": "dovere → lei deve.",
+   "tag": "modali-presente"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Tenemos que irnos.",
+   "answer": [
+    "Dobbiamo andare.",
+    "Dobbiamo andare via.",
+    "Noi dobbiamo andare.",
+    "Dobbiamo andarcene."
+   ],
+   "explain": "dovere → dobbiamo + andare (via).",
+   "tag": "modali-presente"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Me tengo que levantar a las seis:",
+   "options": [
+    "Mi devo alzare alle sei.",
+    "Devo mi alzare alle sei.",
+    "Mi devo alzarmi alle sei."
+   ],
+   "answer": 0,
+   "explain": "El pronombre va delante del modal o pegado al infinitivo, no en medio ni repetido.",
+   "tag": "modali-riflessivi"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Loro ___ (volere) un tavolo per quattro.",
+    "answer": [
+     "vogliono"
+    ],
+    "explain": "volere → loro vogliono.",
+    "tag": "modali-presente"
+   },
+   {
+    "id": "c2",
+    "type": "fill",
+    "prompt": "Voi ___ (potere) aspettare un momento?",
+    "answer": [
+     "potete"
+    ],
+    "explain": "potere → voi potete.",
+    "tag": "modali-presente"
+   },
+   {
+    "id": "c3",
+    "type": "mc",
+    "prompt": "Quiero un café, por favor (con educación):",
+    "options": [
+     "Vorrei un caffè, per favore.",
+     "Voglio un caffè, per favore.",
+     "Vuole un caffè, per favore."
+    ],
+    "answer": 0,
+    "explain": "Para pedir en un bar se usa «vorrei».",
+    "tag": "modali-cortesia"
+   },
+   {
+    "id": "c4",
+    "type": "translate",
+    "prompt": "No puedo venir mañana.",
+    "answer": [
+     "Non posso venire domani.",
+     "Domani non posso venire.",
+     "Io non posso venire domani."
+    ],
+    "explain": "non + posso + infinitivo.",
+    "tag": "modali-presente"
+   },
+   {
+    "id": "c5",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Noi doviamo studiare per l'esame.",
+    "answer": 1,
+    "wrong": "doviamo",
+    "fix": "dobbiamo",
+    "explain": "dovere → noi dobbiamo.",
+    "tag": "modali-presente"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Tengo que despertarme temprano:",
+    "options": [
+     "Devo svegliarmi presto.",
+     "Devo svegliare presto.",
+     "Devo mi svegliare presto."
+    ],
+    "answer": 0,
+    "explain": "Reflexivo: devo svegliarmi (o mi devo svegliare).",
+    "tag": "modali-riflessivi"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «¿Podéis hablar más despacio?».",
+    "words": [
+     "piano?",
+     "più",
+     "parlare",
+     "Potete"
+    ],
+    "answer": [
+     "Potete parlare più piano?"
+    ],
+    "explain": "potere → potete; più piano = más despacio.",
+    "tag": "modali-presente"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Al ristorante",
+  "context": "Dos amigas llegan sin reserva a una trattoria de Roma un sábado por la noche.",
+  "lines": [
+   {
+    "who": "Cameriere",
+    "voice": "rounded",
+    "text": "Buonasera! Avete una prenotazione?"
+   },
+   {
+    "who": "Sara",
+    "voice": "airy",
+    "text": "No, purtroppo. Possiamo mangiare lo stesso?"
+   },
+   {
+    "who": "Cameriere",
+    "voice": "rounded",
+    "text": "Dovete aspettare dieci minuti. Volete bere qualcosa intanto?"
+   },
+   {
+    "who": "Sara",
+    "voice": "airy",
+    "text": "Sì, due bicchieri d'acqua, grazie. Possiamo sederci fuori?"
+   },
+   {
+    "who": "Cameriere",
+    "voice": "rounded",
+    "text": "Fuori no, mi dispiace: deve arrivare un gruppo di venti persone."
+   },
+   {
+    "who": "Sara",
+    "voice": "airy",
+    "text": "Va bene, allora aspettiamo dentro."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Tienen reserva?",
+    "options": [
+     "No",
+     "Sí, para dos",
+     "Sí, para veinte"
+    ],
+    "answer": 0,
+    "explain": "«No, purtroppo.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Cuánto tienen que esperar?",
+    "options": [
+     "Diez minutos",
+     "Veinte minutos",
+     "Nada"
+    ],
+    "answer": 0,
+    "explain": "«Dovete aspettare dieci minuti.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Por qué no pueden sentarse fuera?",
+    "options": [
+     "Va a llegar un grupo de veinte personas",
+     "Llueve",
+     "Hace frío"
+    ],
+    "answer": 0,
+    "explain": "«Deve arrivare un gruppo di venti persone.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "prenotazione",
+   "purtroppo",
+   "fuori"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 5 frases: dos cosas que quieres hacer este año, dos que tienes que hacer esta semana y una que no puedes hacer.",
+  "min": 5
+ },
+ "summary": [
+  "posso, puoi, può · voglio, vuoi, vuole · devo, devi, deve",
+  "Modal + infinitivo: Devo studiare · Non posso venire",
+  "Mi devo alzare = Devo alzarmi",
+  "Vorrei… para pedir con educación",
+  "So guidare (habilidad) · Ti voglio bene (cariño)"
+ ]
+}

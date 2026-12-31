@@ -1,0 +1,539 @@
+{
+ "id": "l-a2-pp-essere",
+ "module": "a2-pp-essere",
+ "level": "A2",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Passato prossimo con ESSERE y participios irregulares",
+ "it": "Passato prossimo con essere",
+ "intro": {
+  "what": "Qué verbos forman el passato prossimo con essere (movimiento, cambio de estado, reflexivos, piacere), la concordancia del participio y más participios irregulares.",
+  "why": "Para contar un viaje o un día necesitas andare, tornare, uscire, nascere… y todos van con essere. Es el error más típico de los hispanohablantes, que lo hacen todo con «haber».",
+  "prior": "Passato prossimo con avere.",
+  "minutes": 50
+ },
+ "objectives": [
+  "Elegir entre essere y avere",
+  "Hacer concordar el participio con el sujeto (è andata, sono partiti)",
+  "Usar el passato prossimo de los reflexivos y de piacere"
+ ],
+ "theory": [
+  {
+   "t": "rule",
+   "title": "¿Qué verbos van con ESSERE?",
+   "text": "Los de **movimiento** hacia un lugar (*andare, venire, arrivare, partire, uscire, entrare, tornare, salire, scendere*), los de **estado o cambio** (*essere, stare, restare, rimanere, diventare, nascere, morire, crescere*), **todos los reflexivos** (*mi sono alzato*) y **piacere** (*mi è piaciuto*). Casi todos los demás, con avere."
+  },
+  {
+   "t": "table",
+   "caption": "ANDARE en passato prossimo",
+   "head": [
+    "Pronombre",
+    "Masculino",
+    "Femenino"
+   ],
+   "rows": [
+    [
+     "io",
+     "sono andato",
+     "sono andata"
+    ],
+    [
+     "tu",
+     "sei andato",
+     "sei andata"
+    ],
+    [
+     "lui / lei",
+     "è andato",
+     "è andata"
+    ],
+    [
+     "noi",
+     "siamo andati",
+     "siamo andate"
+    ],
+    [
+     "voi",
+     "siete andati",
+     "siete andate"
+    ],
+    [
+     "loro",
+     "sono andati",
+     "sono andate"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Con ESSERE, el participio concuerda",
+   "text": "Como un adjetivo: *Marco è partito*, *Anna è partita*, *i ragazzi sono partiti*, *le ragazze sono partite*. Grupo mixto → masculino plural: *Luca e Sara sono arrivati*."
+  },
+  {
+   "t": "table",
+   "caption": "Más participios irregulares",
+   "head": [
+    "Infinitivo",
+    "Participio"
+   ],
+   "rows": [
+    [
+     "essere / stare",
+     "stato"
+    ],
+    [
+     "venire",
+     "venuto"
+    ],
+    [
+     "nascere",
+     "nato"
+    ],
+    [
+     "morire",
+     "morto"
+    ],
+    [
+     "rimanere",
+     "rimasto"
+    ],
+    [
+     "scendere",
+     "sceso"
+    ],
+    [
+     "succedere",
+     "successo"
+    ],
+    [
+     "piacere",
+     "piaciuto"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Reflexivos y PIACERE",
+   "text": "Reflexivos: *mi sono svegliato/a, ci siamo divertiti/e*. Piacere concuerda con lo que gusta: *Mi è piaciuto il film*, *Mi è piaciuta la pizza*, *Mi sono piaciuti i musei*."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "El español usa siempre «haber»; el italiano, essere con estos verbos: *Sono andato* (he ido / fui).",
+    "*Sono stato a Roma* = he estado / estuve en Roma (essere y stare comparten participio).",
+    "*Salire* = subir y *scendere* = bajar: *Siamo saliti sul Vesuvio*.",
+    "*Nacer*: *Sono nato a Palma nel 2004* (año con «nel»)."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Sabato sono andata a Roma con le mie amiche.",
+   "es": "El sábado fui a Roma con mis amigas.",
+   "how": "andare con essere; habla una mujer → andata.",
+   "when": "Contando un viaje."
+  },
+  {
+   "it": "A che ora siete tornati ieri sera?",
+   "es": "¿A qué hora volvisteis anoche?",
+   "how": "tornare con essere; voi → tornati.",
+   "when": "Preguntando a amigos."
+  },
+  {
+   "it": "Sono nato a Palma nel 2004.",
+   "es": "Nací en Palma en 2004.",
+   "how": "nascere → nato; nel + año.",
+   "when": "Presentándote."
+  },
+  {
+   "it": "Ci siamo divertiti moltissimo alla festa.",
+   "es": "Nos divertimos muchísimo en la fiesta.",
+   "how": "reflexivo con essere → divertiti.",
+   "when": "Contando una fiesta."
+  },
+  {
+   "it": "Marco è rimasto a casa tutto il giorno.",
+   "es": "Marco se ha quedado en casa todo el día.",
+   "how": "rimanere → rimasto, con essere.",
+   "when": "Hablando de alguien."
+  },
+  {
+   "it": "Sei mai stato in Sicilia?",
+   "es": "¿Has estado alguna vez en Sicilia?",
+   "how": "essere → stato; mai = alguna vez.",
+   "when": "Hablando de viajes."
+  },
+  {
+   "it": "Mi è piaciuto molto il concerto.",
+   "es": "Me gustó mucho el concierto.",
+   "how": "piacere con essere; concuerda con «il concerto».",
+   "when": "Dando tu opinión."
+  },
+  {
+   "it": "Che cosa è successo?",
+   "es": "¿Qué ha pasado?",
+   "how": "succedere → successo, con essere.",
+   "when": "Al ver que algo va mal."
+  }
+ ],
+ "vocab": [
+  "arrivare",
+  "tornare",
+  "nascere",
+  "morire",
+  "rimanere",
+  "diventare",
+  "succedere",
+  "salire",
+  "scendere",
+  "concerto"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Ieri io (Anna) ___ (andare) al cinema.",
+   "answer": [
+    "sono andata"
+   ],
+   "explain": "andare con essere; Anna → andata.",
+   "tag": "pp-essere-accordo",
+   "hint": "Anna es mujer: -a."
+  },
+  {
+   "id": "g2",
+   "type": "fill",
+   "prompt": "Marco ___ (tornare) tardi.",
+   "answer": [
+    "è tornato"
+   ],
+   "explain": "tornare con essere: è tornato.",
+   "tag": "pp-essere",
+   "hint": "Movimiento: essere."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Le ragazze ___ alle otto.",
+   "options": [
+    "sono partite",
+    "hanno partito",
+    "sono partiti"
+   ],
+   "answer": 0,
+   "explain": "partire con essere; le ragazze → partite.",
+   "tag": "pp-essere-accordo",
+   "hint": "Femenino plural."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "Noi ___ a casa.",
+   "options": [
+    "siamo rimasti",
+    "abbiamo rimasto",
+    "siamo rimanuti"
+   ],
+   "answer": 0,
+   "explain": "rimanere → rimasto, con essere.",
+   "tag": "pp-essere-irregolari",
+   "hint": "Participio irregular."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "Tu (Luca) ___ (svegliarsi) presto?",
+   "answer": [
+    "ti sei svegliato"
+   ],
+   "explain": "Reflexivo con essere: ti sei svegliato.",
+   "tag": "pp-essere-riflessivi",
+   "hint": "Pronombre + essere + participio."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «¿Qué ha pasado?».",
+   "words": [
+    "successo?",
+    "cosa",
+    "è",
+    "Che"
+   ],
+   "answer": [
+    "Che cosa è successo?"
+   ],
+   "explain": "succedere → successo, con essere.",
+   "tag": "pp-essere-irregolari",
+   "hint": "Che cosa + è + participio."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Nací en 2004.",
+   "answer": [
+    "Sono nato nel 2004.",
+    "Sono nata nel 2004.",
+    "Io sono nato nel 2004.",
+    "Io sono nata nel 2004."
+   ],
+   "explain": "nascere → nato/a; año con «nel».",
+   "tag": "pp-essere-irregolari"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Voi ___ (uscire) ieri sera?",
+   "answer": [
+    "siete usciti"
+   ],
+   "explain": "uscire con essere; voi → usciti (o uscite).",
+   "tag": "pp-essere"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Mia sorella ha andata in Spagna.",
+   "answer": 2,
+   "wrong": "ha",
+   "fix": "è",
+   "explain": "andare va con essere: «è andata».",
+   "tag": "pp-essere"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Me ha gustado la película:",
+   "options": [
+    "Mi è piaciuto il film.",
+    "Mi ha piaciuto il film.",
+    "Mi è piaciuta il film."
+   ],
+   "answer": 0,
+   "explain": "piacere va con essere y concuerda con «il film».",
+   "tag": "pp-essere-irregolari"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Paola e io ___ (arrivare) in ritardo.",
+   "answer": [
+    "siamo arrivati",
+    "siamo arrivate"
+   ],
+   "explain": "arrivare con essere; noi → arrivati (o arrivate si las dos sois mujeres).",
+   "tag": "pp-essere-accordo"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "¿Has estado alguna vez en Roma?",
+   "answer": [
+    "Sei mai stato a Roma?",
+    "Sei mai stata a Roma?"
+   ],
+   "explain": "essere → stato/a; mai entre auxiliar y participio.",
+   "tag": "pp-essere-irregolari"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Nosotras nos hemos divertido:",
+   "options": [
+    "Ci siamo divertite.",
+    "Ci abbiamo divertite.",
+    "Ci siamo divertiti."
+   ],
+   "answer": 0,
+   "explain": "Reflexivo con essere; nosotras → divertite.",
+   "tag": "pp-essere-riflessivi"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "I miei nonni ___ (nascere) a Napoli.",
+    "answer": [
+     "sono nati"
+    ],
+    "explain": "nascere → nati, con essere.",
+    "tag": "pp-essere-irregolari"
+   },
+   {
+    "id": "c2",
+    "type": "fill",
+    "prompt": "Anna ___ (diventare) medico.",
+    "answer": [
+     "è diventata"
+    ],
+    "explain": "diventare con essere; Anna → diventata.",
+    "tag": "pp-essere-accordo"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Hemos vuelto a casa a medianoche.",
+    "answer": [
+     "Siamo tornati a casa a mezzanotte.",
+     "Siamo tornate a casa a mezzanotte.",
+     "Noi siamo tornati a casa a mezzanotte."
+    ],
+    "explain": "tornare con essere.",
+    "tag": "pp-essere"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Ieri sera ci abbiamo divertiti molto.",
+    "answer": 3,
+    "wrong": "abbiamo",
+    "fix": "siamo",
+    "explain": "Los reflexivos van con essere: «ci siamo divertiti».",
+    "tag": "pp-essere-riflessivi"
+   },
+   {
+    "id": "c5",
+    "type": "mc",
+    "prompt": "Ella se levantó tarde:",
+    "options": [
+     "Si è alzata tardi.",
+     "Si ha alzata tardi.",
+     "Si è alzato tardi."
+    ],
+    "answer": 0,
+    "explain": "Reflexivo con essere; ella → alzata.",
+    "tag": "pp-essere-riflessivi"
+   },
+   {
+    "id": "c6",
+    "type": "fill",
+    "prompt": "Che cosa ___ (succedere)?",
+    "answer": [
+     "è successo"
+    ],
+    "explain": "succedere → è successo.",
+    "tag": "pp-essere-irregolari"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Mis amigos se han quedado en Roma».",
+    "words": [
+     "rimasti",
+     "I",
+     "amici",
+     "Roma",
+     "sono",
+     "miei",
+     "a"
+    ],
+    "answer": [
+     "I miei amici sono rimasti a Roma"
+    ],
+    "explain": "rimanere → rimasti, con essere.",
+    "tag": "pp-essere-irregolari"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Il viaggio a Napoli",
+  "context": "Giulia cuenta a su madre el fin de semana que ha pasado en Nápoles con una amiga.",
+  "lines": [
+   {
+    "who": "Mamma",
+    "voice": "glassy",
+    "text": "Allora, com'è andato il viaggio a Napoli?"
+   },
+   {
+    "who": "Giulia",
+    "voice": "airy",
+    "text": "Benissimo! Siamo partite venerdì sera e siamo arrivate alle undici."
+   },
+   {
+    "who": "Mamma",
+    "voice": "glassy",
+    "text": "E sabato che cosa avete fatto?"
+   },
+   {
+    "who": "Giulia",
+    "voice": "airy",
+    "text": "Siamo salite sul Vesuvio e la sera siamo andate in una pizzeria storica."
+   },
+   {
+    "who": "Mamma",
+    "voice": "glassy",
+    "text": "E domenica?"
+   },
+   {
+    "who": "Giulia",
+    "voice": "airy",
+    "text": "Domenica è piovuto, quindi siamo rimaste in albergo fino a mezzogiorno. Poi siamo tornate in treno."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Cuándo salieron?",
+    "options": [
+     "El viernes por la noche",
+     "El sábado por la mañana",
+     "El domingo"
+    ],
+    "answer": 0,
+    "explain": "«Siamo partite venerdì sera.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué hicieron el sábado?",
+    "options": [
+     "Subieron al Vesubio y cenaron en una pizzería",
+     "Fueron a la playa",
+     "Se quedaron en el hotel"
+    ],
+    "answer": 0,
+    "explain": "«Siamo salite sul Vesuvio e la sera siamo andate in una pizzeria storica.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Por qué se quedaron en el hotel el domingo?",
+    "options": [
+     "Porque llovió",
+     "Porque estaban cansadas",
+     "Porque perdieron el tren"
+    ],
+    "answer": 0,
+    "explain": "«Domenica è piovuto, quindi siamo rimaste in albergo.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "albergo",
+   "quindi",
+   "piovere"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 frases sobre un viaje: adónde fuiste, cuándo saliste y volviste, dónde te quedaste y qué te gustó (mi è piaciuto / mi è piaciuta).",
+  "min": 6
+ },
+ "summary": [
+  "ESSERE con movimiento, cambio de estado, reflexivos y piacere",
+  "Concordancia: è andato / è andata / sono andati / sono andate",
+  "stato, venuto, nato, morto, rimasto, sceso, successo, piaciuto",
+  "Mi è piaciuto il film · Mi è piaciuta la pizza"
+ ]
+}

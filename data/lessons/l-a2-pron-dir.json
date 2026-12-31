@@ -1,0 +1,506 @@
+{
+ "id": "l-a2-pron-dir",
+ "module": "a2-pron-dir",
+ "level": "A2",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Pronombres directos",
+ "it": "I pronomi diretti",
+ "intro": {
+  "what": "Los pronombres de objeto directo (mi, ti, lo, la, La, ci, vi, li, le), dónde se colocan, la elisión (l'ho visto) y la concordancia del participio (l'ho vista, li ho comprati).",
+  "why": "Evitan repetir: «¿Conoces a Marco? Sí, lo conozco». Y el italiano no tiene leísmo: hay que distinguir lo / la y li / le.",
+  "prior": "Passato prossimo.",
+  "minutes": 45
+ },
+ "objectives": [
+  "Usar los pronombres directos de tercera persona según el género y el número",
+  "Colocarlos delante del verbo, unidos al infinitivo y con ecco",
+  "Hacer concordar el participio con lo, la, li, le"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Pronombres directos",
+   "head": [
+    "Persona",
+    "Pronombre",
+    "Ejemplo"
+   ],
+   "rows": [
+    [
+     "io",
+     "mi",
+     "*Mi chiami?*"
+    ],
+    [
+     "tu",
+     "ti",
+     "*Ti aspetto.*"
+    ],
+    [
+     "lui / esso",
+     "lo",
+     "*Lo conosco.*"
+    ],
+    [
+     "lei / essa",
+     "la",
+     "*La vedo.*"
+    ],
+    [
+     "Lei (usted)",
+     "La",
+     "*La ringrazio.*"
+    ],
+    [
+     "noi",
+     "ci",
+     "*Ci accompagni?*"
+    ],
+    [
+     "voi",
+     "vi",
+     "*Vi invito.*"
+    ],
+    [
+     "loro (m.)",
+     "li",
+     "*Li conosco.*"
+    ],
+    [
+     "loro (f.)",
+     "le",
+     "*Le chiamo.*"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Dónde van",
+   "text": "Delante del verbo conjugado: *Lo compro*. Con infinitivo se pueden unir al final (pierde la -e): *Voglio vederlo* = *Lo voglio vedere*. Con *ecco*, siempre unidos: *Eccolo! Eccola! Eccoli!*"
+  },
+  {
+   "t": "rule",
+   "title": "Elisión y concordancia",
+   "text": "*Lo* y *la* se apostrofan delante de vocal o h: *L'ho visto, l'ho vista*. *Li* y *le* no se apostrofan. Con *lo, la, li, le*, el participio concuerda con el pronombre: *La pizza? L'ho mangiata*. *I libri? Li ho letti*. *Le chiavi? Le ho trovate*."
+  },
+  {
+   "t": "rule",
+   "title": "«Lo» neutro",
+   "text": "*Lo* también sustituye una frase entera: *Lo so* (lo sé), *Non lo so*, *Lo dico sempre*."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "No hay leísmo: a Marco = *lo*, a Giulia = *la*, a los chicos = *li*, a las chicas = *le*.",
+    "Usted (directo) = *La*, con mayúscula en textos formales: *La aspetto domani*.",
+    "Sin «a» personal: *Conosco Marco* → *Lo conosco*.",
+    "¿Lo tienes? = *Ce l'hai?* (coloquial, con ci)."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Conosci Marco? — Sì, lo conosco bene.",
+   "es": "¿Conoces a Marco? — Sí, lo conozco bien.",
+   "how": "lo = Marco.",
+   "when": "Hablando de alguien."
+  },
+  {
+   "it": "Dove sono le chiavi? Non le trovo.",
+   "es": "¿Dónde están las llaves? No las encuentro.",
+   "how": "le = le chiavi (f. pl.).",
+   "when": "Buscando algo."
+  },
+  {
+   "it": "Hai visto Giulia? — Sì, l'ho vista ieri.",
+   "es": "¿Has visto a Giulia? — Sí, la vi ayer.",
+   "how": "la + ho = l'ho; vista concuerda.",
+   "when": "Hablando de una amiga."
+  },
+  {
+   "it": "Ti chiamo stasera, va bene?",
+   "es": "Te llamo esta noche, ¿vale?",
+   "how": "ti delante del verbo.",
+   "when": "Quedando por teléfono."
+  },
+  {
+   "it": "Il libro? Devo restituirlo domani.",
+   "es": "¿El libro? Tengo que devolverlo mañana.",
+   "how": "unido al infinitivo: restituirlo.",
+   "when": "En la biblioteca."
+  },
+  {
+   "it": "Dov'è il treno? — Eccolo!",
+   "es": "¿Dónde está el tren? — ¡Ahí está!",
+   "how": "ecco + lo = eccolo.",
+   "when": "En la estación."
+  },
+  {
+   "it": "I biglietti? Li ho già comprati.",
+   "es": "¿Las entradas? Ya las he comprado.",
+   "how": "li + participio en -i.",
+   "when": "Organizando un plan."
+  },
+  {
+   "it": "Non lo so.",
+   "es": "No lo sé.",
+   "how": "lo neutro.",
+   "when": "Respondiendo a una pregunta."
+  }
+ ],
+ "vocab": [
+  "trovare",
+  "comprare",
+  "invitare",
+  "salutare",
+  "ringraziare",
+  "accompagnare",
+  "riconoscere",
+  "restituire"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "Conosci Anna? — Sì, ___ conosco.",
+   "options": [
+    "la",
+    "lo",
+    "le"
+   ],
+   "answer": 0,
+   "explain": "Anna es femenino singular: la.",
+   "tag": "pron-dir-forme",
+   "hint": "Femenino singular."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "I libri? ___ leggo stasera.",
+   "options": [
+    "Li",
+    "Le",
+    "Gli"
+   ],
+   "answer": 0,
+   "explain": "Libri es masculino plural: li.",
+   "tag": "pron-dir-forme",
+   "hint": "Masculino plural."
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "Il caffè? ___ prendo senza zucchero.",
+   "answer": [
+    "Lo"
+   ],
+   "explain": "Il caffè (m. sing.) → lo.",
+   "tag": "pron-dir-forme",
+   "hint": "Masculino singular."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "La pizza? L'ho ___.",
+   "options": [
+    "mangiata",
+    "mangiato",
+    "mangiate"
+   ],
+   "answer": 0,
+   "explain": "Con la, el participio concuerda: mangiata.",
+   "tag": "pron-dir-accordo",
+   "hint": "La pizza es femenino."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "Il film? Voglio ___ stasera (verlo).",
+   "answer": [
+    "vederlo"
+   ],
+   "explain": "Unido al infinitivo: vederlo.",
+   "tag": "pron-dir-posizione",
+   "hint": "Infinitivo sin -e + lo."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «No lo sé».",
+   "words": [
+    "lo",
+    "so",
+    "Non"
+   ],
+   "answer": [
+    "Non lo so"
+   ],
+   "explain": "lo neutro delante del verbo.",
+   "tag": "pron-dir-forme",
+   "hint": "Non + pronombre + verbo."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Te llamo mañana.",
+   "answer": [
+    "Ti chiamo domani.",
+    "Domani ti chiamo."
+   ],
+   "explain": "ti delante del verbo.",
+   "tag": "pron-dir-forme"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Le ragazze? ___ ho viste ieri.",
+   "answer": [
+    "Le"
+   ],
+   "explain": "Le ragazze → le (no se apostrofa).",
+   "tag": "pron-dir-accordo"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Marco? Non li conosco bene.",
+   "answer": 2,
+   "wrong": "li",
+   "fix": "lo",
+   "explain": "Marco es masculino singular: lo.",
+   "tag": "pron-dir-forme"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Las entradas, las he comprado:",
+   "options": [
+    "I biglietti li ho comprati.",
+    "I biglietti le ho comprate.",
+    "I biglietti gli ho comprati."
+   ],
+   "answer": 0,
+   "explain": "«Il biglietto» es masculino: li ho comprati.",
+   "tag": "pron-dir-accordo"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Signora, ___ ringrazio per l'aiuto.",
+   "answer": [
+    "La"
+   ],
+   "explain": "Usted (directo): La.",
+   "tag": "pron-dir-forme"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "¿Me esperas?",
+   "answer": [
+    "Mi aspetti?"
+   ],
+   "explain": "mi delante del verbo; aspettare sin «a».",
+   "tag": "pron-dir-forme"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Lo tengo que comprar:",
+   "options": [
+    "Devo comprarlo.",
+    "Devo lo comprare.",
+    "Lo devo comprarlo."
+   ],
+   "answer": 0,
+   "explain": "Delante del modal o unido al infinitivo, no en medio ni repetido.",
+   "tag": "pron-dir-posizione"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "La lettera? ___ho scritta ieri.",
+    "answer": [
+     "L'"
+    ],
+    "explain": "la + ho → l'ho; scritta concuerda con la lettera.",
+    "tag": "pron-dir-accordo"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Dov'è Luca? — ___!",
+    "options": [
+     "Eccolo",
+     "Ecco lo",
+     "Eccoli"
+    ],
+    "answer": 0,
+    "explain": "ecco + lo, unidos: eccolo.",
+    "tag": "pron-dir-posizione"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Los invito a cenar.",
+    "answer": [
+     "Li invito a cena.",
+     "Li invito a cenare."
+    ],
+    "explain": "A ellos (directo) = li.",
+    "tag": "pron-dir-forme"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Le chiavi? Le ho trovato sotto il letto.",
+    "answer": 4,
+    "wrong": "trovato",
+    "fix": "trovate",
+    "explain": "Con le, el participio concuerda: trovate.",
+    "tag": "pron-dir-accordo"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "___ accompagno io a casa (a ti).",
+    "answer": [
+     "Ti"
+    ],
+    "explain": "A ti (directo) = ti.",
+    "tag": "pron-dir-forme"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Las veo cada día (a ellas):",
+    "options": [
+     "Le vedo ogni giorno.",
+     "Li vedo ogni giorno.",
+     "Gli vedo ogni giorno."
+    ],
+    "answer": 0,
+    "explain": "Femenino plural: le.",
+    "tag": "pron-dir-forme"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «La he visto esta mañana».",
+    "words": [
+     "L'ho",
+     "stamattina",
+     "vista"
+    ],
+    "answer": [
+     "L'ho vista stamattina"
+    ],
+    "explain": "l'ho + vista (concordancia).",
+    "tag": "pron-dir-accordo"
+   }
+  ]
+ },
+ "listening": {
+  "title": "La festa a sorpresa",
+  "context": "Dos amigos organizan una fiesta sorpresa para el cumpleaños de Chiara.",
+  "lines": [
+   {
+    "who": "Simone",
+    "voice": "rounded",
+    "text": "Hai invitato tutti per la festa di Chiara?"
+   },
+   {
+    "who": "Laura",
+    "voice": "airy",
+    "text": "Sì, li ho chiamati ieri. Vengono tutti, tranne Paolo."
+   },
+   {
+    "who": "Simone",
+    "voice": "rounded",
+    "text": "E la torta? L'hai ordinata?"
+   },
+   {
+    "who": "Laura",
+    "voice": "airy",
+    "text": "Sì, la prendo domani mattina in pasticceria."
+   },
+   {
+    "who": "Simone",
+    "voice": "rounded",
+    "text": "Perfetto. Io porto le bibite: le compro al supermercato."
+   },
+   {
+    "who": "Laura",
+    "voice": "airy",
+    "text": "Mi raccomando: non dirlo a nessuno! Deve essere una sorpresa."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Quién no viene?",
+    "options": [
+     "Paolo",
+     "Chiara",
+     "Simone"
+    ],
+    "answer": 0,
+    "explain": "«Vengono tutti, tranne Paolo.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Cuándo recoge Laura la tarta?",
+    "options": [
+     "Mañana por la mañana",
+     "Esta noche",
+     "Ya la tiene"
+    ],
+    "answer": 0,
+    "explain": "«La prendo domani mattina in pasticceria.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué lleva Simone?",
+    "options": [
+     "Las bebidas",
+     "La tarta",
+     "Los regalos"
+    ],
+    "answer": 0,
+    "explain": "«Io porto le bibite.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "torta",
+   "sorpresa",
+   "mi-raccomando"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 frases sobre tus compras o tus cosas usando pronombres directos (lo, la, li, le) y al menos dos verbos en passato prossimo: «Il telefono? L'ho comprato…».",
+  "min": 6
+ },
+ "summary": [
+  "mi, ti, lo, la, La, ci, vi, li, le",
+  "Delante del verbo · unido al infinitivo (vederlo) · eccolo",
+  "l'ho visto / l'ho vista · li ho visti · le ho viste",
+  "Lo so · Non lo so"
+ ]
+}

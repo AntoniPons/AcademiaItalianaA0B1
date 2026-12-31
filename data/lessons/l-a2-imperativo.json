@@ -1,0 +1,583 @@
+{
+ "id": "l-a2-imperativo",
+ "module": "a2-imperativo",
+ "level": "A2",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Imperativo",
+ "it": "L'imperativo",
+ "intro": {
+  "what": "El imperativo de tu, noi y voi, el negativo (non parlare), las formas cortas (va', fa', di'…), los pronombres unidos (dimmi, chiamalo) y el imperativo de cortesía con Lei (venga, scusi, mi dica).",
+  "why": "Sirve para dar instrucciones, consejos e indicaciones, y para entender carteles, recetas y anuncios. El negativo de tu funciona distinto del español.",
+  "prior": "Presente, pronombres directos e indirectos.",
+  "minutes": 50
+ },
+ "objectives": [
+  "Formar el imperativo afirmativo de tu, noi y voi",
+  "Formar el negativo de tu con non + infinitivo",
+  "Unir pronombres al imperativo (doble consonante en las formas cortas)",
+  "Reconocer y usar el imperativo de cortesía (Lei)"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Imperativo afirmativo",
+   "head": [
+    "Persona",
+    "parlare",
+    "prendere",
+    "sentire",
+    "finire"
+   ],
+   "rows": [
+    [
+     "tu",
+     "parl**a**",
+     "prend**i**",
+     "sent**i**",
+     "fin**isci**"
+    ],
+    [
+     "Lei",
+     "parl**i**",
+     "prend**a**",
+     "sent**a**",
+     "fin**isca**"
+    ],
+    [
+     "noi",
+     "parl**iamo**",
+     "prend**iamo**",
+     "sent**iamo**",
+     "fin**iamo**"
+    ],
+    [
+     "voi",
+     "parl**ate**",
+     "prend**ete**",
+     "sent**ite**",
+     "fin**ite**"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Las terminaciones se cruzan",
+   "text": "Con tu, los verbos en -are terminan en **-a** (*parla!*) y los demás en **-i** (*prendi! senti!*). Con Lei ocurre al revés: *parli! prenda! senta!*. Noi y voi coinciden con el presente: *andiamo! guardate!*."
+  },
+  {
+   "t": "warn",
+   "title": "Negativo de tu",
+   "text": "**non + infinitivo**: *Non parlare!* (¡no hables!), *Non mangiare troppo!*. Las demás personas: *non parliamo, non parlate, non parli (Lei)*."
+  },
+  {
+   "t": "table",
+   "caption": "Formas cortas irregulares (tu)",
+   "head": [
+    "Infinitivo",
+    "Imperativo tu",
+    "Con pronombre"
+   ],
+   "rows": [
+    [
+     "andare",
+     "va' / vai",
+     "*vacci!* (ve allí)"
+    ],
+    [
+     "fare",
+     "fa' / fai",
+     "*fammi vedere!*"
+    ],
+    [
+     "dare",
+     "da' / dai",
+     "*dammi!*"
+    ],
+    [
+     "stare",
+     "sta' / stai",
+     "*stammi bene!*"
+    ],
+    [
+     "dire",
+     "di'",
+     "*dimmi!*"
+    ],
+    [
+     "essere",
+     "sii",
+     "*sii gentile!*"
+    ],
+    [
+     "avere",
+     "abbi",
+     "*abbi pazienza!*"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Con pronombres",
+   "text": "Con tu, noi y voi los pronombres van unidos al final: *Chiamami! Scriviamogli! Alzatevi!*. Con las formas cortas la consonante se dobla: *dimmi, fallo, dacci* (excepto con gli: *dagli*). En negativo puedes elegir: *Non dirlo!* o *Non lo dire!*. Con Lei, el pronombre va delante: *Mi dica*, *Si accomodi*."
+  },
+  {
+   "t": "table",
+   "caption": "Lei: imperativos de cortesía frecuentes",
+   "head": [
+    "Infinitivo",
+    "Lei",
+    "Uso"
+   ],
+   "rows": [
+    [
+     "scusare",
+     "scusi",
+     "*Scusi, dov'è la stazione?*"
+    ],
+    [
+     "venire",
+     "venga",
+     "*Venga pure!*"
+    ],
+    [
+     "dire",
+     "dica",
+     "*Mi dica!* (¿qué desea?)"
+    ],
+    [
+     "andare",
+     "vada",
+     "*Vada dritto.*"
+    ],
+    [
+     "fare",
+     "faccia",
+     "*Faccia con calma.*"
+    ],
+    [
+     "accomodarsi",
+     "si accomodi",
+     "*Si accomodi!* (siéntese, pase)"
+    ]
+   ]
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "«No hables» = *non parlare* (infinitivo, no «non parli» si es tu).",
+    "«Dime» = *dimmi* (doble m); «hazlo» = *fallo*.",
+    "«Perdone» = *scusi*; «perdona» = *scusa*.",
+    "Con «voi», la -te del imperativo coincide con el presente: *Venite!* = ¡venid!"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Gira a destra e poi va' sempre dritto.",
+   "es": "Gira a la derecha y luego sigue todo recto.",
+   "how": "imperativo tu: gira, va'.",
+   "when": "Dando indicaciones."
+  },
+  {
+   "it": "Non preoccuparti, andrà tutto bene!",
+   "es": "¡No te preocupes, todo irá bien!",
+   "how": "negativo tu: non + infinitivo + pronombre.",
+   "when": "Tranquilizando a alguien."
+  },
+  {
+   "it": "Dimmi la verità!",
+   "es": "¡Dime la verdad!",
+   "how": "di' + mi = dimmi.",
+   "when": "En una discusión."
+  },
+  {
+   "it": "Ragazzi, aprite il libro a pagina venti.",
+   "es": "Chicos, abrid el libro por la página veinte.",
+   "how": "imperativo voi: aprite.",
+   "when": "En clase."
+  },
+  {
+   "it": "Andiamo al mare domenica!",
+   "es": "¡Vamos a la playa el domingo!",
+   "how": "imperativo noi = presente.",
+   "when": "Proponiendo un plan."
+  },
+  {
+   "it": "Scusi, mi può aiutare?",
+   "es": "Perdone, ¿me puede ayudar?",
+   "how": "imperativo Lei: scusi.",
+   "when": "Hablando con un desconocido."
+  },
+  {
+   "it": "Prego, si accomodi!",
+   "es": "¡Adelante, siéntese!",
+   "how": "imperativo Lei con pronombre delante.",
+   "when": "Recibiendo a alguien en una oficina."
+  },
+  {
+   "it": "Il libro? Prestalo a Marco, per favore!",
+   "es": "¿El libro? ¡Préstaselo a Marco, por favor!",
+   "how": "pronombre unido al imperativo: prestalo.",
+   "when": "Pidiendo un favor."
+  }
+ ],
+ "vocab": [
+  "girare",
+  "dritto",
+  "destra",
+  "sinistra",
+  "preoccuparsi",
+  "accomodarsi",
+  "verita",
+  "pagina",
+  "semaforo",
+  "attento"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "Marco, ___ la finestra, per favore!",
+   "options": [
+    "chiudi",
+    "chiuda",
+    "chiudere"
+   ],
+   "answer": 0,
+   "explain": "Imperativo tu de chiudere: chiudi.",
+   "tag": "imperativo-forme",
+   "hint": "-ere con tu → -i."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "Anna, ___ con me!",
+   "options": [
+    "parla",
+    "parli",
+    "parlare"
+   ],
+   "answer": 0,
+   "explain": "Imperativo tu de -are: parla.",
+   "tag": "imperativo-forme",
+   "hint": "-are con tu → -a."
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "Non ___ (tu, mangiare) così veloce!",
+   "answer": [
+    "mangiare"
+   ],
+   "explain": "Negativo de tu: non + infinitivo.",
+   "tag": "imperativo-negativo",
+   "hint": "non + infinitivo."
+  },
+  {
+   "id": "g4",
+   "type": "fill",
+   "prompt": "Ragazzi, ___ (voi, ascoltare) bene!",
+   "answer": [
+    "ascoltate"
+   ],
+   "explain": "Imperativo voi = presente: ascoltate.",
+   "tag": "imperativo-forme",
+   "hint": "voi → -ate."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "Dime la verdad:",
+   "options": [
+    "Dimmi la verità.",
+    "Dími la verità.",
+    "Di mi la verità."
+   ],
+   "answer": 0,
+   "explain": "di' + mi → dimmi (doble m).",
+   "tag": "imperativo-pronomi",
+   "hint": "Forma corta + pronombre."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Perdone, ¿dónde está la estación?».",
+   "words": [
+    "Scusi,",
+    "la",
+    "stazione?",
+    "dov'è"
+   ],
+   "answer": [
+    "Scusi, dov'è la stazione?"
+   ],
+   "explain": "Lei: scusi.",
+   "tag": "imperativo-lei",
+   "hint": "Empieza por «Scusi»."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "¡No te preocupes!",
+   "answer": [
+    "Non preoccuparti!",
+    "Non ti preoccupare!"
+   ],
+   "explain": "Negativo de tu con pronombre: delante o unido.",
+   "tag": "imperativo-negativo"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "___ (tu, finire) i compiti prima di uscire!",
+   "answer": [
+    "Finisci"
+   ],
+   "explain": "finire con tu: finisci (-isc-).",
+   "tag": "imperativo-forme"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Non parli così, Luca!",
+   "answer": 1,
+   "wrong": "parli",
+   "fix": "parlare",
+   "explain": "Con tu, el negativo es non + infinitivo: «Non parlare».",
+   "tag": "imperativo-negativo"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Hazlo ahora (tu):",
+   "options": [
+    "Fallo adesso!",
+    "Falo adesso!",
+    "Lo fa' adesso!"
+   ],
+   "answer": 0,
+   "explain": "fa' + lo → fallo (doble l).",
+   "tag": "imperativo-pronomi"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Signora, ___ (venire) pure avanti!",
+   "answer": [
+    "venga"
+   ],
+   "explain": "Lei de venire: venga.",
+   "tag": "imperativo-lei"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Llámame esta noche.",
+   "answer": [
+    "Chiamami stasera.",
+    "Stasera chiamami."
+   ],
+   "explain": "Pronombre unido: chiamami.",
+   "tag": "imperativo-pronomi"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Abrid la puerta:",
+   "options": [
+    "Aprite la porta!",
+    "Aprete la porta!",
+    "Apri la porta voi!"
+   ],
+   "answer": 0,
+   "explain": "aprire con voi: aprite.",
+   "tag": "imperativo-forme"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "___ (noi, andare) al cinema stasera!",
+    "answer": [
+     "Andiamo"
+    ],
+    "explain": "Imperativo noi = presente.",
+    "tag": "imperativo-forme"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Siga todo recto (Lei):",
+    "options": [
+     "Vada sempre dritto.",
+     "Va' sempre dritto, signore.",
+     "Andate sempre dritto, signore."
+    ],
+    "answer": 0,
+    "explain": "Lei de andare: vada.",
+    "tag": "imperativo-lei"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Ten paciencia.",
+    "answer": [
+     "Abbi pazienza."
+    ],
+    "explain": "avere con tu: abbi.",
+    "tag": "imperativo-forme"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Dami il tuo numero!",
+    "answer": 0,
+    "wrong": "Dami",
+    "fix": "Dammi",
+    "explain": "da' + mi → dammi, con doble m.",
+    "tag": "imperativo-pronomi"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Non lo ___ (dire) a nessuno!",
+    "answer": [
+     "dire"
+    ],
+    "explain": "Negativo tu: non lo dire / non dirlo.",
+    "tag": "imperativo-negativo"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "¿Qué desea? (en una tienda, Lei):",
+    "options": [
+     "Mi dica!",
+     "Dimmi!",
+     "Mi di'!"
+    ],
+    "answer": 0,
+    "explain": "Lei de dire con pronombre delante: mi dica.",
+    "tag": "imperativo-lei"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Levantaos, es tarde».",
+    "words": [
+     "tardi",
+     "è",
+     "Alzatevi,"
+    ],
+    "answer": [
+     "Alzatevi, è tardi"
+    ],
+    "explain": "voi + pronombre unido: alzatevi.",
+    "tag": "imperativo-pronomi"
+   }
+  ]
+ },
+ "listening": {
+  "title": "La ricetta della nonna",
+  "context": "Una abuela explica por teléfono a su nieto cómo hacer la pasta al pomodoro.",
+  "lines": [
+   {
+    "who": "Nonna",
+    "voice": "glassy",
+    "text": "Allora, Matteo, metti l'acqua sul fuoco e aspetta che bolla."
+   },
+   {
+    "who": "Matteo",
+    "voice": "rounded",
+    "text": "Fatto. Il sale quando lo metto?"
+   },
+   {
+    "who": "Nonna",
+    "voice": "glassy",
+    "text": "Mettilo quando l'acqua bolle. Non mettere troppo sale, mi raccomando!"
+   },
+   {
+    "who": "Matteo",
+    "voice": "rounded",
+    "text": "E per il sugo?"
+   },
+   {
+    "who": "Nonna",
+    "voice": "glassy",
+    "text": "Taglia una cipolla, falla dorare nell'olio e aggiungi i pomodori. Cuoci per venti minuti."
+   },
+   {
+    "who": "Matteo",
+    "voice": "rounded",
+    "text": "Grazie, nonna! Ti chiamo dopo e ti dico com'è venuta."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Cuándo hay que poner la sal?",
+    "options": [
+     "Cuando el agua hierva",
+     "Al principio",
+     "Al final"
+    ],
+    "answer": 0,
+    "explain": "«Mettilo quando l'acqua bolle.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué advierte la abuela?",
+    "options": [
+     "Que no ponga demasiada sal",
+     "Que no corte la cebolla",
+     "Que no use aceite"
+    ],
+    "answer": 0,
+    "explain": "«Non mettere troppo sale.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Cuánto tiempo se cuece la salsa?",
+    "options": [
+     "Veinte minutos",
+     "Diez minutos",
+     "Una hora"
+    ],
+    "answer": 0,
+    "explain": "«Cuoci per venti minuti.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "sale",
+   "sugo",
+   "tagliare"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe tu receta favorita en 6 pasos usando el imperativo de tu (prendi, metti, taglia…), con al menos un negativo (non mettere…) y un pronombre unido (mettilo, tagliala).",
+  "min": 6
+ },
+ "summary": [
+  "tu: parla, prendi, senti, finisci · Lei: parli, prenda, senta, finisca",
+  "noi / voi = presente: andiamo, guardate",
+  "Negativo tu: non + infinitivo (non parlare)",
+  "va', fa', da', sta', di', sii, abbi · dimmi, fallo, dammi",
+  "Lei: scusi, venga, mi dica, si accomodi"
+ ]
+}

@@ -1,0 +1,559 @@
+{
+ "id": "l-b1-combinati",
+ "module": "b1-combinati",
+ "level": "B1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Pronombres combinados",
+ "it": "I pronomi combinati",
+ "intro": {
+  "what": "Cómo se combinan un pronombre indirecto y uno directo (me lo, te la, glielo, ce li), con ne (me ne, gliene) y con los reflexivos (se lo mette), dónde se colocan y verbos pronominales frecuentes: andarsene, farcela, avercela.",
+  "why": "Para decir «te lo doy», «se lo he dicho» o «me voy» con naturalidad. Es de los puntos que más delatan a un estudiante extranjero.",
+  "prior": "Pronombres directos e indirectos, ci y ne.",
+  "minutes": 55
+ },
+ "objectives": [
+  "Formar los pronombres combinados (me lo, glielo…)",
+  "Colocarlos delante del verbo o unidos al infinitivo y al imperativo",
+  "Concordar el participio con el pronombre directo",
+  "Usar andarsene, farcela y avercela"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Indiretto + diretto",
+   "head": [
+    "",
+    "+ lo",
+    "+ la",
+    "+ li",
+    "+ le",
+    "+ ne"
+   ],
+   "rows": [
+    [
+     "mi",
+     "me lo",
+     "me la",
+     "me li",
+     "me le",
+     "me ne"
+    ],
+    [
+     "ti",
+     "te lo",
+     "te la",
+     "te li",
+     "te le",
+     "te ne"
+    ],
+    [
+     "gli / le / Le",
+     "glielo",
+     "gliela",
+     "glieli",
+     "gliele",
+     "gliene"
+    ],
+    [
+     "ci",
+     "ce lo",
+     "ce la",
+     "ce li",
+     "ce le",
+     "ce ne"
+    ],
+    [
+     "vi",
+     "ve lo",
+     "ve la",
+     "ve li",
+     "ve le",
+     "ve ne"
+    ],
+    [
+     "gli (a loro)",
+     "glielo",
+     "gliela",
+     "glieli",
+     "gliele",
+     "gliene"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Come si formano",
+   "text": "*Mi, ti, ci, vi* cambian la -i por -e: *me, te, ce, ve*. *Gli* y *le* se convierten en **glie-** y se escriben en una sola palabra con el directo: *glielo, gliela, gliene*. Por eso *glielo* puede significar «se lo» a él, a ella, a usted o a ellos: el contexto aclara."
+  },
+  {
+   "t": "rule",
+   "title": "Posizione",
+   "text": "Delante del verbo conjugado: ***Te lo** dico domani*. Unidos al infinitivo, al gerundio y al imperativo de tu / noi / voi: *Voglio dir**telo***, *Da**mmelo**!*, *Porta**glielo***. Con los modales, las dos posiciones: ***Te lo** devo dire* = *Devo dir**telo***."
+  },
+  {
+   "t": "rule",
+   "title": "Accordo del participio",
+   "text": "El participio concuerda con el directo *lo, la, li, le*: *La lettera? **Te l'ho** data* (la → data). *I libri? **Glieli ho** restituiti*."
+  },
+  {
+   "t": "table",
+   "caption": "Verbi pronominali frequenti",
+   "head": [
+    "Verbo",
+    "Significado",
+    "Ejemplo"
+   ],
+   "rows": [
+    [
+     "andarsene",
+     "irse, marcharse",
+     "*Me ne vado. Se n'è andato.*"
+    ],
+    [
+     "farcela",
+     "conseguirlo, poder con algo",
+     "*Ce la faccio! Ce l'abbiamo fatta!*"
+    ],
+    [
+     "avercela con",
+     "estar enfadado con",
+     "*Ce l'hai con me?*"
+    ],
+    [
+     "fregarsene",
+     "pasar de algo (coloquial)",
+     "*Me ne frego.*"
+    ],
+    [
+     "cavarsela",
+     "arreglárselas",
+     "*Me la cavo con l'inglese.*"
+    ]
+   ]
+  },
+  {
+   "t": "compare",
+   "title": "Confronto con lo spagnolo",
+   "items": [
+    "Se lo doy (a él / ella) = *glielo do*: «glie» funciona como el «se» español.",
+    "Dámelo = *dammelo* (doble m con las formas cortas: *dimmelo, fammelo*).",
+    "Me voy = *me ne vado*; se ha ido = *se n'è andato*.",
+    "Con reflexivos: *se lo mette* = se lo pone."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**In breve:** il pronome indiretto viene prima del diretto e cambia forma (*me lo, te la, glielo*). Si mette prima del verbo coniugato o si unisce a infinito, gerundio e imperativo."
+  }
+ ],
+ "examples": [
+  {
+   "it": "Ti piace questo libro? Te lo regalo.",
+   "es": "¿Te gusta este libro? Te lo regalo.",
+   "how": "ti + lo = te lo.",
+   "when": "Haciendo un regalo."
+  },
+  {
+   "it": "Hai detto a Marco della festa? — Sì, gliel'ho detto ieri.",
+   "es": "¿Le has dicho a Marco lo de la fiesta? — Sí, se lo dije ayer.",
+   "how": "gli + lo = glielo; delante de ho: gliel'ho.",
+   "when": "Organizando una fiesta."
+  },
+  {
+   "it": "La macchina? Me l'ha prestata mio padre.",
+   "es": "¿El coche? Me lo ha prestado mi padre.",
+   "how": "participio concuerda con la (prestata).",
+   "when": "Explicando de dónde viene algo."
+  },
+  {
+   "it": "Dammelo, per favore!",
+   "es": "¡Dámelo, por favor!",
+   "how": "da' + me + lo = dammelo.",
+   "when": "Pidiendo algo."
+  },
+  {
+   "it": "Devo restituirglieli entro venerdì.",
+   "es": "Tengo que devolvérselos antes del viernes.",
+   "how": "unido al infinitivo: restituirglieli.",
+   "when": "Hablando de unos libros prestados."
+  },
+  {
+   "it": "Quante foto vi ha mandato? — Ce ne ha mandate dieci.",
+   "es": "¿Cuántas fotos os ha mandado? — Nos ha mandado diez.",
+   "how": "ci + ne = ce ne.",
+   "when": "Hablando de un viaje."
+  },
+  {
+   "it": "È tardi, me ne vado.",
+   "es": "Es tarde, me voy.",
+   "how": "andarsene.",
+   "when": "Despidiéndote."
+  },
+  {
+   "it": "Era difficile, ma ce l'abbiamo fatta!",
+   "es": "Era difícil, ¡pero lo hemos conseguido!",
+   "how": "farcela.",
+   "when": "Celebrando un logro."
+  }
+ ],
+ "vocab": [
+  "andarsene",
+  "farcela",
+  "avercela",
+  "cavarsela",
+  "portare",
+  "mostrare",
+  "consigliare",
+  "chiavi-macchina",
+  "ricevuta",
+  "documento"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "Il libro? ___ presto domani (a ti).",
+   "options": [
+    "Te lo",
+    "Ti lo",
+    "Telo"
+   ],
+   "answer": 0,
+   "explain": "ti + lo = te lo (dos palabras).",
+   "tag": "combinati-forme",
+   "hint": "ti → te."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "La notizia? ___ ho detta ieri (a él).",
+   "options": [
+    "Gliel'",
+    "Gli l'",
+    "Lo gli"
+   ],
+   "answer": 0,
+   "explain": "gli + la = gliela → gliel' delante de ho.",
+   "tag": "combinati-forme",
+   "hint": "glie- + la."
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "Le chiavi? Me ___ ha date Marco.",
+   "answer": [
+    "le"
+   ],
+   "explain": "mi + le = me le; date concuerda.",
+   "tag": "combinati-forme",
+   "hint": "Las llaves: femenino plural."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "¡Dímelo!",
+   "options": [
+    "Dimmelo!",
+    "Dimelo!",
+    "Mi dillo!"
+   ],
+   "answer": 0,
+   "explain": "di' + me + lo = dimmelo (doble m).",
+   "tag": "combinati-posizione",
+   "hint": "Forma corta + doble consonante."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "Quanti libri ti ha prestato? ___ ha prestati tre.",
+   "answer": [
+    "Me ne"
+   ],
+   "explain": "mi + ne = me ne.",
+   "tag": "combinati-forme",
+   "hint": "mi + ne."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Me voy a casa».",
+   "words": [
+    "casa",
+    "ne",
+    "Me",
+    "a",
+    "vado"
+   ],
+   "answer": [
+    "Me ne vado a casa"
+   ],
+   "explain": "andarsene: me ne vado.",
+   "tag": "combinati-pronominali",
+   "hint": "Me ne…"
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Se lo he dado a ella.",
+   "answer": [
+    "Gliel'ho dato.",
+    "Gliel'ho dato a lei.",
+    "Gliel'ho dato io."
+   ],
+   "explain": "le + lo/la = glielo/gliela.",
+   "tag": "combinati-forme"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Le foto? Voglio ___ (mostrare + a voi + le foto).",
+   "answer": [
+    "mostrarvele"
+   ],
+   "explain": "Unidos al infinitivo: mostrar + ve + le.",
+   "tag": "combinati-posizione"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Il regalo? Gli lo porto domani.",
+   "answer": 2,
+   "wrong": "Gli",
+   "fix": "Glielo",
+   "explain": "gli + lo se escribe junto: «Glielo porto».",
+   "tag": "combinati-forme"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "No puedo más:",
+   "options": [
+    "Non ce la faccio più.",
+    "Non lo faccio più.",
+    "Non me la faccio più."
+   ],
+   "answer": 0,
+   "explain": "farcela: non ce la faccio.",
+   "tag": "combinati-pronominali"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "La ricevuta? Gliel'ho ___ (mandare) ieri.",
+   "answer": [
+    "mandata"
+   ],
+   "explain": "gliel' = gliela: el participio concuerda (mandata).",
+   "tag": "combinati-accordo"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "¿Me lo recomiendas?",
+   "answer": [
+    "Me lo consigli?"
+   ],
+   "explain": "mi + lo = me lo.",
+   "tag": "combinati-forme"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Llévaselo (a ellos):",
+   "options": [
+    "Portaglielo!",
+    "Portagli lo!",
+    "Portalogli!"
+   ],
+   "answer": 0,
+   "explain": "Imperativo + glielo, todo junto.",
+   "tag": "combinati-posizione"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Il passaporto? Me l'hanno ___ (rubare)!",
+    "answer": [
+     "rubato"
+    ],
+    "explain": "me l' = me lo: rubato.",
+    "tag": "combinati-accordo"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Se ha ido sin decir nada:",
+    "options": [
+     "Se n'è andato senza dire niente.",
+     "Se ne ha andato senza dire niente.",
+     "Si è andato senza dire niente."
+    ],
+    "answer": 0,
+    "explain": "andarsene con essere: se n'è andato.",
+    "tag": "combinati-pronominali"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Te la doy mañana.",
+    "answer": [
+     "Te la do domani.",
+     "Domani te la do."
+    ],
+    "explain": "ti + la = te la.",
+    "tag": "combinati-forme"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Le chiavi? Te le ho dato ieri.",
+    "answer": 5,
+    "wrong": "dato",
+    "fix": "date",
+    "explain": "Con le, el participio concuerda: «te le ho date».",
+    "tag": "combinati-accordo"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Signora, ___ porto subito (a Lei, il caffè).",
+    "answer": [
+     "glielo"
+    ],
+    "explain": "Le + lo = glielo.",
+    "tag": "combinati-forme"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "¿Sigues enfadado conmigo?",
+    "options": [
+     "Ce l'hai ancora con me?",
+     "L'hai ancora con me?",
+     "Ce lo hai ancora con me?"
+    ],
+    "answer": 0,
+    "explain": "avercela con: ce l'hai.",
+    "tag": "combinati-pronominali"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Te lo explico después».",
+    "words": [
+     "Te",
+     "lo",
+     "dopo",
+     "spiego"
+    ],
+    "answer": [
+     "Te lo spiego dopo"
+    ],
+    "explain": "te lo delante del verbo.",
+    "tag": "combinati-posizione"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Il trasloco",
+  "context": "Dos compañeros de piso organizan las cosas antes de una mudanza.",
+  "lines": [
+   {
+    "who": "Marco",
+    "voice": "rounded",
+    "text": "Le scatole dei libri le porti tu alla nuova casa?"
+   },
+   {
+    "who": "Silvia",
+    "voice": "airy",
+    "text": "Sì, te le porto domani con la macchina di mio fratello. Me l'ha prestata per tutto il weekend."
+   },
+   {
+    "who": "Marco",
+    "voice": "rounded",
+    "text": "Perfetto. E la lavatrice? Il padrone di casa la vuole?"
+   },
+   {
+    "who": "Silvia",
+    "voice": "airy",
+    "text": "Gliel'ho chiesto ieri: dice che non gli serve, quindi ce la portiamo via."
+   },
+   {
+    "who": "Marco",
+    "voice": "rounded",
+    "text": "Sei sicura che ce la facciamo in un giorno?"
+   },
+   {
+    "who": "Silvia",
+    "voice": "airy",
+    "text": "Ma certo! E se no, ce ne andiamo a cena e finiamo domenica."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Quién le ha prestado el coche a Silvia?",
+    "options": [
+     "Su hermano",
+     "Su padre",
+     "El casero"
+    ],
+    "answer": 0,
+    "explain": "«La macchina di mio fratello. Me l'ha prestata…»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué pasa con la lavadora?",
+    "options": [
+     "Se la llevan porque el casero no la necesita",
+     "Se queda en el piso",
+     "La venden"
+    ],
+    "answer": 0,
+    "explain": "«Non gli serve, quindi ce la portiamo via.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué harán si no terminan en un día?",
+    "options": [
+     "Irse a cenar y terminar el domingo",
+     "Contratar una empresa",
+     "Dejar las cajas"
+    ],
+    "answer": 0,
+    "explain": "«Ce ne andiamo a cena e finiamo domenica.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "scatola",
+   "lavatrice",
+   "padrone-di-casa"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 frases sobre regalos o préstamos: qué te han dado, prestado o regalado y a quién se lo has dado tú (me l'ha regalato…, gliel'ho prestato…). Usa también andarsene y farcela.",
+  "min": 6
+ },
+ "summary": [
+  "me lo, te la, ce li, ve le · glielo, gliela, glieli, gliele, gliene",
+  "Delante del verbo · unidos a infinitivo e imperativo: dirtelo, dammelo, portaglielo",
+  "Concordancia: te l'ho data, glieli ho restituiti",
+  "me ne vado · ce la faccio · ce l'hai con me?"
+ ]
+}

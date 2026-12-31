@@ -1,0 +1,497 @@
+{
+ "id": "l-b1-futuro-ant",
+ "module": "b1-futuro-ant",
+ "level": "B1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Futuro anteriore",
+ "it": "Il futuro anteriore",
+ "intro": {
+  "what": "El futuro anteriore (avrò finito, sarò partito): una acción futura que estará terminada antes que otra, y la suposición sobre el pasado («sarà già arrivato»).",
+  "why": "Donde el español dice «cuando haya terminado», el italiano dice «quando avrò finito». Y para suponer qué ha pasado, es la herramienta natural: «avrà perso il treno».",
+  "prior": "Futuro semplice y passato prossimo.",
+  "minutes": 40
+ },
+ "objectives": [
+  "Formar el futuro anteriore con avere y essere",
+  "Usarlo con quando, dopo che, appena y (non) appena",
+  "Usarlo para hacer suposiciones sobre el pasado"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Forma: futuro di avere / essere + participio",
+   "head": [
+    "Persona",
+    "finire",
+    "arrivare"
+   ],
+   "rows": [
+    [
+     "io",
+     "avrò finito",
+     "sarò arrivato/a"
+    ],
+    [
+     "tu",
+     "avrai finito",
+     "sarai arrivato/a"
+    ],
+    [
+     "lui, lei",
+     "avrà finito",
+     "sarà arrivato/a"
+    ],
+    [
+     "noi",
+     "avremo finito",
+     "saremo arrivati/e"
+    ],
+    [
+     "voi",
+     "avrete finito",
+     "sarete arrivati/e"
+    ],
+    [
+     "loro",
+     "avranno finito",
+     "saranno arrivati/e"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Anteriorità nel futuro",
+   "text": "La acción que terminará primero va en futuro anteriore y la otra en futuro semplice: ***Quando avrò finito** gli esami, **andrò** in vacanza*. Igual con *dopo che* y *(non) appena*: *Appena **sarà arrivato**, ti chiamerà*."
+  },
+  {
+   "t": "rule",
+   "title": "Supposizione sul passato",
+   "text": "Igual que el futuro semplice expresa suposiciones sobre el presente (*sarà stanco*), el futuro anteriore las expresa sobre el pasado: *Marco non risponde: **sarà** già **uscito*** (habrá salido ya). *Quanti anni aveva? **Avrà avuto** trent'anni*."
+  },
+  {
+   "t": "warn",
+   "title": "Nella lingua parlata",
+   "text": "En la conversación muchos italianos simplifican: *Quando finisco, ti chiamo* o *Quando ho finito, ti chiamo*. En textos cuidados y exámenes, usa el futuro anteriore."
+  },
+  {
+   "t": "compare",
+   "title": "Confronto con lo spagnolo",
+   "items": [
+    "«Cuando haya terminado» = *quando avrò finito* (nunca «quando abbia finito»).",
+    "«Habrá perdido el tren» = *avrà perso il treno*: mismo uso de suposición.",
+    "«En cuanto llegue» = *appena arriverà* o *appena sarà arrivato*."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**In breve:** il futuro anteriore indica un'azione futura già conclusa prima di un'altra, oppure una supposizione sul passato: *Sarà andato a casa*."
+  }
+ ],
+ "examples": [
+  {
+   "it": "Quando avrò finito la tesi, partirò per un lungo viaggio.",
+   "es": "Cuando haya terminado la tesis, me iré de viaje largo.",
+   "how": "avrò finito antes de partirò.",
+   "when": "Hablando de planes."
+  },
+  {
+   "it": "Appena sarà arrivato, ti manderò un messaggio.",
+   "es": "En cuanto haya llegado, te mandaré un mensaje.",
+   "how": "appena + futuro anteriore.",
+   "when": "Antes de un viaje."
+  },
+  {
+   "it": "Dopo che avremo visto il film, andremo a cena.",
+   "es": "Después de ver la película, iremos a cenar.",
+   "how": "dopo che + futuro anteriore.",
+   "when": "Organizando la noche."
+  },
+  {
+   "it": "Luca non è ancora qui: avrà perso il treno.",
+   "es": "Luca aún no está aquí: habrá perdido el tren.",
+   "how": "suposición sobre el pasado.",
+   "when": "Esperando a alguien."
+  },
+  {
+   "it": "Dove saranno andati tutti?",
+   "es": "¿Adónde habrán ido todos?",
+   "how": "suposición con essere.",
+   "when": "Al encontrar la casa vacía."
+  },
+  {
+   "it": "Entro giugno avrò dato tutti gli esami.",
+   "es": "Para junio habré hecho todos los exámenes.",
+   "how": "entro + plazo.",
+   "when": "Hablando de la carrera."
+  },
+  {
+   "it": "Quanti anni avrà avuto quando si è sposato? Venticinque, credo.",
+   "es": "¿Cuántos años tendría cuando se casó? Veinticinco, creo.",
+   "how": "suposición sobre una edad pasada.",
+   "when": "Hablando de un familiar."
+  },
+  {
+   "it": "Se ne sarà dimenticato.",
+   "es": "Se le habrá olvidado.",
+   "how": "dimenticarsene en futuro anteriore.",
+   "when": "Disculpando a alguien."
+  }
+ ],
+ "vocab": [
+  "appena-non",
+  "entro",
+  "consegnare",
+  "sposarsi",
+  "dare-un-esame",
+  "ritardo",
+  "risultato",
+  "decidere",
+  "trasferirsi",
+  "ormai"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Quando ___ (io, finire) gli esami, andrò al mare.",
+   "answer": [
+    "avrò finito"
+   ],
+   "explain": "Acción que termina antes: futuro anteriore.",
+   "tag": "futuro-ant-forme",
+   "hint": "Futuro de avere + participio."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "Appena ___ a Roma, ti chiamerò.",
+   "options": [
+    "sarò arrivato",
+    "avrò arrivato",
+    "arrivato sarò"
+   ],
+   "answer": 0,
+   "explain": "arrivare va con essere.",
+   "tag": "futuro-ant-forme",
+   "hint": "Auxiliar essere."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Marco no contesta: ___ già uscito.",
+   "options": [
+    "sarà",
+    "è stato",
+    "sia"
+   ],
+   "answer": 0,
+   "explain": "Suposición sobre el pasado: sarà uscito.",
+   "tag": "futuro-ant-supposizione",
+   "hint": "Suposición."
+  },
+  {
+   "id": "g4",
+   "type": "fill",
+   "prompt": "Dopo che ___ (noi, mangiare), faremo una passeggiata.",
+   "answer": [
+    "avremo mangiato"
+   ],
+   "explain": "dopo che + futuro anteriore.",
+   "tag": "futuro-ant-uso",
+   "hint": "Noi, futuro de avere."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "Cuando hayas leído el libro, dímelo:",
+   "options": [
+    "Quando avrai letto il libro, dimmelo.",
+    "Quando abbia letto il libro, dimmelo.",
+    "Quando avresti letto il libro, dimmelo."
+   ],
+   "answer": 0,
+   "explain": "quando + futuro anteriore, no subjuntivo.",
+   "tag": "futuro-ant-uso",
+   "hint": "Como «quando + futuro»."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Habrá perdido el autobús».",
+   "words": [
+    "perso",
+    "l'autobus",
+    "Avrà"
+   ],
+   "answer": [
+    "Avrà perso l'autobus"
+   ],
+   "explain": "suposición: avrà + participio.",
+   "tag": "futuro-ant-supposizione",
+   "hint": "Empieza por «Avrà»."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Para junio habré terminado la carrera.",
+   "answer": [
+    "Entro giugno avrò finito l'università.",
+    "Entro giugno mi sarò laureato.",
+    "Entro giugno mi sarò laureata.",
+    "Per giugno avrò finito l'università."
+   ],
+   "explain": "entro + futuro anteriore.",
+   "tag": "futuro-ant-uso"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Le ragazze non sono ancora qui: ___ (perdere) il treno.",
+   "answer": [
+    "avranno perso"
+   ],
+   "explain": "Suposición sobre el pasado con loro.",
+   "tag": "futuro-ant-supposizione"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Quando avrò arrivato a casa, ti scriverò.",
+   "answer": 1,
+   "wrong": "avrò",
+   "fix": "sarò",
+   "explain": "arrivare va con essere: «sarò arrivato».",
+   "tag": "futuro-ant-forme"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "¿Dónde habrá puesto las llaves?",
+   "options": [
+    "Dove avrà messo le chiavi?",
+    "Dove ha messo le chiavi forse?",
+    "Dove metterebbe le chiavi?"
+   ],
+   "answer": 0,
+   "explain": "Suposición sobre el pasado: avrà messo.",
+   "tag": "futuro-ant-supposizione"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Non appena ___ (tu, decidere), fammi sapere.",
+   "answer": [
+    "avrai deciso"
+   ],
+   "explain": "appena + futuro anteriore.",
+   "tag": "futuro-ant-uso"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Se le habrá olvidado.",
+   "answer": [
+    "Se ne sarà dimenticato.",
+    "Se ne sarà dimenticata.",
+    "L'avrà dimenticato.",
+    "Se lo sarà dimenticato."
+   ],
+   "explain": "Suposición: futuro anteriore.",
+   "tag": "futuro-ant-supposizione"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Cuando se hayan mudado, iremos a verlos:",
+   "options": [
+    "Quando si saranno trasferiti, andremo a trovarli.",
+    "Quando si avranno trasferito, andremo a trovarli.",
+    "Quando si trasferiranno stati, andremo a trovarli."
+   ],
+   "answer": 0,
+   "explain": "Reflexivo con essere: si saranno trasferiti.",
+   "tag": "futuro-ant-forme"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Quanti anni ___ (avere) quando è partito? Venti, credo.",
+    "answer": [
+     "avrà avuto"
+    ],
+    "explain": "Suposición sobre una edad pasada.",
+    "tag": "futuro-ant-supposizione"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Te llamaré en cuanto haya hablado con él:",
+    "options": [
+     "Ti chiamerò appena avrò parlato con lui.",
+     "Ti chiamerò appena parlerei con lui.",
+     "Ti chiamerò appena abbia parlato con lui."
+    ],
+    "answer": 0,
+    "explain": "appena + futuro anteriore.",
+    "tag": "futuro-ant-uso"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Cuando hayamos ahorrado bastante, compraremos un piso.",
+    "answer": [
+     "Quando avremo risparmiato abbastanza, compreremo un appartamento.",
+     "Quando avremo risparmiato abbastanza, compreremo una casa."
+    ],
+    "explain": "Ahorro anterior a la compra.",
+    "tag": "futuro-ant-uso"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Sarà già partita, Laura? — Sì, avrà partita stamattina.",
+    "answer": 6,
+    "wrong": "avrà",
+    "fix": "sarà",
+    "explain": "partire va con essere: «sarà partita».",
+    "tag": "futuro-ant-forme"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Dove ___ (loro, andare) tutti?",
+    "answer": [
+     "saranno andati"
+    ],
+    "explain": "Suposición con essere, plural.",
+    "tag": "futuro-ant-supposizione"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "¿Qué frase expresa una suposición?",
+    "options": [
+     "Avrà dimenticato l'appuntamento.",
+     "Ha dimenticato l'appuntamento.",
+     "Dimenticherà l'appuntamento."
+    ],
+    "answer": 0,
+    "explain": "Futuro anteriore = suposición sobre algo pasado.",
+    "tag": "futuro-ant-supposizione"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Cuando haya terminado, saldré».",
+    "words": [
+     "uscirò",
+     "Quando",
+     "avrò",
+     "finito,"
+    ],
+    "answer": [
+     "Quando avrò finito, uscirò"
+    ],
+    "explain": "futuro anteriore + futuro semplice.",
+    "tag": "futuro-ant-uso"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Dov'è finito Paolo?",
+  "context": "Tres compañeros esperan a Paolo para empezar un trabajo en grupo.",
+  "lines": [
+   {
+    "who": "Sara",
+    "voice": "airy",
+    "text": "Sono le dieci e Paolo non è ancora arrivato. Che cosa sarà successo?"
+   },
+   {
+    "who": "Luca",
+    "voice": "rounded",
+    "text": "Avrà perso l'autobus, come sempre."
+   },
+   {
+    "who": "Sara",
+    "voice": "airy",
+    "text": "Oppure si sarà dimenticato. Gli ho scritto, ma non ha risposto."
+   },
+   {
+    "who": "Luca",
+    "voice": "rounded",
+    "text": "Va bene, cominciamo noi. Quando sarà arrivato, gli spiegheremo tutto."
+   },
+   {
+    "who": "Sara",
+    "voice": "airy",
+    "text": "D'accordo. E appena avremo finito la prima parte, faremo una pausa."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Qué supone Luca?",
+    "options": [
+     "Que Paolo ha perdido el autobús",
+     "Que Paolo está enfermo",
+     "Que Paolo se ha mudado"
+    ],
+    "answer": 0,
+    "explain": "«Avrà perso l'autobus, come sempre.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué harán cuando llegue Paolo?",
+    "options": [
+     "Le explicarán todo",
+     "Se irán a casa",
+     "Empezarán de nuevo"
+    ],
+    "answer": 0,
+    "explain": "«Quando sarà arrivato, gli spiegheremo tutto.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Cuándo harán una pausa?",
+    "options": [
+     "Cuando terminen la primera parte",
+     "A las diez",
+     "Cuando llegue Paolo"
+    ],
+    "answer": 0,
+    "explain": "«Appena avremo finito la prima parte, faremo una pausa.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "spiegare",
+   "pausa",
+   "d-accordo"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 frases sobre tus planes para los próximos años encadenando acciones: «Quando avrò finito…, …». Añade dos suposiciones sobre algo que le ha pasado a un amigo que no contesta («Avrà…», «Sarà…»).",
+  "min": 6
+ },
+ "summary": [
+  "avrò / sarò + participio",
+  "quando / dopo che / appena + futuro anteriore → futuro semplice",
+  "Suposición sobre el pasado: avrà perso il treno, sarà già uscito",
+  "Cuando haya terminado = quando avrò finito"
+ ]
+}

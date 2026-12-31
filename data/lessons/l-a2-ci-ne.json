@@ -1,0 +1,479 @@
+{
+ "id": "l-a2-ci-ne",
+ "module": "a2-ci-ne",
+ "level": "A2",
+ "competences": [
+  "grammar"
+ ],
+ "title": "CI y NE",
+ "it": "Ci e ne",
+ "intro": {
+  "what": "Los dos pronombres que el español no tiene: ci (allí, en eso, a eso) y ne (de eso, de ellos: cantidad). También c'è / ci sono, ce n'è y los verbos volerci y metterci.",
+  "why": "Aparecen en casi todas las conversaciones: «Ci vado domani», «Ne vuoi un po'?», «Quanto ci vuole?». Sin ellos las respuestas suenan incompletas.",
+  "prior": "Pronombres directos e indirectos.",
+  "minutes": 50
+ },
+ "objectives": [
+  "Usar ci para sustituir un lugar o algo introducido por a / in / su",
+  "Usar ne con cantidades y con verbos que llevan di",
+  "Distinguir volerci (impersonal) de metterci (personal)"
+ ],
+ "theory": [
+  {
+   "t": "rule",
+   "title": "CI de lugar",
+   "text": "Sustituye un lugar ya mencionado: *Vai spesso a Roma? — Sì, ci vado ogni mese*. *Sei mai stato in Sicilia? — Sì, ci sono stato due volte*. Va delante del verbo o unido al infinitivo: *Voglio andarci* = *Ci voglio andare*."
+  },
+  {
+   "t": "rule",
+   "title": "CI con verbos que llevan A",
+   "text": "Sustituye «a + cosa»: *Pensi all'esame? — Sì, ci penso sempre*. *Credi agli oroscopi? — No, non ci credo*. *Ci penso io* = yo me encargo."
+  },
+  {
+   "t": "rule",
+   "title": "NE de cantidad",
+   "text": "Sustituye un sustantivo cuando dices cuánto: *Quanti caffè bevi? — Ne bevo tre*. *Hai delle sigarette? — No, non ne ho*. La cantidad se dice después: *ne compro un chilo, ne voglio un po'*. Con passato prossimo, el participio concuerda: *Le mele? Ne ho mangiate due*."
+  },
+  {
+   "t": "rule",
+   "title": "NE = de eso",
+   "text": "Sustituye «di + algo»: *Che ne pensi?* (¿qué piensas de eso?), *Ne parliamo domani* (lo hablamos mañana), *Ne sono sicuro* (estoy seguro de ello)."
+  },
+  {
+   "t": "table",
+   "caption": "Hay / ¿cuántos hay?",
+   "head": [
+    "Pregunta",
+    "Respuesta con ne"
+   ],
+   "rows": [
+    [
+     "C'è un bar qui vicino?",
+     "Sì, ce n'è uno in piazza."
+    ],
+    [
+     "Ci sono ancora biglietti?",
+     "Sì, ce ne sono ancora venti."
+    ],
+    [
+     "C'è latte?",
+     "No, non ce n'è più."
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "VOLERCI y METTERCI",
+   "text": "*Volerci* = hacer falta, tardarse (impersonal, concuerda con lo que hace falta): *Ci vuole un'ora*, *Ci vogliono due ore*, *Ci vuole pazienza*. *Metterci* = tardar alguien: *Io ci metto venti minuti*, *Quanto ci metti?*. En passato prossimo: *ci è voluta un'ora*, *ci ho messo un'ora*."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "«Voy allí» casi nunca se dice «vado lì»: lo natural es *ci vado*.",
+    "«¿Cuántos tienes? Tengo dos» = *Quanti ne hai? Ne ho due*: el ne no se puede omitir.",
+    "«Se tarda una hora» = *ci vuole un'ora*; «tardo una hora» = *ci metto un'ora*."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Vai al cinema stasera? — Sì, ci vado con Marta.",
+   "es": "¿Vas al cine esta noche? — Sí, voy con Marta.",
+   "how": "ci = al cinema.",
+   "when": "Hablando de planes."
+  },
+  {
+   "it": "Sei mai stato a Napoli? — No, non ci sono mai stato.",
+   "es": "¿Has estado alguna vez en Nápoles? — No, nunca he estado.",
+   "how": "ci + passato prossimo.",
+   "when": "Hablando de viajes."
+  },
+  {
+   "it": "Quanti fratelli hai? — Ne ho due.",
+   "es": "¿Cuántos hermanos tienes? — Tengo dos.",
+   "how": "ne + cantidad.",
+   "when": "Presentándote."
+  },
+  {
+   "it": "Vuoi del vino? — Sì, ne prendo un bicchiere.",
+   "es": "¿Quieres vino? — Sí, tomo una copa.",
+   "how": "ne + cantidad.",
+   "when": "En la mesa."
+  },
+  {
+   "it": "Che ne pensi di questo film?",
+   "es": "¿Qué te parece esta película?",
+   "how": "ne = di questo film.",
+   "when": "Pidiendo una opinión."
+  },
+  {
+   "it": "Quanto ci vuole da Milano a Torino? — Ci vuole un'ora in treno.",
+   "es": "¿Cuánto se tarda de Milán a Turín? — Una hora en tren.",
+   "how": "volerci impersonal.",
+   "when": "Organizando un viaje."
+  },
+  {
+   "it": "Io ci metto mezz'ora per arrivare in ufficio.",
+   "es": "Yo tardo media hora en llegar a la oficina.",
+   "how": "metterci personal.",
+   "when": "Hablando de tu rutina."
+  },
+  {
+   "it": "Non preoccuparti, ci penso io.",
+   "es": "No te preocupes, yo me encargo.",
+   "how": "ci = a eso.",
+   "when": "Ofreciendo ayuda."
+  }
+ ],
+ "vocab": [
+  "pensare",
+  "credere",
+  "volerci",
+  "metterci",
+  "pazienza",
+  "un-po",
+  "mela",
+  "bicchiere",
+  "oroscopo",
+  "mezz-ora"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "Vai in palestra oggi? — Sì, ___ vado alle sei.",
+   "options": [
+    "ci",
+    "ne",
+    "lo"
+   ],
+   "answer": 0,
+   "explain": "Lugar (in palestra) → ci.",
+   "tag": "ci-luogo",
+   "hint": "Sustituye un lugar."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "Quanti libri hai? — ___ ho venti.",
+   "options": [
+    "Ne",
+    "Li",
+    "Ci"
+   ],
+   "answer": 0,
+   "explain": "Cantidad → ne.",
+   "tag": "ne-partitivo",
+   "hint": "Dices cuántos."
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "Pensi spesso al tuo paese? — Sì, ___ penso sempre.",
+   "answer": [
+    "ci"
+   ],
+   "explain": "pensare a qualcosa → ci penso.",
+   "tag": "ci-verbi",
+   "hint": "pensare A…"
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "Da Roma a Napoli ___ due ore.",
+   "options": [
+    "ci vogliono",
+    "ci vuole",
+    "ci metto"
+   ],
+   "answer": 0,
+   "explain": "Volerci concuerda con «due ore»: ci vogliono.",
+   "tag": "volerci-metterci",
+   "hint": "Plural."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "C'è un supermercato qui? — Sì, ce n'___ uno vicino alla stazione.",
+   "answer": [
+    "è"
+   ],
+   "explain": "ce n'è uno.",
+   "tag": "ne-partitivo",
+   "hint": "Singular."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «No he estado nunca».",
+   "words": [
+    "ci",
+    "Non",
+    "stato",
+    "sono",
+    "mai"
+   ],
+   "answer": [
+    "Non ci sono mai stato"
+   ],
+   "explain": "Non + ci + essere + mai + participio.",
+   "tag": "ci-luogo",
+   "hint": "Empieza por «Non»."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "¿Vas a Milán mañana? — Sí, voy en tren.",
+   "answer": [
+    "Vai a Milano domani? — Sì, ci vado in treno.",
+    "Domani vai a Milano? — Sì, ci vado in treno."
+   ],
+   "explain": "ci sustituye a Milano.",
+   "tag": "ci-luogo"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Vuoi delle mele? — Sì, ___ prendo un chilo.",
+   "answer": [
+    "ne"
+   ],
+   "explain": "Cantidad → ne.",
+   "tag": "ne-partitivo"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Quanti caffè bevi? — Bevo tre.",
+   "answer": 4,
+   "wrong": "Bevo",
+   "fix": "Ne bevo",
+   "explain": "Con una cantidad hay que poner ne: «Ne bevo tre».",
+   "tag": "ne-partitivo"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Yo tardo diez minutos:",
+   "options": [
+    "Ci metto dieci minuti.",
+    "Ci vogliono dieci minuti io.",
+    "Mi metto dieci minuti."
+   ],
+   "answer": 0,
+   "explain": "Tardar alguien = metterci.",
+   "tag": "volerci-metterci"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Che ___ pensi della nuova legge?",
+   "answer": [
+    "ne"
+   ],
+   "explain": "pensare di qualcosa → che ne pensi?",
+   "tag": "ci-verbi"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "No me lo creo.",
+   "answer": [
+    "Non ci credo."
+   ],
+   "explain": "credere a qualcosa → ci credo.",
+   "tag": "ci-verbi"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Le foto? ___ ho fatte cento.",
+   "options": [
+    "Ne",
+    "Le",
+    "Ci"
+   ],
+   "answer": 0,
+   "explain": "Con cantidad (cento) se usa ne; el participio concuerda: fatte.",
+   "tag": "ne-partitivo"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Quanto tempo ___ metti per venire all'università?",
+    "answer": [
+     "ci"
+    ],
+    "explain": "metterci: quanto ci metti?",
+    "tag": "volerci-metterci"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "C'è ancora latte? — No, non ___ più.",
+    "options": [
+     "ce n'è",
+     "ci sono",
+     "ne c'è"
+    ],
+    "answer": 0,
+    "explain": "Non ce n'è più = ya no queda.",
+    "tag": "ne-partitivo"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Hace falta paciencia.",
+    "answer": [
+     "Ci vuole pazienza."
+    ],
+    "explain": "volerci + singular.",
+    "tag": "volerci-metterci"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Sei stato a Venezia? — Sì, ne sono stato l'anno scorso.",
+    "answer": 6,
+    "wrong": "ne",
+    "fix": "ci",
+    "explain": "Para un lugar se usa ci: «ci sono stato».",
+    "tag": "ci-luogo"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Hai fratelli? — Sì, ___ ho uno.",
+    "answer": [
+     "ne"
+    ],
+    "explain": "ne + cantidad (uno).",
+    "tag": "ne-partitivo"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Yo me encargo:",
+    "options": [
+     "Ci penso io.",
+     "Ne penso io.",
+     "Lo penso io."
+    ],
+    "answer": 0,
+    "explain": "Expresión fija: ci penso io.",
+    "tag": "ci-verbi"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «¿Cuánto se tarda?».",
+    "words": [
+     "ci",
+     "vuole?",
+     "Quanto"
+    ],
+    "answer": [
+     "Quanto ci vuole?"
+    ],
+    "explain": "volerci impersonal.",
+    "tag": "volerci-metterci"
+   }
+  ]
+ },
+ "listening": {
+  "title": "In libreria",
+  "context": "Una clienta busca libros en una librería de Turín.",
+  "lines": [
+   {
+    "who": "Cliente",
+    "voice": "airy",
+    "text": "Buongiorno, avete libri di cucina siciliana?"
+   },
+   {
+    "who": "Libraio",
+    "voice": "buttery",
+    "text": "Sì, ce ne sono tre. Sono su quello scaffale, in fondo."
+   },
+   {
+    "who": "Cliente",
+    "voice": "airy",
+    "text": "Ne prendo uno. E per arrivare al Museo Egizio quanto ci vuole a piedi?"
+   },
+   {
+    "who": "Libraio",
+    "voice": "buttery",
+    "text": "Ci vogliono dieci minuti. Io ci vado spesso: è bellissimo."
+   },
+   {
+    "who": "Cliente",
+    "voice": "airy",
+    "text": "Perfetto, allora ci vado subito dopo. Grazie!"
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Cuántos libros de cocina siciliana tienen?",
+    "options": [
+     "Tres",
+     "Uno",
+     "Ninguno"
+    ],
+    "answer": 0,
+    "explain": "«Ce ne sono tre.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Cuánto se tarda a pie al museo?",
+    "options": [
+     "Diez minutos",
+     "Media hora",
+     "Una hora"
+    ],
+    "answer": 0,
+    "explain": "«Ci vogliono dieci minuti.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué hará la clienta después?",
+    "options": [
+     "Ir al museo",
+     "Volver a la librería",
+     "Coger un taxi"
+    ],
+    "answer": 0,
+    "explain": "«Allora ci vado subito dopo.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "libreria",
+   "scaffale",
+   "in-fondo"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 respuestas a preguntas sobre tu vida usando ci y ne: «Vai spesso al mare?», «Quanti amici italiani hai?», «Quanto ci metti per arrivare all'università?»…",
+  "min": 6
+ },
+ "summary": [
+  "ci = allí, a eso: ci vado, ci penso, non ci credo",
+  "ne = cantidad o de eso: ne ho due, che ne pensi?",
+  "c'è → ce n'è uno · ci sono → ce ne sono tre",
+  "ci vuole / ci vogliono (se tarda, hace falta) · ci metto (tardo)"
+ ]
+}

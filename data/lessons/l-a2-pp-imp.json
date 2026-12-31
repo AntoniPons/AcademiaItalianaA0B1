@@ -1,0 +1,511 @@
+{
+ "id": "l-a2-pp-imp",
+ "module": "a2-pp-imp",
+ "level": "A2",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Passato prossimo o imperfetto",
+ "it": "Passato prossimo o imperfetto?",
+ "intro": {
+  "what": "Cuándo usar el passato prossimo (hechos concluidos) y cuándo el imperfetto (descripciones, costumbres, acciones en curso), con mentre y quando, y los verbos que cambian de sentido (conoscevo / ho conosciuto).",
+  "why": "Contar una historia exige combinar los dos tiempos: el fondo de la escena y los hechos que ocurren. Es la clave para narrar con naturalidad.",
+  "prior": "Passato prossimo con avere y essere; imperfetto.",
+  "minutes": 50
+ },
+ "objectives": [
+  "Elegir entre passato prossimo e imperfetto en una narración",
+  "Usar mentre + imperfetto y la acción que interrumpe",
+  "Entender el cambio de sentido de conoscere, sapere, dovere y potere"
+ ],
+ "theory": [
+  {
+   "t": "rule",
+   "title": "Hecho o escena",
+   "text": "El **passato prossimo** cuenta **hechos concluidos**: *Ieri ho visto Marco*. El **imperfetto** pinta la **escena**: cómo era todo, qué pasaba, qué se solía hacer: *Pioveva e c'era molto traffico*."
+  },
+  {
+   "t": "table",
+   "caption": "Fondo y acción",
+   "head": [
+    "Imperfetto (fondo)",
+    "Passato prossimo (hecho)"
+   ],
+   "rows": [
+    [
+     "*Mentre facevo la doccia,*",
+     "*è suonato il telefono.*"
+    ],
+    [
+     "*Era tardi e faceva freddo:*",
+     "*abbiamo preso un taxi.*"
+    ],
+    [
+     "*Quando ero piccolo, andavo spesso al mare.*",
+     "*Un'estate sono andato in Sardegna.*"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Mentre y quando",
+   "text": "*Mentre* + imperfetto: la acción larga (*Mentre studiavo…*). *Quando* + passato prossimo: el momento puntual (*Quando sono arrivato…*), y la escena en imperfetto (*…pioveva*)."
+  },
+  {
+   "t": "rule",
+   "title": "Periodos cerrados",
+   "text": "Si dices cuánto duró algo ya terminado, passato prossimo: *Ho abitato a Roma per tre anni* (viví tres años en Roma). Si describes cómo era esa época, imperfetto: *Quando abitavo a Roma, prendevo sempre l'autobus*."
+  },
+  {
+   "t": "table",
+   "caption": "Verbos que cambian de sentido",
+   "head": [
+    "Imperfetto",
+    "Passato prossimo"
+   ],
+   "rows": [
+    [
+     "*conoscevo* Marco (lo conocía)",
+     "*ho conosciuto* Marco (me lo presentaron)"
+    ],
+    [
+     "*sapevo* la notizia (la sabía)",
+     "*ho saputo* la notizia (me enteré)"
+    ],
+    [
+     "*dovevo* studiare (tenía que; quizá no lo hice)",
+     "*ho dovuto* studiare (tuve que y lo hice)"
+    ],
+    [
+     "*potevo* uscire (podía, tenía permiso)",
+     "*ho potuto* uscire (pude y salí)"
+    ]
+   ]
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "El indefinido español corresponde casi siempre al passato prossimo: *ayer salí* = *ieri sono uscito*.",
+    "El imperfecto español corresponde al imperfetto: *salía* = *uscivo*.",
+    "*Estaba durmiendo* = *dormivo* o *stavo dormendo*."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Mentre facevo la doccia, è arrivato un messaggio.",
+   "es": "Mientras me duchaba, llegó un mensaje.",
+   "how": "mentre + imperfetto; el hecho, en passato prossimo.",
+   "when": "Contando una interrupción."
+  },
+  {
+   "it": "Quando sono uscito, pioveva.",
+   "es": "Cuando salí, llovía.",
+   "how": "quando + passato prossimo; la escena, en imperfetto.",
+   "when": "Describiendo el tiempo."
+  },
+  {
+   "it": "Ho abitato a Roma per tre anni.",
+   "es": "Viví en Roma tres años.",
+   "how": "periodo cerrado: passato prossimo.",
+   "when": "Hablando de tu vida."
+  },
+  {
+   "it": "Ieri ho conosciuto la nuova professoressa.",
+   "es": "Ayer conocí a la profesora nueva.",
+   "how": "ho conosciuto = me la presentaron.",
+   "when": "Contando una novedad."
+  },
+  {
+   "it": "Da piccolo conoscevo tutti i vicini.",
+   "es": "De pequeño conocía a todos los vecinos.",
+   "how": "conoscevo = estado, sin momento concreto.",
+   "when": "Recordando tu barrio."
+  },
+  {
+   "it": "Ho saputo la notizia solo stamattina.",
+   "es": "Me he enterado de la noticia esta misma mañana.",
+   "how": "ho saputo = me enteré.",
+   "when": "Comentando una noticia."
+  },
+  {
+   "it": "Volevo chiamarti, ma non ho avuto tempo.",
+   "es": "Quería llamarte, pero no he tenido tiempo.",
+   "how": "volevo = intención; non ho avuto = hecho.",
+   "when": "Disculpándote."
+  },
+  {
+   "it": "Era tardi, quindi abbiamo preso un taxi.",
+   "es": "Era tarde, así que cogimos un taxi.",
+   "how": "escena en imperfetto, decisión en passato prossimo.",
+   "when": "Contando una noche."
+  }
+ ],
+ "vocab": [
+  "messaggio",
+  "notizia",
+  "suonare",
+  "taxi",
+  "all-improvviso",
+  "incontrare",
+  "chiamare",
+  "cadere",
+  "rompere",
+  "ombrello"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "Mentre ___, è suonato il telefono.",
+   "options": [
+    "cucinavo",
+    "ho cucinato",
+    "cucino"
+   ],
+   "answer": 0,
+   "explain": "mentre + imperfetto para la acción en curso.",
+   "tag": "pp-imp-mentre",
+   "hint": "Acción larga."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "Quando sono arrivato, ___.",
+   "options": [
+    "pioveva",
+    "è piovuto",
+    "piove"
+   ],
+   "answer": 0,
+   "explain": "La escena (el tiempo que hacía): imperfetto.",
+   "tag": "pp-imp-mentre",
+   "hint": "¿Escena o hecho?"
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "Ieri ___ (io, incontrare) Paolo in centro.",
+   "answer": [
+    "ho incontrato"
+   ],
+   "explain": "Hecho puntual de ayer: passato prossimo.",
+   "tag": "pp-imp-scelta",
+   "hint": "Hecho concreto."
+  },
+  {
+   "id": "g4",
+   "type": "fill",
+   "prompt": "Da bambino ___ (io, andare) spesso al parco.",
+   "answer": [
+    "andavo"
+   ],
+   "explain": "Costumbre: imperfetto.",
+   "tag": "pp-imp-scelta",
+   "hint": "Costumbre."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "Conocí a Marta el año pasado (me la presentaron):",
+   "options": [
+    "Ho conosciuto Marta l'anno scorso.",
+    "Conoscevo Marta l'anno scorso.",
+    "Ho conosciuta Marta l'anno scorso."
+   ],
+   "answer": 0,
+   "explain": "ho conosciuto = conocer por primera vez; con avere, el participio no concuerda con el sujeto.",
+   "tag": "pp-imp-verbi",
+   "hint": "Primer encuentro."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Hacía frío y no salimos».",
+   "words": [
+    "usciti",
+    "freddo",
+    "non",
+    "e",
+    "Faceva",
+    "siamo"
+   ],
+   "answer": [
+    "Faceva freddo e non siamo usciti"
+   ],
+   "explain": "Escena en imperfetto, hecho en passato prossimo.",
+   "tag": "pp-imp-scelta",
+   "hint": "Empieza por la escena."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Mientras dormía, sonó el teléfono.",
+   "answer": [
+    "Mentre dormivo, è suonato il telefono.",
+    "Mentre dormivo, ha suonato il telefono.",
+    "Il telefono è suonato mentre dormivo.",
+    "Il telefono ha suonato mentre dormivo."
+   ],
+   "explain": "mentre + imperfetto; la interrupción, en passato prossimo (suonare admite essere y avere).",
+   "tag": "pp-imp-mentre"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Ieri sera ___ (noi, essere) stanchi, quindi siamo rimasti a casa.",
+   "answer": [
+    "eravamo"
+   ],
+   "explain": "Estado (escena): imperfetto.",
+   "tag": "pp-imp-scelta"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Ieri sera c'era molto vento e un albero cadeva sulla strada.",
+   "answer": 8,
+   "wrong": "cadeva",
+   "fix": "è caduto",
+   "explain": "La caída es un hecho puntual: «è caduto».",
+   "tag": "pp-imp-scelta"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Me enteré ayer:",
+   "options": [
+    "L'ho saputo ieri.",
+    "Lo sapevo ieri.",
+    "L'ho sapito ieri."
+   ],
+   "answer": 0,
+   "explain": "ho saputo = me enteré.",
+   "tag": "pp-imp-verbi"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Ho abitato a Londra ___ due anni.",
+   "answer": [
+    "per"
+   ],
+   "explain": "Periodo cerrado: per + duración.",
+   "tag": "pp-imp-scelta"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Tenía que estudiar, pero salí.",
+   "answer": [
+    "Dovevo studiare, ma sono uscito.",
+    "Dovevo studiare, ma sono uscita.",
+    "Dovevo studiare ma sono uscito.",
+    "Dovevo studiare ma sono uscita."
+   ],
+   "explain": "dovevo = obligación (no cumplida); sono uscito = hecho.",
+   "tag": "pp-imp-verbi"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Era una noche oscura y de repente…",
+   "options": [
+    "All'improvviso è andata via la luce.",
+    "All'improvviso andava via la luce.",
+    "All'improvviso è andato via la luce."
+   ],
+   "answer": 0,
+   "explain": "El hecho repentino: passato prossimo, concordado con «la luce».",
+   "tag": "pp-imp-scelta"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "mc",
+    "prompt": "Quando ho telefonato, Marco ___ la doccia.",
+    "options": [
+     "faceva",
+     "ha fatto",
+     "fa"
+    ],
+    "answer": 0,
+    "explain": "Acción en curso cuando llamé: imperfetto.",
+    "tag": "pp-imp-mentre"
+   },
+   {
+    "id": "c2",
+    "type": "fill",
+    "prompt": "L'anno scorso ___ (io, visitare) Firenze.",
+    "answer": [
+     "ho visitato"
+    ],
+    "explain": "Hecho concluido: passato prossimo.",
+    "tag": "pp-imp-scelta"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Cuando era pequeña, tenía miedo de los perros.",
+    "answer": [
+     "Quando ero piccola, avevo paura dei cani.",
+     "Da piccola avevo paura dei cani.",
+     "Quando ero piccola avevo paura dei cani."
+    ],
+    "explain": "Estado habitual del pasado: imperfetto.",
+    "tag": "pp-imp-scelta"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Mentre leggevo, il telefono suonava.",
+    "answer": 4,
+    "wrong": "suonava",
+    "fix": "è suonato",
+    "explain": "La acción que interrumpe va en passato prossimo.",
+    "tag": "pp-imp-mentre"
+   },
+   {
+    "id": "c5",
+    "type": "mc",
+    "prompt": "Ayer tuve que trabajar (y trabajé):",
+    "options": [
+     "Ieri ho dovuto lavorare.",
+     "Ieri dovevo lavorare.",
+     "Ieri ho devuto lavorare."
+    ],
+    "answer": 0,
+    "explain": "ho dovuto = obligación cumplida. «Dovevo» no dice si lo hiciste.",
+    "tag": "pp-imp-verbi"
+   },
+   {
+    "id": "c6",
+    "type": "fill",
+    "prompt": "Mentre ___ (noi, mangiare), è arrivato Luca.",
+    "answer": [
+     "mangiavamo"
+    ],
+    "explain": "mentre + imperfetto.",
+    "tag": "pp-imp-mentre"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Llovía, así que cogimos un taxi».",
+    "words": [
+     "quindi",
+     "taxi",
+     "Pioveva,",
+     "un",
+     "abbiamo",
+     "preso"
+    ],
+    "answer": [
+     "Pioveva, quindi abbiamo preso un taxi"
+    ],
+    "explain": "Escena + decisión.",
+    "tag": "pp-imp-scelta"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Una mattina storta",
+  "context": "Valentina cuenta a una amiga lo que le ha pasado esta mañana.",
+  "lines": [
+   {
+    "who": "Amica",
+    "voice": "glassy",
+    "text": "Valentina, che faccia! Che cosa è successo?"
+   },
+   {
+    "who": "Valentina",
+    "voice": "airy",
+    "text": "Una mattina terribile. Pioveva e non avevo l'ombrello."
+   },
+   {
+    "who": "Amica",
+    "voice": "glassy",
+    "text": "Oh no! E poi?"
+   },
+   {
+    "who": "Valentina",
+    "voice": "airy",
+    "text": "Mentre correvo verso la fermata, sono caduta e ho rotto il telefono."
+   },
+   {
+    "who": "Amica",
+    "voice": "glassy",
+    "text": "Poverina! Ti sei fatta male?"
+   },
+   {
+    "who": "Valentina",
+    "voice": "airy",
+    "text": "Un po'. Ma la cosa peggiore è che ho perso l'autobus e sono arrivata tardi all'esame."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Qué tiempo hacía?",
+    "options": [
+     "Llovía",
+     "Hacía sol",
+     "Nevaba"
+    ],
+    "answer": 0,
+    "explain": "«Pioveva e non avevo l'ombrello.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué le pasó mientras corría?",
+    "options": [
+     "Se cayó y se le rompió el móvil",
+     "Perdió las llaves",
+     "Se encontró con un amigo"
+    ],
+    "answer": 0,
+    "explain": "«Sono caduta e ho rotto il telefono.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué es lo peor para ella?",
+    "options": [
+     "Que llegó tarde al examen",
+     "Que se hizo mucho daño",
+     "Que perdió el paraguas"
+    ],
+    "answer": 0,
+    "explain": "«Sono arrivata tardi all'esame.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "fermata",
+   "faccia",
+   "farsi-male"
+  ]
+ },
+ "production": {
+  "prompt": "Cuenta en 7 frases una anécdota (un día desastroso o divertido): describe la situación con el imperfetto y los hechos con el passato prossimo.",
+  "min": 7
+ },
+ "summary": [
+  "Hechos concluidos → passato prossimo · escena, costumbres, estados → imperfetto",
+  "mentre + imperfetto · quando + passato prossimo",
+  "Periodo cerrado: ho abitato per tre anni",
+  "conoscevo / ho conosciuto · sapevo / ho saputo · dovevo / ho dovuto"
+ ]
+}

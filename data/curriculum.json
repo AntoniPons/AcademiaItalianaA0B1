@@ -1,103 +1,1305 @@
 {
-  "version": 1,
-  "note": "Horas por módulo: estimación propia de tiempo total de estudio (teoría, práctica, vocabulario, escucha y repaso) para un hispanohablante. Se recalibra con el ritmo real del estudiante.",
-  "levels": [
-    {"id": "A0", "name": "Fundamentos", "goal": "Leer y pronunciar con seguridad, saludar y presentarte."},
-    {"id": "A1", "name": "Acceso", "goal": "Hablar de ti, de tu entorno y de tu rutina con frases sencillas."},
-    {"id": "A2", "name": "Plataforma", "goal": "Narrar experiencias pasadas, hablar de planes y resolver situaciones cotidianas."},
-    {"id": "B1", "name": "Umbral", "goal": "Comunicarte con autonomía: opinar, argumentar, expresar hipótesis y deseos."}
-  ],
-  "competences": {
-    "grammar": "Gramática",
-    "vocab": "Vocabulario",
-    "listening": "Escucha",
-    "speaking": "Conversación",
-    "reading": "Lectura",
-    "writing": "Escritura"
+ "version": 1,
+ "note": "Horas por módulo: estimación propia de tiempo total de estudio (teoría, práctica, vocabulario, escucha y repaso) para un hispanohablante. Se recalibra con el ritmo real del estudiante.",
+ "levels": [
+  {
+   "id": "A0",
+   "name": "Fundamentos",
+   "goal": "Leer y pronunciar con seguridad, saludar y presentarte."
   },
-  "modules": [
-    {"id": "a0-pron", "level": "A0", "title": "Pronunciación y alfabeto", "it": "Pronuncia e alfabeto", "prereq": [], "hours": 3, "lessons": ["l-a0-pron"], "desc": "Sonidos que se escriben distinto que en español (c, g, ch, gh, gli, gn, sc, z), consonantes dobles y tildes."},
-    {"id": "a0-saluti", "level": "A0", "title": "Saludos y presentaciones", "it": "Saluti e presentazioni", "prereq": ["a0-pron"], "hours": 3, "lessons": ["l-a0-saluti"], "desc": "Saludar y despedirte, presentarte y elegir entre tu y Lei."},
-    {"id": "a1-essere", "level": "A1", "title": "Pronombres sujeto y ESSERE", "it": "Pronomi soggetto ed essere", "prereq": ["a0-saluti"], "hours": 5, "lessons": ["l-a1-essere"], "desc": "Ser y estar con un solo verbo, nacionalidades, c'è / ci sono."},
-    {"id": "a1-avere", "level": "A1", "title": "AVERE y sus expresiones", "it": "Il verbo avere", "prereq": ["a1-essere"], "hours": 5, "lessons": ["l-a1-avere"], "desc": "Tener, la edad y expresiones como avere fame, avere bisogno di."},
-    {"id": "a1-artdet", "level": "A1", "title": "Artículos determinados y género", "it": "Articoli determinativi", "prereq": ["a0-pron"], "hours": 5, "lessons": ["l-a1-artdet"], "desc": "il, lo, l', la, i, gli, le y el género de los sustantivos."},
-    {"id": "a1-artind", "level": "A1", "title": "Indeterminados y plural", "it": "Articoli indeterminativi e plurale", "prereq": ["a1-artdet"], "hours": 5, "lessons": ["l-a1-artind"], "desc": "un, uno, una, un' y la formación del plural, con sus excepciones."},
-    {"id": "a1-are", "level": "A1", "title": "Presente: verbos en -ARE", "it": "Presente dei verbi in -are", "prereq": ["a1-avere"], "hours": 5, "lessons": [], "desc": "Conjugar parlare, studiare, abitare y hablar de lo que haces."},
-    {"id": "a1-ere-ire", "level": "A1", "title": "Presente: verbos en -ERE e -IRE", "it": "Presente dei verbi in -ere e -ire", "prereq": ["a1-are"], "hours": 5, "lessons": [], "desc": "Las otras dos conjugaciones y los verbos en -isc- (finire, capire)."},
-    {"id": "a1-irregolari", "level": "A1", "title": "Verbos irregulares frecuentes", "it": "Verbi irregolari frequenti", "prereq": ["a1-ere-ire"], "hours": 5, "lessons": [], "desc": "fare, andare, venire, stare, dare, uscire, bere."},
-    {"id": "a1-aggettivi", "level": "A1", "title": "Adjetivos y concordancia", "it": "Aggettivi e concordanza", "prereq": ["a1-artind"], "hours": 4, "lessons": [], "desc": "Describir personas y cosas; posesivos con artículo."},
-    {"id": "a1-riflessivi", "level": "A1", "title": "Verbos reflexivos y rutina", "it": "Verbi riflessivi", "prereq": ["a1-irregolari"], "hours": 5, "lessons": [], "desc": "Contar tu día: mi sveglio, mi alzo, mi vesto. La hora."},
-    {"id": "a1-modali", "level": "A1", "title": "POTERE, VOLERE, DOVERE", "it": "Verbi modali", "prereq": ["a1-irregolari"], "hours": 4, "lessons": [], "desc": "Poder, querer y tener que + infinitivo."},
-    {"id": "a1-prep", "level": "A1", "title": "Preposiciones simples", "it": "Preposizioni semplici", "prereq": ["a1-artind"], "hours": 5, "lessons": [], "desc": "di, a, da, in, con, su, per, tra/fra: los usos que más fallan a un hispanohablante."},
-    {"id": "a1-prepart", "level": "A1", "title": "Preposiciones articuladas", "it": "Preposizioni articolate", "prereq": ["a1-prep"], "hours": 4, "lessons": [], "desc": "al, dal, nel, sul, del… y cuándo no se usan."},
-    {"id": "a1-domande", "level": "A1", "title": "Preguntas, negación y frecuencia", "it": "Domande, negazione e frequenza", "prereq": ["a1-riflessivi"], "hours": 4, "lessons": [], "desc": "Interrogativos, non, mai, sempre, spesso, ogni tanto."},
-    {"id": "a1-esame", "level": "A1", "type": "exam", "title": "Examen A1", "it": "Esame A1", "prereq": ["a1-avere", "a1-artind", "a1-ere-ire", "a1-irregolari", "a1-aggettivi", "a1-riflessivi", "a1-modali", "a1-prepart", "a1-domande"], "hours": 2, "lessons": [], "desc": "Prueba de las cinco competencias. El nivel A1 solo se reconoce al aprobarla."},
-
-    {"id": "a2-pp", "level": "A2", "title": "Passato prossimo con AVERE", "it": "Passato prossimo con avere", "prereq": ["a1-esame"], "hours": 6, "lessons": [], "desc": "Contar lo que has hecho: ho mangiato, abbiamo visto."},
-    {"id": "a2-pp-essere", "level": "A2", "title": "Passato prossimo con ESSERE y participios irregulares", "it": "Passato prossimo con essere", "prereq": ["a2-pp"], "hours": 7, "lessons": [], "desc": "Verbos de movimiento y cambio, concordancia del participio."},
-    {"id": "a2-imperfetto", "level": "A2", "title": "Imperfetto", "it": "Imperfetto", "prereq": ["a2-pp-essere"], "hours": 6, "lessons": [], "desc": "Describir el pasado y los hábitos de antes."},
-    {"id": "a2-pp-imp", "level": "A2", "title": "Passato prossimo o imperfetto", "it": "Passato prossimo o imperfetto?", "prereq": ["a2-imperfetto"], "hours": 7, "lessons": [], "desc": "Elegir el pasado correcto para narrar."},
-    {"id": "a2-futuro", "level": "A2", "title": "Futuro semplice", "it": "Futuro semplice", "prereq": ["a1-esame"], "hours": 5, "lessons": [], "desc": "Planes, previsiones y suposiciones."},
-    {"id": "a2-condizionale", "level": "A2", "title": "Condizionale presente", "it": "Condizionale presente", "prereq": ["a2-futuro"], "hours": 5, "lessons": [], "desc": "Pedir con cortesía, aconsejar, expresar deseos."},
-    {"id": "a2-pron-dir", "level": "A2", "title": "Pronombres directos", "it": "Pronomi diretti", "prereq": ["a2-pp"], "hours": 6, "lessons": [], "desc": "lo, la, li, le y su posición; concordancia con el participio."},
-    {"id": "a2-pron-ind", "level": "A2", "title": "Pronombres indirectos y PIACERE", "it": "Pronomi indiretti e piacere", "prereq": ["a2-pron-dir"], "hours": 6, "lessons": [], "desc": "mi, ti, gli, le… y los gustos."},
-    {"id": "a2-ci-ne", "level": "A2", "title": "CI y NE", "it": "Ci e ne", "prereq": ["a2-pron-ind"], "hours": 7, "lessons": [], "desc": "Los dos pronombres sin equivalente directo en español."},
-    {"id": "a2-comparativi", "level": "A2", "title": "Comparativos y superlativos", "it": "Comparativi e superlativi", "prereq": ["a1-esame"], "hours": 5, "lessons": [], "desc": "più… di/che, meno, tanto quanto, -issimo."},
-    {"id": "a2-imperativo", "level": "A2", "title": "Imperativo", "it": "Imperativo", "prereq": ["a2-pron-ind"], "hours": 6, "lessons": [], "desc": "Dar instrucciones y consejos; imperativo con pronombres."},
-    {"id": "a2-connettivi", "level": "A2", "title": "Conectores e impersonales", "it": "Connettivi e forme impersonali", "prereq": ["a2-pp-imp"], "hours": 5, "lessons": [], "desc": "perché, quindi, però, mentre; si dice, bisogna."},
-    {"id": "a2-esame", "level": "A2", "type": "exam", "title": "Examen A2", "it": "Esame A2", "prereq": ["a2-pp-imp", "a2-condizionale", "a2-ci-ne", "a2-comparativi", "a2-imperativo", "a2-connettivi"], "hours": 3, "lessons": [], "desc": "Cinco competencias, con atención especial a narrar en pasado y hablar del futuro."},
-
-    {"id": "b1-trapassato", "level": "B1", "title": "Trapassato prossimo", "it": "Trapassato prossimo", "prereq": ["a2-esame"], "hours": 7, "lessons": [], "desc": "El pasado anterior a otro pasado."},
-    {"id": "b1-futuro-ant", "level": "B1", "title": "Futuro anteriore", "it": "Futuro anteriore", "prereq": ["a2-esame"], "hours": 6, "lessons": [], "desc": "Acciones futuras terminadas y suposiciones sobre el pasado."},
-    {"id": "b1-cond-passato", "level": "B1", "title": "Condizionale passato", "it": "Condizionale passato", "prereq": ["b1-futuro-ant"], "hours": 7, "lessons": [], "desc": "Lo que habrías hecho; el futuro en el pasado."},
-    {"id": "b1-cong-pres", "level": "B1", "title": "Congiuntivo presente", "it": "Congiuntivo presente", "prereq": ["a2-esame"], "hours": 12, "lessons": [], "desc": "Opinión, deseo, duda y emoción: los usos frecuentes."},
-    {"id": "b1-cong-pass", "level": "B1", "title": "Congiuntivo passato", "it": "Congiuntivo passato", "prereq": ["b1-cong-pres"], "hours": 8, "lessons": [], "desc": "Fundamentos y concordancia de tiempos básica."},
-    {"id": "b1-ipotetico", "level": "B1", "title": "Periodo ipotetico y congiuntivo imperfetto", "it": "Periodo ipotetico", "prereq": ["b1-cong-pass", "b1-cond-passato"], "hours": 10, "lessons": [], "desc": "Hipótesis reales y posibles (1.º y 2.º tipo)."},
-    {"id": "b1-combinati", "level": "B1", "title": "Pronombres combinados", "it": "Pronomi combinati", "prereq": ["a2-esame"], "hours": 8, "lessons": [], "desc": "glielo, me ne, te la…: orden y formas."},
-    {"id": "b1-relativi", "level": "B1", "title": "Pronombres relativos", "it": "Pronomi relativi", "prereq": ["a2-esame"], "hours": 7, "lessons": [], "desc": "che, cui, il quale."},
-    {"id": "b1-passiva", "level": "B1", "title": "Voz pasiva", "it": "Forma passiva", "prereq": ["b1-relativi"], "hours": 6, "lessons": [], "desc": "essere, venire y andare + participio; si passivante."},
-    {"id": "b1-gerundio", "level": "B1", "title": "Gerundio e infinitivo", "it": "Gerundio e infinito", "prereq": ["a2-esame"], "hours": 6, "lessons": [], "desc": "stare + gerundio y construcciones verbales con preposición."},
-    {"id": "b1-indiretto", "level": "B1", "title": "Discurso indirecto", "it": "Discorso indiretto", "prereq": ["b1-cong-pass"], "hours": 8, "lessons": [], "desc": "Contar lo que otros han dicho."},
-    {"id": "b1-impersonali", "level": "B1", "title": "Construcciones impersonales y SI", "it": "Costruzioni impersonali", "prereq": ["b1-passiva"], "hours": 6, "lessons": [], "desc": "si impersonale, bisogna che, è importante che."},
-    {"id": "b1-argomentare", "level": "B1", "title": "Argumentar: conectores y registro", "it": "Argomentare", "prereq": ["b1-ipotetico", "b1-impersonali"], "hours": 10, "lessons": [], "desc": "Defender una opinión, matizar, concluir; registro formal e informal."},
-    {"id": "b1-esame", "level": "B1", "type": "exam", "title": "Examen B1", "it": "Esame B1", "prereq": ["b1-trapassato", "b1-ipotetico", "b1-combinati", "b1-indiretto", "b1-gerundio", "b1-argomentare"], "hours": 4, "lessons": [], "desc": "Lectura, escucha, escritura, expresión e interacción oral. Exige uso independiente del idioma, no solo conocer reglas."}
-  ],
-  "tags": {
-    "pron-c-g": {"label": "C y G ante e/i (ce, ci, ge, gi)", "module": "a0-pron"},
-    "pron-ch": {"label": "CH = /k/", "module": "a0-pron"},
-    "pron-gh": {"label": "GH = /g/", "module": "a0-pron"},
-    "pron-gn": {"label": "GN = ñ", "module": "a0-pron"},
-    "pron-gli": {"label": "GLI ≈ ll", "module": "a0-pron"},
-    "pron-sc": {"label": "SC: /ʃ/ o /sk/", "module": "a0-pron"},
-    "pron-z": {"label": "Z = /ts/ o /dz/", "module": "a0-pron"},
-    "pron-h": {"label": "La H no se pronuncia", "module": "a0-pron"},
-    "doppie": {"label": "Consonantes dobles", "module": "a0-pron"},
-    "ortografia-acento": {"label": "Tildes y apóstrofos (è/e, città, perché)", "module": "a0-pron"},
-    "registro": {"label": "Saludos y registro", "module": "a0-saluti"},
-    "registro-tu-lei": {"label": "Tu o Lei", "module": "a0-saluti"},
-    "presentarse": {"label": "Presentarse", "module": "a0-saluti"},
-    "preposizioni-origen": {"label": "Origen: sono di / vengo da", "module": "a0-saluti"},
-    "formule": {"label": "Fórmulas de cortesía", "module": "a0-saluti"},
-    "essere-presente": {"label": "Presente de ESSERE", "module": "a1-essere"},
-    "concordanza": {"label": "Concordancia de género y número", "module": "a1-essere"},
-    "c-e": {"label": "«Hay» = c'è / ci sono", "module": "a1-essere"},
-    "essere-stare": {"label": "ESSERE o STARE", "module": "a1-essere"},
-    "avere-presente": {"label": "Presente de AVERE", "module": "a1-avere"},
-    "avere-eta": {"label": "La edad con AVERE", "module": "a1-avere"},
-    "avere-espressioni": {"label": "Expresiones con AVERE", "module": "a1-avere"},
-    "fare-tempo": {"label": "El tiempo: fa caldo, fa freddo", "module": "a1-avere"},
-    "dovere": {"label": "«Tener que» = dovere", "module": "a1-avere"},
-    "art-det": {"label": "Artículos il, la, i, le", "module": "a1-artdet"},
-    "art-det-lo": {"label": "Artículos lo / gli", "module": "a1-artdet"},
-    "art-det-elision": {"label": "Artículo l' ante vocal", "module": "a1-artdet"},
-    "genero": {"label": "Género de los sustantivos", "module": "a1-artdet"},
-    "art-ind": {"label": "Artículos un / una", "module": "a1-artind"},
-    "art-ind-uno": {"label": "Artículo uno", "module": "a1-artind"},
-    "art-ind-elision": {"label": "un amico / un'amica", "module": "a1-artind"},
-    "plurale": {"label": "Plural regular", "module": "a1-artind"},
-    "plurale-invariabile": {"label": "Plurales invariables", "module": "a1-artind"},
-    "plurale-ca-co": {"label": "Plurales en -ca, -co, -ga, -go", "module": "a1-artind"},
-    "plurale-irregolare": {"label": "Plurales irregulares", "module": "a1-artind"},
-    "otro": {"label": "Otros errores", "module": null}
+  {
+   "id": "A1",
+   "name": "Acceso",
+   "goal": "Hablar de ti, de tu entorno y de tu rutina con frases sencillas."
+  },
+  {
+   "id": "A2",
+   "name": "Plataforma",
+   "goal": "Narrar experiencias pasadas, hablar de planes y resolver situaciones cotidianas."
+  },
+  {
+   "id": "B1",
+   "name": "Umbral",
+   "goal": "Comunicarte con autonomía: opinar, argumentar, expresar hipótesis y deseos."
   }
+ ],
+ "competences": {
+  "grammar": "Gramática",
+  "vocab": "Vocabulario",
+  "listening": "Escucha",
+  "speaking": "Conversación",
+  "reading": "Lectura",
+  "writing": "Escritura"
+ },
+ "modules": [
+  {
+   "id": "a0-pron",
+   "level": "A0",
+   "title": "Pronunciación y alfabeto",
+   "it": "Pronuncia e alfabeto",
+   "prereq": [],
+   "hours": 3,
+   "lessons": [
+    "l-a0-pron"
+   ],
+   "desc": "Sonidos que se escriben distinto que en español (c, g, ch, gh, gli, gn, sc, z), consonantes dobles y tildes."
+  },
+  {
+   "id": "a0-saluti",
+   "level": "A0",
+   "title": "Saludos y presentaciones",
+   "it": "Saluti e presentazioni",
+   "prereq": [
+    "a0-pron"
+   ],
+   "hours": 3,
+   "lessons": [
+    "l-a0-saluti"
+   ],
+   "desc": "Saludar y despedirte, presentarte y elegir entre tu y Lei."
+  },
+  {
+   "id": "a1-essere",
+   "level": "A1",
+   "title": "Pronombres sujeto y ESSERE",
+   "it": "Pronomi soggetto ed essere",
+   "prereq": [
+    "a0-saluti"
+   ],
+   "hours": 5,
+   "lessons": [
+    "l-a1-essere"
+   ],
+   "desc": "Ser y estar con un solo verbo, nacionalidades, c'è / ci sono."
+  },
+  {
+   "id": "a1-avere",
+   "level": "A1",
+   "title": "AVERE y sus expresiones",
+   "it": "Il verbo avere",
+   "prereq": [
+    "a1-essere"
+   ],
+   "hours": 5,
+   "lessons": [
+    "l-a1-avere"
+   ],
+   "desc": "Tener, la edad y expresiones como avere fame, avere bisogno di."
+  },
+  {
+   "id": "a1-artdet",
+   "level": "A1",
+   "title": "Artículos determinados y género",
+   "it": "Articoli determinativi",
+   "prereq": [
+    "a0-pron"
+   ],
+   "hours": 5,
+   "lessons": [
+    "l-a1-artdet"
+   ],
+   "desc": "il, lo, l', la, i, gli, le y el género de los sustantivos."
+  },
+  {
+   "id": "a1-artind",
+   "level": "A1",
+   "title": "Indeterminados y plural",
+   "it": "Articoli indeterminativi e plurale",
+   "prereq": [
+    "a1-artdet"
+   ],
+   "hours": 5,
+   "lessons": [
+    "l-a1-artind"
+   ],
+   "desc": "un, uno, una, un' y la formación del plural, con sus excepciones."
+  },
+  {
+   "id": "a1-are",
+   "level": "A1",
+   "title": "Presente: verbos en -ARE",
+   "it": "Presente dei verbi in -are",
+   "prereq": [
+    "a1-avere"
+   ],
+   "hours": 5,
+   "lessons": [
+    "l-a1-are"
+   ],
+   "desc": "Conjugar parlare, studiare, abitare y hablar de lo que haces."
+  },
+  {
+   "id": "a1-ere-ire",
+   "level": "A1",
+   "title": "Presente: verbos en -ERE e -IRE",
+   "it": "Presente dei verbi in -ere e -ire",
+   "prereq": [
+    "a1-are"
+   ],
+   "hours": 5,
+   "lessons": [
+    "l-a1-ere-ire"
+   ],
+   "desc": "Las otras dos conjugaciones y los verbos en -isc- (finire, capire)."
+  },
+  {
+   "id": "a1-irregolari",
+   "level": "A1",
+   "title": "Verbos irregulares frecuentes",
+   "it": "Verbi irregolari frequenti",
+   "prereq": [
+    "a1-ere-ire"
+   ],
+   "hours": 5,
+   "lessons": [
+    "l-a1-irregolari"
+   ],
+   "desc": "fare, andare, venire, stare, dare, uscire, bere."
+  },
+  {
+   "id": "a1-aggettivi",
+   "level": "A1",
+   "title": "Adjetivos y concordancia",
+   "it": "Aggettivi e concordanza",
+   "prereq": [
+    "a1-artind"
+   ],
+   "hours": 4,
+   "lessons": [
+    "l-a1-aggettivi"
+   ],
+   "desc": "Describir personas y cosas; posesivos con artículo."
+  },
+  {
+   "id": "a1-riflessivi",
+   "level": "A1",
+   "title": "Verbos reflexivos y rutina",
+   "it": "Verbi riflessivi",
+   "prereq": [
+    "a1-irregolari"
+   ],
+   "hours": 5,
+   "lessons": [
+    "l-a1-riflessivi"
+   ],
+   "desc": "Contar tu día: mi sveglio, mi alzo, mi vesto. La hora."
+  },
+  {
+   "id": "a1-modali",
+   "level": "A1",
+   "title": "POTERE, VOLERE, DOVERE",
+   "it": "Verbi modali",
+   "prereq": [
+    "a1-irregolari"
+   ],
+   "hours": 4,
+   "lessons": [
+    "l-a1-modali"
+   ],
+   "desc": "Poder, querer y tener que + infinitivo."
+  },
+  {
+   "id": "a1-prep",
+   "level": "A1",
+   "title": "Preposiciones simples",
+   "it": "Preposizioni semplici",
+   "prereq": [
+    "a1-artind"
+   ],
+   "hours": 5,
+   "lessons": [
+    "l-a1-prep"
+   ],
+   "desc": "di, a, da, in, con, su, per, tra/fra: los usos que más fallan a un hispanohablante."
+  },
+  {
+   "id": "a1-prepart",
+   "level": "A1",
+   "title": "Preposiciones articuladas",
+   "it": "Preposizioni articolate",
+   "prereq": [
+    "a1-prep"
+   ],
+   "hours": 4,
+   "lessons": [
+    "l-a1-prepart"
+   ],
+   "desc": "al, dal, nel, sul, del… y cuándo no se usan."
+  },
+  {
+   "id": "a1-domande",
+   "level": "A1",
+   "title": "Preguntas, negación y frecuencia",
+   "it": "Domande, negazione e frequenza",
+   "prereq": [
+    "a1-riflessivi"
+   ],
+   "hours": 4,
+   "lessons": [
+    "l-a1-domande"
+   ],
+   "desc": "Interrogativos, non, mai, sempre, spesso, ogni tanto."
+  },
+  {
+   "id": "a1-esame",
+   "level": "A1",
+   "type": "exam",
+   "title": "Examen A1",
+   "it": "Esame A1",
+   "prereq": [
+    "a1-avere",
+    "a1-artind",
+    "a1-ere-ire",
+    "a1-irregolari",
+    "a1-aggettivi",
+    "a1-riflessivi",
+    "a1-modali",
+    "a1-prepart",
+    "a1-domande"
+   ],
+   "hours": 2,
+   "lessons": [
+    "l-a1-esame"
+   ],
+   "desc": "Prueba de las cinco competencias. El nivel A1 solo se reconoce al aprobarla."
+  },
+  {
+   "id": "a2-pp",
+   "level": "A2",
+   "title": "Passato prossimo con AVERE",
+   "it": "Passato prossimo con avere",
+   "prereq": [
+    "a1-esame"
+   ],
+   "hours": 6,
+   "lessons": [
+    "l-a2-pp"
+   ],
+   "desc": "Contar lo que has hecho: ho mangiato, abbiamo visto."
+  },
+  {
+   "id": "a2-pp-essere",
+   "level": "A2",
+   "title": "Passato prossimo con ESSERE y participios irregulares",
+   "it": "Passato prossimo con essere",
+   "prereq": [
+    "a2-pp"
+   ],
+   "hours": 7,
+   "lessons": [
+    "l-a2-pp-essere"
+   ],
+   "desc": "Verbos de movimiento y cambio, concordancia del participio."
+  },
+  {
+   "id": "a2-imperfetto",
+   "level": "A2",
+   "title": "Imperfetto",
+   "it": "Imperfetto",
+   "prereq": [
+    "a2-pp-essere"
+   ],
+   "hours": 6,
+   "lessons": [
+    "l-a2-imperfetto"
+   ],
+   "desc": "Describir el pasado y los hábitos de antes."
+  },
+  {
+   "id": "a2-pp-imp",
+   "level": "A2",
+   "title": "Passato prossimo o imperfetto",
+   "it": "Passato prossimo o imperfetto?",
+   "prereq": [
+    "a2-imperfetto"
+   ],
+   "hours": 7,
+   "lessons": [
+    "l-a2-pp-imp"
+   ],
+   "desc": "Elegir el pasado correcto para narrar."
+  },
+  {
+   "id": "a2-futuro",
+   "level": "A2",
+   "title": "Futuro semplice",
+   "it": "Futuro semplice",
+   "prereq": [
+    "a1-esame"
+   ],
+   "hours": 5,
+   "lessons": [
+    "l-a2-futuro"
+   ],
+   "desc": "Planes, previsiones y suposiciones."
+  },
+  {
+   "id": "a2-condizionale",
+   "level": "A2",
+   "title": "Condizionale presente",
+   "it": "Condizionale presente",
+   "prereq": [
+    "a2-futuro"
+   ],
+   "hours": 5,
+   "lessons": [
+    "l-a2-condizionale"
+   ],
+   "desc": "Pedir con cortesía, aconsejar, expresar deseos."
+  },
+  {
+   "id": "a2-pron-dir",
+   "level": "A2",
+   "title": "Pronombres directos",
+   "it": "Pronomi diretti",
+   "prereq": [
+    "a2-pp"
+   ],
+   "hours": 6,
+   "lessons": [
+    "l-a2-pron-dir"
+   ],
+   "desc": "lo, la, li, le y su posición; concordancia con el participio."
+  },
+  {
+   "id": "a2-pron-ind",
+   "level": "A2",
+   "title": "Pronombres indirectos y PIACERE",
+   "it": "Pronomi indiretti e piacere",
+   "prereq": [
+    "a2-pron-dir"
+   ],
+   "hours": 6,
+   "lessons": [
+    "l-a2-pron-ind"
+   ],
+   "desc": "mi, ti, gli, le… y los gustos."
+  },
+  {
+   "id": "a2-ci-ne",
+   "level": "A2",
+   "title": "CI y NE",
+   "it": "Ci e ne",
+   "prereq": [
+    "a2-pron-ind"
+   ],
+   "hours": 7,
+   "lessons": [
+    "l-a2-ci-ne"
+   ],
+   "desc": "Los dos pronombres sin equivalente directo en español."
+  },
+  {
+   "id": "a2-comparativi",
+   "level": "A2",
+   "title": "Comparativos y superlativos",
+   "it": "Comparativi e superlativi",
+   "prereq": [
+    "a1-esame"
+   ],
+   "hours": 5,
+   "lessons": [
+    "l-a2-comparativi"
+   ],
+   "desc": "più… di/che, meno, tanto quanto, -issimo."
+  },
+  {
+   "id": "a2-imperativo",
+   "level": "A2",
+   "title": "Imperativo",
+   "it": "Imperativo",
+   "prereq": [
+    "a2-pron-ind"
+   ],
+   "hours": 6,
+   "lessons": [
+    "l-a2-imperativo"
+   ],
+   "desc": "Dar instrucciones y consejos; imperativo con pronombres."
+  },
+  {
+   "id": "a2-connettivi",
+   "level": "A2",
+   "title": "Conectores e impersonales",
+   "it": "Connettivi e forme impersonali",
+   "prereq": [
+    "a2-pp-imp"
+   ],
+   "hours": 5,
+   "lessons": [
+    "l-a2-connettivi"
+   ],
+   "desc": "perché, quindi, però, mentre; si dice, bisogna."
+  },
+  {
+   "id": "a2-esame",
+   "level": "A2",
+   "type": "exam",
+   "title": "Examen A2",
+   "it": "Esame A2",
+   "prereq": [
+    "a2-pp-imp",
+    "a2-condizionale",
+    "a2-ci-ne",
+    "a2-comparativi",
+    "a2-imperativo",
+    "a2-connettivi"
+   ],
+   "hours": 3,
+   "lessons": [
+    "l-a2-esame"
+   ],
+   "desc": "Cinco competencias, con atención especial a narrar en pasado y hablar del futuro."
+  },
+  {
+   "id": "b1-trapassato",
+   "level": "B1",
+   "title": "Trapassato prossimo",
+   "it": "Trapassato prossimo",
+   "prereq": [
+    "a2-esame"
+   ],
+   "hours": 7,
+   "lessons": [
+    "l-b1-trapassato"
+   ],
+   "desc": "El pasado anterior a otro pasado."
+  },
+  {
+   "id": "b1-futuro-ant",
+   "level": "B1",
+   "title": "Futuro anteriore",
+   "it": "Futuro anteriore",
+   "prereq": [
+    "a2-esame"
+   ],
+   "hours": 6,
+   "lessons": [
+    "l-b1-futuro-ant"
+   ],
+   "desc": "Acciones futuras terminadas y suposiciones sobre el pasado."
+  },
+  {
+   "id": "b1-cond-passato",
+   "level": "B1",
+   "title": "Condizionale passato",
+   "it": "Condizionale passato",
+   "prereq": [
+    "b1-futuro-ant"
+   ],
+   "hours": 7,
+   "lessons": [
+    "l-b1-cond-passato"
+   ],
+   "desc": "Lo que habrías hecho; el futuro en el pasado."
+  },
+  {
+   "id": "b1-cong-pres",
+   "level": "B1",
+   "title": "Congiuntivo presente",
+   "it": "Congiuntivo presente",
+   "prereq": [
+    "a2-esame"
+   ],
+   "hours": 12,
+   "lessons": [
+    "l-b1-cong-pres"
+   ],
+   "desc": "Opinión, deseo, duda y emoción: los usos frecuentes."
+  },
+  {
+   "id": "b1-cong-pass",
+   "level": "B1",
+   "title": "Congiuntivo passato",
+   "it": "Congiuntivo passato",
+   "prereq": [
+    "b1-cong-pres"
+   ],
+   "hours": 8,
+   "lessons": [
+    "l-b1-cong-pass"
+   ],
+   "desc": "Fundamentos y concordancia de tiempos básica."
+  },
+  {
+   "id": "b1-ipotetico",
+   "level": "B1",
+   "title": "Periodo ipotetico y congiuntivo imperfetto",
+   "it": "Periodo ipotetico",
+   "prereq": [
+    "b1-cong-pass",
+    "b1-cond-passato"
+   ],
+   "hours": 10,
+   "lessons": [
+    "l-b1-ipotetico"
+   ],
+   "desc": "Hipótesis reales y posibles (1.º y 2.º tipo)."
+  },
+  {
+   "id": "b1-combinati",
+   "level": "B1",
+   "title": "Pronombres combinados",
+   "it": "Pronomi combinati",
+   "prereq": [
+    "a2-esame"
+   ],
+   "hours": 8,
+   "lessons": [
+    "l-b1-combinati"
+   ],
+   "desc": "glielo, me ne, te la…: orden y formas."
+  },
+  {
+   "id": "b1-relativi",
+   "level": "B1",
+   "title": "Pronombres relativos",
+   "it": "Pronomi relativi",
+   "prereq": [
+    "a2-esame"
+   ],
+   "hours": 7,
+   "lessons": [
+    "l-b1-relativi"
+   ],
+   "desc": "che, cui, il quale."
+  },
+  {
+   "id": "b1-passiva",
+   "level": "B1",
+   "title": "Voz pasiva",
+   "it": "Forma passiva",
+   "prereq": [
+    "b1-relativi"
+   ],
+   "hours": 6,
+   "lessons": [
+    "l-b1-passiva"
+   ],
+   "desc": "essere, venire y andare + participio; si passivante."
+  },
+  {
+   "id": "b1-gerundio",
+   "level": "B1",
+   "title": "Gerundio e infinitivo",
+   "it": "Gerundio e infinito",
+   "prereq": [
+    "a2-esame"
+   ],
+   "hours": 6,
+   "lessons": [
+    "l-b1-gerundio"
+   ],
+   "desc": "stare + gerundio y construcciones verbales con preposición."
+  },
+  {
+   "id": "b1-indiretto",
+   "level": "B1",
+   "title": "Discurso indirecto",
+   "it": "Discorso indiretto",
+   "prereq": [
+    "b1-cong-pass"
+   ],
+   "hours": 8,
+   "lessons": [
+    "l-b1-indiretto"
+   ],
+   "desc": "Contar lo que otros han dicho."
+  },
+  {
+   "id": "b1-impersonali",
+   "level": "B1",
+   "title": "Construcciones impersonales y SI",
+   "it": "Costruzioni impersonali",
+   "prereq": [
+    "b1-passiva"
+   ],
+   "hours": 6,
+   "lessons": [
+    "l-b1-impersonali"
+   ],
+   "desc": "si impersonale, bisogna che, è importante che."
+  },
+  {
+   "id": "b1-argomentare",
+   "level": "B1",
+   "title": "Argumentar: conectores y registro",
+   "it": "Argomentare",
+   "prereq": [
+    "b1-ipotetico",
+    "b1-impersonali"
+   ],
+   "hours": 10,
+   "lessons": [
+    "l-b1-argomentare"
+   ],
+   "desc": "Defender una opinión, matizar, concluir; registro formal e informal."
+  },
+  {
+   "id": "b1-esame",
+   "level": "B1",
+   "type": "exam",
+   "title": "Examen B1",
+   "it": "Esame B1",
+   "prereq": [
+    "b1-trapassato",
+    "b1-ipotetico",
+    "b1-combinati",
+    "b1-indiretto",
+    "b1-gerundio",
+    "b1-argomentare"
+   ],
+   "hours": 4,
+   "lessons": [
+    "l-b1-esame"
+   ],
+   "desc": "Lectura, escucha, escritura, expresión e interacción oral. Exige uso independiente del idioma, no solo conocer reglas."
+  }
+ ],
+ "tags": {
+  "pron-c-g": {
+   "label": "C y G ante e/i (ce, ci, ge, gi)",
+   "module": "a0-pron"
+  },
+  "pron-ch": {
+   "label": "CH = /k/",
+   "module": "a0-pron"
+  },
+  "pron-gh": {
+   "label": "GH = /g/",
+   "module": "a0-pron"
+  },
+  "pron-gn": {
+   "label": "GN = ñ",
+   "module": "a0-pron"
+  },
+  "pron-gli": {
+   "label": "GLI ≈ ll",
+   "module": "a0-pron"
+  },
+  "pron-sc": {
+   "label": "SC: /ʃ/ o /sk/",
+   "module": "a0-pron"
+  },
+  "pron-z": {
+   "label": "Z = /ts/ o /dz/",
+   "module": "a0-pron"
+  },
+  "pron-h": {
+   "label": "La H no se pronuncia",
+   "module": "a0-pron"
+  },
+  "doppie": {
+   "label": "Consonantes dobles",
+   "module": "a0-pron"
+  },
+  "ortografia-acento": {
+   "label": "Tildes y apóstrofos (è/e, città, perché)",
+   "module": "a0-pron"
+  },
+  "registro": {
+   "label": "Saludos y registro",
+   "module": "a0-saluti"
+  },
+  "registro-tu-lei": {
+   "label": "Tu o Lei",
+   "module": "a0-saluti"
+  },
+  "presentarse": {
+   "label": "Presentarse",
+   "module": "a0-saluti"
+  },
+  "preposizioni-origen": {
+   "label": "Origen: sono di / vengo da",
+   "module": "a0-saluti"
+  },
+  "formule": {
+   "label": "Fórmulas de cortesía",
+   "module": "a0-saluti"
+  },
+  "essere-presente": {
+   "label": "Presente de ESSERE",
+   "module": "a1-essere"
+  },
+  "concordanza": {
+   "label": "Concordancia de género y número",
+   "module": "a1-essere"
+  },
+  "c-e": {
+   "label": "«Hay» = c'è / ci sono",
+   "module": "a1-essere"
+  },
+  "essere-stare": {
+   "label": "ESSERE o STARE",
+   "module": "a1-essere"
+  },
+  "avere-presente": {
+   "label": "Presente de AVERE",
+   "module": "a1-avere"
+  },
+  "avere-eta": {
+   "label": "La edad con AVERE",
+   "module": "a1-avere"
+  },
+  "avere-espressioni": {
+   "label": "Expresiones con AVERE",
+   "module": "a1-avere"
+  },
+  "fare-tempo": {
+   "label": "El tiempo: fa caldo, fa freddo",
+   "module": "a1-avere"
+  },
+  "dovere": {
+   "label": "«Tener que» = dovere",
+   "module": "a1-avere"
+  },
+  "art-det": {
+   "label": "Artículos il, la, i, le",
+   "module": "a1-artdet"
+  },
+  "art-det-lo": {
+   "label": "Artículos lo / gli",
+   "module": "a1-artdet"
+  },
+  "art-det-elision": {
+   "label": "Artículo l' ante vocal",
+   "module": "a1-artdet"
+  },
+  "genero": {
+   "label": "Género de los sustantivos",
+   "module": "a1-artdet"
+  },
+  "art-ind": {
+   "label": "Artículos un / una",
+   "module": "a1-artind"
+  },
+  "art-ind-uno": {
+   "label": "Artículo uno",
+   "module": "a1-artind"
+  },
+  "art-ind-elision": {
+   "label": "un amico / un'amica",
+   "module": "a1-artind"
+  },
+  "plurale": {
+   "label": "Plural regular",
+   "module": "a1-artind"
+  },
+  "plurale-invariabile": {
+   "label": "Plurales invariables",
+   "module": "a1-artind"
+  },
+  "plurale-ca-co": {
+   "label": "Plurales en -ca, -co, -ga, -go",
+   "module": "a1-artind"
+  },
+  "plurale-irregolare": {
+   "label": "Plurales irregulares",
+   "module": "a1-artind"
+  },
+  "otro": {
+   "label": "Otros errores",
+   "module": null
+  },
+  "are-presente": {
+   "label": "Presente de los verbos en -ARE",
+   "module": "a1-are"
+  },
+  "are-care-gare": {
+   "label": "Verbos en -CARE y -GARE",
+   "module": "a1-are"
+  },
+  "are-iare": {
+   "label": "Verbos en -IARE",
+   "module": "a1-are"
+  },
+  "ere-ire-presente": {
+   "label": "Presente de los verbos en -ERE e -IRE",
+   "module": "a1-ere-ire"
+  },
+  "ire-isc": {
+   "label": "Verbos en -IRE con -ISC-",
+   "module": "a1-ere-ire"
+  },
+  "irregolari-andare-fare": {
+   "label": "Presente de ANDARE y FARE",
+   "module": "a1-irregolari"
+  },
+  "irregolari-venire-uscire": {
+   "label": "Presente de VENIRE y USCIRE",
+   "module": "a1-irregolari"
+  },
+  "irregolari-dire-bere": {
+   "label": "Presente de DIRE y BERE",
+   "module": "a1-irregolari"
+  },
+  "irregolari-stare-dare": {
+   "label": "Presente de STARE y DARE",
+   "module": "a1-irregolari"
+  },
+  "sapere-conoscere": {
+   "label": "SAPERE o CONOSCERE",
+   "module": "a1-irregolari"
+  },
+  "aggettivi-concordanza": {
+   "label": "Concordancia del adjetivo",
+   "module": "a1-aggettivi"
+  },
+  "aggettivi-co-go": {
+   "label": "Plurales en -chi/-ci y -che",
+   "module": "a1-aggettivi"
+  },
+  "aggettivi-invariabili": {
+   "label": "Adjetivos invariables (blu, rosa…)",
+   "module": "a1-aggettivi"
+  },
+  "aggettivi-bello-buono": {
+   "label": "BELLO y BUONO delante del sustantivo",
+   "module": "a1-aggettivi"
+  },
+  "riflessivi-presente": {
+   "label": "Presente de los verbos reflexivos",
+   "module": "a1-riflessivi"
+  },
+  "riflessivi-falsi": {
+   "label": "Reflexivos: diferencias con el español",
+   "module": "a1-riflessivi"
+  },
+  "modali-presente": {
+   "label": "Presente de POTERE, VOLERE y DOVERE",
+   "module": "a1-modali"
+  },
+  "modali-sapere-potere": {
+   "label": "SAPERE o POTERE",
+   "module": "a1-modali"
+  },
+  "modali-volere-bene": {
+   "label": "VOLER BENE",
+   "module": "a1-modali"
+  },
+  "modali-riflessivi": {
+   "label": "Modales con reflexivos",
+   "module": "a1-modali"
+  },
+  "modali-cortesia": {
+   "label": "Pedir con cortesía (vorrei)",
+   "module": "a1-modali"
+  },
+  "prep-a-in": {
+   "label": "A o IN (ciudades, países, transportes)",
+   "module": "a1-prep"
+  },
+  "prep-da": {
+   "label": "DA (procedencia, casa de alguien, desde hace)",
+   "module": "a1-prep"
+  },
+  "prep-di": {
+   "label": "DI (posesión, tema, origen)",
+   "module": "a1-prep"
+  },
+  "prep-per-fra": {
+   "label": "PER y FRA/TRA",
+   "module": "a1-prep"
+  },
+  "prepart-a": {
+   "label": "A + artículo (al, alla, alle…)",
+   "module": "a1-prepart"
+  },
+  "prepart-di": {
+   "label": "DI + artículo y partitivo",
+   "module": "a1-prepart"
+  },
+  "prepart-da": {
+   "label": "DA + artículo (dal medico…)",
+   "module": "a1-prepart"
+  },
+  "prepart-su-in": {
+   "label": "IN y SU + artículo (nel, sul…)",
+   "module": "a1-prepart"
+  },
+  "domande-interrogativi": {
+   "label": "Interrogativos (chi, come, quale…)",
+   "module": "a1-domande"
+  },
+  "domande-negazione": {
+   "label": "Negación (non… mai, niente, nessuno, più)",
+   "module": "a1-domande"
+  },
+  "domande-frequenza": {
+   "label": "Expresiones de frecuencia",
+   "module": "a1-domande"
+  },
+  "pp-avere": {
+   "label": "Passato prossimo con AVERE",
+   "module": "a2-pp"
+  },
+  "pp-irregolari": {
+   "label": "Participios irregulares",
+   "module": "a2-pp"
+  },
+  "pp-gia-ancora": {
+   "label": "GIÀ, APPENA, NON… ANCORA",
+   "module": "a2-pp"
+  },
+  "pp-uso": {
+   "label": "Passato prossimo: uso y marcadores temporales",
+   "module": "a2-pp"
+  },
+  "pp-essere": {
+   "label": "Passato prossimo con ESSERE",
+   "module": "a2-pp-essere"
+  },
+  "pp-essere-accordo": {
+   "label": "Concordancia del participio con ESSERE",
+   "module": "a2-pp-essere"
+  },
+  "pp-essere-irregolari": {
+   "label": "Participios irregulares con ESSERE",
+   "module": "a2-pp-essere"
+  },
+  "pp-essere-riflessivi": {
+   "label": "Passato prossimo de los reflexivos",
+   "module": "a2-pp-essere"
+  },
+  "imperfetto-forme": {
+   "label": "Formas del imperfetto",
+   "module": "a2-imperfetto"
+  },
+  "imperfetto-irregolari": {
+   "label": "Imperfetto irregular (essere, fare, bere, dire)",
+   "module": "a2-imperfetto"
+  },
+  "imperfetto-uso": {
+   "label": "Usos del imperfetto",
+   "module": "a2-imperfetto"
+  },
+  "pp-imp-scelta": {
+   "label": "Passato prossimo o imperfetto",
+   "module": "a2-pp-imp"
+  },
+  "pp-imp-mentre": {
+   "label": "MENTRE + imperfetto y acción que interrumpe",
+   "module": "a2-pp-imp"
+  },
+  "pp-imp-verbi": {
+   "label": "CONOSCERE, SAPERE, DOVERE, POTERE en pasado",
+   "module": "a2-pp-imp"
+  },
+  "futuro-forme": {
+   "label": "Formas del futuro",
+   "module": "a2-futuro"
+  },
+  "futuro-irregolari": {
+   "label": "Futuro irregular",
+   "module": "a2-futuro"
+  },
+  "futuro-quando": {
+   "label": "QUANDO / SE + futuro",
+   "module": "a2-futuro"
+  },
+  "futuro-supposizione": {
+   "label": "Futuro de suposición",
+   "module": "a2-futuro"
+  },
+  "condizionale-forme": {
+   "label": "Formas del condicional",
+   "module": "a2-condizionale"
+  },
+  "condizionale-cortesia": {
+   "label": "Pedir con cortesía (vorrei, potrebbe…)",
+   "module": "a2-condizionale"
+  },
+  "condizionale-desideri": {
+   "label": "Deseos (mi piacerebbe…)",
+   "module": "a2-condizionale"
+  },
+  "condizionale-consigli": {
+   "label": "Consejos (dovresti, al posto tuo…)",
+   "module": "a2-condizionale"
+  },
+  "condizionale-giornalistico": {
+   "label": "Condicional de noticia no confirmada",
+   "module": "a2-condizionale"
+  },
+  "pron-dir-forme": {
+   "label": "Pronombres directos (lo, la, li, le…)",
+   "module": "a2-pron-dir"
+  },
+  "pron-dir-posizione": {
+   "label": "Posición de los pronombres (devo vederlo, eccolo)",
+   "module": "a2-pron-dir"
+  },
+  "pron-dir-accordo": {
+   "label": "Concordancia del participio con lo/la/li/le",
+   "module": "a2-pron-dir"
+  },
+  "pron-ind-forme": {
+   "label": "Pronombres indirectos (gli, le, Le…)",
+   "module": "a2-pron-ind"
+  },
+  "piacere": {
+   "label": "PIACERE, MANCARE, SERVIRE",
+   "module": "a2-pron-ind"
+  },
+  "ci-luogo": {
+   "label": "CI de lugar (ci vado)",
+   "module": "a2-ci-ne"
+  },
+  "ci-verbi": {
+   "label": "CI y NE con verbos (ci penso, che ne pensi)",
+   "module": "a2-ci-ne"
+  },
+  "ne-partitivo": {
+   "label": "NE de cantidad (ne ho due)",
+   "module": "a2-ci-ne"
+  },
+  "volerci-metterci": {
+   "label": "VOLERCI y METTERCI",
+   "module": "a2-ci-ne"
+  },
+  "comparativi": {
+   "label": "Comparativos (più, meno, quanto)",
+   "module": "a2-comparativi"
+  },
+  "comparativi-di-che": {
+   "label": "DI o CHE en la comparación",
+   "module": "a2-comparativi"
+  },
+  "superlativi": {
+   "label": "Superlativos (il più…, -issimo)",
+   "module": "a2-comparativi"
+  },
+  "comparativi-irregolari": {
+   "label": "Irregulares: migliore, meglio, peggiore, peggio",
+   "module": "a2-comparativi"
+  },
+  "imperativo-forme": {
+   "label": "Imperativo (tu, noi, voi)",
+   "module": "a2-imperativo"
+  },
+  "imperativo-negativo": {
+   "label": "Imperativo negativo (non parlare)",
+   "module": "a2-imperativo"
+  },
+  "imperativo-pronomi": {
+   "label": "Imperativo con pronombres (dimmi, fallo)",
+   "module": "a2-imperativo"
+  },
+  "imperativo-lei": {
+   "label": "Imperativo de cortesía (Lei)",
+   "module": "a2-imperativo"
+  },
+  "connettivi": {
+   "label": "Conectores (quindi, però, invece, anche se…)",
+   "module": "a2-connettivi"
+  },
+  "si-impersonale": {
+   "label": "SI impersonal (si mangia, si vendono)",
+   "module": "a2-connettivi"
+  },
+  "bisogna": {
+   "label": "BISOGNA y expresiones impersonales",
+   "module": "a2-connettivi"
+  },
+  "trapassato-forme": {
+   "label": "Formas del trapassato prossimo",
+   "module": "b1-trapassato"
+  },
+  "trapassato-accordo": {
+   "label": "Auxiliar y concordancia en el trapassato",
+   "module": "b1-trapassato"
+  },
+  "trapassato-uso": {
+   "label": "Cuándo usar el trapassato prossimo",
+   "module": "b1-trapassato"
+  },
+  "futuro-ant-forme": {
+   "label": "Formas del futuro anteriore",
+   "module": "b1-futuro-ant"
+  },
+  "futuro-ant-uso": {
+   "label": "Futuro anteriore con quando, dopo che, appena",
+   "module": "b1-futuro-ant"
+  },
+  "futuro-ant-supposizione": {
+   "label": "Suposición sobre el pasado (avrà perso)",
+   "module": "b1-futuro-ant"
+  },
+  "cond-passato-forme": {
+   "label": "Formas del condizionale passato",
+   "module": "b1-cond-passato"
+  },
+  "cond-passato-desiderio": {
+   "label": "Deseos y reproches sobre el pasado",
+   "module": "b1-cond-passato"
+  },
+  "cond-passato-futuro": {
+   "label": "Futuro en el pasado (sarebbe venuto)",
+   "module": "b1-cond-passato"
+  },
+  "cond-passato-giornalistico": {
+   "label": "Condicional de noticia no confirmada (pasado)",
+   "module": "b1-cond-passato"
+  },
+  "cong-pres-forme": {
+   "label": "Formas del congiuntivo presente",
+   "module": "b1-cong-pres"
+  },
+  "cong-pres-irregolari": {
+   "label": "Congiuntivo presente irregular",
+   "module": "b1-cong-pres"
+  },
+  "cong-pres-uso": {
+   "label": "Cuándo usar el congiuntivo",
+   "module": "b1-cong-pres"
+  },
+  "cong-pres-congiunzioni": {
+   "label": "Conjunciones con congiuntivo (benché, affinché…)",
+   "module": "b1-cong-pres"
+  },
+  "cong-pres-infinito": {
+   "label": "Congiuntivo, indicativo o di + infinitivo",
+   "module": "b1-cong-pres"
+  },
+  "cong-pass-forme": {
+   "label": "Formas del congiuntivo passato",
+   "module": "b1-cong-pass"
+  },
+  "cong-pass-concordanza": {
+   "label": "Concordancia de tiempos con el congiuntivo",
+   "module": "b1-cong-pass"
+  },
+  "cong-imperfetto-forme": {
+   "label": "Formas del congiuntivo imperfetto",
+   "module": "b1-ipotetico"
+  },
+  "ipotetico-reale": {
+   "label": "Periodo hipotético de la realidad",
+   "module": "b1-ipotetico"
+  },
+  "ipotetico-possibile": {
+   "label": "Periodo hipotético de la posibilidad",
+   "module": "b1-ipotetico"
+  },
+  "ipotetico-irreale": {
+   "label": "Periodo hipotético de la irrealidad",
+   "module": "b1-ipotetico"
+  },
+  "combinati-forme": {
+   "label": "Formas de los pronombres combinados",
+   "module": "b1-combinati"
+  },
+  "combinati-posizione": {
+   "label": "Posición de los pronombres combinados",
+   "module": "b1-combinati"
+  },
+  "combinati-accordo": {
+   "label": "Concordancia del participio con los combinados",
+   "module": "b1-combinati"
+  },
+  "combinati-pronominali": {
+   "label": "Verbos pronominales (andarsene, farcela…)",
+   "module": "b1-combinati"
+  },
+  "relativi-che-cui": {
+   "label": "CHE o CUI",
+   "module": "b1-relativi"
+  },
+  "relativi-il-quale": {
+   "label": "IL QUALE, LA QUALE…",
+   "module": "b1-relativi"
+  },
+  "relativi-il-cui": {
+   "label": "IL CUI (cuyo)",
+   "module": "b1-relativi"
+  },
+  "relativi-chi-quello": {
+   "label": "CHI y QUELLO CHE",
+   "module": "b1-relativi"
+  },
+  "passiva-essere": {
+   "label": "Pasiva con ESSERE",
+   "module": "b1-passiva"
+  },
+  "passiva-venire": {
+   "label": "Pasiva con VENIRE",
+   "module": "b1-passiva"
+  },
+  "passiva-andare": {
+   "label": "ANDARE + participio (obligación)",
+   "module": "b1-passiva"
+  },
+  "passiva-si": {
+   "label": "SI passivante",
+   "module": "b1-passiva"
+  },
+  "gerundio-forme": {
+   "label": "Formas del gerundio",
+   "module": "b1-gerundio"
+  },
+  "gerundio-stare": {
+   "label": "STARE + gerundio y STARE PER",
+   "module": "b1-gerundio"
+  },
+  "gerundio-uso": {
+   "label": "Usos del gerundio",
+   "module": "b1-gerundio"
+  },
+  "infinito-preposizioni": {
+   "label": "Verbo + A / DI + infinitivo",
+   "module": "b1-gerundio"
+  },
+  "indiretto-tempi": {
+   "label": "Cambio de tiempos en el discurso indirecto",
+   "module": "b1-indiretto"
+  },
+  "indiretto-imperativo": {
+   "label": "Órdenes en discurso indirecto (di + infinitivo)",
+   "module": "b1-indiretto"
+  },
+  "indiretto-domande": {
+   "label": "Preguntas indirectas",
+   "module": "b1-indiretto"
+  },
+  "indiretto-tempo-luogo": {
+   "label": "Expresiones de tiempo y lugar en el indirecto",
+   "module": "b1-indiretto"
+  },
+  "impersonali-ci-si": {
+   "label": "CI SI con verbos reflexivos",
+   "module": "b1-impersonali"
+  },
+  "impersonali-aggettivi": {
+   "label": "SI impersonal con adjetivos",
+   "module": "b1-impersonali"
+  },
+  "impersonali-composti": {
+   "label": "SI impersonal en tiempos compuestos",
+   "module": "b1-impersonali"
+  },
+  "impersonali-espressioni": {
+   "label": "Expresiones impersonales + infinitivo o congiuntivo",
+   "module": "b1-impersonali"
+  },
+  "impersonali-verbi": {
+   "label": "BASTARE, CONVENIRE, OCCORRERE, CAPITARE",
+   "module": "b1-impersonali"
+  },
+  "argomentare-struttura": {
+   "label": "Conectores para argumentar",
+   "module": "b1-argomentare"
+  },
+  "argomentare-opinione": {
+   "label": "Expresar opinión: indicativo o congiuntivo",
+   "module": "b1-argomentare"
+  },
+  "argomentare-concessione": {
+   "label": "Conceder y refutar (sebbene, anche se, è vero che)",
+   "module": "b1-argomentare"
+  },
+  "argomentare-registro": {
+   "label": "Registro formal e informal",
+   "module": "b1-argomentare"
+  }
+ }
 }

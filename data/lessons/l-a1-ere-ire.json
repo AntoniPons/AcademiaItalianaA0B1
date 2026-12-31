@@ -1,0 +1,503 @@
+{
+ "id": "l-a1-ere-ire",
+ "module": "a1-ere-ire",
+ "level": "A1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Presente: verbos en -ERE e -IRE",
+ "it": "Presente dei verbi in -ere e -ire",
+ "intro": {
+  "what": "El presente de los verbos en -ere (prendere, leggere) y en -ire, que tienen dos modelos: dormire y capire (con -isc-).",
+  "why": "Con -are, -ere e -ire ya puedes conjugar casi todos los verbos regulares. Además, «Non capisco» es la frase de supervivencia más útil.",
+  "prior": "El presente de los verbos en -are.",
+  "minutes": 40
+ },
+ "objectives": [
+  "Conjugar verbos regulares en -ere y en -ire",
+  "Reconocer los verbos que llevan -isc- (capire, finire, preferire)",
+  "Pronunciar bien -sco /sko/ y -sci /ʃi/ (capisco, capisci)"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Presente de los verbos en -ERE e -IRE",
+   "head": [
+    "Pronombre",
+    "prendere",
+    "dormire",
+    "capire"
+   ],
+   "rows": [
+    [
+     "io",
+     "prend**o**",
+     "dorm**o**",
+     "cap**isco**"
+    ],
+    [
+     "tu",
+     "prend**i**",
+     "dorm**i**",
+     "cap**isci**"
+    ],
+    [
+     "lui, lei, Lei",
+     "prend**e**",
+     "dorm**e**",
+     "cap**isce**"
+    ],
+    [
+     "noi",
+     "prend**iamo**",
+     "dorm**iamo**",
+     "cap**iamo**"
+    ],
+    [
+     "voi",
+     "prend**ete**",
+     "dorm**ite**",
+     "cap**ite**"
+    ],
+    [
+     "loro",
+     "prend**ono**",
+     "dorm**ono**",
+     "cap**iscono**"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Dos modelos de verbos en -IRE",
+   "text": "Unos se conjugan como **dormire**: *partire, aprire, sentire, offrire, seguire*. Otros, como **capire**, añaden **-isc-** en io, tu, lui/lei y loro: *finire (finisco), preferire (preferisco), pulire (pulisco), spedire (spedisco)*. No hay regla: se aprenden con el verbo."
+  },
+  {
+   "t": "rule",
+   "title": "Cómo suena -isc-",
+   "text": "Delante de **o**: /sk/ → *capisco* (ka-PÌS-ko), *capiscono*. Delante de **e** o **i**: /ʃ/ → *capisci* (ka-PÌ-shi), *capisce*. Lo mismo en *conosco* /sk/ y *conosci* /ʃ/."
+  },
+  {
+   "t": "rule",
+   "title": "Verbos esdrújulos en -ERE",
+   "text": "Muchos verbos en -ere llevan el acento en la raíz: *LÈG-ge-re*, *SCRÌ-ve-re*, *PRÈN-de-re*, *VÌ-ve-re*. En loro tampoco se mueve: *PRÈN-do-no*, *SCRÌ-vo-no*. *Leggere* cambia de sonido: *leggo* /gg/, *leggi* /dʒ/."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "Vivir = *vivere*; escribir = *scrivere*; leer = *leggere*; abrir = *aprire*; cerrar = *chiudere*.",
+    "*Partire* = salir de viaje (*parto per Roma*); salir de casa es *uscire* (irregular, en la próxima caseta).",
+    "*Conoscere* va sin «a» personal: *Conosci Laura?* (¿Conoces a Laura?).",
+    "«No entiendo» = *Non capisco*; «¿Puede repetir?» = *Può ripetere?*"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Scusi, non capisco. Può ripetere?",
+   "es": "Disculpe, no entiendo. ¿Puede repetir?",
+   "how": "capire → capisco; «può» = puede (usted).",
+   "when": "Cuando no entiendes algo."
+  },
+  {
+   "it": "Prendo il treno delle otto.",
+   "es": "Cojo el tren de las ocho.",
+   "how": "prendere → prendo.",
+   "when": "Hablando de horarios."
+  },
+  {
+   "it": "Dormi bene in questa casa?",
+   "es": "¿Duermes bien en esta casa?",
+   "how": "dormire → dormi.",
+   "when": "Preguntando a alguien que acaba de mudarse."
+  },
+  {
+   "it": "Leggo il giornale ogni mattina.",
+   "es": "Leo el periódico cada mañana.",
+   "how": "leggere → leggo (/gg/).",
+   "when": "Hablando de costumbres."
+  },
+  {
+   "it": "Preferiamo il mare alla montagna.",
+   "es": "Preferimos el mar a la montaña.",
+   "how": "preferire → preferiamo (noi, sin -isc-).",
+   "when": "Hablando de vacaciones."
+  },
+  {
+   "it": "A che ora finisce la lezione?",
+   "es": "¿A qué hora termina la clase?",
+   "how": "finire → finisce (/ʃ/).",
+   "when": "En la universidad."
+  },
+  {
+   "it": "I negozi chiudono alle otto.",
+   "es": "Las tiendas cierran a las ocho.",
+   "how": "chiudere → chiudono (KIÙ-do-no).",
+   "when": "Haciendo recados."
+  },
+  {
+   "it": "Partite domani per Roma?",
+   "es": "¿Os vais mañana a Roma?",
+   "how": "partire → partite; partire per + destino.",
+   "when": "Hablando de viajes."
+  }
+ ],
+ "vocab": [
+  "capire",
+  "dormire",
+  "leggere",
+  "scrivere",
+  "vivere",
+  "finire",
+  "preferire",
+  "partire",
+  "aprire",
+  "chiudere",
+  "conoscere",
+  "giornale"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Io ___ (prendere) un caffè.",
+   "answer": [
+    "prendo"
+   ],
+   "explain": "-ere: io → -o.",
+   "tag": "ere-ire-presente",
+   "hint": "Igual que en -are."
+  },
+  {
+   "id": "g2",
+   "type": "fill",
+   "prompt": "Tu ___ (dormire) poco.",
+   "answer": [
+    "dormi"
+   ],
+   "explain": "-ire como dormire: tu → -i.",
+   "tag": "ere-ire-presente",
+   "hint": "tu → -i."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Lui ___ l'italiano molto bene.",
+   "options": [
+    "capisce",
+    "capie",
+    "capisci"
+   ],
+   "answer": 0,
+   "explain": "capire lleva -isc-: lui capisce.",
+   "tag": "ire-isc",
+   "hint": "capire lleva -isc-."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "Noi ___ alle sei.",
+   "options": [
+    "finiamo",
+    "finisciamo",
+    "finimo"
+   ],
+   "answer": 0,
+   "explain": "noi y voi no llevan -isc-: finiamo, finite.",
+   "tag": "ire-isc",
+   "hint": "Noi y voi son regulares."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "Loro ___ (scrivere) molte email.",
+   "answer": [
+    "scrivono"
+   ],
+   "explain": "-ere: loro → -ono (SCRÌ-vo-no).",
+   "tag": "ere-ire-presente",
+   "hint": "loro → -ono."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «¿A qué hora cierra la tienda?».",
+   "words": [
+    "negozio?",
+    "A",
+    "il",
+    "chiude",
+    "ora",
+    "che"
+   ],
+   "answer": [
+    "A che ora chiude il negozio?"
+   ],
+   "explain": "chiudere → chiude; «il negozio» = la tienda.",
+   "tag": "ere-ire-presente",
+   "hint": "Empieza por «A che ora»."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "No entiendo.",
+   "answer": [
+    "Non capisco.",
+    "Io non capisco."
+   ],
+   "explain": "capire → capisco; la negación va delante: «Non capisco».",
+   "tag": "ire-isc"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Voi ___ (preferire) il tè o il caffè?",
+   "answer": [
+    "preferite"
+   ],
+   "explain": "voi no lleva -isc-: preferite.",
+   "tag": "ire-isc"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Io finiscio il lavoro alle cinque.",
+   "answer": 1,
+   "wrong": "finiscio",
+   "fix": "finisco",
+   "explain": "Con -isc- + o se escribe «finisco» (/sk/).",
+   "tag": "ire-isc"
+  },
+  {
+   "id": "a4",
+   "type": "fill",
+   "prompt": "Il museo ___ (aprire) alle dieci.",
+   "answer": [
+    "apre"
+   ],
+   "explain": "aprire → apre.",
+   "tag": "ere-ire-presente"
+  },
+  {
+   "id": "a5",
+   "type": "mc",
+   "prompt": "Leemos mucho:",
+   "options": [
+    "Leggiamo molto.",
+    "Leggemo molto.",
+    "Leggono molto."
+   ],
+   "answer": 0,
+   "explain": "noi → leggiamo. «Leggono» es «leen».",
+   "tag": "ere-ire-presente"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "¿Conoces a Laura?",
+   "answer": [
+    "Conosci Laura?",
+    "Tu conosci Laura?"
+   ],
+   "explain": "conoscere sin «a» personal: «Conosci Laura?».",
+   "tag": "ere-ire-presente"
+  },
+  {
+   "id": "a7",
+   "type": "fill",
+   "prompt": "Loro ___ (capire) tutto.",
+   "answer": [
+    "capiscono"
+   ],
+   "explain": "capire → loro capiscono.",
+   "tag": "ire-isc"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Tu ___ (vivere) da solo?",
+    "answer": [
+     "vivi"
+    ],
+    "explain": "vivere → tu vivi.",
+    "tag": "ere-ire-presente"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "¿Cómo se pronuncia «capisci»?",
+    "options": [
+     "ka-PÌ-shi",
+     "ka-PÌS-ki",
+     "ka-PÌ-si"
+    ],
+    "answer": 0,
+    "explain": "sci delante de i suena /ʃ/.",
+    "tag": "ire-isc"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Salimos mañana para Milán.",
+    "answer": [
+     "Partiamo domani per Milano.",
+     "Domani partiamo per Milano.",
+     "Noi partiamo domani per Milano."
+    ],
+    "explain": "Salir de viaje = partire; partire per + destino.",
+    "tag": "ere-ire-presente"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Loro dormano fino a tardi.",
+    "answer": 1,
+    "wrong": "dormano",
+    "fix": "dormono",
+    "explain": "-ere e -ire: loro → -ono. «Dormono».",
+    "tag": "ere-ire-presente"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Lei ___ (pulire) la cucina.",
+    "answer": [
+     "pulisce"
+    ],
+    "explain": "pulire lleva -isc-: pulisce.",
+    "tag": "ire-isc"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Vosotros escribís:",
+    "options": [
+     "scrivete",
+     "scrivite",
+     "scrivate"
+    ],
+    "answer": 0,
+    "explain": "-ere: voi → -ete.",
+    "tag": "ere-ire-presente"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Prefiero leer el periódico».",
+    "words": [
+     "giornale",
+     "il",
+     "leggere",
+     "Preferisco"
+    ],
+    "answer": [
+     "Preferisco leggere il giornale"
+    ],
+    "explain": "preferire → preferisco + infinitivo.",
+    "tag": "ire-isc"
+   }
+  ]
+ },
+ "listening": {
+  "title": "In libreria",
+  "context": "En una librería de Florencia, una clienta busca un libro para regalar.",
+  "lines": [
+   {
+    "who": "Commessa",
+    "voice": "glassy",
+    "text": "Buongiorno! Cerca qualcosa?"
+   },
+   {
+    "who": "Cliente",
+    "voice": "airy",
+    "text": "Sì, un libro per mio fratello. Legge molto, soprattutto gialli."
+   },
+   {
+    "who": "Commessa",
+    "voice": "glassy",
+    "text": "Conosce questo autore? I suoi romanzi finiscono sempre con una sorpresa."
+   },
+   {
+    "who": "Cliente",
+    "voice": "airy",
+    "text": "No, ma mio fratello preferisce le storie brevi."
+   },
+   {
+    "who": "Commessa",
+    "voice": "glassy",
+    "text": "Allora le consiglio questi racconti. Sono brevi e molto divertenti."
+   },
+   {
+    "who": "Cliente",
+    "voice": "airy",
+    "text": "Perfetto, li prendo. Quanto costano?"
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Para quién es el libro?",
+    "options": [
+     "Para su hermano",
+     "Para su padre",
+     "Para ella"
+    ],
+    "answer": 0,
+    "explain": "«Un libro per mio fratello.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué prefiere el hermano?",
+    "options": [
+     "Historias cortas",
+     "Novelas largas",
+     "Libros de cocina"
+    ],
+    "answer": 0,
+    "explain": "«Preferisce le storie brevi.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué hace la clienta al final?",
+    "options": [
+     "Se lleva los relatos",
+     "Busca otro autor",
+     "Se va sin comprar"
+    ],
+    "answer": 0,
+    "explain": "«Perfetto, li prendo.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "giallo",
+   "romanzo",
+   "racconto"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 5 frases sobre tus costumbres con verbos en -ere e -ire: qué lees, cuánto duermes, a qué hora terminas las clases y qué prefieres hacer los fines de semana.",
+  "min": 5
+ },
+ "summary": [
+  "-ere: prendo, prendi, prende, prendiamo, prendete, prendono",
+  "-ire: dormo, dormi, dorme, dormiamo, dormite, dormono",
+  "-isc-: capisco, capisci, capisce, capiamo, capite, capiscono",
+  "sco /sko/ · sci /ʃi/",
+  "Non capisco, può ripetere?"
+ ]
+}

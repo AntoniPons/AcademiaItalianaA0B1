@@ -1,0 +1,535 @@
+{
+ "id": "l-b1-argomentare",
+ "module": "b1-argomentare",
+ "level": "B1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Argumentar: conectores y registro",
+ "it": "Argomentare",
+ "intro": {
+  "what": "Cómo defender una opinión en italiano: estructura de un texto argumentativo, conectores de causa, consecuencia, contraste y concesión, el modo verbal que pide cada expresión de opinión, cómo matizar y cómo cambiar de registro formal a informal.",
+  "why": "Es el objetivo final del B1: no solo conocer las reglas, sino usarlas para convencer. Sirve para un debate, un correo formal, un examen oral o un artículo de opinión.",
+  "prior": "Congiuntivo, periodo hipotético y construcciones impersonales.",
+  "minutes": 60
+ },
+ "objectives": [
+  "Ordenar un argumento: tesis, razones, objeción, refutación y conclusión",
+  "Elegir indicativo o congiuntivo según la expresión de opinión",
+  "Usar conectores de causa, consecuencia, contraste y concesión",
+  "Adaptar el registro: formal o informal"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "La struttura di un testo argomentativo",
+   "head": [
+    "Momento",
+    "Conectores"
+   ],
+   "rows": [
+    [
+     "Presentar la tesis",
+     "*Secondo me, A mio avviso, Ritengo che…*"
+    ],
+    [
+     "Ordenar los argumentos",
+     "*Innanzitutto, In primo luogo, In secondo luogo, Infine*"
+    ],
+    [
+     "Añadir",
+     "*Inoltre, Per di più, Non solo… ma anche*"
+    ],
+    [
+     "Causa",
+     "*Poiché, Dato che, Visto che, Siccome*"
+    ],
+    [
+     "Consecuencia",
+     "*Di conseguenza, Pertanto, Perciò, Quindi*"
+    ],
+    [
+     "Contraste",
+     "*Tuttavia, Eppure, Al contrario, Mentre*"
+    ],
+    [
+     "Ejemplo",
+     "*Per esempio, Ad esempio, Basti pensare a…*"
+    ],
+    [
+     "Concluir",
+     "*In conclusione, Per concludere, In definitiva*"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Opinione: indicativo o congiuntivo?",
+   "text": "*Secondo me, Per me, A mio parere* + **indicativo**: *Secondo me **è** giusto*. *Penso, Credo, Ritengo, Sono convinto che* + **congiuntivo**: *Ritengo che **sia** giusto*. Certeza: *Sono sicuro che, È evidente che* + indicativo. *Non è detto che* (no necesariamente) + congiuntivo."
+  },
+  {
+   "t": "rule",
+   "title": "Concedere e confutare",
+   "text": "Reconocer la objeción antes de rebatirla da credibilidad: ***È vero che** le tasse sono alte, **ma** finanziano la sanità*. ***Sebbene / Benché** la proposta **sia** interessante, presenta dei rischi* (congiuntivo). ***Anche se** è costosa, conviene* (indicativo). Para matizar: *da un lato… dall'altro*, *in un certo senso*, *fino a un certo punto*."
+  },
+  {
+   "t": "table",
+   "caption": "Registro",
+   "head": [
+    "Informal",
+    "Formal"
+   ],
+   "rows": [
+    [
+     "Ciao Marco,",
+     "Gentile dott.ssa Rossi, / Egregio direttore,"
+    ],
+    [
+     "Secondo me…",
+     "Ritengo che… / A mio avviso…"
+    ],
+    [
+     "Fammi sapere.",
+     "La prego di farmi sapere."
+    ],
+    [
+     "Un abbraccio / A presto!",
+     "Cordiali saluti / Distinti saluti"
+    ]
+   ]
+  },
+  {
+   "t": "warn",
+   "title": "Falsi amici del dibattito",
+   "text": "*Tuttavia* = sin embargo (no «todavía», que es *ancora*). *Pretendere* = exigir (no «pretender», que es *aspirare a, voler*). *Sostenere* = afirmar, defender una tesis. *Argomento* = tema, asunto. *Una discussione* puede ser también una discusión acalorada (*una lite*)."
+  },
+  {
+   "t": "compare",
+   "title": "Confronto con lo spagnolo",
+   "items": [
+    "Creo que tienes razón = *credo che tu abbia ragione* (congiuntivo).",
+    "Según yo… no existe: se dice *secondo me*.",
+    "Sin embargo = *tuttavia, però*; aun así = *eppure*.",
+    "Por lo tanto = *pertanto, quindi*."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**In breve:** un buon argomento presenta una tesi, la sostiene con ragioni ed esempi, riconosce le obiezioni e arriva a una conclusione. Dopo *secondo me* si usa l'indicativo; dopo *penso che, ritengo che* il congiuntivo."
+  }
+ ],
+ "examples": [
+  {
+   "it": "Secondo alcuni, il salario minimo ridurrebbe la povertà; secondo altri, aumenterebbe la disoccupazione.",
+   "es": "Según algunos, el salario mínimo reduciría la pobreza; según otros, aumentaría el paro.",
+   "how": "presentar dos posturas con condicional.",
+   "when": "Introduciendo un debate."
+  },
+  {
+   "it": "In primo luogo, il lavoro da casa fa risparmiare tempo; inoltre, riduce il traffico.",
+   "es": "En primer lugar, el teletrabajo ahorra tiempo; además, reduce el tráfico.",
+   "how": "ordenar y añadir argumentos.",
+   "when": "Defendiendo una postura."
+  },
+  {
+   "it": "È vero che le tasse sono alte, ma finanziano la sanità pubblica.",
+   "es": "Es verdad que los impuestos son altos, pero financian la sanidad pública.",
+   "how": "concesión + refutación.",
+   "when": "Rebatiendo una objeción."
+  },
+  {
+   "it": "Sebbene la proposta sia interessante, presenta alcuni rischi.",
+   "es": "Aunque la propuesta es interesante, presenta algunos riesgos.",
+   "how": "sebbene + congiuntivo.",
+   "when": "Valorando una propuesta."
+  },
+  {
+   "it": "Poiché i prezzi sono aumentati, le famiglie consumano meno.",
+   "es": "Puesto que los precios han subido, las familias consumen menos.",
+   "how": "causa con poiché.",
+   "when": "Explicando un dato económico."
+  },
+  {
+   "it": "Non è detto che più ore di studio portino a risultati migliori.",
+   "es": "No necesariamente más horas de estudio llevan a mejores resultados.",
+   "how": "non è detto che + congiuntivo.",
+   "when": "Matizando una idea."
+  },
+  {
+   "it": "Da un lato il turismo crea lavoro, dall'altro rende le città più care.",
+   "es": "Por un lado el turismo crea empleo; por otro, encarece las ciudades.",
+   "how": "da un lato… dall'altro.",
+   "when": "Comparando ventajas e inconvenientes."
+  },
+  {
+   "it": "In conclusione, ritengo che sia necessario un compromesso.",
+   "es": "En conclusión, considero que es necesario un compromiso.",
+   "how": "conclusión + ritengo che + congiuntivo.",
+   "when": "Cerrando un discurso."
+  }
+ ],
+ "vocab": [
+  "tuttavia",
+  "eppure",
+  "poiche",
+  "pertanto",
+  "innanzitutto",
+  "sostenere",
+  "pretendere",
+  "vantaggio",
+  "svantaggio",
+  "compromesso"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "Secondo me, questa legge ___ giusta.",
+   "options": [
+    "è",
+    "sia",
+    "fosse"
+   ],
+   "answer": 0,
+   "explain": "Secondo me + indicativo.",
+   "tag": "argomentare-opinione",
+   "hint": "Secondo me…"
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "Ritengo che questa legge ___ giusta.",
+   "options": [
+    "sia",
+    "è",
+    "sarà stata"
+   ],
+   "answer": 0,
+   "explain": "Ritengo che + congiuntivo.",
+   "tag": "argomentare-opinione",
+   "hint": "Ritengo che…"
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Es un buen plan; sin embargo, cuesta demasiado:",
+   "options": [
+    "È un buon piano; tuttavia, costa troppo.",
+    "È un buon piano; ancora, costa troppo.",
+    "È un buon piano; pertanto, costa troppo."
+   ],
+   "answer": 0,
+   "explain": "Sin embargo = tuttavia.",
+   "tag": "argomentare-struttura",
+   "hint": "Contraste."
+  },
+  {
+   "id": "g4",
+   "type": "fill",
+   "prompt": "___ era tardi, siamo tornati a casa (puesto que).",
+   "answer": [
+    "Poiché"
+   ],
+   "explain": "Causa → poiché (o dato che, visto che).",
+   "tag": "argomentare-struttura",
+   "hint": "Causa."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "Sebbene la proposta ___ (essere) interessante, è troppo cara.",
+   "answer": [
+    "sia"
+   ],
+   "explain": "sebbene + congiuntivo.",
+   "tag": "argomentare-concessione",
+   "hint": "Concesión."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Por un lado ahorra tiempo, por otro aísla».",
+   "words": [
+    "lato",
+    "un",
+    "fa",
+    "dall'altro",
+    "risparmiare",
+    "isola",
+    "tempo,",
+    "Da"
+   ],
+   "answer": [
+    "Da un lato fa risparmiare tempo, dall'altro isola"
+   ],
+   "explain": "da un lato… dall'altro.",
+   "tag": "argomentare-struttura",
+   "hint": "Da un lato…"
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Considero que es necesario un acuerdo.",
+   "answer": [
+    "Ritengo che sia necessario un accordo.",
+    "Ritengo che sia necessario un compromesso.",
+    "Penso che sia necessario un accordo.",
+    "Credo che sia necessario un accordo."
+   ],
+   "explain": "Ritengo / penso che + congiuntivo.",
+   "tag": "argomentare-opinione"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "È vero che il progetto è caro, ___ creerà molti posti di lavoro.",
+   "answer": [
+    "ma",
+    "però"
+   ],
+   "explain": "Concesión + refutación: è vero che… ma.",
+   "tag": "argomentare-concessione"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Secondo me sia meglio aspettare.",
+   "answer": 2,
+   "wrong": "sia",
+   "fix": "è",
+   "explain": "Secondo me va con indicativo: «secondo me è meglio».",
+   "tag": "argomentare-opinione"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "El cliente exige un reembolso:",
+   "options": [
+    "Il cliente pretende un rimborso.",
+    "Il cliente esige di un rimborso.",
+    "Il cliente aspira un rimborso."
+   ],
+   "answer": 0,
+   "explain": "Exigir = pretendere (falso amigo).",
+   "tag": "argomentare-registro"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "I dati sono incompleti; ___, non possiamo trarre conclusioni (por lo tanto).",
+   "answer": [
+    "pertanto",
+    "quindi",
+    "di conseguenza",
+    "perciò"
+   ],
+   "explain": "Consecuencia → pertanto, quindi, di conseguenza.",
+   "tag": "argomentare-struttura"
+  },
+  {
+   "id": "a6",
+   "type": "mc",
+   "prompt": "Cierre de un correo formal:",
+   "options": [
+    "Distinti saluti",
+    "Un abbraccio",
+    "Ciao ciao"
+   ],
+   "answer": 0,
+   "explain": "Registro formal: distinti / cordiali saluti.",
+   "tag": "argomentare-registro"
+  },
+  {
+   "id": "a7",
+   "type": "translate",
+   "prompt": "No necesariamente es verdad.",
+   "answer": [
+    "Non è detto che sia vero."
+   ],
+   "explain": "non è detto che + congiuntivo.",
+   "tag": "argomentare-opinione"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Anche se ___ (essere) costoso, conviene.",
+    "answer": [
+     "è"
+    ],
+    "explain": "anche se + indicativo.",
+    "tag": "argomentare-concessione"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Encabezado formal para una profesora:",
+    "options": [
+     "Gentile professoressa Bianchi,",
+     "Ciao prof Bianchi,",
+     "Cara Bianchi,"
+    ],
+    "answer": 0,
+    "explain": "Registro formal: Gentile + título.",
+    "tag": "argomentare-registro"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "En conclusión, creo que tienes razón.",
+    "answer": [
+     "In conclusione, credo che tu abbia ragione.",
+     "Per concludere, credo che tu abbia ragione.",
+     "In conclusione, penso che tu abbia ragione."
+    ],
+    "explain": "conclusión + credo che + congiuntivo.",
+    "tag": "argomentare-opinione"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Il governo dice che la crisi è finita; ancora, molte famiglie hanno difficoltà.",
+    "answer": 8,
+    "wrong": "ancora",
+    "fix": "tuttavia",
+    "explain": "Para el contraste: «tuttavia» (ancora = todavía).",
+    "tag": "argomentare-struttura"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Benché ___ (loro, avere) ragione, hanno sbagliato i modi.",
+    "answer": [
+     "abbiano"
+    ],
+    "explain": "benché + congiuntivo.",
+    "tag": "argomentare-concessione"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Añadir un argumento más fuerte:",
+    "options": [
+     "Non solo è economico, ma è anche ecologico.",
+     "Non solo è economico, eppure è ecologico.",
+     "Non solo è economico, pertanto ecologico."
+    ],
+    "answer": 0,
+    "explain": "non solo… ma anche.",
+    "tag": "argomentare-struttura"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Es evidente que hay que actuar».",
+    "words": [
+     "che",
+     "bisogna",
+     "È",
+     "evidente",
+     "agire"
+    ],
+    "answer": [
+     "È evidente che bisogna agire"
+    ],
+    "explain": "Certeza (è evidente che) + indicativo.",
+    "tag": "argomentare-opinione"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Il turismo a Venezia",
+  "context": "Un debate radiofónico entre una vecina de Venecia y un hotelero.",
+  "lines": [
+   {
+    "who": "Moderatore",
+    "voice": "buttery",
+    "text": "Oggi parliamo di turismo. Secondo voi, Venezia dovrebbe limitare il numero di visitatori?"
+   },
+   {
+    "who": "Residente",
+    "voice": "airy",
+    "text": "Assolutamente sì. Se continua così, tra qualche anno in centro non ci abiterà più nessuno: gli affitti sono altissimi e i negozi per i residenti chiudono."
+   },
+   {
+    "who": "Albergatore",
+    "voice": "rounded",
+    "text": "Capisco il problema, tuttavia il turismo dà lavoro a moltissime persone. Se si limitassero gli ingressi, tante famiglie perderebbero il lavoro."
+   },
+   {
+    "who": "Residente",
+    "voice": "airy",
+    "text": "Non dico che si debba chiudere la città, ma è necessario trovare un equilibrio."
+   },
+   {
+    "who": "Albergatore",
+    "voice": "rounded",
+    "text": "Su questo sono d'accordo: bisognerebbe puntare su un turismo più lento, che resti più giorni e rispetti la città."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Qué opina la vecina?",
+    "options": [
+     "Que hay que limitar los visitantes",
+     "Que hacen falta más hoteles",
+     "Que el turismo no es un problema"
+    ],
+    "answer": 0,
+    "explain": "«Assolutamente sì.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué teme el hotelero?",
+    "options": [
+     "Que muchas familias pierdan el trabajo",
+     "Que bajen los alquileres",
+     "Que cierren los museos"
+    ],
+    "answer": 0,
+    "explain": "«Tante famiglie perderebbero il lavoro.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿En qué están de acuerdo al final?",
+    "options": [
+     "En apostar por un turismo más lento que se quede más días",
+     "En cerrar la ciudad",
+     "En no cambiar nada"
+    ],
+    "answer": 0,
+    "explain": "«Bisognerebbe puntare su un turismo più lento, che resti più giorni.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "equilibrio",
+   "residente",
+   "puntare-su"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe un texto argumentativo de 120-150 palabras sobre una cuestión que te interese (por ejemplo, el teletrabajo, el turismo en las islas o el precio de la vivienda): tesis, dos argumentos con ejemplo, una objeción que reconoces y rebates, y una conclusión. Usa al menos un congiuntivo y un periodo hipotético.",
+  "min": 8
+ },
+ "summary": [
+  "Tesis → argumentos → objeción → refutación → conclusión",
+  "Secondo me + indicativo · penso / ritengo che + congiuntivo · sono sicuro che + indicativo",
+  "sebbene / benché + congiuntivo · anche se + indicativo · è vero che… ma",
+  "tuttavia, eppure, poiché, pertanto, innanzitutto, in conclusione",
+  "Formal: Gentile…, La prego di…, Distinti saluti"
+ ]
+}

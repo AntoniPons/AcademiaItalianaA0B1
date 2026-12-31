@@ -1,0 +1,491 @@
+{
+ "id": "l-a1-aggettivi",
+ "module": "a1-aggettivi",
+ "level": "A1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Adjetivos y concordancia",
+ "it": "Aggettivi e concordanza",
+ "intro": {
+  "what": "Cómo concuerdan los adjetivos en género y número, dónde se colocan, los plurales en -chi/-ci y los adjetivos especiales: bello, buono y los colores invariables.",
+  "why": "Para describir personas, casas o ciudades necesitas adjetivos, y en italiano casi todos cambian de forma.",
+  "prior": "Género y número de los sustantivos y los artículos.",
+  "minutes": 40
+ },
+ "objectives": [
+  "Hacer concordar el adjetivo con el sustantivo",
+  "Formar los plurales en -chi/-ci y -che",
+  "Colocar bien los adjetivos y usar bello y buono delante del nombre"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Dos tipos de adjetivos",
+   "head": [
+    "Tipo",
+    "Masc. sing.",
+    "Fem. sing.",
+    "Masc. pl.",
+    "Fem. pl."
+   ],
+   "rows": [
+    [
+     "-o",
+     "nuov**o**",
+     "nuov**a**",
+     "nuov**i**",
+     "nuov**e**"
+    ],
+    [
+     "-e",
+     "grand**e**",
+     "grand**e**",
+     "grand**i**",
+     "grand**i**"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Masculino y femenino juntos",
+   "text": "Si el adjetivo se refiere a sustantivos de los dos géneros, va en masculino plural: *Marco e Anna sono simpatici*."
+  },
+  {
+   "t": "rule",
+   "title": "Plurales en -chi o -ci",
+   "text": "Si el acento cae en la penúltima sílaba, **-co → -chi**: *bianco → bianchi, antico → antichi* (excepciones: *amico → amici, greco → greci*). Si cae antes, **-co → -ci**: *simpatico → simpatici, pratico → pratici*. El femenino siempre es **-che**: *bianche, simpatiche*. Con -go casi siempre **-ghi/-ghe**: *lungo → lunghi, lunghe*."
+  },
+  {
+   "t": "rule",
+   "title": "Dónde va el adjetivo",
+   "text": "Normalmente **detrás** del sustantivo: *una macchina rossa, un ragazzo simpatico*. Algunos muy frecuentes pueden ir delante: *bello, buono, grande, piccolo, nuovo, vecchio*: *una bella giornata*. A veces cambia el sentido: *un grande amico* (un gran amigo) / *un amico grande* (un amigo grandullón)."
+  },
+  {
+   "t": "rule",
+   "title": "Bello y buono delante del sustantivo",
+   "text": "**Buono** se comporta como *uno*: *un buon libro, un buon amico* (sin apóstrofo), *un buono stipendio* (delante de s + consonante o z), *una buona idea, una buon'amica*. **Bello**, como el artículo determinado: *bel ragazzo, bello studente, bell'albero, bei ragazzi, begli occhi, bella casa, belle case*."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "Algunos colores no cambian nunca: *blu, rosa, viola, beige*: *due camicie blu*.",
+    "*Molto* delante de un adjetivo es adverbio y no cambia: *sono molto stanche*. Delante de un sustantivo sí concuerda: *molte persone*.",
+    "El género puede no coincidir: *le scarpe* (los zapatos) → *le scarpe care*.",
+    "*Caro* = caro; barato se dice *economico* (no «barato»)."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Abito in un appartamento piccolo ma luminoso.",
+   "es": "Vivo en un piso pequeño pero luminoso.",
+   "how": "appartamento (m.) → piccolo, luminoso.",
+   "when": "Describiendo tu casa."
+  },
+  {
+   "it": "Le mie colleghe sono molto simpatiche.",
+   "es": "Mis compañeras de trabajo son muy simpáticas.",
+   "how": "simpatica → simpatiche; molto no cambia.",
+   "when": "Hablando del trabajo."
+  },
+  {
+   "it": "Che bel tempo oggi!",
+   "es": "¡Qué buen tiempo hace hoy!",
+   "how": "bello delante de tempo → bel.",
+   "when": "Comentando el tiempo."
+  },
+  {
+   "it": "Ho una camicia blu e due magliette bianche.",
+   "es": "Tengo una camisa azul y dos camisetas blancas.",
+   "how": "blu no cambia; bianca → bianche.",
+   "when": "Hablando de ropa."
+  },
+  {
+   "it": "Roma è una città antica e caotica.",
+   "es": "Roma es una ciudad antigua y caótica.",
+   "how": "città (f.) → antica, caotica.",
+   "when": "Describiendo una ciudad."
+  },
+  {
+   "it": "È una buona idea!",
+   "es": "¡Es una buena idea!",
+   "how": "buono delante de un femenino → buona.",
+   "when": "Aceptando una propuesta."
+  },
+  {
+   "it": "I miei genitori sono giovani e sportivi.",
+   "es": "Mis padres son jóvenes y deportistas.",
+   "how": "giovane → giovani; sportivo → sportivi.",
+   "when": "Hablando de la familia."
+  },
+  {
+   "it": "Marco è un grande amico.",
+   "es": "Marco es un gran amigo.",
+   "how": "grande delante del sustantivo = importante, de verdad.",
+   "when": "Presentando a un amigo."
+  }
+ ],
+ "vocab": [
+  "grande",
+  "piccolo",
+  "vecchio",
+  "giovane",
+  "bello",
+  "brutto",
+  "caro",
+  "economico",
+  "simpatico",
+  "antipatico",
+  "luminoso",
+  "scarpa",
+  "camicia"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "La casa è ___ (piccolo).",
+   "answer": [
+    "piccola"
+   ],
+   "explain": "casa (f. sing.) → piccola.",
+   "tag": "aggettivi-concordanza",
+   "hint": "Casa es femenino."
+  },
+  {
+   "id": "g2",
+   "type": "fill",
+   "prompt": "I ragazzi sono ___ (simpatico).",
+   "answer": [
+    "simpatici"
+   ],
+   "explain": "simpatico (acento en «pa») → simpatici.",
+   "tag": "aggettivi-co-go",
+   "hint": "sim-PÀ-ti-co: el acento no cae en la penúltima."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Le scarpe sono ___.",
+   "options": [
+    "nuove",
+    "nuovi",
+    "nuova"
+   ],
+   "answer": 0,
+   "explain": "scarpe (f. pl.) → nuove.",
+   "tag": "aggettivi-concordanza",
+   "hint": "Scarpa es femenino."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "Due giacche ___.",
+   "options": [
+    "blu",
+    "blue",
+    "blui"
+   ],
+   "answer": 0,
+   "explain": "blu es invariable: due giacche blu.",
+   "tag": "aggettivi-invariabili",
+   "hint": "Algunos colores no cambian."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "Che ___ giornata!",
+   "options": [
+    "bella",
+    "bel",
+    "bello"
+   ],
+   "answer": 0,
+   "explain": "giornata es femenino: bella.",
+   "tag": "aggettivi-bello-buono",
+   "hint": "Giornata es femenino."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Es una ciudad muy bonita».",
+   "words": [
+    "È",
+    "città",
+    "una",
+    "molto",
+    "bella"
+   ],
+   "answer": [
+    "È una città molto bella"
+   ],
+   "explain": "città (f.) → bella; molto no cambia.",
+   "tag": "aggettivi-concordanza",
+   "hint": "Verbo + artículo + sustantivo + molto + adjetivo."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "El piso es grande y luminoso.",
+   "answer": [
+    "L'appartamento è grande e luminoso.",
+    "La casa è grande e luminosa."
+   ],
+   "explain": "appartamento (m.) → luminoso; casa (f.) → luminosa.",
+   "tag": "aggettivi-concordanza"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Le mie amiche sono ___ (stanco).",
+   "answer": [
+    "stanche"
+   ],
+   "explain": "Femenino plural de stanco: stanche (con h).",
+   "tag": "aggettivi-co-go"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Ho due magliette rose.",
+   "answer": 3,
+   "wrong": "rose",
+   "fix": "rosa",
+   "explain": "Rosa (color) es invariable: «due magliette rosa». «Le rose» son las flores.",
+   "tag": "aggettivi-invariabili"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Un buen restaurante:",
+   "options": [
+    "un buon ristorante",
+    "un buono ristorante",
+    "un bene ristorante"
+   ],
+   "answer": 0,
+   "explain": "Delante de un masculino que empieza por consonante simple: buon.",
+   "tag": "aggettivi-bello-buono"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Paolo e Giulia sono ___ (alto).",
+   "answer": [
+    "alti"
+   ],
+   "explain": "Masculino + femenino → masculino plural: alti.",
+   "tag": "aggettivi-concordanza"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Los zapatos son caros.",
+   "answer": [
+    "Le scarpe sono care.",
+    "Queste scarpe sono care."
+   ],
+   "explain": "«Scarpa» es femenino: le scarpe care.",
+   "tag": "aggettivi-concordanza"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Un gran amigo:",
+   "options": [
+    "un grande amico",
+    "un amico grande",
+    "un grando amico"
+   ],
+   "answer": 0,
+   "explain": "Delante del sustantivo, «grande» significa importante, de verdad. «Un amico grande» es un amigo grandote.",
+   "tag": "aggettivi-bello-buono"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Le case sono ___ (vecchio).",
+    "answer": [
+     "vecchie"
+    ],
+    "explain": "case (f. pl.) → vecchie.",
+    "tag": "aggettivi-concordanza"
+   },
+   {
+    "id": "c2",
+    "type": "fill",
+    "prompt": "I monumenti sono ___ (antico).",
+    "answer": [
+     "antichi"
+    ],
+    "explain": "an-TÌ-co: acento en la penúltima → antichi.",
+    "tag": "aggettivi-co-go"
+   },
+   {
+    "id": "c3",
+    "type": "mc",
+    "prompt": "Ho un'idea ___.",
+    "options": [
+     "buona",
+     "buon",
+     "bene"
+    ],
+    "answer": 0,
+    "explain": "idea es femenino: buona (o buon'idea delante del sustantivo).",
+    "tag": "aggettivi-bello-buono"
+   },
+   {
+    "id": "c4",
+    "type": "translate",
+    "prompt": "Las chicas son simpáticas.",
+    "answer": [
+     "Le ragazze sono simpatiche."
+    ],
+    "explain": "Femenino plural: simpatiche.",
+    "tag": "aggettivi-co-go"
+   },
+   {
+    "id": "c5",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Marco è una persona molto simpatico.",
+    "answer": 5,
+    "wrong": "simpatico",
+    "fix": "simpatica",
+    "explain": "El adjetivo concuerda con «persona», que es femenino: «una persona simpatica».",
+    "tag": "aggettivi-concordanza"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Están muy cansadas:",
+    "options": [
+     "Sono molto stanche.",
+     "Sono molte stanche.",
+     "Sono molta stanche."
+    ],
+    "answer": 0,
+    "explain": "Delante de un adjetivo, molto es adverbio y no cambia.",
+    "tag": "aggettivi-concordanza"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Tengo un coche rojo».",
+    "words": [
+     "macchina",
+     "una",
+     "rossa",
+     "Ho"
+    ],
+    "answer": [
+     "Ho una macchina rossa"
+    ],
+    "explain": "macchina (f.) → rossa.",
+    "tag": "aggettivi-concordanza"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Il nuovo appartamento",
+  "context": "Chiara enseña a su amiga Elena, por videollamada, el piso nuevo en Turín.",
+  "lines": [
+   {
+    "who": "Elena",
+    "voice": "airy",
+    "text": "Allora, com'è la casa nuova?"
+   },
+   {
+    "who": "Chiara",
+    "voice": "glassy",
+    "text": "È piccola, ma molto luminosa. La cucina è nuova e il soggiorno è carino."
+   },
+   {
+    "who": "Elena",
+    "voice": "airy",
+    "text": "E le coinquiline? Sono simpatiche?"
+   },
+   {
+    "who": "Chiara",
+    "voice": "glassy",
+    "text": "Sì, sono due ragazze tedesche, molto gentili e un po' disordinate!"
+   },
+   {
+    "who": "Elena",
+    "voice": "airy",
+    "text": "E l'affitto è caro?"
+   },
+   {
+    "who": "Chiara",
+    "voice": "glassy",
+    "text": "No, per Torino è abbastanza economico."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Cómo es la casa?",
+    "options": [
+     "Pequeña pero luminosa",
+     "Grande y oscura",
+     "Vieja y cara"
+    ],
+    "answer": 0,
+    "explain": "«È piccola, ma molto luminosa.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Cómo son las compañeras de piso?",
+    "options": [
+     "Amables y un poco desordenadas",
+     "Antipáticas",
+     "Muy ordenadas"
+    ],
+    "answer": 0,
+    "explain": "«Molto gentili e un po' disordinate.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué dice del alquiler?",
+    "options": [
+     "Que es bastante barato para Turín",
+     "Que es muy caro",
+     "Que no lo paga ella"
+    ],
+    "answer": 0,
+    "explain": "«Per Torino è abbastanza economico.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "affitto",
+   "coinquilino",
+   "gentile"
+  ]
+ },
+ "production": {
+  "prompt": "Describe en 5 frases tu casa o tu ciudad y a dos personas que conozcas (familia, amigos) usando adjetivos.",
+  "min": 5
+ },
+ "summary": [
+  "-o: nuovo, nuova, nuovi, nuove · -e: grande, grandi",
+  "masculino + femenino → masculino plural",
+  "-co: bianchi (acento en la penúltima) / simpatici (acento antes) · femenino: -che",
+  "Invariables: blu, rosa, viola · molto + adjetivo no cambia",
+  "bel, bello, bell', bei, begli · buon, buono, buona"
+ ]
+}

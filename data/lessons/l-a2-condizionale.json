@@ -1,0 +1,503 @@
+{
+ "id": "l-a2-condizionale",
+ "module": "a2-condizionale",
+ "level": "A2",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Condizionale presente",
+ "it": "Il condizionale presente",
+ "intro": {
+  "what": "Las formas del condicional (parlerei, prenderei, dormirei), su raíz irregular igual a la del futuro (sarei, vorrei, potrei…) y sus usos: cortesía, deseos, consejos e información no confirmada.",
+  "why": "Es la herramienta de la cortesía en italiano (vorrei, potrebbe…) y la forma natural de dar consejos o hablar de lo que te gustaría.",
+  "prior": "Futuro semplice.",
+  "minutes": 40
+ },
+ "objectives": [
+  "Conjugar el condicional regular e irregular",
+  "Pedir y preguntar con cortesía",
+  "Expresar deseos y dar consejos",
+  "Distinguir -emmo (condicional) de -emo (futuro)"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Condicional regular",
+   "head": [
+    "Pronombre",
+    "parlare",
+    "prendere",
+    "dormire"
+   ],
+   "rows": [
+    [
+     "io",
+     "parl**erei**",
+     "prend**erei**",
+     "dorm**irei**"
+    ],
+    [
+     "tu",
+     "parl**eresti**",
+     "prend**eresti**",
+     "dorm**iresti**"
+    ],
+    [
+     "lui, lei, Lei",
+     "parl**erebbe**",
+     "prend**erebbe**",
+     "dorm**irebbe**"
+    ],
+    [
+     "noi",
+     "parl**eremmo**",
+     "prend**eremmo**",
+     "dorm**iremmo**"
+    ],
+    [
+     "voi",
+     "parl**ereste**",
+     "prend**ereste**",
+     "dorm**ireste**"
+    ],
+    [
+     "loro",
+     "parl**erebbero**",
+     "prend**erebbero**",
+     "dorm**irebbero**"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "La misma raíz que el futuro",
+   "text": "Los irregulares del futuro lo son también aquí: *sarei, avrei, andrei, farei, verrei, vorrei, potrei, dovrei, saprei, berrei, vivrei, vedrei*. Y las mismas grafías: *cercherei, pagherei, mangerei*."
+  },
+  {
+   "t": "warn",
+   "title": "-emmo o -emo",
+   "text": "Condicional: *parleremmo* (doble m, hablaríamos). Futuro: *parleremo* (hablaremos). Es un error muy frecuente al escribir."
+  },
+  {
+   "t": "rule",
+   "title": "Para qué sirve",
+   "text": "**Cortesía**: *Vorrei un caffè; Potrebbe ripetere?; Mi darebbe una mano?*. **Deseos**: *Mi piacerebbe vivere a Firenze; Andrei volentieri al mare*. **Consejos**: *Dovresti dormire di più; Al posto tuo, accetterei*. **Opinión atenuada**: *Secondo me sarebbe meglio aspettare*. **Noticias no confirmadas** (en la prensa): *Il governo cambierebbe la legge* (cambiaría, según fuentes)."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "Funciona como el condicional español: *hablaría = parlerei*.",
+    "Me gustaría = *mi piacerebbe*; deberías = *dovresti*; podrías = *potresti*.",
+    "Yo que tú = *al posto tuo* o *se fossi in te* (lo verás en B1).",
+    "El condicional de la prensa existe también en español («el ministro habría dimitido»), pero en italiano es mucho más frecuente."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Vorrei un bicchiere di vino rosso.",
+   "es": "Querría una copa de vino tinto.",
+   "how": "volere → vorrei (cortesía).",
+   "when": "Pidiendo en un bar."
+  },
+  {
+   "it": "Potrebbe ripetere, per favore?",
+   "es": "¿Podría repetir, por favor?",
+   "how": "potere → potrebbe (Lei).",
+   "when": "Hablando con alguien de usted."
+  },
+  {
+   "it": "Mi piacerebbe vivere a Firenze.",
+   "es": "Me gustaría vivir en Florencia.",
+   "how": "piacere → piacerebbe.",
+   "when": "Hablando de tus sueños."
+  },
+  {
+   "it": "Dovresti dormire di più.",
+   "es": "Deberías dormir más.",
+   "how": "dovere → dovresti (consejo).",
+   "when": "Aconsejando a un amigo."
+  },
+  {
+   "it": "Al posto tuo, accetterei l'offerta.",
+   "es": "Yo que tú, aceptaría la oferta.",
+   "how": "al posto tuo + condicional.",
+   "when": "Dando tu opinión."
+  },
+  {
+   "it": "Sarebbe bello andare al mare domenica.",
+   "es": "Estaría bien ir a la playa el domingo.",
+   "how": "essere → sarebbe.",
+   "when": "Proponiendo un plan."
+  },
+  {
+   "it": "Che cosa faresti con un milione di euro?",
+   "es": "¿Qué harías con un millón de euros?",
+   "how": "fare → faresti.",
+   "when": "Conversación hipotética."
+  },
+  {
+   "it": "Secondo alcuni giornali, il governo cambierebbe la legge.",
+   "es": "Según algunos periódicos, el gobierno cambiaría la ley.",
+   "how": "condicional de noticia no confirmada.",
+   "when": "Leyendo la prensa."
+  }
+ ],
+ "vocab": [
+  "volentieri",
+  "consiglio",
+  "offerta",
+  "accettare",
+  "al-posto-tuo",
+  "governo",
+  "legge",
+  "milione",
+  "ministro",
+  "dare-una-mano"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Io ___ (volere) un caffè, per favore.",
+   "answer": [
+    "vorrei"
+   ],
+   "explain": "volere → vorrei (cortesía).",
+   "tag": "condizionale-cortesia",
+   "hint": "Doble r."
+  },
+  {
+   "id": "g2",
+   "type": "fill",
+   "prompt": "Tu ___ (dovere) studiare di più.",
+   "answer": [
+    "dovresti"
+   ],
+   "explain": "dovere → dovresti (consejo).",
+   "tag": "condizionale-consigli",
+   "hint": "dovr- + -esti."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Noi ___ volentieri al mare.",
+   "options": [
+    "andremmo",
+    "andremo",
+    "anderemmo"
+   ],
+   "answer": 0,
+   "explain": "Condicional, noi: andremmo (doble m). «Andremo» es futuro.",
+   "tag": "condizionale-forme",
+   "hint": "Doble m."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "Lei ___ aiutarmi, per favore?",
+   "options": [
+    "potrebbe",
+    "potrà",
+    "puoi"
+   ],
+   "answer": 0,
+   "explain": "Cortesía con Lei: potrebbe.",
+   "tag": "condizionale-cortesia",
+   "hint": "Usted + cortesía."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "Mi ___ (piacere) imparare il russo.",
+   "answer": [
+    "piacerebbe"
+   ],
+   "explain": "piacere → piacerebbe (deseo).",
+   "tag": "condizionale-desideri",
+   "hint": "3.ª persona."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «¿Qué harías tú?».",
+   "words": [
+    "tu?",
+    "Che",
+    "cosa",
+    "faresti"
+   ],
+   "answer": [
+    "Che cosa faresti tu?"
+   ],
+   "explain": "fare → faresti.",
+   "tag": "condizionale-forme",
+   "hint": "Che cosa + verbo + tu."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Me gustaría viajar a Japón.",
+   "answer": [
+    "Mi piacerebbe viaggiare in Giappone.",
+    "Mi piacerebbe andare in Giappone.",
+    "Vorrei viaggiare in Giappone.",
+    "Vorrei andare in Giappone."
+   ],
+   "explain": "Deseo: mi piacerebbe / vorrei + infinitivo.",
+   "tag": "condizionale-desideri"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Voi ___ (venire) con noi sabato?",
+   "answer": [
+    "verreste"
+   ],
+   "explain": "venire → verreste.",
+   "tag": "condizionale-forme"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Noi parleremo volentieri con lui, ma non abbiamo tempo.",
+   "answer": 1,
+   "wrong": "parleremo",
+   "fix": "parleremmo",
+   "explain": "Es un condicional (hablaríamos): parleremmo, con doble m.",
+   "tag": "condizionale-forme"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Deberías descansar:",
+   "options": [
+    "Dovresti riposarti.",
+    "Dovrai riposarti.",
+    "Devi riposarti di dovere."
+   ],
+   "answer": 0,
+   "explain": "Consejo: dovresti.",
+   "tag": "condizionale-consigli"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Al posto tuo, io ___ (accettare).",
+   "answer": [
+    "accetterei"
+   ],
+   "explain": "accettare → accetterei.",
+   "tag": "condizionale-consigli"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "¿Podrías ayudarme?",
+   "answer": [
+    "Potresti aiutarmi?",
+    "Mi potresti aiutare?"
+   ],
+   "explain": "potere → potresti.",
+   "tag": "condizionale-cortesia"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Según la prensa, el gobierno cambiaría la ley (no confirmado):",
+   "options": [
+    "Secondo la stampa, il governo cambierebbe la legge.",
+    "Secondo la stampa, il governo cambia sicuramente la legge.",
+    "Secondo la stampa, il governo cambiasse la legge."
+   ],
+   "answer": 0,
+   "explain": "Noticia no confirmada: condicional.",
+   "tag": "condizionale-giornalistico"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Loro ___ (essere) contenti di vederti.",
+    "answer": [
+     "sarebbero"
+    ],
+    "explain": "essere → sarebbero.",
+    "tag": "condizionale-forme"
+   },
+   {
+    "id": "c2",
+    "type": "fill",
+    "prompt": "Mi ___ (tu, dare) una mano?",
+    "answer": [
+     "daresti"
+    ],
+    "explain": "dare → daresti.",
+    "tag": "condizionale-cortesia"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Yo que tú, estudiaría medicina.",
+    "answer": [
+     "Al posto tuo, studierei medicina.",
+     "Se fossi in te, studierei medicina.",
+     "Io al posto tuo studierei medicina."
+    ],
+    "explain": "al posto tuo + condicional.",
+    "tag": "condizionale-consigli"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Io vorebbe un tavolo per due.",
+    "answer": 1,
+    "wrong": "vorebbe",
+    "fix": "vorrei",
+    "explain": "volere, io → vorrei.",
+    "tag": "condizionale-cortesia"
+   },
+   {
+    "id": "c5",
+    "type": "mc",
+    "prompt": "Mañana llegaremos pronto:",
+    "options": [
+     "Domani arriveremo presto.",
+     "Domani arriveremmo presto.",
+     "Domani arrivassimo presto."
+    ],
+    "answer": 0,
+    "explain": "Es futuro: arriveremo (una m).",
+    "tag": "condizionale-forme"
+   },
+   {
+    "id": "c6",
+    "type": "fill",
+    "prompt": "Che cosa ___ (fare) voi al mio posto?",
+    "answer": [
+     "fareste"
+    ],
+    "explain": "fare → fareste.",
+    "tag": "condizionale-consigli"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Estaría bien ir a la playa».",
+    "words": [
+     "al",
+     "andare",
+     "mare",
+     "bello",
+     "Sarebbe"
+    ],
+    "answer": [
+     "Sarebbe bello andare al mare"
+    ],
+    "explain": "essere → sarebbe + adjetivo + infinitivo.",
+    "tag": "condizionale-desideri"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Un consiglio",
+  "context": "Elisa no sabe si aceptar un trabajo en Milán y se lo pregunta a su amigo Tommaso.",
+  "lines": [
+   {
+    "who": "Elisa",
+    "voice": "airy",
+    "text": "Tommaso, mi hanno offerto un lavoro a Milano. Che cosa faresti al posto mio?"
+   },
+   {
+    "who": "Tommaso",
+    "voice": "rounded",
+    "text": "Io accetterei subito! E lo stipendio com'è?"
+   },
+   {
+    "who": "Elisa",
+    "voice": "airy",
+    "text": "Buono, ma dovrei lasciare Bologna e i miei amici."
+   },
+   {
+    "who": "Tommaso",
+    "voice": "rounded",
+    "text": "Potresti tornare ogni fine settimana: in treno ci vuole un'ora."
+   },
+   {
+    "who": "Elisa",
+    "voice": "airy",
+    "text": "È vero. Mi piacerebbe provare un'esperienza nuova."
+   },
+   {
+    "who": "Tommaso",
+    "voice": "rounded",
+    "text": "Allora non pensarci troppo: sarebbe un errore dire di no."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Qué le han ofrecido a Elisa?",
+    "options": [
+     "Un trabajo en Milán",
+     "Un piso en Bolonia",
+     "Unas vacaciones"
+    ],
+    "answer": 0,
+    "explain": "«Mi hanno offerto un lavoro a Milano.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué haría Tommaso?",
+    "options": [
+     "Aceptaría enseguida",
+     "Lo pensaría mucho",
+     "Diría que no"
+    ],
+    "answer": 0,
+    "explain": "«Io accetterei subito!»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Cada cuánto podría volver Elisa a Bolonia?",
+    "options": [
+     "Cada fin de semana",
+     "Una vez al mes",
+     "Nunca"
+    ],
+    "answer": 0,
+    "explain": "«Potresti tornare ogni fine settimana.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "stipendio",
+   "lasciare",
+   "subito"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 frases: pide dos cosas con cortesía, cuenta dos cosas que te gustaría hacer y da dos consejos a un amigo que no duerme bien.",
+  "min": 6
+ },
+ "summary": [
+  "-erei, -eresti, -erebbe, -eremmo, -ereste, -erebbero",
+  "sarei, avrei, vorrei, potrei, dovrei, andrei, farei, verrei",
+  "Cortesía: vorrei, potrebbe… · Deseos: mi piacerebbe · Consejos: dovresti, al posto tuo",
+  "Condicional -emmo · futuro -emo",
+  "Noticia no confirmada: il governo cambierebbe la legge"
+ ]
+}

@@ -1,0 +1,504 @@
+{
+ "id": "l-a2-connettivi",
+ "module": "a2-connettivi",
+ "level": "A2",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Conectores e impersonales",
+ "it": "Connettivi e forme impersonali",
+ "intro": {
+  "what": "Los conectores para unir ideas (perché, quindi, però, invece, anche se, siccome, infatti, comunque) y las formas impersonales básicas: si dice, si mangia bene, si vendono case, bisogna + infinitivo.",
+  "why": "Con los conectores pasas de frases sueltas a un discurso. Con las formas impersonales hablas de normas y costumbres sin decir quién: «In Italia si cena tardi».",
+  "prior": "Passato prossimo e imperfetto.",
+  "minutes": 40
+ },
+ "objectives": [
+  "Unir ideas con causa, consecuencia, contraste y concesión",
+  "Usar el si impersonal y concordar el verbo con el sustantivo plural",
+  "Expresar obligación general con bisogna + infinitivo"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Conectores frecuentes",
+   "head": [
+    "Función",
+    "Conector",
+    "Ejemplo"
+   ],
+   "rows": [
+    [
+     "Causa",
+     "perché, siccome (al inicio)",
+     "*Siccome pioveva, sono rimasto a casa.*"
+    ],
+    [
+     "Consecuencia",
+     "quindi, perciò, allora",
+     "*Ero stanco, quindi sono andato a letto.*"
+    ],
+    [
+     "Contraste",
+     "ma, però, invece",
+     "*Mi piace il mare, però preferisco la montagna.*"
+    ],
+    [
+     "Concesión",
+     "anche se (+ indicativo)",
+     "*Anche se è tardi, studio ancora un po'.*"
+    ],
+    [
+     "Confirmación",
+     "infatti",
+     "*Sembrava stanco; infatti ha dormito tutto il giorno.*"
+    ],
+    [
+     "Añadir",
+     "inoltre, anche",
+     "*È economico; inoltre, è vicino al centro.*"
+    ],
+    [
+     "Cerrar",
+     "comunque, insomma",
+     "*Comunque, ci vediamo domani.*"
+    ]
+   ]
+  },
+  {
+   "t": "warn",
+   "title": "Falsos amigos",
+   "text": "*Infatti* no introduce un contraste: significa «efectivamente, de hecho» y confirma lo dicho antes. *Invece* = en cambio. *Anche se* = aunque, y en italiano va con indicativo: *anche se piove*."
+  },
+  {
+   "t": "rule",
+   "title": "SI impersonal",
+   "text": "**si + verbo en 3.ª persona singular** para decir lo que hace la gente en general: *In Italia si mangia bene*, *Come si dice «gracias» in italiano?*, *Qui si parla inglese*."
+  },
+  {
+   "t": "rule",
+   "title": "SI con sustantivo plural",
+   "text": "Si el verbo tiene un complemento plural, el verbo va en plural: *Si vendono biglietti* (se venden entradas), *In questo ristorante si mangiano piatti tipici*. Es como en español: «se venden pisos»."
+  },
+  {
+   "t": "rule",
+   "title": "BISOGNA + infinitivo",
+   "text": "*Bisogna* (hace falta, hay que) no cambia nunca: *Bisogna studiare ogni giorno*. También: *è necessario / è importante / è meglio + infinitivo*: *È meglio partire presto*."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "«Hay que estudiar» = *bisogna studiare* (no «c'è che»).",
+    "«Se dice que…» = *si dice che…*",
+    "«Aunque llueva» (hipótesis) en B1 llevará otras formas; a este nivel: *anche se piove* = aunque llueve."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Siccome era tardi, abbiamo preso un taxi.",
+   "es": "Como era tarde, cogimos un taxi.",
+   "how": "siccome al inicio de la frase.",
+   "when": "Contando lo que pasó."
+  },
+  {
+   "it": "Non ho studiato, quindi non ho passato l'esame.",
+   "es": "No estudié, así que no aprobé el examen.",
+   "how": "quindi = consecuencia.",
+   "when": "Hablando de estudios."
+  },
+  {
+   "it": "Lui ama la carne; io, invece, sono vegetariano.",
+   "es": "A él le encanta la carne; yo, en cambio, soy vegetariano.",
+   "how": "invece = contraste.",
+   "when": "En una cena."
+  },
+  {
+   "it": "Anche se sono stanco, vengo alla festa.",
+   "es": "Aunque estoy cansado, voy a la fiesta.",
+   "how": "anche se + indicativo.",
+   "when": "Aceptando una invitación."
+  },
+  {
+   "it": "Marco studia molto; infatti prende sempre ottimi voti.",
+   "es": "Marco estudia mucho; de hecho, siempre saca muy buenas notas.",
+   "how": "infatti confirma lo anterior.",
+   "when": "Hablando de un compañero."
+  },
+  {
+   "it": "In Italia si cena verso le otto.",
+   "es": "En Italia se cena hacia las ocho.",
+   "how": "si impersonal.",
+   "when": "Hablando de costumbres."
+  },
+  {
+   "it": "In questo negozio si vendono libri usati.",
+   "es": "En esta tienda se venden libros de segunda mano.",
+   "how": "si + verbo plural.",
+   "when": "Describiendo una tienda."
+  },
+  {
+   "it": "Per imparare una lingua bisogna parlare molto.",
+   "es": "Para aprender un idioma hay que hablar mucho.",
+   "how": "bisogna + infinitivo.",
+   "when": "Dando un consejo general."
+  }
+ ],
+ "vocab": [
+  "siccome",
+  "pero",
+  "anche-se",
+  "infatti",
+  "comunque",
+  "inoltre",
+  "percio",
+  "bisognare",
+  "insomma",
+  "vegetariano"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "Era stanco, ___ è andato a letto presto.",
+   "options": [
+    "quindi",
+    "però",
+    "anche se"
+   ],
+   "answer": 0,
+   "explain": "Consecuencia → quindi.",
+   "tag": "connettivi",
+   "hint": "Consecuencia."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "___ piove, usciamo lo stesso.",
+   "options": [
+    "Anche se",
+    "Siccome",
+    "Quindi"
+   ],
+   "answer": 0,
+   "explain": "Concesión → anche se.",
+   "tag": "connettivi",
+   "hint": "Aunque…"
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "In Italia ___ mangia la pasta quasi ogni giorno.",
+   "answer": [
+    "si"
+   ],
+   "explain": "si impersonal + 3.ª singular.",
+   "tag": "si-impersonale",
+   "hint": "Impersonal."
+  },
+  {
+   "id": "g4",
+   "type": "fill",
+   "prompt": "Come ___ dice «gracias» in italiano?",
+   "answer": [
+    "si"
+   ],
+   "explain": "Como se dice = come si dice.",
+   "tag": "si-impersonale",
+   "hint": "Impersonal."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "___ studiare per superare l'esame.",
+   "options": [
+    "Bisogna",
+    "Bisognano",
+    "Ci bisogna"
+   ],
+   "answer": 0,
+   "explain": "Bisogna es invariable.",
+   "tag": "bisogna",
+   "hint": "No cambia."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Como era tarde, nos fuimos a casa».",
+   "words": [
+    "andati",
+    "era",
+    "Siccome",
+    "siamo",
+    "casa",
+    "tardi,",
+    "a"
+   ],
+   "answer": [
+    "Siccome era tardi, siamo andati a casa"
+   ],
+   "explain": "siccome al principio.",
+   "tag": "connettivi",
+   "hint": "Empieza por «Siccome»."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Hay que reservar mesa.",
+   "answer": [
+    "Bisogna prenotare un tavolo.",
+    "Bisogna prenotare il tavolo.",
+    "Bisogna prenotare."
+   ],
+   "explain": "bisogna + infinitivo.",
+   "tag": "bisogna"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "In questo negozio si ___ (vendere) scarpe italiane.",
+   "answer": [
+    "vendono"
+   ],
+   "explain": "si + sustantivo plural → verbo plural.",
+   "tag": "si-impersonale"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Si vende appartamenti in centro.",
+   "answer": 1,
+   "wrong": "vende",
+   "fix": "vendono",
+   "explain": "El complemento es plural: «si vendono appartamenti».",
+   "tag": "si-impersonale"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "A mí me gusta el té; a mi hermano, en cambio, el café:",
+   "options": [
+    "A me piace il tè; a mio fratello, invece, il caffè.",
+    "A me piace il tè; a mio fratello, infatti, il caffè.",
+    "A me piace il tè; a mio fratello, quindi, il caffè."
+   ],
+   "answer": 0,
+   "explain": "Contraste → invece.",
+   "tag": "connettivi"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Sembrava malato; ___, aveva la febbre.",
+   "answer": [
+    "infatti"
+   ],
+   "explain": "Confirma lo anterior → infatti.",
+   "tag": "connettivi"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Aquí se habla italiano.",
+   "answer": [
+    "Qui si parla italiano."
+   ],
+   "explain": "si impersonal.",
+   "tag": "si-impersonale"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Es mejor salir pronto:",
+   "options": [
+    "È meglio partire presto.",
+    "È meglio di partire presto.",
+    "È migliore partire presto."
+   ],
+   "answer": 0,
+   "explain": "è meglio + infinitivo, sin preposición.",
+   "tag": "bisogna"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Il ristorante è buono; ___, è economico (además).",
+    "answer": [
+     "inoltre"
+    ],
+    "explain": "Añadir → inoltre.",
+    "tag": "connettivi"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "No tenía dinero, por eso no fui:",
+    "options": [
+     "Non avevo soldi, perciò non sono andato.",
+     "Non avevo soldi, però non sono andato.",
+     "Non avevo soldi, invece non sono andato."
+    ],
+    "answer": 0,
+    "explain": "Consecuencia → perciò.",
+    "tag": "connettivi"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "En España se cena tarde.",
+    "answer": [
+     "In Spagna si cena tardi."
+    ],
+    "explain": "si impersonal + 3.ª singular.",
+    "tag": "si-impersonale"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Bisognano comprare i biglietti prima.",
+    "answer": 0,
+    "wrong": "Bisognano",
+    "fix": "Bisogna",
+    "explain": "Bisogna no cambia: «Bisogna comprare».",
+    "tag": "bisogna"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Da qui si ___ (vedere) le montagne.",
+    "answer": [
+     "vedono"
+    ],
+    "explain": "Le montagne es plural: si vedono.",
+    "tag": "si-impersonale"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "De todos modos, gracias:",
+    "options": [
+     "Comunque, grazie.",
+     "Infatti, grazie.",
+     "Siccome, grazie."
+    ],
+    "answer": 0,
+    "explain": "Cerrar o matizar → comunque.",
+    "tag": "connettivi"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Para aprender hay que practicar».",
+    "words": [
+     "imparare",
+     "fare",
+     "Per",
+     "pratica",
+     "bisogna"
+    ],
+    "answer": [
+     "Per imparare bisogna fare pratica"
+    ],
+    "explain": "bisogna + infinitivo.",
+    "tag": "bisogna"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Vivere a Bologna",
+  "context": "Una estudiante Erasmus española cuenta en un pódcast cómo es la vida en Bolonia.",
+  "lines": [
+   {
+    "who": "Lucía",
+    "voice": "airy",
+    "text": "Sono a Bologna da sei mesi e mi trovo benissimo, anche se all'inizio è stato difficile."
+   },
+   {
+    "who": "Lucía",
+    "voice": "airy",
+    "text": "Qui si mangia benissimo: si cena verso le otto, quindi molto prima che in Spagna."
+   },
+   {
+    "who": "Lucía",
+    "voice": "airy",
+    "text": "Gli affitti sono cari; infatti, io divido l'appartamento con tre ragazze."
+   },
+   {
+    "who": "Lucía",
+    "voice": "airy",
+    "text": "Per muoversi in città non c'è bisogno della macchina: si va dappertutto in bicicletta."
+   },
+   {
+    "who": "Lucía",
+    "voice": "airy",
+    "text": "Insomma, se potete, venite in Erasmus a Bologna!"
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Cómo fue el principio para Lucía?",
+    "options": [
+     "Difícil",
+     "Muy fácil",
+     "Aburrido"
+    ],
+    "answer": 0,
+    "explain": "«Anche se all'inizio è stato difficile.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Por qué comparte piso?",
+    "options": [
+     "Porque los alquileres son caros",
+     "Porque no le gusta vivir sola",
+     "Porque se lo pidió la universidad"
+    ],
+    "answer": 0,
+    "explain": "«Gli affitti sono cari; infatti, io divido l'appartamento…»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Cómo se mueve por la ciudad?",
+    "options": [
+     "En bicicleta",
+     "En coche",
+     "En metro"
+    ],
+    "answer": 0,
+    "explain": "«Si va dappertutto in bicicletta.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "dividere",
+   "dappertutto",
+   "trovarsi-bene"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe un texto de 6 frases sobre las costumbres de tu ciudad para un amigo italiano (si mangia…, si va…, bisogna…) uniendo las ideas con al menos cuatro conectores distintos.",
+  "min": 6
+ },
+ "summary": [
+  "Causa: perché, siccome · Consecuencia: quindi, perciò, allora",
+  "Contraste: ma, però, invece · Concesión: anche se + indicativo",
+  "infatti = efectivamente · inoltre = además · comunque = de todos modos",
+  "si mangia bene · si vendono case",
+  "bisogna / è meglio + infinitivo"
+ ]
+}

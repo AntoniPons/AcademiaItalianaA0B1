@@ -1,0 +1,515 @@
+{
+ "id": "l-b1-gerundio",
+ "module": "b1-gerundio",
+ "level": "B1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Gerundio e infinitivo",
+ "it": "Gerundio e infinito",
+ "intro": {
+  "what": "El gerundio (parlando, facendo) con stare para la acción en curso y como forma de modo, tiempo o causa; stare per + infinitivo; y las construcciones verbo + a / di + infinitivo (cominciare a, smettere di, cercare di…), con prima di, dopo aver y senza.",
+  "why": "Elegir bien la preposición antes del infinitivo es uno de los detalles que más mejoran la naturalidad. Y el gerundio permite frases compactas.",
+  "prior": "Presente, imperfetto y pronombres.",
+  "minutes": 45
+ },
+ "objectives": [
+  "Formar el gerundio regular e irregular",
+  "Usar stare + gerundio y stare per + infinitivo",
+  "Usar el gerundio para expresar modo, tiempo o causa",
+  "Elegir a, di o nada antes del infinitivo"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Gerundio",
+   "head": [
+    "Infinitivo",
+    "Gerundio",
+    "Irregulares"
+   ],
+   "rows": [
+    [
+     "parlare",
+     "parl**ando**",
+     "fare → facendo"
+    ],
+    [
+     "prendere",
+     "prend**endo**",
+     "dire → dicendo"
+    ],
+    [
+     "dormire",
+     "dorm**endo**",
+     "bere → bevendo"
+    ],
+    [
+     "finire",
+     "fin**endo**",
+     "tradurre → traducendo"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "STARE + gerundio / STARE PER + infinito",
+   "text": "*Stare* + gerundio = acción en curso: ***Sto studiando***, ***Stavo uscendo** quando hai chiamato*. *Stare per* + infinitivo = estar a punto de: ***Sto per partire***, *Il film **sta per cominciare***."
+  },
+  {
+   "t": "rule",
+   "title": "Il gerundio da solo",
+   "text": "Expresa modo, tiempo o causa con el **mismo sujeto** que la principal: ***Studiando** ogni giorno, migliorerai* (modo). ***Tornando** a casa, ho incontrato Luca* (tiempo). ***Essendo** stanco, sono andato a letto* (causa). Los pronombres se unen: *guardando**lo***."
+  },
+  {
+   "t": "table",
+   "caption": "Verbo + preposizione + infinito",
+   "head": [
+    "Construcción",
+    "Verbos frecuentes"
+   ],
+   "rows": [
+    [
+     "+ a",
+     "cominciare, continuare, imparare, riuscire, provare, aiutare, andare, venire, abituarsi"
+    ],
+    [
+     "+ di",
+     "finire, smettere, cercare, decidere, pensare, sperare, credere, ricordarsi, dimenticarsi, avere paura, essere sicuro"
+    ],
+    [
+     "sin preposición",
+     "dovere, potere, volere, sapere, preferire, piacere, bisognare, desiderare"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Prima di, dopo, senza",
+   "text": "*Prima **di** uscire* (antes de salir), *dopo **aver** mangiato / dopo **essere** arrivato* (después de comer / llegar: infinitivo compuesto), *senza **dire** niente* (sin decir nada)."
+  },
+  {
+   "t": "compare",
+   "title": "Confronto con lo spagnolo",
+   "items": [
+    "Intentar = *cercare di* o *provare a*: *cerco di capire*.",
+    "Dejar de = *smettere di*: *ho smesso di fumare*.",
+    "Acabar de (pasado reciente) = *appena*: *ho appena finito* (no «finisco di finire»).",
+    "Después de comer = *dopo aver mangiato* (infinitivo compuesto)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**In breve:** *stare* + gerundio per l'azione in corso; *stare per* + infinito per l'azione imminente. Molti verbi vogliono *a* o *di* prima dell'infinito: si imparano con l'uso."
+  }
+ ],
+ "examples": [
+  {
+   "it": "Sto lavorando, ti richiamo dopo.",
+   "es": "Estoy trabajando, te vuelvo a llamar luego.",
+   "how": "stare + gerundio.",
+   "when": "Al teléfono."
+  },
+  {
+   "it": "Stavo per uscire quando ha cominciato a piovere.",
+   "es": "Estaba a punto de salir cuando empezó a llover.",
+   "how": "stare per + cominciare a.",
+   "when": "Contando algo."
+  },
+  {
+   "it": "Leggendo molto, impari parole nuove.",
+   "es": "Leyendo mucho, aprendes palabras nuevas.",
+   "how": "gerundio de modo.",
+   "when": "Dando un consejo."
+  },
+  {
+   "it": "Passeggiando per il centro, ho visto un vecchio amico.",
+   "es": "Paseando por el centro, vi a un viejo amigo.",
+   "how": "gerundio de tiempo.",
+   "when": "Contando un encuentro."
+  },
+  {
+   "it": "Ho smesso di mangiare dolci.",
+   "es": "He dejado de comer dulces.",
+   "how": "smettere di.",
+   "when": "Hablando de hábitos."
+  },
+  {
+   "it": "Sono riuscito a finire il progetto in tempo.",
+   "es": "He conseguido terminar el proyecto a tiempo.",
+   "how": "riuscire a.",
+   "when": "En el trabajo."
+  },
+  {
+   "it": "Prima di partire, ricordati di chiudere il gas.",
+   "es": "Antes de irte, acuérdate de cerrar el gas.",
+   "how": "prima di + ricordarsi di.",
+   "when": "Dando instrucciones."
+  },
+  {
+   "it": "Dopo aver discusso a lungo, hanno trovato un accordo.",
+   "es": "Después de discutir largo rato, llegaron a un acuerdo.",
+   "how": "dopo + infinitivo compuesto.",
+   "when": "Hablando de una negociación."
+  }
+ ],
+ "vocab": [
+  "riuscire",
+  "provare",
+  "abituarsi",
+  "ricordarsi",
+  "accordo",
+  "discutere",
+  "migliorare",
+  "tradurre",
+  "in-tempo",
+  "dolce"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "In questo momento ___ (io, stare) studiando.",
+   "answer": [
+    "sto"
+   ],
+   "explain": "stare + gerundio: sto studiando.",
+   "tag": "gerundio-stare",
+   "hint": "stare en presente."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "Il treno ___ per partire.",
+   "options": [
+    "sta",
+    "è",
+    "va"
+   ],
+   "answer": 0,
+   "explain": "stare per + infinitivo = estar a punto de.",
+   "tag": "gerundio-stare",
+   "hint": "A punto de…"
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "Mentre parlavo, Marco stava ___ (fare) i compiti.",
+   "answer": [
+    "facendo"
+   ],
+   "explain": "fare → facendo.",
+   "tag": "gerundio-forme",
+   "hint": "Gerundio irregular."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "Ho smesso ___ fumare.",
+   "options": [
+    "di",
+    "a",
+    "de"
+   ],
+   "answer": 0,
+   "explain": "smettere di + infinitivo.",
+   "tag": "infinito-preposizioni",
+   "hint": "smettere…"
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "Non riesco ___ capire.",
+   "options": [
+    "a",
+    "di",
+    "per"
+   ],
+   "answer": 0,
+   "explain": "riuscire a + infinitivo.",
+   "tag": "infinito-preposizioni",
+   "hint": "riuscire…"
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Antes de salir, cierra la ventana».",
+   "words": [
+    "finestra",
+    "la",
+    "di",
+    "chiudi",
+    "uscire,",
+    "Prima"
+   ],
+   "answer": [
+    "Prima di uscire, chiudi la finestra"
+   ],
+   "explain": "prima di + infinitivo.",
+   "tag": "infinito-preposizioni",
+   "hint": "Prima di…"
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Estaba a punto de llamarte.",
+   "answer": [
+    "Stavo per chiamarti.",
+    "Ti stavo per chiamare."
+   ],
+   "explain": "stare per + infinitivo.",
+   "tag": "gerundio-stare"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Ho deciso ___ cambiare lavoro.",
+   "answer": [
+    "di"
+   ],
+   "explain": "decidere di + infinitivo.",
+   "tag": "infinito-preposizioni"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Ho cominciato di studiare il russo.",
+   "answer": 2,
+   "wrong": "di",
+   "fix": "a",
+   "explain": "cominciare a + infinitivo: «ho cominciato a studiare».",
+   "tag": "infinito-preposizioni"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Paseando por Roma, vi el Coliseo:",
+   "options": [
+    "Passeggiando per Roma, ho visto il Colosseo.",
+    "Mentre passeggiando per Roma, ho visto il Colosseo.",
+    "Passeggiare per Roma, ho visto il Colosseo."
+   ],
+   "answer": 0,
+   "explain": "Gerundio de tiempo, sin «mentre».",
+   "tag": "gerundio-uso"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Dopo ___ (mangiare), abbiamo fatto una passeggiata.",
+   "answer": [
+    "aver mangiato",
+    "avere mangiato"
+   ],
+   "explain": "dopo + infinitivo compuesto.",
+   "tag": "infinito-preposizioni"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Intento entenderlo.",
+   "answer": [
+    "Cerco di capirlo.",
+    "Provo a capirlo."
+   ],
+   "explain": "cercare di / provare a.",
+   "tag": "infinito-preposizioni"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Acabo de terminar:",
+   "options": [
+    "Ho appena finito.",
+    "Finisco di finire.",
+    "Vengo di finire."
+   ],
+   "answer": 0,
+   "explain": "Acabar de = appena.",
+   "tag": "infinito-preposizioni"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Sbagliando si ___ (imparare).",
+    "answer": [
+     "impara"
+    ],
+    "explain": "Refrán: «Sbagliando s'impara» = equivocándose se aprende.",
+    "tag": "gerundio-uso"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Me he acostumbrado a vivir solo:",
+    "options": [
+     "Mi sono abituato a vivere da solo.",
+     "Mi sono abituato di vivere da solo.",
+     "Mi sono abituato vivere da solo."
+    ],
+    "answer": 0,
+    "explain": "abituarsi a + infinitivo.",
+    "tag": "infinito-preposizioni"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Se fue sin decir nada.",
+    "answer": [
+     "Se n'è andato senza dire niente.",
+     "È andato via senza dire niente.",
+     "Se n'è andata senza dire niente.",
+     "È andata via senza dire niente."
+    ],
+    "explain": "senza + infinitivo.",
+    "tag": "infinito-preposizioni"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Ricordati a comprare il pane.",
+    "answer": 1,
+    "wrong": "a",
+    "fix": "di",
+    "explain": "ricordarsi di + infinitivo.",
+    "tag": "infinito-preposizioni"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Essendo ___ (arrivare) tardi, non abbiamo trovato posto.",
+    "answer": [
+     "arrivati",
+     "arrivate"
+    ],
+    "explain": "Gerundio compuesto: essendo arrivati.",
+    "tag": "gerundio-uso"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "¿Qué frase está bien?",
+    "options": [
+     "Preferisco restare a casa.",
+     "Preferisco di restare a casa.",
+     "Preferisco a restare a casa."
+    ],
+    "answer": 0,
+    "explain": "preferire + infinitivo sin preposición.",
+    "tag": "infinito-preposizioni"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «¿Qué estás haciendo?».",
+    "words": [
+     "stai",
+     "cosa",
+     "Che",
+     "facendo?"
+    ],
+    "answer": [
+     "Che cosa stai facendo?"
+    ],
+    "explain": "stare + gerundio.",
+    "tag": "gerundio-stare"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Una telefonata in ufficio",
+  "context": "Una jefa llama a un empleado que está terminando un informe.",
+  "lines": [
+   {
+    "who": "Direttrice",
+    "voice": "glassy",
+    "text": "Ciao Davide, a che punto sei con la relazione?"
+   },
+   {
+    "who": "Davide",
+    "voice": "rounded",
+    "text": "La sto finendo proprio adesso. Sto controllando gli ultimi dati."
+   },
+   {
+    "who": "Direttrice",
+    "voice": "glassy",
+    "text": "Bene. Cerca di mandarmela prima delle cinque: alle sei prendo il treno."
+   },
+   {
+    "who": "Davide",
+    "voice": "rounded",
+    "text": "Va bene. Sono riuscito a sistemare anche i grafici."
+   },
+   {
+    "who": "Direttrice",
+    "voice": "glassy",
+    "text": "Perfetto. Ricordati di aggiungere le fonti alla fine, per favore."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Qué está haciendo Davide?",
+    "options": [
+     "Comprobando los últimos datos",
+     "Haciendo los gráficos",
+     "Escribiendo un correo"
+    ],
+    "answer": 0,
+    "explain": "«Sto controllando gli ultimi dati.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Antes de qué hora debe enviar el informe?",
+    "options": [
+     "Antes de las cinco",
+     "Antes de las seis",
+     "Antes de las siete"
+    ],
+    "answer": 0,
+    "explain": "«Cerca di mandarmela prima delle cinque.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué tiene que añadir al final?",
+    "options": [
+     "Las fuentes",
+     "Un resumen",
+     "Su firma"
+    ],
+    "answer": 0,
+    "explain": "«Ricordati di aggiungere le fonti alla fine.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "relazione",
+   "controllare",
+   "grafico"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 frases sobre tus hábitos y propósitos: algo que estás haciendo estos días (sto…), algo que vas a hacer enseguida (sto per…), algo que has dejado de hacer, algo que intentas hacer y algo que has conseguido.",
+  "min": 6
+ },
+ "summary": [
+  "parlando, prendendo, dormendo · facendo, dicendo, bevendo, traducendo",
+  "sto studiando (en curso) · sto per partire (a punto de)",
+  "Gerundio solo: modo, tiempo, causa (mismo sujeto)",
+  "+ a: cominciare, riuscire, imparare · + di: finire, smettere, cercare, decidere",
+  "prima di uscire · dopo aver mangiato · senza dire niente"
+ ]
+}

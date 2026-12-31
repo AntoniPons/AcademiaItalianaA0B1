@@ -1,0 +1,579 @@
+{
+ "id": "l-b1-cong-pres",
+ "module": "b1-cong-pres",
+ "level": "B1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Congiuntivo presente",
+ "it": "Il congiuntivo presente",
+ "intro": {
+  "what": "Las formas del congiuntivo presente (parli, prenda, senta, finisca y los irregulares sia, abbia, vada, faccia…) y sus usos frecuentes: opinión, deseo, duda, emoción, expresiones impersonales y conjunciones como benché o affinché.",
+  "why": "Es la gran diferencia con el español en el nivel B1: «creo que es verdad» se dice «credo che sia vero». Un italiano culto lo nota enseguida.",
+  "prior": "Presente de indicativo e imperativo de Lei.",
+  "minutes": 70
+ },
+ "objectives": [
+  "Conjugar el congiuntivo presente regular e irregular",
+  "Usarlo tras verbos de opinión, deseo, duda y emoción",
+  "Usarlo tras expresiones impersonales y conjunciones",
+  "Sustituirlo por di + infinitivo cuando el sujeto es el mismo"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Verbos regulares",
+   "head": [
+    "Persona",
+    "parlare",
+    "prendere",
+    "sentire",
+    "finire"
+   ],
+   "rows": [
+    [
+     "che io",
+     "parl**i**",
+     "prend**a**",
+     "sent**a**",
+     "fin**isca**"
+    ],
+    [
+     "che tu",
+     "parl**i**",
+     "prend**a**",
+     "sent**a**",
+     "fin**isca**"
+    ],
+    [
+     "che lui, lei",
+     "parl**i**",
+     "prend**a**",
+     "sent**a**",
+     "fin**isca**"
+    ],
+    [
+     "che noi",
+     "parl**iamo**",
+     "prend**iamo**",
+     "sent**iamo**",
+     "fin**iamo**"
+    ],
+    [
+     "che voi",
+     "parl**iate**",
+     "prend**iate**",
+     "sent**iate**",
+     "fin**iate**"
+    ],
+    [
+     "che loro",
+     "parl**ino**",
+     "prend**ano**",
+     "sent**ano**",
+     "fin**iscano**"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Un truco",
+   "text": "Las tres personas del singular son iguales, así que conviene poner el sujeto: *che io sia, che tu sia*. Muchos irregulares salen de la 1.ª persona del presente: *faccio → faccia, vengo → venga, dico → dica, posso → possa, voglio → voglia, esco → esca, bevo → beva*."
+  },
+  {
+   "t": "table",
+   "caption": "Irregulares imprescindibles",
+   "head": [
+    "Infinitivo",
+    "io / tu / lui",
+    "noi",
+    "loro"
+   ],
+   "rows": [
+    [
+     "essere",
+     "sia",
+     "siamo",
+     "siano"
+    ],
+    [
+     "avere",
+     "abbia",
+     "abbiamo",
+     "abbiano"
+    ],
+    [
+     "andare",
+     "vada",
+     "andiamo",
+     "vadano"
+    ],
+    [
+     "fare",
+     "faccia",
+     "facciamo",
+     "facciano"
+    ],
+    [
+     "stare / dare",
+     "stia / dia",
+     "stiamo / diamo",
+     "stiano / diano"
+    ],
+    [
+     "sapere",
+     "sappia",
+     "sappiamo",
+     "sappiano"
+    ],
+    [
+     "dovere",
+     "debba",
+     "dobbiamo",
+     "debbano"
+    ],
+    [
+     "venire / dire",
+     "venga / dica",
+     "veniamo / diciamo",
+     "vengano / dicano"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Quando si usa",
+   "text": "**Opinión**: *penso, credo, mi sembra, ritengo che* — *Credo che **sia** vero*. **Deseo y voluntad**: *voglio, spero, preferisco che* — *Spero che tu **stia** bene*. **Duda**: *dubito, non sono sicuro, non so se* — *Dubito che **venga***. **Emoción**: *sono contento, mi dispiace, ho paura che* — *Mi dispiace che tu **parta***. **Impersonales**: *è importante, è necessario, bisogna, è meglio, è possibile che*."
+  },
+  {
+   "t": "rule",
+   "title": "Congiunzioni",
+   "text": "Llevan siempre congiuntivo: *benché, sebbene* (aunque), *affinché, perché* (para que), *prima che* (antes de que), *a meno che* (a no ser que), *purché, a patto che* (siempre que): *Te lo spiego **affinché** tu **capisca***."
+  },
+  {
+   "t": "warn",
+   "title": "Stesso soggetto: di + infinito",
+   "text": "Si los dos verbos tienen el mismo sujeto, no se usa congiuntivo: *Penso **di avere** ragione* (no «penso che io abbia»). *Spero **di vederti** presto*. Y con certeza va indicativo: *So che **è** vero*, *Secondo me **è** vero*."
+  },
+  {
+   "t": "compare",
+   "title": "Confronto con lo spagnolo",
+   "items": [
+    "Creo que es tarde = *credo che **sia** tardi* (el español usa indicativo; el italiano, congiuntivo).",
+    "Espero que estés bien = *spero che tu **stia** bene* (igual que el español).",
+    "Para que entiendas = *perché / affinché tu **capisca*** (igual).",
+    "Aunque llueva = *anche se piove* (indicativo) o *benché piova* (congiuntivo)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**In breve:** il congiuntivo esprime ciò che è soggettivo, desiderato o incerto. Dopo *penso che, voglio che, è importante che, benché…* si usa il congiuntivo; con lo stesso soggetto si usa *di* + infinito."
+  }
+ ],
+ "examples": [
+  {
+   "it": "Credo che Marco abbia ragione.",
+   "es": "Creo que Marco tiene razón.",
+   "how": "opinión → congiuntivo.",
+   "when": "En una discusión."
+  },
+  {
+   "it": "Spero che tu stia meglio.",
+   "es": "Espero que estés mejor.",
+   "how": "deseo; stare → stia.",
+   "when": "Escribiendo a alguien enfermo."
+  },
+  {
+   "it": "Voglio che tu sappia la verità.",
+   "es": "Quiero que sepas la verdad.",
+   "how": "voluntad; sapere → sappia.",
+   "when": "En una conversación seria."
+  },
+  {
+   "it": "È importante che tutti partecipino al dibattito.",
+   "es": "Es importante que todos participen en el debate.",
+   "how": "impersonal + congiuntivo.",
+   "when": "Organizando un debate."
+  },
+  {
+   "it": "Mi dispiace che tu debba partire così presto.",
+   "es": "Siento que tengas que irte tan pronto.",
+   "how": "emoción; dovere → debba.",
+   "when": "Despidiendo a un amigo."
+  },
+  {
+   "it": "Benché sia tardi, continuiamo a studiare.",
+   "es": "Aunque es tarde, seguimos estudiando.",
+   "how": "benché + congiuntivo.",
+   "when": "En época de exámenes."
+  },
+  {
+   "it": "Te lo ripeto affinché tu lo capisca bene.",
+   "es": "Te lo repito para que lo entiendas bien.",
+   "how": "affinché + congiuntivo.",
+   "when": "Explicando algo."
+  },
+  {
+   "it": "Penso di partire domani.",
+   "es": "Pienso irme mañana.",
+   "how": "mismo sujeto → di + infinitivo.",
+   "when": "Hablando de tus planes."
+  }
+ ],
+ "vocab": [
+  "ritenere",
+  "dubitare",
+  "sperare",
+  "benche",
+  "affinche",
+  "a-meno-che",
+  "dibattito",
+  "partecipare",
+  "giusto",
+  "purche"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "Penso che Laura ___ ragione.",
+   "options": [
+    "abbia",
+    "ha",
+    "avrà"
+   ],
+   "answer": 0,
+   "explain": "Opinión (penso che) → congiuntivo: abbia.",
+   "tag": "cong-pres-uso",
+   "hint": "Opinión."
+  },
+  {
+   "id": "g2",
+   "type": "fill",
+   "prompt": "Spero che tu ___ (stare) bene.",
+   "answer": [
+    "stia"
+   ],
+   "explain": "stare → stia.",
+   "tag": "cong-pres-irregolari",
+   "hint": "Irregular."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "È necessario che voi ___ presto.",
+   "options": [
+    "partiate",
+    "partite",
+    "partirete"
+   ],
+   "answer": 0,
+   "explain": "Impersonal + congiuntivo; voi → -iate.",
+   "tag": "cong-pres-forme",
+   "hint": "voi → -iate."
+  },
+  {
+   "id": "g4",
+   "type": "fill",
+   "prompt": "Voglio che loro ___ (studiare) di più.",
+   "answer": [
+    "studino"
+   ],
+   "explain": "studiare → studino (una sola i).",
+   "tag": "cong-pres-forme",
+   "hint": "loro → -ino."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "Pienso que tengo razón (mismo sujeto):",
+   "options": [
+    "Penso di avere ragione.",
+    "Penso che io abbia ragione.",
+    "Penso che ho ragione."
+   ],
+   "answer": 0,
+   "explain": "Mismo sujeto → di + infinitivo.",
+   "tag": "cong-pres-infinito",
+   "hint": "Mismo sujeto."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Es posible que llueva mañana».",
+   "words": [
+    "che",
+    "possibile",
+    "È",
+    "piova",
+    "domani"
+   ],
+   "answer": [
+    "È possibile che domani piova"
+   ],
+   "explain": "è possibile che + congiuntivo.",
+   "tag": "cong-pres-uso",
+   "hint": "È possibile…"
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Creo que es verdad.",
+   "answer": [
+    "Credo che sia vero.",
+    "Penso che sia vero."
+   ],
+   "explain": "Opinión → congiuntivo (sia).",
+   "tag": "cong-pres-uso"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Benché ___ (essere) tardi, il bar è ancora aperto.",
+   "answer": [
+    "sia"
+   ],
+   "explain": "benché + congiuntivo.",
+   "tag": "cong-pres-congiunzioni"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Mi sembra che il film è troppo lungo.",
+   "answer": 5,
+   "wrong": "è",
+   "fix": "sia",
+   "explain": "Opinión (mi sembra che) → congiuntivo: «sia».",
+   "tag": "cong-pres-uso"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Dudo que vengan:",
+   "options": [
+    "Dubito che vengano.",
+    "Dubito che vengono.",
+    "Dubito di venire loro."
+   ],
+   "answer": 0,
+   "explain": "Duda → congiuntivo; venire → vengano.",
+   "tag": "cong-pres-irregolari"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Ti presto il libro purché me lo ___ (restituire) presto.",
+   "answer": [
+    "restituisca"
+   ],
+   "explain": "purché + congiuntivo; -isc-.",
+   "tag": "cong-pres-congiunzioni"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Siento que tengas que trabajar.",
+   "answer": [
+    "Mi dispiace che tu debba lavorare.",
+    "Mi dispiace che tu deva lavorare."
+   ],
+   "explain": "Emoción → congiuntivo; dovere → debba.",
+   "tag": "cong-pres-irregolari"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Sé que es difícil (certeza):",
+   "options": [
+    "So che è difficile.",
+    "So che sia difficile.",
+    "So di essere difficile."
+   ],
+   "answer": 0,
+   "explain": "Certeza → indicativo.",
+   "tag": "cong-pres-infinito"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Non sono sicuro che lui ___ (sapere) la risposta.",
+    "answer": [
+     "sappia"
+    ],
+    "explain": "Duda; sapere → sappia.",
+    "tag": "cong-pres-irregolari"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Te lo explico para que lo entiendas:",
+    "options": [
+     "Te lo spiego affinché tu lo capisca.",
+     "Te lo spiego affinché tu lo capisci.",
+     "Te lo spiego per capirlo tu."
+    ],
+    "answer": 0,
+    "explain": "affinché + congiuntivo; capire → capisca.",
+    "tag": "cong-pres-congiunzioni"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Espero verte pronto.",
+    "answer": [
+     "Spero di vederti presto."
+    ],
+    "explain": "Mismo sujeto → di + infinitivo.",
+    "tag": "cong-pres-infinito"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "È importante che tutti fanno la loro parte.",
+    "answer": 4,
+    "wrong": "fanno",
+    "fix": "facciano",
+    "explain": "Impersonal + congiuntivo: «facciano».",
+    "tag": "cong-pres-irregolari"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Prima che tu ___ (andare), ti devo dire una cosa.",
+    "answer": [
+     "vada"
+    ],
+    "explain": "prima che + congiuntivo; andare → vada.",
+    "tag": "cong-pres-congiunzioni"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Según yo, es una buena idea:",
+    "options": [
+     "Secondo me è una buona idea.",
+     "Secondo me sia una buona idea.",
+     "Secondo me fosse una buona idea."
+    ],
+    "answer": 0,
+    "explain": "Secondo me + indicativo.",
+    "tag": "cong-pres-infinito"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Quiero que me digas la verdad».",
+    "words": [
+     "la",
+     "Voglio",
+     "mi",
+     "che",
+     "dica",
+     "tu",
+     "verità"
+    ],
+    "answer": [
+     "Voglio che tu mi dica la verità"
+    ],
+    "explain": "voglio che + congiuntivo; dire → dica.",
+    "tag": "cong-pres-irregolari"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Una riunione di condominio",
+  "context": "Los vecinos de un edificio de Roma discuten si reformar la fachada.",
+  "lines": [
+   {
+    "who": "Amministratore",
+    "voice": "buttery",
+    "text": "Allora, credo che sia arrivato il momento di rifare la facciata."
+   },
+   {
+    "who": "Signora Bianchi",
+    "voice": "glassy",
+    "text": "Sono d'accordo, ma è importante che il prezzo non sia troppo alto."
+   },
+   {
+    "who": "Signor Russo",
+    "voice": "rounded",
+    "text": "Dubito che tutti possano pagare subito. Propongo che si paghi in tre rate."
+   },
+   {
+    "who": "Amministratore",
+    "voice": "buttery",
+    "text": "Mi sembra una buona idea, purché i lavori finiscano prima dell'estate."
+   },
+   {
+    "who": "Signora Bianchi",
+    "voice": "glassy",
+    "text": "Allora votiamo, a meno che qualcuno non voglia aggiungere qualcosa."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Qué le preocupa a la señora Bianchi?",
+    "options": [
+     "Que el precio no sea demasiado alto",
+     "Que las obras hagan ruido",
+     "Que no voten todos"
+    ],
+    "answer": 0,
+    "explain": "«È importante che il prezzo non sia troppo alto.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué propone el señor Russo?",
+    "options": [
+     "Pagar en tres plazos",
+     "No hacer las obras",
+     "Pagar todo enseguida"
+    ],
+    "answer": 0,
+    "explain": "«Propongo che si paghi in tre rate.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué condición pone el administrador?",
+    "options": [
+     "Que las obras terminen antes del verano",
+     "Que paguen todos hoy",
+     "Que haya otra reunión"
+    ],
+    "answer": 0,
+    "explain": "«Purché i lavori finiscano prima dell'estate.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "facciata",
+   "rata",
+   "votare"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 frases de opinión sobre tu ciudad o tu universidad usando penso che, è importante che, spero che, dubito che, benché y affinché, cada una con su congiuntivo.",
+  "min": 6
+ },
+ "summary": [
+  "parli, prenda, senta, finisca · parliamo, parliate, parlino",
+  "sia, abbia, vada, faccia, stia, dia, sappia, debba, venga, dica, possa, voglia",
+  "Opinión, deseo, duda, emoción, impersonales → congiuntivo",
+  "benché, affinché, prima che, a meno che, purché + congiuntivo",
+  "Mismo sujeto: penso di + infinitivo · certeza: so che + indicativo"
+ ]
+}

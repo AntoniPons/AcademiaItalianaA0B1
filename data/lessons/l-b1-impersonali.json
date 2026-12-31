@@ -1,0 +1,517 @@
+{
+ "id": "l-b1-impersonali",
+ "module": "b1-impersonali",
+ "level": "B1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Construcciones impersonales y SI",
+ "it": "Costruzioni impersonali",
+ "intro": {
+  "what": "El si impersonal con reflexivos (ci si alza presto), con adjetivos (si è stanchi) y en tiempos compuestos (si è parlato), las expresiones impersonales con congiuntivo (è importante che, bisogna che) o infinitivo, y verbos como bastare, convenire, occorrere o capitare.",
+  "why": "Son la base del registro formal y argumentativo: «si ritiene che», «è necessario che», «occorre intervenire». En un debate o un informe aparecen en cada párrafo.",
+  "prior": "Si impersonal básico (A2) y congiuntivo presente.",
+  "minutes": 45
+ },
+ "objectives": [
+  "Usar el si impersonal con verbos reflexivos y con adjetivos",
+  "Formar los tiempos compuestos del si impersonal",
+  "Elegir entre infinitivo y che + congiuntivo tras expresiones impersonales",
+  "Usar bastare, convenire, occorrere y capitare"
+ ],
+ "theory": [
+  {
+   "t": "rule",
+   "title": "SI con verbi riflessivi: CI SI",
+   "text": "Como no se pueden juntar dos *si*, el primero se convierte en *ci*: *In vacanza **ci si alza** tardi* (uno se levanta tarde). *Con lui **ci si diverte***."
+  },
+  {
+   "t": "rule",
+   "title": "SI con aggettivi e nomi",
+   "text": "El adjetivo o el sustantivo va en **plural**, aunque el verbo esté en singular: *Quando **si è giovani**, si è ottimisti*. *Si diventa **esperti** con la pratica*."
+  },
+  {
+   "t": "rule",
+   "title": "Tempi composti",
+   "text": "Siempre con *essere*. Si el verbo lleva *avere* en la forma personal, el participio va en *-o*: ***Si è mangiato** bene*. Si lleva *essere*, el participio va en plural: ***Si è arrivati** tardi*."
+  },
+  {
+   "t": "table",
+   "caption": "Espressioni impersonali",
+   "head": [
+    "Sentido general (infinitivo)",
+    "Sujeto concreto (che + congiuntivo)"
+   ],
+   "rows": [
+    [
+     "*È importante studiare.*",
+     "*È importante che tu studi.*"
+    ],
+    [
+     "*Bisogna partire presto.*",
+     "*Bisogna che partiate presto.*"
+    ],
+    [
+     "*È meglio aspettare.*",
+     "*È meglio che aspettiamo.*"
+    ],
+    [
+     "*È necessario intervenire.*",
+     "*È necessario che il governo intervenga.*"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "caption": "Verbi impersonali frequenti",
+   "head": [
+    "Verbo",
+    "Significado",
+    "Ejemplo"
+   ],
+   "rows": [
+    [
+     "bastare",
+     "bastar",
+     "*Basta chiedere.* *Bastano due ore.*"
+    ],
+    [
+     "convenire",
+     "convenir",
+     "*Conviene prenotare prima.*"
+    ],
+    [
+     "occorrere",
+     "hacer falta (formal)",
+     "*Occorre un documento valido.*"
+    ],
+    [
+     "capitare",
+     "pasar, ocurrir",
+     "*Mi capita spesso di dimenticare le chiavi.*"
+    ],
+    [
+     "sembrare / parere",
+     "parecer",
+     "*Pare che sia vero.*"
+    ]
+   ]
+  },
+  {
+   "t": "compare",
+   "title": "Confronto con lo spagnolo",
+   "items": [
+    "Uno se aburre = *ci si annoia* (no «si si annoia»).",
+    "Cuando uno es joven = *quando si è giovani* (adjetivo en plural).",
+    "Es importante que vengas = *è importante che tu venga* (igual que el español).",
+    "«La gente dice» lleva verbo en singular, como en español: *la gente dice*."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**In breve:** con i verbi riflessivi si dice *ci si* (*ci si alza*); gli aggettivi vanno al plurale (*si è stanchi*); nei tempi composti si usa *essere*. Le espressioni impersonali vogliono l'infinito o *che* + congiuntivo."
+  }
+ ],
+ "examples": [
+  {
+   "it": "In Italia ci si saluta con due baci.",
+   "es": "En Italia la gente se saluda con dos besos.",
+   "how": "reflexivo + si → ci si.",
+   "when": "Hablando de costumbres."
+  },
+  {
+   "it": "Quando si è stanchi, si lavora male.",
+   "es": "Cuando uno está cansado, trabaja mal.",
+   "how": "adjetivo en plural.",
+   "when": "Dando una opinión."
+  },
+  {
+   "it": "Al matrimonio si è mangiato benissimo.",
+   "es": "En la boda se comió de maravilla.",
+   "how": "tiempo compuesto, participio en -o.",
+   "when": "Contando una boda."
+  },
+  {
+   "it": "Siamo partiti presto, ma si è arrivati tardi lo stesso.",
+   "es": "Salimos pronto, pero se llegó tarde igualmente.",
+   "how": "verbo con essere → participio plural.",
+   "when": "Contando un viaje."
+  },
+  {
+   "it": "È fondamentale che i cittadini partecipino.",
+   "es": "Es fundamental que los ciudadanos participen.",
+   "how": "expresión impersonal + congiuntivo.",
+   "when": "En un debate."
+  },
+  {
+   "it": "Per entrare basta mostrare la tessera.",
+   "es": "Para entrar basta con enseñar el carné.",
+   "how": "bastare + infinitivo.",
+   "when": "En un museo."
+  },
+  {
+   "it": "Conviene prenotare con anticipo.",
+   "es": "Conviene reservar con antelación.",
+   "how": "convenire + infinitivo.",
+   "when": "Organizando un viaje."
+  },
+  {
+   "it": "Mi capita spesso di sognare in italiano.",
+   "es": "Me pasa a menudo que sueño en italiano.",
+   "how": "capitare di + infinitivo.",
+   "when": "Hablando de tu aprendizaje."
+  }
+ ],
+ "vocab": [
+  "bastare",
+  "convenire",
+  "occorrere",
+  "capitare",
+  "fondamentale",
+  "annoiarsi",
+  "tessera",
+  "anticipo",
+  "intervenire",
+  "matrimonio"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "In vacanza ___ alza tardi.",
+   "options": [
+    "ci si",
+    "si si",
+    "si"
+   ],
+   "answer": 0,
+   "explain": "Reflexivo + si impersonal → ci si.",
+   "tag": "impersonali-ci-si",
+   "hint": "No se juntan dos «si»."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "Quando si è ___, si dorme bene.",
+   "options": [
+    "stanchi",
+    "stanco",
+    "stanca"
+   ],
+   "answer": 0,
+   "explain": "Con si impersonal, adjetivo en plural.",
+   "tag": "impersonali-aggettivi",
+   "hint": "Plural."
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "Alla festa si ___ (ballare) tutta la notte.",
+   "answer": [
+    "è ballato"
+   ],
+   "explain": "Tiempo compuesto con essere; ballare lleva avere → participio en -o.",
+   "tag": "impersonali-composti",
+   "hint": "si è + participio."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "Es importante que tú estudies:",
+   "options": [
+    "È importante che tu studi.",
+    "È importante studi.",
+    "È importante che tu studia."
+   ],
+   "answer": 0,
+   "explain": "Sujeto concreto → che + congiuntivo.",
+   "tag": "impersonali-espressioni",
+   "hint": "Sujeto concreto."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "Per iscriversi ___ (bastare) un documento.",
+   "answer": [
+    "basta"
+   ],
+   "explain": "bastare concuerda con «un documento».",
+   "tag": "impersonali-verbi",
+   "hint": "Singular."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Conviene reservar antes».",
+   "words": [
+    "prima",
+    "Conviene",
+    "prenotare"
+   ],
+   "answer": [
+    "Conviene prenotare prima"
+   ],
+   "explain": "convenire + infinitivo.",
+   "tag": "impersonali-verbi",
+   "hint": "Conviene…"
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Con él uno se divierte.",
+   "answer": [
+    "Con lui ci si diverte."
+   ],
+   "explain": "ci si + reflexivo.",
+   "tag": "impersonali-ci-si"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Ieri si ___ (arrivare) tardi a causa del traffico.",
+   "answer": [
+    "è arrivati"
+   ],
+   "explain": "arrivare lleva essere → participio en plural.",
+   "tag": "impersonali-composti"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Quando si è giovane, si ha molta energia.",
+   "answer": 3,
+   "wrong": "giovane",
+   "fix": "giovani",
+   "explain": "Con si impersonal, el adjetivo va en plural: «si è giovani».",
+   "tag": "impersonali-aggettivi"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Hacen falta dos horas:",
+   "options": [
+    "Bastano due ore.",
+    "Basta due ore.",
+    "Si basta due ore."
+   ],
+   "answer": 0,
+   "explain": "bastare concuerda con «due ore».",
+   "tag": "impersonali-verbi"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "È necessario che il governo ___ (intervenire).",
+   "answer": [
+    "intervenga"
+   ],
+   "explain": "che + congiuntivo; intervenire → intervenga.",
+   "tag": "impersonali-espressioni"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Es mejor esperar.",
+   "answer": [
+    "È meglio aspettare."
+   ],
+   "explain": "Sentido general → infinitivo.",
+   "tag": "impersonali-espressioni"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Me pasa a menudo que me olvido:",
+   "options": [
+    "Mi capita spesso di dimenticare.",
+    "Mi capita spesso dimenticare.",
+    "Capito spesso di dimenticare."
+   ],
+   "answer": 0,
+   "explain": "capitare di + infinitivo, con indirecto.",
+   "tag": "impersonali-verbi"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "In questa città non ___ annoia mai.",
+    "answer": [
+     "ci si"
+    ],
+    "explain": "annoiarsi + si impersonal → ci si annoia.",
+    "tag": "impersonali-ci-si"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "¿Qué frase es correcta?",
+    "options": [
+     "Si è parlato molto della crisi.",
+     "Si ha parlato molto della crisi.",
+     "Si è parlati molto della crisi."
+    ],
+    "answer": 0,
+    "explain": "parlare lleva avere → si è parlato.",
+    "tag": "impersonali-composti"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Hace falta un documento válido.",
+    "answer": [
+     "Occorre un documento valido.",
+     "Serve un documento valido.",
+     "Ci vuole un documento valido."
+    ],
+    "explain": "occorrere / servire / volerci.",
+    "tag": "impersonali-verbi"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Bisogna che tu parli con lui e che lui ti ascolta.",
+    "answer": 10,
+    "wrong": "ascolta",
+    "fix": "ascolti",
+    "explain": "Bisogna che + congiuntivo: «ti ascolti».",
+    "tag": "impersonali-espressioni"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Si diventa ___ (esperto) con l'esperienza.",
+    "answer": [
+     "esperti"
+    ],
+    "explain": "Con si impersonal, adjetivo o sustantivo en plural.",
+    "tag": "impersonali-aggettivi"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Te conviene salir pronto:",
+    "options": [
+     "Ti conviene partire presto.",
+     "Tu convieni partire presto.",
+     "Ti conviene di partire presto."
+    ],
+    "answer": 0,
+    "explain": "convenire + indirecto + infinitivo.",
+    "tag": "impersonali-verbi"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Uno se acostumbra a todo».",
+    "words": [
+     "abitua",
+     "si",
+     "tutto",
+     "Ci",
+     "a"
+    ],
+    "answer": [
+     "Ci si abitua a tutto"
+    ],
+    "explain": "ci si + reflexivo.",
+    "tag": "impersonali-ci-si"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Regole della casa",
+  "context": "La dueña de una residencia de estudiantes explica las normas a los recién llegados.",
+  "lines": [
+   {
+    "who": "Signora Ferri",
+    "voice": "glassy",
+    "text": "Benvenuti! Qui ci si sveglia quando si vuole, ma la colazione si serve solo fino alle nove."
+   },
+   {
+    "who": "Signora Ferri",
+    "voice": "glassy",
+    "text": "In cucina bisogna che ognuno lavi i propri piatti."
+   },
+   {
+    "who": "Studente",
+    "voice": "rounded",
+    "text": "E per gli ospiti? Si possono invitare amici?"
+   },
+   {
+    "who": "Signora Ferri",
+    "voice": "glassy",
+    "text": "Certo, basta avvisarmi prima. Ma dopo mezzanotte è importante che non si faccia rumore."
+   },
+   {
+    "who": "Signora Ferri",
+    "voice": "glassy",
+    "text": "Vedrete: quando si è in tanti, ci si diverte, ma ci vuole un po' di rispetto."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Hasta qué hora se sirve el desayuno?",
+    "options": [
+     "Hasta las nueve",
+     "Hasta las diez",
+     "No hay desayuno"
+    ],
+    "answer": 0,
+    "explain": "«La colazione si serve solo fino alle nove.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué hay que hacer para invitar a amigos?",
+    "options": [
+     "Avisarla antes",
+     "Pagar un suplemento",
+     "Pedirlo por escrito"
+    ],
+    "answer": 0,
+    "explain": "«Basta avvisarmi prima.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué norma hay después de medianoche?",
+    "options": [
+     "No hacer ruido",
+     "No salir",
+     "No usar la cocina"
+    ],
+    "answer": 0,
+    "explain": "«Dopo mezzanotte è importante che non si faccia rumore.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "avvisare",
+   "rumore",
+   "rispetto"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe las normas de convivencia de tu piso o de tu clase en 6 frases con formas impersonales: ci si…, si è…, si è + participio, bisogna che…, è importante + infinitivo, basta / conviene.",
+  "min": 6
+ },
+ "summary": [
+  "ci si alza · ci si diverte (reflexivos)",
+  "si è stanchi (adjetivo en plural)",
+  "si è mangiato (verbos con avere) · si è arrivati (verbos con essere)",
+  "Sentido general: è importante + infinitivo · sujeto concreto: è importante che + congiuntivo",
+  "basta, conviene, occorre, capita"
+ ]
+}

@@ -1,0 +1,519 @@
+{
+ "id": "l-b1-trapassato",
+ "module": "b1-trapassato",
+ "level": "B1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Trapassato prossimo",
+ "it": "Il trapassato prossimo",
+ "intro": {
+  "what": "El trapassato prossimo (avevo mangiato, ero partito): el pasado anterior a otro pasado, con avere o essere y la misma concordancia que el passato prossimo.",
+  "why": "Sin él no puedes ordenar un relato: «cuando llegué, el tren ya había salido». Funciona casi igual que el pluscuamperfecto español, así que es una ganancia rápida.",
+  "prior": "Passato prossimo e imperfetto.",
+  "minutes": 45
+ },
+ "objectives": [
+  "Formar el trapassato prossimo con avere y essere",
+  "Situar una acción antes de otra en el pasado",
+  "Combinarlo con passato prossimo e imperfetto en un relato"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Forma: imperfetto di avere / essere + participio",
+   "head": [
+    "Persona",
+    "mangiare",
+    "partire"
+   ],
+   "rows": [
+    [
+     "io",
+     "avevo mangiato",
+     "ero partito/a"
+    ],
+    [
+     "tu",
+     "avevi mangiato",
+     "eri partito/a"
+    ],
+    [
+     "lui, lei",
+     "aveva mangiato",
+     "era partito/a"
+    ],
+    [
+     "noi",
+     "avevamo mangiato",
+     "eravamo partiti/e"
+    ],
+    [
+     "voi",
+     "avevate mangiato",
+     "eravate partiti/e"
+    ],
+    [
+     "loro",
+     "avevano mangiato",
+     "erano partiti/e"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Quando si usa",
+   "text": "Para una acción terminada **antes** de otra acción pasada: *Quando sono arrivato alla stazione, il treno **era** già **partito***. Para explicar la causa de algo pasado: *Non avevo fame perché **avevo** già **mangiato***. Con *mai* y *prima*: *Non **ero** mai **stata** a Roma prima del 2020*."
+  },
+  {
+   "t": "rule",
+   "title": "Ausiliare e accordo",
+   "text": "Se elige *avere* o *essere* exactamente como en el passato prossimo, y el participio concuerda igual: *Le ragazze **erano uscite***, *La lettera? L'**avevo** già **spedita***."
+  },
+  {
+   "t": "table",
+   "caption": "Tres pasados en un relato",
+   "head": [
+    "Tiempo",
+    "Función",
+    "Ejemplo"
+   ],
+   "rows": [
+    [
+     "imperfetto",
+     "el decorado",
+     "*Era tardi e pioveva.*"
+    ],
+    [
+     "passato prossimo",
+     "lo que pasa",
+     "*Sono entrato in casa…*"
+    ],
+    [
+     "trapassato prossimo",
+     "lo que ya había pasado",
+     "*…ma Anna era già andata a dormire.*"
+    ]
+   ]
+  },
+  {
+   "t": "compare",
+   "title": "Confronto con lo spagnolo",
+   "items": [
+    "Mismo uso que el pluscuamperfecto: *había comido = avevo mangiato*.",
+    "El auxiliar puede ser *essere*: *había salido = ero uscito* (no «avevo uscito»).",
+    "«Ya había» = *avevo già*: *già* va entre el auxiliar y el participio."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**In breve:** il trapassato prossimo racconta un passato più lontano di un altro passato. Si forma con l'imperfetto di *avere* o *essere* più il participio."
+  }
+ ],
+ "examples": [
+  {
+   "it": "Quando sono arrivato, il film era già cominciato.",
+   "es": "Cuando llegué, la película ya había empezado.",
+   "how": "era cominciato: anterior a «sono arrivato».",
+   "when": "Llegando tarde al cine."
+  },
+  {
+   "it": "Non avevo fame perché avevo già pranzato.",
+   "es": "No tenía hambre porque ya había comido.",
+   "how": "trapassato para la causa.",
+   "when": "Rechazando una invitación a comer."
+  },
+  {
+   "it": "Non ero mai stata in Sicilia prima di quell'estate.",
+   "es": "Nunca había estado en Sicilia antes de aquel verano.",
+   "how": "essere + stata (concordancia).",
+   "when": "Contando un viaje."
+  },
+  {
+   "it": "Mi ha restituito il libro che gli avevo prestato.",
+   "es": "Me devolvió el libro que le había prestado.",
+   "how": "prestito anterior a la devolución.",
+   "when": "Hablando de un amigo."
+  },
+  {
+   "it": "Gli studenti erano usciti prima della fine della lezione.",
+   "es": "Los estudiantes habían salido antes del final de la clase.",
+   "how": "erano usciti: concordancia en plural.",
+   "when": "En la universidad."
+  },
+  {
+   "it": "Ho riconosciuto subito la città: c'ero già stato da bambino.",
+   "es": "Reconocí enseguida la ciudad: ya había estado de niño.",
+   "how": "ci + trapassato.",
+   "when": "Volviendo a un lugar."
+  },
+  {
+   "it": "Avevamo appena finito di cenare quando è suonato il campanello.",
+   "es": "Acabábamos de terminar de cenar cuando sonó el timbre.",
+   "how": "avevamo appena finito = acabábamos de terminar.",
+   "when": "Contando una anécdota."
+  },
+  {
+   "it": "Il governo aveva promesso una riforma, ma non l'ha mai fatta.",
+   "es": "El gobierno había prometido una reforma, pero nunca la hizo.",
+   "how": "promessa anterior al resultado.",
+   "when": "Comentando la actualidad."
+  }
+ ],
+ "vocab": [
+  "pranzare",
+  "spedire",
+  "campanello",
+  "accorgersi",
+  "dimenticare",
+  "ricordare",
+  "riforma",
+  "fine",
+  "passaporto",
+  "scoprire"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Quando sono arrivata, Marco ___ (già uscire).",
+   "answer": [
+    "era già uscito"
+   ],
+   "explain": "uscire va con essere: era già uscito.",
+   "tag": "trapassato-forme",
+   "hint": "essere en imperfetto + participio."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "Non avevo fame perché ___ già mangiato.",
+   "options": [
+    "avevo",
+    "ho",
+    "ero"
+   ],
+   "answer": 0,
+   "explain": "Acción anterior: avevo mangiato.",
+   "tag": "trapassato-forme",
+   "hint": "Imperfetto de avere."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Le ragazze ___ partite la sera prima.",
+   "options": [
+    "erano",
+    "avevano",
+    "sono"
+   ],
+   "answer": 0,
+   "explain": "partire con essere; plural femenino.",
+   "tag": "trapassato-accordo",
+   "hint": "Auxiliar essere."
+  },
+  {
+   "id": "g4",
+   "type": "fill",
+   "prompt": "Prima di quel viaggio non ___ (io, vedere) il mare.",
+   "answer": [
+    "avevo visto",
+    "avevo mai visto"
+   ],
+   "explain": "Anterior al viaje: avevo visto.",
+   "tag": "trapassato-forme",
+   "hint": "Avere + visto."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "Elige el orden lógico:",
+   "options": [
+    "Quando ho acceso il telefono, avevo già ricevuto dieci messaggi.",
+    "Quando avevo acceso il telefono, ho già ricevuto dieci messaggi.",
+    "Quando accendevo il telefono, ricevevo già dieci messaggi."
+   ],
+   "answer": 0,
+   "explain": "Los mensajes llegaron antes de encender: trapassato.",
+   "tag": "trapassato-uso",
+   "hint": "¿Qué ocurrió primero?"
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Ya habían cerrado la tienda».",
+   "words": [
+    "il",
+    "già",
+    "Avevano",
+    "negozio",
+    "chiuso"
+   ],
+   "answer": [
+    "Avevano già chiuso il negozio"
+   ],
+   "explain": "già entre auxiliar y participio.",
+   "tag": "trapassato-forme",
+   "hint": "Avevano già…"
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Cuando llegamos, la fiesta ya había terminado.",
+   "answer": [
+    "Quando siamo arrivati, la festa era già finita.",
+    "Quando siamo arrivate, la festa era già finita."
+   ],
+   "explain": "finire (intransitivo) con essere: era finita.",
+   "tag": "trapassato-uso"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Mi sono accorto che ___ (io, dimenticare) le chiavi.",
+   "answer": [
+    "avevo dimenticato"
+   ],
+   "explain": "Olvido anterior al darse cuenta.",
+   "tag": "trapassato-uso"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Quando sono arrivato, il treno aveva già partito.",
+   "answer": 5,
+   "wrong": "aveva",
+   "fix": "era",
+   "explain": "partire va con essere: «era già partito».",
+   "tag": "trapassato-accordo"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Me devolvió el dinero que le había prestado:",
+   "options": [
+    "Mi ha restituito i soldi che gli avevo prestato.",
+    "Mi ha restituito i soldi che gli ho prestato prima.",
+    "Mi restituiva i soldi che gli prestavo."
+   ],
+   "answer": 0,
+   "explain": "El préstamo es anterior: avevo prestato.",
+   "tag": "trapassato-uso"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "La lettera? L'___ (io, spedire) il giorno prima.",
+   "answer": [
+    "avevo spedita",
+    "avevo già spedita"
+   ],
+   "explain": "L' = la lettera: el participio concuerda (spedita).",
+   "tag": "trapassato-accordo"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Nunca había estado en Roma.",
+   "answer": [
+    "Non ero mai stato a Roma.",
+    "Non ero mai stata a Roma."
+   ],
+   "explain": "essere + stato/stata.",
+   "tag": "trapassato-forme"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Era tarde, ___ (llover) y Anna ya se había ido:",
+   "options": [
+    "pioveva",
+    "è piovuto",
+    "era piovuto"
+   ],
+   "answer": 0,
+   "explain": "El decorado va en imperfetto.",
+   "tag": "trapassato-uso"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Avevamo appena ___ (finire) quando è arrivato il capo.",
+    "answer": [
+     "finito"
+    ],
+    "explain": "avere + finito (finire transitivo).",
+    "tag": "trapassato-forme"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Los niños ya se habían dormido:",
+    "options": [
+     "I bambini si erano già addormentati.",
+     "I bambini si avevano già addormentato.",
+     "I bambini erano già addormentato."
+    ],
+    "answer": 0,
+    "explain": "Reflexivos con essere y concordancia.",
+    "tag": "trapassato-accordo"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Descubrí que había mentido.",
+    "answer": [
+     "Ho scoperto che aveva mentito."
+    ],
+    "explain": "mentire con avere: aveva mentito.",
+    "tag": "trapassato-uso"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Non ero mai visto un film così bello.",
+    "answer": 1,
+    "wrong": "ero",
+    "fix": "avevo",
+    "explain": "vedere va con avere: «non avevo mai visto».",
+    "tag": "trapassato-accordo"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Gli ospiti ___ (andare) via prima di mezzanotte.",
+    "answer": [
+     "erano andati"
+    ],
+    "explain": "andare con essere, plural.",
+    "tag": "trapassato-accordo"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "¿Qué frase está bien?",
+    "options": [
+     "Quando ho visto Luca, era già cambiato molto.",
+     "Quando avevo visto Luca, è già cambiato molto.",
+     "Quando vedevo Luca, era già cambiato molto ieri."
+    ],
+    "answer": 0,
+    "explain": "Ver a Luca (pp) después de que cambiara (trapassato).",
+    "tag": "trapassato-uso"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Había dejado el móvil en casa».",
+    "words": [
+     "Avevo",
+     "casa",
+     "a",
+     "il",
+     "telefono",
+     "lasciato"
+    ],
+    "answer": [
+     "Avevo lasciato il telefono a casa"
+    ],
+    "explain": "avere + lasciato.",
+    "tag": "trapassato-forme"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Una giornata storta",
+  "context": "Giulia le cuenta a una amiga el mal día que tuvo antes de un examen.",
+  "lines": [
+   {
+    "who": "Giulia",
+    "voice": "airy",
+    "text": "Che giornata! Mi sono svegliata tardi perché la sera prima avevo dimenticato di mettere la sveglia."
+   },
+   {
+    "who": "Marta",
+    "voice": "buttery",
+    "text": "Oh no! E sei arrivata in tempo all'esame?"
+   },
+   {
+    "who": "Giulia",
+    "voice": "airy",
+    "text": "Macché. Quando sono arrivata, il professore aveva già distribuito i fogli."
+   },
+   {
+    "who": "Marta",
+    "voice": "buttery",
+    "text": "E ti ha fatto entrare?"
+   },
+   {
+    "who": "Giulia",
+    "voice": "airy",
+    "text": "Sì, per fortuna. E alla fine è andato bene: avevo studiato tantissimo la settimana prima."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Por qué se despertó tarde Giulia?",
+    "options": [
+     "Se había olvidado de poner el despertador",
+     "Se había acostado muy tarde",
+     "Estaba enferma"
+    ],
+    "answer": 0,
+    "explain": "«Avevo dimenticato di mettere la sveglia.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Qué había hecho ya el profesor?",
+    "options": [
+     "Había repartido las hojas",
+     "Había cerrado la puerta",
+     "Se había ido"
+    ],
+    "answer": 0,
+    "explain": "«Il professore aveva già distribuito i fogli.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Por qué le fue bien el examen?",
+    "options": [
+     "Había estudiado mucho la semana anterior",
+     "Era muy fácil",
+     "Copió a una compañera"
+    ],
+    "answer": 0,
+    "explain": "«Avevo studiato tantissimo la settimana prima.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "sveglia",
+   "macche",
+   "distribuire"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 frases sobre un día en que todo salió mal. Usa el imperfetto para el decorado, el passato prossimo para lo que pasó y al menos tres verbos en trapassato prossimo (avevo dimenticato, era già partito…).",
+  "min": 6
+ },
+ "summary": [
+  "avevo / ero + participio",
+  "Lo que ya había pasado antes de otro pasado",
+  "Mismo auxiliar y misma concordancia que el passato prossimo",
+  "già y mai entre el auxiliar y el participio"
+ ]
+}

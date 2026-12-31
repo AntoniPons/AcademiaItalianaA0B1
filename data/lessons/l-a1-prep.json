@@ -1,0 +1,517 @@
+{
+ "id": "l-a1-prep",
+ "module": "a1-prep",
+ "level": "A1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Preposiciones simples",
+ "it": "Preposizioni semplici",
+ "intro": {
+  "what": "Los usos básicos de di, a, da, in, con, su, per y tra/fra, y las tres trampas más frecuentes para hispanohablantes: a o in, el uso de da y el «desde hace».",
+  "why": "Las preposiciones son pequeñas pero aparecen en todas las frases: para decir dónde vives, cómo viajas, de dónde vienes o desde cuándo estudias.",
+  "prior": "Presente de los verbos y artículos.",
+  "minutes": 40
+ },
+ "objectives": [
+  "Elegir entre a e in con ciudades, países y medios de transporte",
+  "Usar da para la procedencia, la casa de alguien y el «desde hace»",
+  "Usar di, con, su, per y fra/tra en contextos básicos"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Usos básicos",
+   "head": [
+    "Preposición",
+    "Uso",
+    "Ejemplo"
+   ],
+   "rows": [
+    [
+     "di",
+     "posesión, origen, tema",
+     "*il libro di Marco, sono di Madrid, parlo di politica*"
+    ],
+    [
+     "a",
+     "ciudades, hora, destino",
+     "*abito a Roma, vado a casa, a piedi*"
+    ],
+    [
+     "da",
+     "procedencia, casa de alguien, desde hace",
+     "*vengo da Roma, vado da Luca, studio da un anno*"
+    ],
+    [
+     "in",
+     "países, regiones, transportes, lugares",
+     "*in Italia, in treno, in biblioteca*"
+    ],
+    [
+     "con",
+     "compañía, instrumento",
+     "*esco con Sara, pago con la carta*"
+    ],
+    [
+     "su",
+     "sobre, acerca de",
+     "*un libro su Roma*"
+    ],
+    [
+     "per",
+     "destino de un viaje, finalidad, duración",
+     "*parto per Roma, studio per l'esame, per tre ore*"
+    ],
+    [
+     "tra / fra",
+     "entre; dentro de (tiempo)",
+     "*tra Roma e Napoli, fra due giorni*"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "A o IN",
+   "text": "**a** con ciudades y pueblos: *a Milano, a Sóller*. **in** con países, regiones e islas grandes: *in Spagna, in Toscana, in Sicilia*. Transportes con **in**: *in treno, in aereo, in macchina, in bici*; pero *a piedi* y *a cavallo*."
+  },
+  {
+   "t": "rule",
+   "title": "DA: tres usos clave",
+   "text": "1) Procedencia: *vengo da Barcellona*. 2) A casa de alguien: *vado da Luca, sono da Giulia*. 3) **Desde hace**, con el verbo en presente: *Studio italiano da sei mesi* (estudio italiano desde hace seis meses)."
+  },
+  {
+   "t": "rule",
+   "title": "FRA y TRA",
+   "text": "Son lo mismo; se elige por cómo suena: *fra tre giorni*, *tra fratelli*. En el tiempo, significan «dentro de»: *Parto fra un'ora* (me voy dentro de una hora)."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "En tren = *in treno*; a pie = *a piedi*.",
+    "Origen: *sono di Madrid* (soy de Madrid) / *vengo da Madrid* (vengo de Madrid).",
+    "«Desde hace» = *da* + presente: *lavoro qui da due anni*.",
+    "Dentro de dos días = *fra (tra) due giorni*.",
+    "Hablar de algo = *parlare di*."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Vado a Firenze in treno.",
+   "es": "Voy a Florencia en tren.",
+   "how": "a + ciudad; in + transporte.",
+   "when": "Contando un viaje."
+  },
+  {
+   "it": "Abito in Spagna, a Palma.",
+   "es": "Vivo en España, en Palma.",
+   "how": "in + país; a + ciudad.",
+   "when": "Diciendo dónde vives."
+  },
+  {
+   "it": "Stasera vado da Paolo.",
+   "es": "Esta noche voy a casa de Paolo.",
+   "how": "da + persona = a casa de.",
+   "when": "Contando un plan."
+  },
+  {
+   "it": "Studio italiano da sei mesi.",
+   "es": "Estudio italiano desde hace seis meses.",
+   "how": "da + tiempo con el verbo en presente.",
+   "when": "Hablando de tu aprendizaje."
+  },
+  {
+   "it": "Questo è il libro di Giulia.",
+   "es": "Este es el libro de Giulia.",
+   "how": "di = posesión.",
+   "when": "Devolviendo algo."
+  },
+  {
+   "it": "Parto per Londra fra tre giorni.",
+   "es": "Me voy a Londres dentro de tres días.",
+   "how": "partire per + destino; fra = dentro de.",
+   "when": "Hablando de un viaje."
+  },
+  {
+   "it": "Vieni con me?",
+   "es": "¿Vienes conmigo?",
+   "how": "con + me (no «conmigo»).",
+   "when": "Invitando a alguien."
+  },
+  {
+   "it": "Vado in ufficio a piedi.",
+   "es": "Voy a la oficina a pie.",
+   "how": "in ufficio; a piedi.",
+   "when": "Hablando del trayecto al trabajo."
+  }
+ ],
+ "vocab": [
+  "treno",
+  "aereo",
+  "macchina",
+  "bicicletta",
+  "a-piedi",
+  "ufficio",
+  "viaggio",
+  "valigia",
+  "stazione",
+  "paese"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "Abito ___ Madrid.",
+   "options": [
+    "a",
+    "in",
+    "da"
+   ],
+   "answer": 0,
+   "explain": "Con ciudades: a.",
+   "tag": "prep-a-in",
+   "hint": "Ciudad."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "Lavoro ___ Germania.",
+   "options": [
+    "in",
+    "a",
+    "da"
+   ],
+   "answer": 0,
+   "explain": "Con países: in.",
+   "tag": "prep-a-in",
+   "hint": "País."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Vado all'università ___ autobus.",
+   "options": [
+    "in",
+    "a",
+    "di"
+   ],
+   "answer": 0,
+   "explain": "Medios de transporte: in autobus.",
+   "tag": "prep-a-in",
+   "hint": "Transporte."
+  },
+  {
+   "id": "g4",
+   "type": "fill",
+   "prompt": "Studio italiano ___ un anno.",
+   "answer": [
+    "da"
+   ],
+   "explain": "«Desde hace» = da + tiempo, con el verbo en presente.",
+   "tag": "prep-da",
+   "hint": "Desde hace."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "Stasera vado ___ Marta.",
+   "options": [
+    "da",
+    "a",
+    "in"
+   ],
+   "answer": 0,
+   "explain": "A casa de alguien: da + persona.",
+   "tag": "prep-da",
+   "hint": "A casa de Marta."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Me voy a Roma dentro de dos días».",
+   "words": [
+    "Roma",
+    "per",
+    "giorni",
+    "Parto",
+    "fra",
+    "due"
+   ],
+   "answer": [
+    "Parto per Roma fra due giorni"
+   ],
+   "explain": "partire per + destino; fra = dentro de.",
+   "tag": "prep-per-fra",
+   "hint": "Verbo + per + ciudad + fra + tiempo."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Voy a Italia en avión.",
+   "answer": [
+    "Vado in Italia in aereo.",
+    "Io vado in Italia in aereo."
+   ],
+   "explain": "in + país; in + transporte.",
+   "tag": "prep-a-in"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Questa borsa è ___ Anna.",
+   "answer": [
+    "di"
+   ],
+   "explain": "Posesión: di.",
+   "tag": "prep-di"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Vado a Francia in estate.",
+   "answer": 1,
+   "wrong": "a",
+   "fix": "in",
+   "explain": "Con países: in Francia.",
+   "tag": "prep-a-in"
+  },
+  {
+   "id": "a4",
+   "type": "fill",
+   "prompt": "Andiamo al mare ___ macchina.",
+   "answer": [
+    "in"
+   ],
+   "explain": "Transporte: in macchina.",
+   "tag": "prep-a-in"
+  },
+  {
+   "id": "a5",
+   "type": "mc",
+   "prompt": "Vivo en Roma desde hace tres años:",
+   "options": [
+    "Abito a Roma da tre anni.",
+    "Abito a Roma per tre anni.",
+    "Abito in Roma da tre anni."
+   ],
+   "answer": 0,
+   "explain": "a + ciudad; desde hace = da + presente.",
+   "tag": "prep-da"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Voy a pie.",
+   "answer": [
+    "Vado a piedi.",
+    "Io vado a piedi."
+   ],
+   "explain": "A pie = a piedi.",
+   "tag": "prep-a-in"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Hablamos de política:",
+   "options": [
+    "Parliamo di politica.",
+    "Parliamo da politica.",
+    "Parliamo su politica."
+   ],
+   "answer": 0,
+   "explain": "parlare di = hablar de.",
+   "tag": "prep-di"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "mc",
+    "prompt": "Vengo ___ Barcellona.",
+    "options": [
+     "da",
+     "in",
+     "a"
+    ],
+    "answer": 0,
+    "explain": "Procedencia con venire: da.",
+    "tag": "prep-da"
+   },
+   {
+    "id": "c2",
+    "type": "fill",
+    "prompt": "Il treno parte ___ Milano alle otto (va hacia Milán).",
+    "answer": [
+     "per"
+    ],
+    "explain": "partire per = salir hacia (partire da = salir desde).",
+    "tag": "prep-per-fra"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Estudio en la biblioteca con Marco.",
+    "answer": [
+     "Studio in biblioteca con Marco.",
+     "Io studio in biblioteca con Marco."
+    ],
+    "explain": "in biblioteca (sin artículo); con.",
+    "tag": "prep-a-in"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Abito in Napoli da due anni.",
+    "answer": 1,
+    "wrong": "in",
+    "fix": "a",
+    "explain": "Con ciudades: a Napoli.",
+    "tag": "prep-a-in"
+   },
+   {
+    "id": "c5",
+    "type": "mc",
+    "prompt": "Dentro de una hora:",
+    "options": [
+     "fra un'ora",
+     "da un'ora",
+     "per un'ora"
+    ],
+    "answer": 0,
+    "explain": "Dentro de = fra (o tra).",
+    "tag": "prep-per-fra"
+   },
+   {
+    "id": "c6",
+    "type": "fill",
+    "prompt": "Questa è la macchina ___ mio padre.",
+    "answer": [
+     "di"
+    ],
+    "explain": "Posesión: di.",
+    "tag": "prep-di"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «Voy a casa de mi abuela».",
+    "words": [
+     "nonna",
+     "mia",
+     "Vado",
+     "da"
+    ],
+    "answer": [
+     "Vado da mia nonna"
+    ],
+    "explain": "A casa de alguien: da + persona.",
+    "tag": "prep-da"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Alla stazione",
+  "context": "En la estación de Bolonia, un viajero pide información en la taquilla.",
+  "lines": [
+   {
+    "who": "Viaggiatore",
+    "voice": "rounded",
+    "text": "Scusi, a che ora parte il treno per Firenze?"
+   },
+   {
+    "who": "Impiegata",
+    "voice": "glassy",
+    "text": "Ce n'è uno fra venti minuti, dal binario cinque."
+   },
+   {
+    "who": "Viaggiatore",
+    "voice": "rounded",
+    "text": "Perfetto. E quanto ci vuole da Bologna a Firenze?"
+   },
+   {
+    "who": "Impiegata",
+    "voice": "glassy",
+    "text": "Con il Frecciarossa, circa quaranta minuti."
+   },
+   {
+    "who": "Viaggiatore",
+    "voice": "rounded",
+    "text": "Posso pagare con la carta?"
+   },
+   {
+    "who": "Impiegata",
+    "voice": "glassy",
+    "text": "Certo. Andata e ritorno?"
+   },
+   {
+    "who": "Viaggiatore",
+    "voice": "rounded",
+    "text": "No, solo andata, grazie."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Cuándo sale el tren?",
+    "options": [
+     "Dentro de veinte minutos",
+     "A las cinco",
+     "Dentro de cuarenta minutos"
+    ],
+    "answer": 0,
+    "explain": "«Ce n'è uno fra venti minuti.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Cuánto dura el viaje?",
+    "options": [
+     "Unos cuarenta minutos",
+     "Veinte minutos",
+     "Una hora y media"
+    ],
+    "answer": 0,
+    "explain": "«Circa quaranta minuti.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué billete compra?",
+    "options": [
+     "Solo ida",
+     "Ida y vuelta",
+     "Ninguno"
+    ],
+    "answer": 0,
+    "explain": "«Solo andata, grazie.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "binario",
+   "andata-ritorno",
+   "biglietto"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 5 frases sobre ti con preposiciones: dónde vives (ciudad y país), cómo vas a clase o al trabajo, desde cuándo estudias italiano y a casa de quién vas el fin de semana.",
+  "min": 5
+ },
+ "summary": [
+  "a + ciudad · in + país, región y transporte · a piedi",
+  "da: procedencia, a casa de alguien, desde hace (+ presente)",
+  "di: posesión, origen, tema (parlare di)",
+  "per: destino de un viaje, finalidad · fra/tra: dentro de"
+ ]
+}

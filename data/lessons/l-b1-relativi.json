@@ -1,0 +1,503 @@
+{
+ "id": "l-b1-relativi",
+ "module": "b1-relativi",
+ "level": "B1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Pronombres relativos",
+ "it": "I pronomi relativi",
+ "intro": {
+  "what": "Los relativos che, cui (con preposición), il quale / la quale, il cui (cuyo), chi (quien) y quello che / ciò che (lo que), con dove como alternativa a in cui.",
+  "why": "Permiten hacer frases largas y precisas, imprescindibles para escribir y argumentar. El error clásico es poner «che» detrás de una preposición.",
+  "prior": "Preposiciones articuladas.",
+  "minutes": 45
+ },
+ "objectives": [
+  "Usar che como sujeto y complemento directo",
+  "Usar cui tras preposición y il cui como «cuyo»",
+  "Usar il quale en registro formal o para evitar ambigüedad",
+  "Usar chi y quello che / ciò che"
+ ],
+ "theory": [
+  {
+   "t": "rule",
+   "title": "CHE",
+   "text": "Sujeto o complemento directo, invariable: *Il ragazzo **che** parla è mio fratello* (sujeto). *Il libro **che** leggo è di Calvino* (directo). Nunca va detrás de preposición."
+  },
+  {
+   "t": "rule",
+   "title": "CUI",
+   "text": "Detrás de preposición: *La città **in cui** vivo*, *Il collega **con cui** lavoro*, *L'amico **di cui** ti ho parlato*, *La ragione **per cui** sono qui*. Con *a*, en estilo formal se puede omitir la preposición: *la persona (a) cui ho scritto*."
+  },
+  {
+   "t": "rule",
+   "title": "IL QUALE",
+   "text": "*Il quale, la quale, i quali, le quali* sustituyen a *che* o a *cui* en registro formal o para evitar ambigüedad, porque marcan género y número: *Ho parlato con la sorella di Marco, **la quale** vive a Parigi* (la hermana, no Marco). Con preposición se articula: *del quale, alla quale, nei quali*."
+  },
+  {
+   "t": "rule",
+   "title": "IL CUI = cuyo",
+   "text": "*Il cui, la cui, i cui, le cui* concuerdan con lo poseído, no con el poseedor: *Lo scrittore **il cui** libro ho letto*, *L'azienda **i cui** dipendenti scioperano*."
+  },
+  {
+   "t": "table",
+   "caption": "Altri relativi",
+   "head": [
+    "Relativo",
+    "Significado",
+    "Ejemplo"
+   ],
+   "rows": [
+    [
+     "chi",
+     "quien, el que (persona indefinida)",
+     "*Chi studia, impara.*"
+    ],
+    [
+     "quello che / ciò che",
+     "lo que",
+     "*Quello che dici è vero.*"
+    ],
+    [
+     "dove",
+     "donde (= in cui)",
+     "*La casa dove sono nato.*"
+    ],
+    [
+     "tutto quello che",
+     "todo lo que",
+     "*Ti dirò tutto quello che so.*"
+    ]
+   ]
+  },
+  {
+   "t": "compare",
+   "title": "Confronto con lo spagnolo",
+   "items": [
+    "La persona con la que hablo = *la persona **con cui** parlo* (nunca «con che»).",
+    "Lo que = *quello che / ciò che* (no «lo che»).",
+    "Cuyo = *il cui*: *l'autore il cui romanzo…*",
+    "El que estudia = *chi studia* (verbo en singular)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**In breve:** *che* per soggetto e oggetto; *cui* dopo una preposizione; *il quale* nello stile formale; *il cui* per il possesso; *chi* e *quello che* senza antecedente."
+  }
+ ],
+ "examples": [
+  {
+   "it": "Il professore che insegna economia è napoletano.",
+   "es": "El profesor que enseña economía es napolitano.",
+   "how": "che sujeto.",
+   "when": "Hablando de la universidad."
+  },
+  {
+   "it": "Il film che abbiamo visto ieri era bellissimo.",
+   "es": "La película que vimos ayer era preciosa.",
+   "how": "che complemento directo.",
+   "when": "Comentando una película."
+  },
+  {
+   "it": "La città in cui vivo è piccola ma vivace.",
+   "es": "La ciudad en la que vivo es pequeña pero animada.",
+   "how": "in cui.",
+   "when": "Presentando tu ciudad."
+  },
+  {
+   "it": "Questo è il collega di cui ti ho parlato.",
+   "es": "Este es el compañero del que te hablé.",
+   "how": "di cui (parlare di).",
+   "when": "Presentando a alguien."
+  },
+  {
+   "it": "Non capisco il motivo per cui hai cambiato idea.",
+   "es": "No entiendo el motivo por el que has cambiado de idea.",
+   "how": "per cui.",
+   "when": "En una discusión."
+  },
+  {
+   "it": "È un autore il cui ultimo romanzo ha vinto un premio.",
+   "es": "Es un autor cuya última novela ha ganado un premio.",
+   "how": "il cui = cuyo.",
+   "when": "Hablando de libros."
+  },
+  {
+   "it": "Chi trova un amico trova un tesoro.",
+   "es": "Quien encuentra un amigo encuentra un tesoro.",
+   "how": "chi + verbo singular.",
+   "when": "Refrán."
+  },
+  {
+   "it": "Quello che mi preoccupa è il debito pubblico.",
+   "es": "Lo que me preocupa es la deuda pública.",
+   "how": "quello che = lo que.",
+   "when": "Debate sobre economía."
+  }
+ ],
+ "vocab": [
+  "motivo",
+  "premio",
+  "autore",
+  "debito-pubblico",
+  "preoccupare",
+  "cio",
+  "insegnare",
+  "scrittore",
+  "quartiere",
+  "ecco-perche"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "Il ragazzo ___ parla con Anna è mio cugino.",
+   "options": [
+    "che",
+    "cui",
+    "il cui"
+   ],
+   "answer": 0,
+   "explain": "Sujeto → che.",
+   "tag": "relativi-che-cui",
+   "hint": "Sujeto."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "La casa in ___ abito è vecchia.",
+   "options": [
+    "cui",
+    "che",
+    "quale"
+   ],
+   "answer": 0,
+   "explain": "Tras preposición → cui.",
+   "tag": "relativi-che-cui",
+   "hint": "Tras preposición."
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "Questo è il libro di ___ ti ho parlato.",
+   "answer": [
+    "cui"
+   ],
+   "explain": "parlare di + cui.",
+   "tag": "relativi-che-cui",
+   "hint": "Tras di."
+  },
+  {
+   "id": "g4",
+   "type": "fill",
+   "prompt": "___ studia, impara.",
+   "answer": [
+    "Chi"
+   ],
+   "explain": "Persona indefinida → chi.",
+   "tag": "relativi-chi-quello",
+   "hint": "Quien."
+  },
+  {
+   "id": "g5",
+   "type": "mc",
+   "prompt": "Lo que dices es verdad:",
+   "options": [
+    "Quello che dici è vero.",
+    "Lo che dici è vero.",
+    "Che dici è vero."
+   ],
+   "answer": 0,
+   "explain": "Lo que = quello che / ciò che.",
+   "tag": "relativi-chi-quello",
+   "hint": "lo que = …"
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «El amigo con el que viajo es italiano».",
+   "words": [
+    "è",
+    "L'amico",
+    "cui",
+    "con",
+    "italiano",
+    "viaggio"
+   ],
+   "answer": [
+    "L'amico con cui viaggio è italiano"
+   ],
+   "explain": "con cui.",
+   "tag": "relativi-che-cui",
+   "hint": "L'amico…"
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "La ciudad en la que nací es pequeña.",
+   "answer": [
+    "La città in cui sono nato è piccola.",
+    "La città in cui sono nata è piccola.",
+    "La città dove sono nato è piccola.",
+    "La città dove sono nata è piccola.",
+    "La città nella quale sono nato è piccola.",
+    "La città nella quale sono nata è piccola."
+   ],
+   "explain": "in cui / dove / nella quale.",
+   "tag": "relativi-che-cui"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "L'azienda ___ dipendenti scioperano è in crisi (cuyos).",
+   "answer": [
+    "i cui"
+   ],
+   "explain": "Cuyos: i cui (concuerda con dipendenti).",
+   "tag": "relativi-il-cui"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "La ragazza con che esco è spagnola.",
+   "answer": 3,
+   "wrong": "che",
+   "fix": "cui",
+   "explain": "Tras preposición, cui: «con cui esco».",
+   "tag": "relativi-che-cui"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Hablé con la hermana de Marco, la cual vive en París:",
+   "options": [
+    "Ho parlato con la sorella di Marco, la quale vive a Parigi.",
+    "Ho parlato con la sorella di Marco, il quale vive a Parigi.",
+    "Ho parlato con la sorella di Marco, cui vive a Parigi."
+   ],
+   "answer": 0,
+   "explain": "la quale aclara que se refiere a la hermana.",
+   "tag": "relativi-il-quale"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Ti dirò tutto ___ che so.",
+   "answer": [
+    "quello"
+   ],
+   "explain": "tutto quello che = todo lo que.",
+   "tag": "relativi-chi-quello"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "No sé el motivo por el que se ha ido.",
+   "answer": [
+    "Non so il motivo per cui se n'è andato.",
+    "Non so il motivo per cui è andato via.",
+    "Non so il motivo per cui se n'è andata.",
+    "Non so il motivo per cui è andata via."
+   ],
+   "explain": "per cui.",
+   "tag": "relativi-che-cui"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Es un escritor cuya novela he leído:",
+   "options": [
+    "È uno scrittore il cui romanzo ho letto.",
+    "È uno scrittore che romanzo ho letto.",
+    "È uno scrittore cui il romanzo ho letto."
+   ],
+   "answer": 0,
+   "explain": "Cuyo = il cui.",
+   "tag": "relativi-il-cui"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Il quartiere ___ abito è molto tranquillo (donde).",
+    "answer": [
+     "dove",
+     "in cui"
+    ],
+    "explain": "dove = in cui.",
+    "tag": "relativi-che-cui"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Los alumnos a los que enseño son muy buenos:",
+    "options": [
+     "Gli studenti a cui insegno sono bravissimi.",
+     "Gli studenti che insegno sono bravissimi.",
+     "Gli studenti a che insegno sono bravissimi."
+    ],
+    "answer": 0,
+    "explain": "insegnare a + cui.",
+    "tag": "relativi-che-cui"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Quien llega tarde no entra.",
+    "answer": [
+     "Chi arriva tardi non entra.",
+     "Chi arriva in ritardo non entra."
+    ],
+    "explain": "chi + verbo singular.",
+    "tag": "relativi-chi-quello"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Chi vuole partecipare devono iscriversi.",
+    "answer": 3,
+    "wrong": "devono",
+    "fix": "deve",
+    "explain": "Chi lleva el verbo en singular: «Chi vuole partecipare deve iscriversi».",
+    "tag": "relativi-chi-quello"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "È la persona alla ___ ho chiesto aiuto.",
+    "answer": [
+     "quale"
+    ],
+    "explain": "alla quale = a cui (formal).",
+    "tag": "relativi-il-quale"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Lo que me preocupa es el paro:",
+    "options": [
+     "Ciò che mi preoccupa è la disoccupazione.",
+     "Il che mi preoccupa è la disoccupazione.",
+     "Che mi preoccupa è la disoccupazione."
+    ],
+    "answer": 0,
+    "explain": "ciò che = lo que.",
+    "tag": "relativi-chi-quello"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «La película que vimos era bonita».",
+    "words": [
+     "bello",
+     "era",
+     "film",
+     "che",
+     "abbiamo",
+     "Il",
+     "visto"
+    ],
+    "answer": [
+     "Il film che abbiamo visto era bello"
+    ],
+    "explain": "che complemento directo.",
+    "tag": "relativi-che-cui"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Una guida a Firenze",
+  "context": "Una guía turística presenta un barrio de Florencia a un grupo.",
+  "lines": [
+   {
+    "who": "Guida",
+    "voice": "buttery",
+    "text": "Questo è l'Oltrarno, il quartiere in cui vivevano gli artigiani della città."
+   },
+   {
+    "who": "Guida",
+    "voice": "buttery",
+    "text": "La chiesa che vedete a destra è Santo Spirito, il cui progetto è di Brunelleschi."
+   },
+   {
+    "who": "Turista",
+    "voice": "airy",
+    "text": "È lo stesso architetto di cui ci ha parlato stamattina?"
+   },
+   {
+    "who": "Guida",
+    "voice": "buttery",
+    "text": "Esatto, quello che ha costruito la cupola del Duomo. Chi vuole, può entrare: abbiamo un quarto d'ora."
+   },
+   {
+    "who": "Guida",
+    "voice": "buttery",
+    "text": "E quello che vi consiglio dopo è un gelato nella piazza qui davanti!"
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Quién vivía en el Oltrarno?",
+    "options": [
+     "Los artesanos",
+     "Los nobles",
+     "Los estudiantes"
+    ],
+    "answer": 0,
+    "explain": "«Il quartiere in cui vivevano gli artigiani.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿De quién es el proyecto de Santo Spirito?",
+    "options": [
+     "De Brunelleschi",
+     "De Miguel Ángel",
+     "De Giotto"
+    ],
+    "answer": 0,
+    "explain": "«Il cui progetto è di Brunelleschi.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Cuánto tiempo tienen para entrar en la iglesia?",
+    "options": [
+     "Un cuarto de hora",
+     "Una hora",
+     "No se puede entrar"
+    ],
+    "answer": 0,
+    "explain": "«Chi vuole, può entrare: abbiamo un quarto d'ora.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "artigiano",
+   "cupola",
+   "gratuito"
+  ]
+ },
+ "production": {
+  "prompt": "Describe tu ciudad o tu barrio en 6 frases usando che, in cui / dove, di cui, il cui, chi y quello che.",
+  "min": 6
+ },
+ "summary": [
+  "che: sujeto y directo · cui: tras preposición (in cui, di cui, con cui)",
+  "il quale / la quale: formal o para evitar ambigüedad",
+  "il cui = cuyo (concuerda con lo poseído)",
+  "chi = quien (singular) · quello che / ciò che = lo que"
+ ]
+}

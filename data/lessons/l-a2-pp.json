@@ -1,0 +1,568 @@
+{
+ "id": "l-a2-pp",
+ "module": "a2-pp",
+ "level": "A2",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Passato prossimo con AVERE",
+ "it": "Passato prossimo con avere",
+ "intro": {
+  "what": "Cómo se forma el passato prossimo con el auxiliar avere, los participios regulares e irregulares más frecuentes y los marcadores temporales (ieri, fa, già, non… ancora).",
+  "why": "Es el tiempo que usan los italianos para contar casi todo lo que ha pasado, también «ayer» o «el año pasado», donde el español usa el indefinido.",
+  "prior": "Presente regular e irregular; avere.",
+  "minutes": 45
+ },
+ "objectives": [
+  "Formar el passato prossimo con avere y participios regulares",
+  "Usar los participios irregulares más frecuentes (fatto, detto, visto, preso, letto, scritto…)",
+  "Colocar già, appena, mai y non… ancora",
+  "Contar hechos pasados con ieri, l'anno scorso, tre giorni fa"
+ ],
+ "theory": [
+  {
+   "t": "rule",
+   "title": "Avere + participio",
+   "text": "Presente de **avere** + **participio**: *ho mangiato* (he comido / comí). El participio regular se forma así: **-are → -ato** (*parlato*), **-ere → -uto** (*venduto*), **-ire → -ito** (*dormito*). Con avere, el participio no cambia: *Anna ha mangiato*."
+  },
+  {
+   "t": "table",
+   "caption": "Passato prossimo con AVERE",
+   "head": [
+    "Pronombre",
+    "parlare",
+    "vendere",
+    "finire"
+   ],
+   "rows": [
+    [
+     "io",
+     "ho parlato",
+     "ho venduto",
+     "ho finito"
+    ],
+    [
+     "tu",
+     "hai parlato",
+     "hai venduto",
+     "hai finito"
+    ],
+    [
+     "lui, lei, Lei",
+     "ha parlato",
+     "ha venduto",
+     "ha finito"
+    ],
+    [
+     "noi",
+     "abbiamo parlato",
+     "abbiamo venduto",
+     "abbiamo finito"
+    ],
+    [
+     "voi",
+     "avete parlato",
+     "avete venduto",
+     "avete finito"
+    ],
+    [
+     "loro",
+     "hanno parlato",
+     "hanno venduto",
+     "hanno finito"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "caption": "Participios irregulares frecuentes",
+   "head": [
+    "Infinitivo",
+    "Participio",
+    "Ejemplo"
+   ],
+   "rows": [
+    [
+     "fare",
+     "fatto",
+     "*Che cosa hai fatto?*"
+    ],
+    [
+     "dire",
+     "detto",
+     "*Ho detto di sì.*"
+    ],
+    [
+     "vedere",
+     "visto",
+     "*Abbiamo visto un film.*"
+    ],
+    [
+     "prendere",
+     "preso",
+     "*Ho preso il treno.*"
+    ],
+    [
+     "leggere",
+     "letto",
+     "*Hai letto il libro?*"
+    ],
+    [
+     "scrivere",
+     "scritto",
+     "*Ho scritto un'email.*"
+    ],
+    [
+     "mettere",
+     "messo",
+     "*Dove hai messo le chiavi?*"
+    ],
+    [
+     "aprire / chiudere",
+     "aperto / chiuso",
+     "*Ho chiuso la porta.*"
+    ],
+    [
+     "chiedere / rispondere",
+     "chiesto / risposto",
+     "*Ho chiesto e lui ha risposto.*"
+    ],
+    [
+     "bere / perdere",
+     "bevuto / perso",
+     "*Ho perso il treno.*"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Ayer = passato prossimo",
+   "text": "En el italiano hablado se usa el passato prossimo incluso para hechos terminados en un momento concreto: *Ieri ho visto Marco* (ayer vi a Marco), *L'anno scorso ho lavorato a Ibiza*. El passato remoto (*vidi, lavorai*) es sobre todo literario o regional."
+  },
+  {
+   "t": "rule",
+   "title": "Già, appena, mai, non… ancora",
+   "text": "Van entre el auxiliar y el participio: *Ho già mangiato* (ya he comido), *Ho appena finito* (acabo de terminar), *Hai mai letto Calvino?*, *Non ho ancora finito* (todavía no he terminado)."
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "Ayer comí pizza = *Ieri ho mangiato la pizza*.",
+    "Hace dos días = *due giorni fa* («fa» va detrás).",
+    "Acabo de llegar = *Sono appena arrivato* / acabo de comer = *Ho appena mangiato*.",
+    "Ver a alguien, sin «a»: *Ho visto Luca*."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Ieri sera ho visto un film bellissimo.",
+   "es": "Anoche vi una película preciosa.",
+   "how": "vedere → visto; ieri sera = anoche.",
+   "when": "Contando lo que hiciste."
+  },
+  {
+   "it": "Hai già mangiato? — No, non ho ancora mangiato.",
+   "es": "¿Ya has comido? — No, todavía no he comido.",
+   "how": "già / non… ancora entre auxiliar y participio.",
+   "when": "Antes de proponer comer juntos."
+  },
+  {
+   "it": "Abbiamo fatto una passeggiata in centro.",
+   "es": "Dimos un paseo por el centro.",
+   "how": "fare → fatto.",
+   "when": "Contando la tarde."
+  },
+  {
+   "it": "Che cosa hai detto? Non ho sentito.",
+   "es": "¿Qué has dicho? No te he oído.",
+   "how": "dire → detto; sentire = oír.",
+   "when": "Cuando no oyes bien."
+  },
+  {
+   "it": "L'anno scorso ho lavorato in un hotel a Ibiza.",
+   "es": "El año pasado trabajé en un hotel en Ibiza.",
+   "how": "l'anno scorso + passato prossimo.",
+   "when": "Hablando de experiencia laboral."
+  },
+  {
+   "it": "Avete letto il giornale stamattina?",
+   "es": "¿Habéis leído el periódico esta mañana?",
+   "how": "leggere → letto.",
+   "when": "Comentando una noticia."
+  },
+  {
+   "it": "Due giorni fa ho perso il portafoglio.",
+   "es": "Hace dos días perdí la cartera.",
+   "how": "perdere → perso; due giorni fa.",
+   "when": "Contando un problema."
+  },
+  {
+   "it": "Ho scritto un'email alla professoressa.",
+   "es": "He escrito un correo a la profesora.",
+   "how": "scrivere → scritto.",
+   "when": "En la universidad."
+  }
+ ],
+ "vocab": [
+  "ieri",
+  "scorso",
+  "gia",
+  "appena",
+  "stamattina",
+  "passeggiata",
+  "vedere",
+  "mettere",
+  "chiedere",
+  "rispondere",
+  "perdere"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Ieri io ___ (mangiare) una pizza.",
+   "answer": [
+    "ho mangiato"
+   ],
+   "explain": "avere + participio en -ato.",
+   "tag": "pp-avere",
+   "hint": "ho + participio."
+  },
+  {
+   "id": "g2",
+   "type": "fill",
+   "prompt": "Tu ___ (vendere) la bici?",
+   "answer": [
+    "hai venduto"
+   ],
+   "explain": "-ere → -uto: venduto.",
+   "tag": "pp-avere",
+   "hint": "-ere → -uto."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Noi ___ tutto il giorno.",
+   "options": [
+    "abbiamo dormito",
+    "siamo dormito",
+    "abbiamo dormuto"
+   ],
+   "answer": 0,
+   "explain": "dormire → dormito, con avere.",
+   "tag": "pp-avere",
+   "hint": "-ire → -ito."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "Lui ___ un libro.",
+   "options": [
+    "ha letto",
+    "ha leggiuto",
+    "ha leggito"
+   ],
+   "answer": 0,
+   "explain": "leggere → letto (irregular).",
+   "tag": "pp-irregolari",
+   "hint": "Participio irregular."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "Loro ___ (fare) la spesa.",
+   "answer": [
+    "hanno fatto"
+   ],
+   "explain": "fare → fatto.",
+   "tag": "pp-irregolari",
+   "hint": "fare → fatto."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «Todavía no he terminado».",
+   "words": [
+    "finito",
+    "ancora",
+    "ho",
+    "Non"
+   ],
+   "answer": [
+    "Non ho ancora finito"
+   ],
+   "explain": "non + auxiliar + ancora + participio.",
+   "tag": "pp-gia-ancora",
+   "hint": "ancora va entre auxiliar y participio."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "Ayer vi a Marco.",
+   "answer": [
+    "Ieri ho visto Marco.",
+    "Ho visto Marco ieri.",
+    "Ieri io ho visto Marco."
+   ],
+   "explain": "Con «ieri», passato prossimo; ver a alguien, sin «a».",
+   "tag": "pp-uso"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Voi ___ (prendere) il treno?",
+   "answer": [
+    "avete preso"
+   ],
+   "explain": "prendere → preso.",
+   "tag": "pp-irregolari"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Ho scrivuto una lettera.",
+   "answer": 1,
+   "wrong": "scrivuto",
+   "fix": "scritto",
+   "explain": "scrivere → scritto.",
+   "tag": "pp-irregolari"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Hace tres días:",
+   "options": [
+    "tre giorni fa",
+    "fa tre giorni",
+    "da tre giorni"
+   ],
+   "answer": 0,
+   "explain": "«Fa» va detrás: tre giorni fa. «Da tre giorni» = desde hace tres días.",
+   "tag": "pp-uso"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Hai ___ (ya) mangiato?",
+   "answer": [
+    "già"
+   ],
+   "explain": "Ya = già, entre auxiliar y participio.",
+   "tag": "pp-gia-ancora"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "¿Qué has dicho?",
+   "answer": [
+    "Che cosa hai detto?",
+    "Cosa hai detto?",
+    "Che hai detto?"
+   ],
+   "explain": "dire → detto.",
+   "tag": "pp-irregolari"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "La semana pasada trabajé mucho:",
+   "options": [
+    "La settimana scorsa ho lavorato molto.",
+    "La settimana scorsa ho lavorata molto.",
+    "La settimana scorsa lavorato molto."
+   ],
+   "answer": 0,
+   "explain": "Con avere, el participio no cambia; hace falta el auxiliar.",
+   "tag": "pp-avere"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Noi ___ (vedere) quel film due volte.",
+    "answer": [
+     "abbiamo visto"
+    ],
+    "explain": "vedere → visto.",
+    "tag": "pp-irregolari"
+   },
+   {
+    "id": "c2",
+    "type": "fill",
+    "prompt": "Lei ___ (aprire) la finestra.",
+    "answer": [
+     "ha aperto"
+    ],
+    "explain": "aprire → aperto.",
+    "tag": "pp-irregolari"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "El año pasado estudié en Bolonia.",
+    "answer": [
+     "L'anno scorso ho studiato a Bologna.",
+     "Ho studiato a Bologna l'anno scorso."
+    ],
+    "explain": "l'anno scorso + passato prossimo.",
+    "tag": "pp-uso"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Ieri ho bevato troppo caffè.",
+    "answer": 2,
+    "wrong": "bevato",
+    "fix": "bevuto",
+    "explain": "bere → bevuto.",
+    "tag": "pp-irregolari"
+   },
+   {
+    "id": "c5",
+    "type": "mc",
+    "prompt": "Ya he comido:",
+    "options": [
+     "Ho già mangiato.",
+     "Ho mangiato già.",
+     "Già ho mangiato."
+    ],
+    "answer": 0,
+    "explain": "«Già» va entre el auxiliar y el participio.",
+    "tag": "pp-gia-ancora"
+   },
+   {
+    "id": "c6",
+    "type": "fill",
+    "prompt": "Loro ___ (chiedere) informazioni.",
+    "answer": [
+     "hanno chiesto"
+    ],
+    "explain": "chiedere → chiesto.",
+    "tag": "pp-irregolari"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «¿Habéis visto mis llaves?».",
+    "words": [
+     "chiavi?",
+     "le",
+     "mie",
+     "visto",
+     "Avete"
+    ],
+    "answer": [
+     "Avete visto le mie chiavi?"
+    ],
+    "explain": "avete + visto; le mie chiavi.",
+    "tag": "pp-irregolari"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Com'è andato il weekend?",
+  "context": "Lunes por la mañana en la oficina: dos compañeros hablan del fin de semana.",
+  "lines": [
+   {
+    "who": "Luca",
+    "voice": "rounded",
+    "text": "Ciao Marta! Che cosa hai fatto nel fine settimana?"
+   },
+   {
+    "who": "Marta",
+    "voice": "airy",
+    "text": "Sabato ho visitato Ferrara in bicicletta con mio fratello. E tu?"
+   },
+   {
+    "who": "Luca",
+    "voice": "rounded",
+    "text": "Io ho lavorato tutto sabato, ma domenica ho dormito fino a mezzogiorno!"
+   },
+   {
+    "who": "Marta",
+    "voice": "airy",
+    "text": "Beato te! E la sera?"
+   },
+   {
+    "who": "Luca",
+    "voice": "rounded",
+    "text": "Ho guardato un film con la mia ragazza."
+   },
+   {
+    "who": "Marta",
+    "voice": "airy",
+    "text": "Quale film?"
+   },
+   {
+    "who": "Luca",
+    "voice": "rounded",
+    "text": "Un vecchio film di Fellini: bellissimo!"
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Qué hizo Marta el sábado?",
+    "options": [
+     "Visitó Ferrara en bicicleta",
+     "Trabajó",
+     "Durmió hasta tarde"
+    ],
+    "answer": 0,
+    "explain": "«Sabato ho visitato Ferrara in bicicletta.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Hasta qué hora durmió Luca el domingo?",
+    "options": [
+     "Hasta mediodía",
+     "Hasta las diez",
+     "No durmió"
+    ],
+    "answer": 0,
+    "explain": "«Domenica ho dormito fino a mezzogiorno.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué vio Luca?",
+    "options": [
+     "Una película antigua de Fellini",
+     "Un partido",
+     "Una serie"
+    ],
+    "answer": 0,
+    "explain": "«Un vecchio film di Fellini.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "visitare",
+   "beato-te",
+   "ragazza"
+  ]
+ },
+ "production": {
+  "prompt": "Cuenta en 6 frases qué hiciste el fin de semana pasado usando solo verbos que se conjugan con avere (fare, vedere, mangiare, leggere…).",
+  "min": 6
+ },
+ "summary": [
+  "ho, hai, ha, abbiamo, avete, hanno + participio",
+  "-ato, -uto, -ito · fatto, detto, visto, preso, letto, scritto, messo",
+  "Ieri, l'anno scorso, due giorni fa + passato prossimo",
+  "Ho già / appena / non ho ancora + participio"
+ ]
+}

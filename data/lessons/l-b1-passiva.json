@@ -1,0 +1,454 @@
+{
+ "id": "l-b1-passiva",
+ "module": "b1-passiva",
+ "level": "B1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Voz pasiva",
+ "it": "La forma passiva",
+ "intro": {
+  "what": "La pasiva con essere (è stato scritto), con venire (viene prodotto), con andare con valor de obligación (va compilato) y el si passivante (si vendono case), con el complemento agente da.",
+  "why": "La prensa, los textos académicos y los documentos oficiales la usan constantemente. Además, venire y andare + participio no existen en español y conviene reconocerlos.",
+  "prior": "Passato prossimo y pronombres relativos.",
+  "minutes": 45
+ },
+ "objectives": [
+  "Transformar frases activas en pasivas con essere",
+  "Usar venire + participio en los tiempos simples",
+  "Entender andare + participio como obligación",
+  "Usar el si passivante"
+ ],
+ "theory": [
+  {
+   "t": "rule",
+   "title": "ESSERE + participio",
+   "text": "Se conjuga *essere* en el tiempo de la activa y el participio concuerda con el sujeto: *Calvino ha scritto il libro* → *Il libro **è stato scritto** da Calvino*. *La legge **sarà approvata** a marzo*. El agente va con **da** (articulada si hace falta): *dal governo, dagli studenti*."
+  },
+  {
+   "t": "rule",
+   "title": "VENIRE + participio",
+   "text": "Solo en tiempos simples (presente, imperfetto, futuro…), y subraya la acción: *Il pane **viene fatto** ogni mattina*. *Le lettere **venivano spedite** il lunedì*. En los tiempos compuestos se usa *essere*: *è stato fatto* (nunca «è venuto fatto»)."
+  },
+  {
+   "t": "rule",
+   "title": "ANDARE + participio = obligación",
+   "text": "Equivale a *deve essere*: *Il modulo **va compilato** in stampatello* (debe rellenarse). *Questi documenti **vanno firmati***. Ojo: *andare perso / distrutto* significa «perderse / destruirse»."
+  },
+  {
+   "t": "rule",
+   "title": "SI passivante",
+   "text": "Con verbos transitivos sin agente: *Si vende casa* → *Si vendono case*. El verbo concuerda con el sustantivo. En tiempos compuestos va con *essere*: ***Si sono vendute** molte copie*."
+  },
+  {
+   "t": "compare",
+   "title": "Confronto con lo spagnolo",
+   "items": [
+    "Fue escrito por = *è stato scritto da* (no «per»).",
+    "Se venden pisos = *si vendono appartamenti* (igual que el español).",
+    "Debe rellenarse = *va compilato* (estructura sin equivalente directo).",
+    "El italiano usa más la pasiva con essere que el español, sobre todo en la prensa."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**In breve:** passivo con *essere* (tutti i tempi), con *venire* (solo tempi semplici), con *andare* (obbligo: *va fatto*) e *si* passivante (*si vendono case*). L'agente si introduce con *da*."
+  }
+ ],
+ "examples": [
+  {
+   "it": "Il Colosseo è stato costruito nel primo secolo.",
+   "es": "El Coliseo fue construido en el siglo I.",
+   "how": "essere + participio, tiempo compuesto.",
+   "when": "Visitando Roma."
+  },
+  {
+   "it": "La riforma è stata approvata dal Parlamento.",
+   "es": "La reforma ha sido aprobada por el Parlamento.",
+   "how": "agente con da + artículo.",
+   "when": "Leyendo las noticias."
+  },
+  {
+   "it": "In questa fabbrica vengono prodotte mille auto al giorno.",
+   "es": "En esta fábrica se producen mil coches al día.",
+   "how": "venire + participio (presente).",
+   "when": "Visitando una fábrica."
+  },
+  {
+   "it": "Il modulo va compilato in stampatello.",
+   "es": "El formulario debe rellenarse en mayúsculas.",
+   "how": "andare = obligación.",
+   "when": "Haciendo un trámite."
+  },
+  {
+   "it": "Le tasse vanno pagate entro giugno.",
+   "es": "Los impuestos deben pagarse antes de junio.",
+   "how": "andare + participio, plural.",
+   "when": "Hablando de impuestos."
+  },
+  {
+   "it": "In Italia si bevono molti caffè al giorno.",
+   "es": "En Italia se toman muchos cafés al día.",
+   "how": "si passivante plural.",
+   "when": "Hablando de costumbres."
+  },
+  {
+   "it": "Il ladro è stato arrestato dalla polizia.",
+   "es": "El ladrón ha sido detenido por la policía.",
+   "how": "da + la = dalla.",
+   "when": "Noticia de sucesos."
+  },
+  {
+   "it": "Il nuovo ponte sarà inaugurato a settembre.",
+   "es": "El nuevo puente se inaugurará en septiembre.",
+   "how": "pasiva en futuro.",
+   "when": "Noticia local."
+  }
+ ],
+ "vocab": [
+  "costruire",
+  "approvare",
+  "parlamento",
+  "fabbrica",
+  "produrre",
+  "modulo",
+  "compilare",
+  "firmare",
+  "ponte",
+  "secolo"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "fill",
+   "prompt": "Il libro ___ (scrivere) da Elsa Morante nel 1974.",
+   "answer": [
+    "è stato scritto"
+   ],
+   "explain": "Pasiva en tiempo compuesto: è stato scritto.",
+   "tag": "passiva-essere",
+   "hint": "essere + stato + participio."
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "La legge è stata approvata ___ Parlamento.",
+   "options": [
+    "dal",
+    "per il",
+    "del"
+   ],
+   "answer": 0,
+   "explain": "Agente: da + il = dal.",
+   "tag": "passiva-essere",
+   "hint": "Agente con da."
+  },
+  {
+   "id": "g3",
+   "type": "mc",
+   "prompt": "Ogni giorno ___ prodotti migliaia di biscotti.",
+   "options": [
+    "vengono",
+    "sono venuti",
+    "va"
+   ],
+   "answer": 0,
+   "explain": "venire en presente para la pasiva.",
+   "tag": "passiva-venire",
+   "hint": "Tiempo simple."
+  },
+  {
+   "id": "g4",
+   "type": "fill",
+   "prompt": "Il modulo ___ firmato da entrambi i genitori (debe).",
+   "answer": [
+    "va"
+   ],
+   "explain": "andare + participio = obligación.",
+   "tag": "passiva-andare",
+   "hint": "Obligación."
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "In questo negozio si ___ (vendere) prodotti locali.",
+   "answer": [
+    "vendono"
+   ],
+   "explain": "si passivante + plural.",
+   "tag": "passiva-si",
+   "hint": "Concuerda con prodotti."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «La casa ha sido vendida».",
+   "words": [
+    "è",
+    "casa",
+    "venduta",
+    "La",
+    "stata"
+   ],
+   "answer": [
+    "La casa è stata venduta"
+   ],
+   "explain": "essere + stata + venduta (concordancia).",
+   "tag": "passiva-essere",
+   "hint": "La casa…"
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "El puente fue construido en 1950.",
+   "answer": [
+    "Il ponte è stato costruito nel 1950.",
+    "Il ponte fu costruito nel 1950."
+   ],
+   "explain": "essere + participio + nel + año.",
+   "tag": "passiva-essere"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "Le lettere ___ (venire, spedire) ogni lunedì.",
+   "answer": [
+    "vengono spedite"
+   ],
+   "explain": "venire + participio concordado.",
+   "tag": "passiva-venire"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Il ladro è stato arrestato per la polizia.",
+   "answer": 5,
+   "wrong": "per",
+   "fix": "dalla",
+   "explain": "El agente va con da: «dalla polizia».",
+   "tag": "passiva-essere"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Estos documentos deben firmarse:",
+   "options": [
+    "Questi documenti vanno firmati.",
+    "Questi documenti va firmato.",
+    "Questi documenti vengono stati firmati."
+   ],
+   "answer": 0,
+   "explain": "andare + participio, en plural.",
+   "tag": "passiva-andare"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "La nuova scuola ___ (inaugurare) il mese prossimo.",
+   "answer": [
+    "sarà inaugurata",
+    "verrà inaugurata"
+   ],
+   "explain": "Pasiva en futuro con essere o venire.",
+   "tag": "passiva-venire"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "Aquí se habla inglés.",
+   "answer": [
+    "Qui si parla inglese."
+   ],
+   "explain": "si impersonal / passivante.",
+   "tag": "passiva-si"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "¿Qué frase es correcta?",
+   "options": [
+    "La decisione è stata presa ieri.",
+    "La decisione è venuta presa ieri.",
+    "La decisione ha stata presa ieri."
+   ],
+   "answer": 0,
+   "explain": "En tiempos compuestos, solo essere.",
+   "tag": "passiva-venire"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "fill",
+    "prompt": "Molti posti di lavoro ___ (creare) negli ultimi anni.",
+    "answer": [
+     "sono stati creati"
+    ],
+    "explain": "Pasiva compuesta, masculino plural.",
+    "tag": "passiva-essere"
+   },
+   {
+    "id": "c2",
+    "type": "mc",
+    "prompt": "Los impuestos deben pagarse antes de junio:",
+    "options": [
+     "Le tasse vanno pagate entro giugno.",
+     "Le tasse vanno pagato entro giugno.",
+     "Le tasse si va pagare entro giugno."
+    ],
+    "answer": 0,
+    "explain": "andare + participio concordado (pagate).",
+    "tag": "passiva-andare"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Se han vendido muchas copias.",
+    "answer": [
+     "Si sono vendute molte copie.",
+     "Sono state vendute molte copie."
+    ],
+    "explain": "si passivante compuesto con essere, o pasiva con essere.",
+    "tag": "passiva-si"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Il pane è venuto fatto stamattina.",
+    "answer": 3,
+    "wrong": "venuto",
+    "fix": "stato",
+    "explain": "Venire no se usa en tiempos compuestos: «è stato fatto».",
+    "tag": "passiva-venire"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Gli studenti ___ (premiare) dal rettore ieri.",
+    "answer": [
+     "sono stati premiati"
+    ],
+    "explain": "Pasiva compuesta plural.",
+    "tag": "passiva-essere"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "En la pizzería se usan ingredientes frescos:",
+    "options": [
+     "In pizzeria si usano ingredienti freschi.",
+     "In pizzeria si usa ingredienti freschi.",
+     "In pizzeria usano si ingredienti freschi."
+    ],
+    "answer": 0,
+    "explain": "si passivante: verbo plural.",
+    "tag": "passiva-si"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «El formulario debe rellenarse en línea».",
+    "words": [
+     "online",
+     "modulo",
+     "Il",
+     "va",
+     "compilato"
+    ],
+    "answer": [
+     "Il modulo va compilato online"
+    ],
+    "explain": "andare + participio.",
+    "tag": "passiva-andare"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Il telegiornale",
+  "context": "Un breve informativo regional de la noche.",
+  "lines": [
+   {
+    "who": "Giornalista",
+    "voice": "buttery",
+    "text": "Buonasera. Oggi il nuovo piano per i trasporti è stato approvato dal consiglio regionale."
+   },
+   {
+    "who": "Giornalista",
+    "voice": "buttery",
+    "text": "Secondo il presidente, entro due anni verranno acquistati cento nuovi autobus elettrici."
+   },
+   {
+    "who": "Giornalista",
+    "voice": "buttery",
+    "text": "Intanto, a Bari, il porto è stato chiuso per alcune ore a causa del vento forte."
+   },
+   {
+    "who": "Giornalista",
+    "voice": "buttery",
+    "text": "Infine, una notizia per gli studenti: le domande per le borse di studio vanno presentate entro il trenta novembre."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿Quién ha aprobado el plan de transportes?",
+    "options": [
+     "El consejo regional",
+     "El Parlamento",
+     "El alcalde de Bari"
+    ],
+    "answer": 0,
+    "explain": "«È stato approvato dal consiglio regionale.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Por qué se cerró el puerto de Bari?",
+    "options": [
+     "Por el viento fuerte",
+     "Por una huelga",
+     "Por obras"
+    ],
+    "answer": 0,
+    "explain": "«A causa del vento forte.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué deben hacer los estudiantes antes del 30 de noviembre?",
+    "options": [
+     "Presentar la solicitud de beca",
+     "Pagar la matrícula",
+     "Hacer un examen"
+    ],
+    "answer": 0,
+    "explain": "«Le domande per le borse di studio vanno presentate entro il trenta novembre.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "borsa-di-studio",
+   "porto",
+   "a-causa-di"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe una noticia breve de 6 frases (real o inventada) sobre tu ciudad usando la pasiva con essere, al menos una con venire, una con andare + participio y un si passivante.",
+  "min": 6
+ },
+ "summary": [
+  "essere + participio (todos los tiempos) · agente con da",
+  "venire + participio: solo tiempos simples",
+  "andare + participio = deve essere (va compilato)",
+  "si passivante: si vendono case · si sono vendute molte copie"
+ ]
+}

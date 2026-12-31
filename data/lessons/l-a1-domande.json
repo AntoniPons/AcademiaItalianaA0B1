@@ -1,0 +1,566 @@
+{
+ "id": "l-a1-domande",
+ "module": "a1-domande",
+ "level": "A1",
+ "competences": [
+  "grammar"
+ ],
+ "title": "Preguntas, negación y frecuencia",
+ "it": "Domande, negazione e frequenza",
+ "intro": {
+  "what": "Los interrogativos (chi, che cosa, dove, quando, come, perché, quanto, quale), la doble negación italiana (non… mai, non… niente) y las expresiones de frecuencia.",
+  "why": "Para conversar tienes que preguntar y responder, y para hablar de costumbres necesitas decir con qué frecuencia haces las cosas.",
+  "prior": "Presente de los verbos.",
+  "minutes": 35
+ },
+ "objectives": [
+  "Formular preguntas con los interrogativos básicos",
+  "Usar la doble negación: non… mai, niente, nessuno, più, ancora",
+  "Expresar frecuencia: sempre, spesso, di solito, una volta alla settimana"
+ ],
+ "theory": [
+  {
+   "t": "table",
+   "caption": "Interrogativos",
+   "head": [
+    "Italiano",
+    "Español",
+    "Ejemplo"
+   ],
+   "rows": [
+    [
+     "chi",
+     "quién",
+     "*Chi è?*"
+    ],
+    [
+     "che cosa / cosa / che",
+     "qué",
+     "*Che cosa fai?*"
+    ],
+    [
+     "dove",
+     "dónde",
+     "*Dove abiti?*"
+    ],
+    [
+     "quando",
+     "cuándo",
+     "*Quando parti?*"
+    ],
+    [
+     "come",
+     "cómo",
+     "*Come stai?*"
+    ],
+    [
+     "perché",
+     "por qué",
+     "*Perché studi italiano?*"
+    ],
+    [
+     "quanto, quanta, quanti, quante",
+     "cuánto/a/os/as",
+     "*Quanti anni hai?*"
+    ],
+    [
+     "quale, quali",
+     "cuál, cuáles",
+     "*Qual è il tuo numero?*"
+    ],
+    [
+     "a che ora",
+     "a qué hora",
+     "*A che ora comincia?*"
+    ],
+    [
+     "di dove",
+     "de dónde",
+     "*Di dove sei?*"
+    ]
+   ]
+  },
+  {
+   "t": "rule",
+   "title": "Preguntas de sí o no",
+   "text": "Se forman con la misma estructura que la afirmación; solo cambia la entonación: *Parli inglese?* Para responder: *sì / no*."
+  },
+  {
+   "t": "rule",
+   "title": "La doble negación",
+   "text": "*Non* va delante del verbo y la otra palabra negativa detrás: *non… mai* (nunca), *non… niente* (nada), *non… nessuno* (nadie), *non… più* (ya no), *non… ancora* (todavía no). Si *nessuno* o *niente* van delante del verbo, no se pone *non*: *Nessuno viene*."
+  },
+  {
+   "t": "table",
+   "caption": "Frecuencia",
+   "head": [
+    "Italiano",
+    "Español"
+   ],
+   "rows": [
+    [
+     "sempre",
+     "siempre"
+    ],
+    [
+     "spesso",
+     "a menudo"
+    ],
+    [
+     "di solito",
+     "normalmente"
+    ],
+    [
+     "qualche volta / a volte",
+     "a veces"
+    ],
+    [
+     "raramente",
+     "pocas veces"
+    ],
+    [
+     "non… mai",
+     "nunca"
+    ],
+    [
+     "ogni giorno",
+     "cada día"
+    ],
+    [
+     "una volta alla settimana",
+     "una vez a la semana"
+    ],
+    [
+     "due volte al mese",
+     "dos veces al mes"
+    ]
+   ]
+  },
+  {
+   "t": "compare",
+   "title": "Comparación con el español",
+   "items": [
+    "*Qual è* se escribe sin apóstrofo (no «qual'è»).",
+    "*Quanto* concuerda con el sustantivo: *quanti fratelli, quante persone*.",
+    "Nunca = *non… mai*: *Non bevo mai caffè* (no «nunca bevo»).",
+    "Ya no = *non… più*: *Non abito più a Madrid*."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "it": "Di dove sei? — Sono di Siviglia.",
+   "es": "¿De dónde eres? — Soy de Sevilla.",
+   "how": "di dove + essere.",
+   "when": "Conociendo a alguien."
+  },
+  {
+   "it": "Quanti fratelli hai?",
+   "es": "¿Cuántos hermanos tienes?",
+   "how": "quanti concuerda con fratelli.",
+   "when": "Hablando de la familia."
+  },
+  {
+   "it": "Qual è il tuo numero di telefono?",
+   "es": "¿Cuál es tu número de teléfono?",
+   "how": "qual è, sin apóstrofo.",
+   "when": "Pidiendo un contacto."
+  },
+  {
+   "it": "Non mangio mai carne.",
+   "es": "No como nunca carne.",
+   "how": "non + verbo + mai.",
+   "when": "Hablando de tu dieta."
+  },
+  {
+   "it": "Di solito faccio colazione al bar.",
+   "es": "Normalmente desayuno en el bar.",
+   "how": "di solito = normalmente.",
+   "when": "Contando costumbres."
+  },
+  {
+   "it": "Vado in palestra due volte alla settimana.",
+   "es": "Voy al gimnasio dos veces a la semana.",
+   "how": "due volte alla settimana.",
+   "when": "Hablando de deporte."
+  },
+  {
+   "it": "Non c'è nessuno in ufficio.",
+   "es": "No hay nadie en la oficina.",
+   "how": "non… nessuno.",
+   "when": "Llegando temprano al trabajo."
+  },
+  {
+   "it": "Perché non vieni con noi?",
+   "es": "¿Por qué no vienes con nosotros?",
+   "how": "perché + negación.",
+   "when": "Animando a alguien."
+  }
+ ],
+ "vocab": [
+  "chi",
+  "quando",
+  "come",
+  "quale",
+  "quanto",
+  "mai",
+  "sempre",
+  "spesso",
+  "di-solito",
+  "qualche-volta",
+  "niente",
+  "nessuno",
+  "ancora"
+ ],
+ "guided": [
+  {
+   "id": "g1",
+   "type": "mc",
+   "prompt": "___ ti chiami?",
+   "options": [
+    "Come",
+    "Che",
+    "Quale"
+   ],
+   "answer": 0,
+   "explain": "Preguntar el nombre: Come ti chiami?",
+   "tag": "domande-interrogativi",
+   "hint": "¿Cómo…?"
+  },
+  {
+   "id": "g2",
+   "type": "mc",
+   "prompt": "___ è il tuo indirizzo?",
+   "options": [
+    "Qual",
+    "Qual'",
+    "Che"
+   ],
+   "answer": 0,
+   "explain": "«Qual è», sin apóstrofo.",
+   "tag": "domande-interrogativi",
+   "hint": "Sin apóstrofo."
+  },
+  {
+   "id": "g3",
+   "type": "fill",
+   "prompt": "___ anni hai?",
+   "answer": [
+    "Quanti"
+   ],
+   "explain": "Quanti concuerda con anni (m. pl.).",
+   "tag": "domande-interrogativi",
+   "hint": "Concuerda con «anni»."
+  },
+  {
+   "id": "g4",
+   "type": "mc",
+   "prompt": "No bebo nunca café:",
+   "options": [
+    "Non bevo mai caffè.",
+    "Bevo mai caffè.",
+    "Non bevo nunca caffè."
+   ],
+   "answer": 0,
+   "explain": "Doble negación: non… mai.",
+   "tag": "domande-negazione",
+   "hint": "Non + verbo + …"
+  },
+  {
+   "id": "g5",
+   "type": "fill",
+   "prompt": "Non c'è ___ (nadie) a casa.",
+   "answer": [
+    "nessuno"
+   ],
+   "explain": "Nadie = nessuno: non… nessuno.",
+   "tag": "domande-negazione",
+   "hint": "Empieza por n."
+  },
+  {
+   "id": "g6",
+   "type": "order",
+   "prompt": "Ordena: «¿A qué hora empieza la película?».",
+   "words": [
+    "comincia",
+    "A",
+    "che",
+    "ora",
+    "il",
+    "film?"
+   ],
+   "answer": [
+    "A che ora comincia il film?"
+   ],
+   "explain": "a che ora + verbo + sujeto.",
+   "tag": "domande-interrogativi",
+   "hint": "Empieza por «A che ora»."
+  }
+ ],
+ "autonomous": [
+  {
+   "id": "a1",
+   "type": "translate",
+   "prompt": "¿De dónde eres?",
+   "answer": [
+    "Di dove sei?",
+    "Tu di dove sei?"
+   ],
+   "explain": "De dónde = di dove.",
+   "tag": "domande-interrogativi"
+  },
+  {
+   "id": "a2",
+   "type": "fill",
+   "prompt": "___ persone vengono alla festa?",
+   "answer": [
+    "Quante"
+   ],
+   "explain": "Quante concuerda con persone (f. pl.).",
+   "tag": "domande-interrogativi"
+  },
+  {
+   "id": "a3",
+   "type": "error",
+   "prompt": "Toca la palabra incorrecta.",
+   "sentence": "Io non bevo nunca alcol.",
+   "answer": 3,
+   "wrong": "nunca",
+   "fix": "mai",
+   "explain": "Nunca = mai: «Non bevo mai alcol».",
+   "tag": "domande-negazione"
+  },
+  {
+   "id": "a4",
+   "type": "mc",
+   "prompt": "Normalmente desayuno en casa:",
+   "options": [
+    "Di solito faccio colazione a casa.",
+    "Di solito faccio colazione da casa.",
+    "Solitamente desayuno a casa."
+   ],
+   "answer": 0,
+   "explain": "di solito + fare colazione + a casa.",
+   "tag": "domande-frequenza"
+  },
+  {
+   "id": "a5",
+   "type": "fill",
+   "prompt": "Non abito ___ (ya no) a Madrid.",
+   "answer": [
+    "più"
+   ],
+   "explain": "Ya no = non… più.",
+   "tag": "domande-negazione"
+  },
+  {
+   "id": "a6",
+   "type": "translate",
+   "prompt": "¿Por qué estudias italiano?",
+   "answer": [
+    "Perché studi italiano?",
+    "Perché studi l'italiano?",
+    "Tu perché studi italiano?",
+    "Perché tu studi italiano?"
+   ],
+   "explain": "Por qué = perché.",
+   "tag": "domande-interrogativi"
+  },
+  {
+   "id": "a7",
+   "type": "mc",
+   "prompt": "Voy al cine una vez al mes:",
+   "options": [
+    "Vado al cinema una volta al mese.",
+    "Vado al cinema una vez al mese.",
+    "Vado al cinema una volta per il mese."
+   ],
+   "answer": 0,
+   "explain": "una volta al mese = una vez al mes.",
+   "tag": "domande-frequenza"
+  }
+ ],
+ "consolidation": {
+  "threshold": 0.8,
+  "items": [
+   {
+    "id": "c1",
+    "type": "mc",
+    "prompt": "___ è quel ragazzo?",
+    "options": [
+     "Chi",
+     "Che",
+     "Quale"
+    ],
+    "answer": 0,
+    "explain": "Para personas: chi.",
+    "tag": "domande-interrogativi"
+   },
+   {
+    "id": "c2",
+    "type": "fill",
+    "prompt": "Non sono ___ (todavía) pronto.",
+    "answer": [
+     "ancora"
+    ],
+    "explain": "Todavía no = non… ancora.",
+    "tag": "domande-negazione"
+   },
+   {
+    "id": "c3",
+    "type": "translate",
+    "prompt": "Nunca estudio por la noche.",
+    "answer": [
+     "Non studio mai di notte.",
+     "Non studio mai la sera.",
+     "Io non studio mai di notte."
+    ],
+    "explain": "non… mai.",
+    "tag": "domande-negazione"
+   },
+   {
+    "id": "c4",
+    "type": "error",
+    "prompt": "Toca la palabra incorrecta.",
+    "sentence": "Qual'è il tuo indirizzo?",
+    "answer": 0,
+    "wrong": "Qual'è",
+    "fix": "Qual è",
+    "explain": "«Qual è» se escribe sin apóstrofo: «qual» existe como palabra.",
+    "tag": "domande-interrogativi"
+   },
+   {
+    "id": "c5",
+    "type": "fill",
+    "prompt": "Vado in palestra tre ___ alla settimana.",
+    "answer": [
+     "volte"
+    ],
+    "explain": "tre volte alla settimana.",
+    "tag": "domande-frequenza"
+   },
+   {
+    "id": "c6",
+    "type": "mc",
+    "prompt": "Nadie viene:",
+    "options": [
+     "Nessuno viene.",
+     "Non nessuno viene.",
+     "Nessuno non viene."
+    ],
+    "answer": 0,
+    "explain": "Si «nessuno» va delante del verbo, no se pone «non».",
+    "tag": "domande-negazione"
+   },
+   {
+    "id": "c7",
+    "type": "order",
+    "prompt": "Ordena: «¿Cuántos años tiene tu hermano?».",
+    "words": [
+     "tuo",
+     "anni",
+     "ha",
+     "fratello?",
+     "Quanti"
+    ],
+    "answer": [
+     "Quanti anni ha tuo fratello?"
+    ],
+    "explain": "quanti + anni + avere.",
+    "tag": "domande-interrogativi"
+   }
+  ]
+ },
+ "listening": {
+  "title": "Un colloquio per la stanza",
+  "context": "Federica busca compañero de piso en Padua y hace unas preguntas a un candidato.",
+  "lines": [
+   {
+    "who": "Federica",
+    "voice": "airy",
+    "text": "Allora, Davide, di dove sei?"
+   },
+   {
+    "who": "Davide",
+    "voice": "rounded",
+    "text": "Sono di Verona, ma studio qui a Padova da un anno."
+   },
+   {
+    "who": "Federica",
+    "voice": "airy",
+    "text": "Fumi?"
+   },
+   {
+    "who": "Davide",
+    "voice": "rounded",
+    "text": "No, non fumo mai. E non faccio feste in casa!"
+   },
+   {
+    "who": "Federica",
+    "voice": "airy",
+    "text": "Bene. E quanto tempo passi a casa, di solito?"
+   },
+   {
+    "who": "Davide",
+    "voice": "rounded",
+    "text": "Poco: la mattina vado a lezione e il pomeriggio lavoro in un negozio."
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mc",
+    "prompt": "¿De dónde es Davide?",
+    "options": [
+     "De Verona",
+     "De Padua",
+     "De Venecia"
+    ],
+    "answer": 0,
+    "explain": "«Sono di Verona.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q2",
+    "type": "mc",
+    "prompt": "¿Fuma Davide?",
+    "options": [
+     "No, nunca",
+     "Sí, a veces",
+     "Solo en fiestas"
+    ],
+    "answer": 0,
+    "explain": "«Non fumo mai.»",
+    "tag": "otro"
+   },
+   {
+    "id": "q3",
+    "type": "mc",
+    "prompt": "¿Qué hace por la tarde?",
+    "options": [
+     "Trabaja en una tienda",
+     "Estudia en casa",
+     "Va al gimnasio"
+    ],
+    "answer": 0,
+    "explain": "«Il pomeriggio lavoro in un negozio.»",
+    "tag": "otro"
+   }
+  ],
+  "vocab": [
+   "fumare",
+   "passare",
+   "tempo"
+  ]
+ },
+ "production": {
+  "prompt": "Escribe 6 preguntas para conocer a un nuevo compañero de clase (de dónde es, cuántos años tiene, qué estudia…) y responde a tres con una frase negativa o de frecuencia.",
+  "min": 6
+ },
+ "summary": [
+  "chi, che cosa, dove, quando, come, perché, quanto/a/i/e, quale/i",
+  "Qual è (sin apóstrofo)",
+  "non… mai / niente / nessuno / più / ancora",
+  "sempre, spesso, di solito, qualche volta, una volta alla settimana"
+ ]
+}
