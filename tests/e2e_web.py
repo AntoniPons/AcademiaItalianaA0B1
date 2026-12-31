@@ -63,7 +63,7 @@ with sync_playwright() as p:
     ok('Bruco Brontolone' in page.inner_text('.battle'),'práctica guiada: combate contra el enemigo común')
     r=fight(page, wrong_at=(2,)); ok(r[-1][1]=='win' and r[-1][2]=='a0-bastone',f'victoria y botín fijo: {r[-1]}')
     t=page.evaluate("(()=>{const b=__app.ui.bt['g:a0-pron'].b; return [b.turn+1, b.hits, b.wrong]})()"); ok(t[1]+t[2]==t[0] and t[0]<=8,f'el combate termina al derribar al enemigo ({t[0]} turnos: {t[1]} aciertos, {t[2]} fallo)')
-    ok(all(g=='perfect' for g in fight.grades),f'la barra da críticos al pulsar en el centro: {fight.grades}')
+    ok(fight.grades and all(g=='auto' for g in fight.grades),f'sin barra de ritmo: cada acierto golpea directamente ({fight.grades})')
     page.click('.loot [data-act=equip]'); time.sleep(.2); ok(page.evaluate('__app.S.profile.rpg.eq.arma')=='a0-bastone','se puede equipar el botín')
     page.click('.bact [data-act=step][data-s="5"]'); r=fight(page); ok(r[-1][1]=='win','práctica autónoma: victoria contra el élite')
     page.click('.bact [data-act=step][data-s="6"]'); ok('Spaventapasseri' in page.inner_text('.battle'),'consolidación: el jefe del mundo')

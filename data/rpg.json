@@ -1,78 +1,952 @@
 {
-  "_info": "Enemigos (común, élite y jefe) y equipo de cada mundo. El equipo se gana en este orden: cada victoria en un mundo da la siguiente pieza de su lista. taunts: lo que dice el enemigo al atacar.",
-  "enemies": {
-    "A0": {
-      "common": { "id": "bruco", "name": "Bruco Brontolone", "es": "Oruga gruñona", "art": "bruco", "taunts": [
-        { "it": "Ciao! No, non ciao. Grrr!", "es": "¡Hola! No, hola no. ¡Grrr!" },
-        { "it": "Mangio la tua insalata!", "es": "¡Me como tu ensalada!" } ] },
-      "elite": { "id": "corvo", "name": "Corvo Ladro", "es": "Cuervo ladrón", "art": "corvo", "taunts": [
-        { "it": "Questo è mio!", "es": "¡Esto es mío!" },
-        { "it": "Grazie per la penna!", "es": "¡Gracias por el boli!" } ] },
-      "boss": { "id": "spaventapasseri", "name": "Spaventapasseri", "es": "Espantapájaros", "art": "spaventapasseri", "taunts": [
-        { "it": "Buh! Hai paura?", "es": "¡Bu! ¿Tienes miedo?" },
-        { "it": "Io sono il re del campo!", "es": "¡Yo soy el rey del campo!" } ] }
-    },
-    "A1": {
-      "common": { "id": "scorpione", "name": "Scorpioncino", "es": "Escorpioncito", "art": "scorpione", "taunts": [
-        { "it": "Attento ai piedi!", "es": "¡Cuidado con los pies!" },
-        { "it": "Sono piccolo, ma pungo!", "es": "¡Soy pequeño, pero pico!" } ] },
-      "elite": { "id": "cactus", "name": "Cactus Rabbioso", "es": "Cactus rabioso", "art": "cactus", "taunts": [
-        { "it": "Non abbracciarmi!", "es": "¡No me abraces!" },
-        { "it": "Ho sete e sono arrabbiato!", "es": "¡Tengo sed y estoy enfadado!" } ] },
-      "boss": { "id": "mummia", "name": "Mummia Smemorata", "es": "Momia despistada", "art": "mummia", "taunts": [
-        { "it": "Come mi chiamo? Non ricordo…", "es": "¿Cómo me llamo? No me acuerdo…" },
-        { "it": "Dove ho messo la mia piramide?", "es": "¿Dónde he puesto mi pirámide?" } ] }
-    },
-    "A2": {
-      "common": { "id": "pupazzo", "name": "Pupazzo Ribelle", "es": "Muñeco de nieve rebelde", "art": "pupazzo", "taunts": [
-        { "it": "Mi hanno messo una carota al posto del naso!", "es": "¡Me han puesto una zanahoria en lugar de nariz!" },
-        { "it": "Io non mi sciolgo!", "es": "¡Yo no me derrito!" } ] },
-      "elite": { "id": "lupo", "name": "Lupo delle Nevi", "es": "Lobo de las nieves", "art": "lupo", "taunts": [
-        { "it": "Non mangio da tre giorni.", "es": "Llevo tres días sin comer." },
-        { "it": "Ieri ho ululato tutta la notte.", "es": "Ayer aullé toda la noche." } ] },
-      "boss": { "id": "yeti", "name": "Yeti", "es": "Yeti", "art": "yeti", "taunts": [
-        { "it": "Nessuno mi ha mai fatto una bella foto!", "es": "¡Nadie me ha hecho nunca una buena foto!" },
-        { "it": "Quando ero piccolo, avevo freddo anch'io.", "es": "Cuando era pequeño, yo también tenía frío." } ] }
-    },
-    "B1": {
-      "common": { "id": "pipistrello", "name": "Pipistrello di Brace", "es": "Murciélago de brasa", "art": "pipistrello", "taunts": [
-        { "it": "Se non fosse così buio, ti vedrei meglio.", "es": "Si no estuviera tan oscuro, te vería mejor." },
-        { "it": "Spero che tu abbia portato l'acqua.", "es": "Espero que hayas traído agua." } ] },
-      "elite": { "id": "scheletro", "name": "Scheletro Chiacchierone", "es": "Esqueleto parlanchín", "art": "scheletro", "taunts": [
-        { "it": "Da vivo parlavo ancora di più!", "es": "¡De vivo hablaba todavía más!" },
-        { "it": "Tutti pensano che io sia troppo magro.", "es": "Todos piensan que estoy demasiado delgado." } ] },
-      "boss": { "id": "drago", "name": "Drago di Lava", "es": "Dragón de lava", "art": "drago", "taunts": [
-        { "it": "Se mi avessi rispettato, non saresti qui.", "es": "Si me hubieras respetado, no estarías aquí." },
-        { "it": "Pensavi che fossi solo una lucertola?", "es": "¿Pensabas que solo era una lagartija?" } ] }
+ "_info": "Enemigos (común, élite y jefe) y equipo de cada mundo. El equipo se gana en este orden: cada victoria en un mundo da la siguiente pieza de su lista. taunts: lo que dice el enemigo al atacar.",
+ "enemies": {
+  "A0": {
+   "common": {
+    "id": "bruco",
+    "name": "Bruco Brontolone",
+    "es": "Oruga gruñona",
+    "art": "bruco",
+    "taunts": [
+     {
+      "it": "Ciao! No, non ciao. Grrr!",
+      "es": "¡Hola! No, hola no. ¡Grrr!"
+     },
+     {
+      "it": "Mangio la tua insalata!",
+      "es": "¡Me como tu ensalada!"
+     }
+    ],
+    "talk": {
+     "half": {
+      "it": "Ahi! Basta, per favore!",
+      "es": "¡Ay! ¡Basta, por favor!"
+     },
+     "streak": {
+      "it": "No! Ancora? Uffa!",
+      "es": "¡No! ¿Otra vez? ¡Uf!"
+     },
+     "heal": {
+      "it": "Ah, sbagli! Io sto bene, grazie!",
+      "es": "¡Ah, te equivocas! Yo estoy bien, gracias."
+     },
+     "low": {
+      "it": "Hai paura? Io no!",
+      "es": "¿Tienes miedo? ¡Yo no!"
+     },
+     "last": {
+      "it": "Aiuto! Mamma!",
+      "es": "¡Socorro! ¡Mamá!"
+     },
+     "ko": {
+      "it": "Arrivederci… e grazie per l'insalata.",
+      "es": "Adiós… y gracias por la ensalada."
+     }
     }
+   },
+   "elite": {
+    "id": "corvo",
+    "name": "Corvo Ladro",
+    "es": "Cuervo ladrón",
+    "art": "corvo",
+    "taunts": [
+     {
+      "it": "Questo è mio!",
+      "es": "¡Esto es mío!"
+     },
+     {
+      "it": "Grazie per la penna!",
+      "es": "¡Gracias por el boli!"
+     }
+    ],
+    "talk": {
+     "half": {
+      "it": "Le mie piume! No!",
+      "es": "¡Mis plumas! ¡No!"
+     },
+     "streak": {
+      "it": "Uno, due, tre… basta!",
+      "es": "Uno, dos, tres… ¡basta!"
+     },
+     "heal": {
+      "it": "Grazie! Questo errore è mio!",
+      "es": "¡Gracias! ¡Este error es mío!"
+     },
+     "low": {
+      "it": "E adesso il tuo zaino!",
+      "es": "¡Y ahora tu mochila!"
+     },
+     "last": {
+      "it": "Va bene, va bene! Ecco la penna!",
+      "es": "¡Vale, vale! ¡Aquí tienes el boli!"
+     },
+     "ko": {
+      "it": "Ciao… vado a casa.",
+      "es": "Adiós… me voy a casa."
+     }
+    }
+   },
+   "boss": {
+    "id": "spaventapasseri",
+    "name": "Spaventapasseri",
+    "es": "Espantapájaros",
+    "art": "spaventapasseri",
+    "taunts": [
+     {
+      "it": "Buh! Hai paura?",
+      "es": "¡Bu! ¿Tienes miedo?"
+     },
+     {
+      "it": "Io sono il re del campo!",
+      "es": "¡Yo soy el rey del campo!"
+     }
+    ],
+    "talk": {
+     "half": {
+      "it": "Buh? Non funziona?",
+      "es": "¿Bu? ¿No funciona?"
+     },
+     "streak": {
+      "it": "Ma come? Non hai paura?",
+      "es": "¿Cómo? ¿No tienes miedo?"
+     },
+     "heal": {
+      "it": "Ah ah! Il re del campo sta bene!",
+      "es": "¡Ja, ja! ¡El rey del campo está bien!"
+     },
+     "low": {
+      "it": "Buh! Adesso hai paura, vero?",
+      "es": "¡Bu! Ahora sí tienes miedo, ¿verdad?"
+     },
+     "last": {
+      "it": "La mia paglia… il mio cappello…",
+      "es": "Mi paja… mi sombrero…"
+     },
+     "ko": {
+      "it": "Va bene… il campo è tuo. Ciao!",
+      "es": "Vale… el campo es tuyo. ¡Adiós!"
+     }
+    }
+   }
   },
-  "gear": [
-    { "id": "a0-bastone", "lv": "A0", "slot": "arma", "name": "Bastone di nocciolo", "es": "Bastón de avellano", "atk": 2, "icon": "sword", "pal": { "b": "#c9915a", "B": "#8a5a3b", "G": "#6b4329", "H": "#6b4329" } },
-    { "id": "a0-cappello", "lv": "A0", "slot": "casco", "name": "Cappello di paglia", "es": "Sombrero de paja", "hp": 2, "icon": "hat", "pal": { "A": "#e8c35a", "a": "#c84b3c" } },
-    { "id": "a0-gilet", "lv": "A0", "slot": "armadura", "name": "Gilet di lana", "es": "Chaleco de lana", "hp": 3, "def": 1, "icon": "plate", "pal": { "M": "#c84b3c", "m": "#9e3a2f" } },
-    { "id": "a0-spada", "lv": "A0", "slot": "arma", "name": "Spada di legno", "es": "Espada de madera", "atk": 3, "icon": "sword", "pal": { "b": "#e3c283", "B": "#c9915a", "G": "#7a4a2c", "H": "#3a2a22" } },
-    { "id": "a0-elmo", "lv": "A0", "slot": "casco", "name": "Elmo di cuoio", "es": "Casco de cuero", "hp": 3, "def": 1, "icon": "helm", "pal": { "M": "#8a5a3b", "m": "#c9915a" } },
-    { "id": "a0-corazza", "lv": "A0", "slot": "armadura", "name": "Corazza di cuoio", "es": "Coraza de cuero", "hp": 4, "def": 1, "icon": "plate", "pal": { "M": "#8a5a3b", "m": "#6b4329" } },
-
-    { "id": "a1-scimitarra", "lv": "A1", "slot": "arma", "name": "Scimitarra di bronzo", "es": "Cimitarra de bronce", "atk": 6, "icon": "sword", "pal": { "b": "#f3c98a", "B": "#c9873a", "G": "#8f4a1e", "H": "#5a3216" } },
-    { "id": "a1-turbante", "lv": "A1", "slot": "casco", "name": "Turbante del deserto", "es": "Turbante del desierto", "hp": 4, "def": 1, "icon": "hat", "pal": { "A": "#f3e2c6", "a": "#2f78ad" } },
-    { "id": "a1-tunica", "lv": "A1", "slot": "armadura", "name": "Tunica di lino", "es": "Túnica de lino", "hp": 5, "def": 1, "icon": "plate", "pal": { "M": "#efe0c0", "m": "#c9b48a" } },
-    { "id": "a1-lancia", "lv": "A1", "slot": "arma", "name": "Lancia del sole", "es": "Lanza del sol", "atk": 8, "icon": "sword", "pal": { "b": "#fff2b0", "B": "#f2c94c", "G": "#b8622a", "H": "#6b3f22" } },
-    { "id": "a1-elmo", "lv": "A1", "slot": "casco", "name": "Elmo di bronzo", "es": "Casco de bronce", "hp": 5, "def": 1, "icon": "helm", "pal": { "M": "#c9873a", "m": "#f3c98a" } },
-    { "id": "a1-corazza", "lv": "A1", "slot": "armadura", "name": "Corazza di bronzo", "es": "Coraza de bronce", "hp": 6, "def": 2, "icon": "plate", "pal": { "M": "#c9873a", "m": "#8f4a1e" } },
-
-    { "id": "a2-spada", "lv": "A2", "slot": "arma", "name": "Spada di ghiaccio", "es": "Espada de hielo", "atk": 11, "icon": "sword", "pal": { "b": "#ffffff", "B": "#8fd3f7", "G": "#2f78ad", "H": "#1c3a57" } },
-    { "id": "a2-berretto", "lv": "A2", "slot": "casco", "name": "Berretto di pelliccia", "es": "Gorro de piel", "hp": 6, "def": 1, "icon": "hat", "pal": { "A": "#e9e4da", "a": "#8a6a4a" } },
-    { "id": "a2-mantello", "lv": "A2", "slot": "armadura", "name": "Mantello di pelliccia", "es": "Manto de piel", "hp": 7, "def": 2, "icon": "plate", "pal": { "M": "#e9e4da", "m": "#b9b2a6" } },
-    { "id": "a2-martello", "lv": "A2", "slot": "arma", "name": "Martello del nord", "es": "Martillo del norte", "atk": 13, "icon": "hammer", "pal": { "M": "#9ab7cc", "m": "#ffffff", "T": "#5a3a22", "H": "#2f78ad" } },
-    { "id": "a2-elmo", "lv": "A2", "slot": "casco", "name": "Elmo d'argento", "es": "Casco de plata", "hp": 7, "def": 2, "icon": "helm", "pal": { "M": "#c9d4de", "m": "#ffffff" } },
-    { "id": "a2-armatura", "lv": "A2", "slot": "armadura", "name": "Armatura d'argento", "es": "Armadura de plata", "hp": 8, "def": 2, "icon": "plate", "pal": { "M": "#c9d4de", "m": "#8a9aab" } },
-
-    { "id": "b1-spada", "lv": "B1", "slot": "arma", "name": "Spada di ossidiana", "es": "Espada de obsidiana", "atk": 15, "icon": "sword", "pal": { "b": "#8a6a75", "B": "#2a1a22", "G": "#c83a2c", "H": "#5a3a22" } },
-    { "id": "b1-elmo", "lv": "B1", "slot": "casco", "name": "Elmo di ossidiana", "es": "Casco de obsidiana", "hp": 8, "def": 2, "icon": "helm", "pal": { "M": "#3d2b31", "m": "#8a6a75" } },
-    { "id": "b1-cotta", "lv": "B1", "slot": "armadura", "name": "Cotta di maglia", "es": "Cota de malla", "hp": 9, "def": 2, "icon": "plate", "pal": { "M": "#7a7a86", "m": "#4a4a56" } },
-    { "id": "b1-martello", "lv": "B1", "slot": "arma", "name": "Martello di lava", "es": "Martillo de lava", "atk": 18, "icon": "hammer", "pal": { "M": "#4a343b", "m": "#ff7a1a", "T": "#2a1a22", "H": "#c83a2c" } },
-    { "id": "b1-corona", "lv": "B1", "slot": "casco", "name": "Corona di fiamme", "es": "Corona de llamas", "hp": 9, "def": 2, "icon": "crown", "pal": { "Y": "#ff9a2a", "R": "#c83a2c" } },
-    { "id": "b1-armatura", "lv": "B1", "slot": "armadura", "name": "Armatura del drago", "es": "Armadura del dragón", "hp": 10, "def": 3, "icon": "plate", "pal": { "M": "#c83a2c", "m": "#ffd447" } }
-  ]
+  "A1": {
+   "common": {
+    "id": "scorpione",
+    "name": "Scorpioncino",
+    "es": "Escorpioncito",
+    "art": "scorpione",
+    "taunts": [
+     {
+      "it": "Attento ai piedi!",
+      "es": "¡Cuidado con los pies!"
+     },
+     {
+      "it": "Sono piccolo, ma pungo!",
+      "es": "¡Soy pequeño, pero pico!"
+     }
+    ],
+    "talk": {
+     "half": {
+      "it": "Ahi! Mi fa male la coda!",
+      "es": "¡Ay! ¡Me duele la cola!"
+     },
+     "streak": {
+      "it": "Ma tu studi tutti i giorni?",
+      "es": "¿Pero tú estudias todos los días?"
+     },
+     "heal": {
+      "it": "Sbagli? Bene! Io mi sento meglio.",
+      "es": "¿Fallas? ¡Bien! Yo me siento mejor."
+     },
+     "low": {
+      "it": "Adesso pungo più forte!",
+      "es": "¡Ahora pico más fuerte!"
+     },
+     "last": {
+      "it": "Posso tornare a casa? Per favore?",
+      "es": "¿Puedo volver a casa? ¿Por favor?"
+     },
+     "ko": {
+      "it": "Torno sotto la mia pietra…",
+      "es": "Vuelvo debajo de mi piedra…"
+     }
+    }
+   },
+   "elite": {
+    "id": "cactus",
+    "name": "Cactus Rabbioso",
+    "es": "Cactus rabioso",
+    "art": "cactus",
+    "taunts": [
+     {
+      "it": "Non abbracciarmi!",
+      "es": "¡No me abraces!"
+     },
+     {
+      "it": "Ho sete e sono arrabbiato!",
+      "es": "¡Tengo sed y estoy enfadado!"
+     }
+    ],
+    "talk": {
+     "half": {
+      "it": "Perdo le spine!",
+      "es": "¡Pierdo las espinas!"
+     },
+     "streak": {
+      "it": "Non voglio più giocare!",
+      "es": "¡Ya no quiero jugar!"
+     },
+     "heal": {
+      "it": "Grazie per l'acqua… cioè, per l'errore!",
+      "es": "Gracias por el agua… o sea, ¡por el error!"
+     },
+     "low": {
+      "it": "Vuoi un abbraccio? Ah ah!",
+      "es": "¿Quieres un abrazo? ¡Ja, ja!"
+     },
+     "last": {
+      "it": "Devo bere qualcosa…",
+      "es": "Tengo que beber algo…"
+     },
+     "ko": {
+      "it": "Va bene, adesso dormo un po' al sole.",
+      "es": "Vale, ahora duermo un poco al sol."
+     }
+    }
+   },
+   "boss": {
+    "id": "mummia",
+    "name": "Mummia Smemorata",
+    "es": "Momia despistada",
+    "art": "mummia",
+    "taunts": [
+     {
+      "it": "Come mi chiamo? Non ricordo…",
+      "es": "¿Cómo me llamo? No me acuerdo…"
+     },
+     {
+      "it": "Dove ho messo la mia piramide?",
+      "es": "¿Dónde he puesto mi pirámide?"
+     }
+    ],
+    "talk": {
+     "half": {
+      "it": "Dove sono le mie bende?",
+      "es": "¿Dónde están mis vendas?"
+     },
+     "streak": {
+      "it": "Tu ricordi tutto! Come fai?",
+      "es": "¡Tú te acuerdas de todo! ¿Cómo lo haces?"
+     },
+     "heal": {
+      "it": "Neanche tu ricordi? Che bello!",
+      "es": "¿Tú tampoco te acuerdas? ¡Qué bien!"
+     },
+     "low": {
+      "it": "Resta qui con me nella piramide!",
+      "es": "¡Quédate aquí conmigo en la pirámide!"
+     },
+     "last": {
+      "it": "Aspetta… adesso ricordo il mio nome!",
+      "es": "Espera… ¡ahora recuerdo mi nombre!"
+     },
+     "ko": {
+      "it": "Mi chiamo… Ramses? No, Mario! Ciao!",
+      "es": "Me llamo… ¿Ramsés? ¡No, Mario! ¡Adiós!"
+     }
+    }
+   }
+  },
+  "A2": {
+   "common": {
+    "id": "pupazzo",
+    "name": "Pupazzo Ribelle",
+    "es": "Muñeco de nieve rebelde",
+    "art": "pupazzo",
+    "taunts": [
+     {
+      "it": "Mi hanno messo una carota al posto del naso!",
+      "es": "¡Me han puesto una zanahoria en lugar de nariz!"
+     },
+     {
+      "it": "Io non mi sciolgo!",
+      "es": "¡Yo no me derrito!"
+     }
+    ],
+    "talk": {
+     "half": {
+      "it": "Mi hai tolto un bottone!",
+      "es": "¡Me has quitado un botón!"
+     },
+     "streak": {
+      "it": "Ma dove hai imparato così bene?",
+      "es": "¿Pero dónde has aprendido tan bien?"
+     },
+     "heal": {
+      "it": "Hai sbagliato! Mi sento di nuovo freschissimo.",
+      "es": "¡Te has equivocado! Me siento fresquísimo otra vez."
+     },
+     "low": {
+      "it": "Ti trasformerò in un pupazzo come me!",
+      "es": "¡Te convertiré en un muñeco como yo!"
+     },
+     "last": {
+      "it": "Mi sto sciogliendo… non è giusto!",
+      "es": "Me estoy derritiendo… ¡no es justo!"
+     },
+     "ko": {
+      "it": "Quando arriverà l'inverno, tornerò!",
+      "es": "¡Cuando llegue el invierno, volveré!"
+     }
+    }
+   },
+   "elite": {
+    "id": "lupo",
+    "name": "Lupo delle Nevi",
+    "es": "Lobo de las nieves",
+    "art": "lupo",
+    "taunts": [
+     {
+      "it": "Non mangio da tre giorni.",
+      "es": "Llevo tres días sin comer."
+     },
+     {
+      "it": "Ieri ho ululato tutta la notte.",
+      "es": "Ayer aullé toda la noche."
+     }
+    ],
+    "talk": {
+     "half": {
+      "it": "Una volta ero il più forte del bosco…",
+      "es": "Antes era el más fuerte del bosque…"
+     },
+     "streak": {
+      "it": "Non ho mai visto nessuno rispondere così.",
+      "es": "Nunca he visto a nadie responder así."
+     },
+     "heal": {
+      "it": "Hai sbagliato! L'ho sentito da lontano.",
+      "es": "¡Te has equivocado! Lo he oído desde lejos."
+     },
+     "low": {
+      "it": "Stasera ceneremo presto…",
+      "es": "Esta noche cenaremos pronto…"
+     },
+     "last": {
+      "it": "Basta! Oggi ho già mangiato abbastanza.",
+      "es": "¡Basta! Hoy ya he comido bastante."
+     },
+     "ko": {
+      "it": "Ululerò alla luna da solo… come sempre.",
+      "es": "Aullaré a la luna solo… como siempre."
+     }
+    }
+   },
+   "boss": {
+    "id": "yeti",
+    "name": "Yeti",
+    "es": "Yeti",
+    "art": "yeti",
+    "taunts": [
+     {
+      "it": "Nessuno mi ha mai fatto una bella foto!",
+      "es": "¡Nadie me ha hecho nunca una buena foto!"
+     },
+     {
+      "it": "Quando ero piccolo, avevo freddo anch'io.",
+      "es": "Cuando era pequeño, yo también tenía frío."
+     }
+    ],
+    "talk": {
+     "half": {
+      "it": "Nessuno mi ha mai colpito così!",
+      "es": "¡Nadie me ha golpeado nunca así!"
+     },
+     "streak": {
+      "it": "Mi stai facendo arrabbiare!",
+      "es": "¡Me estás haciendo enfadar!"
+     },
+     "heal": {
+      "it": "Hai sbagliato! Te l'ho detto: qui comando io!",
+      "es": "¡Te has equivocado! Te lo he dicho: ¡aquí mando yo!"
+     },
+     "low": {
+      "it": "Domani nessuno si ricorderà di te!",
+      "es": "¡Mañana nadie se acordará de ti!"
+     },
+     "last": {
+      "it": "Aspetta! Ci facciamo una foto insieme?",
+      "es": "¡Espera! ¿Nos hacemos una foto juntos?"
+     },
+     "ko": {
+      "it": "Finalmente qualcuno mi ha visto davvero. Grazie.",
+      "es": "Por fin alguien me ha visto de verdad. Gracias."
+     }
+    }
+   }
+  },
+  "B1": {
+   "common": {
+    "id": "pipistrello",
+    "name": "Pipistrello di Brace",
+    "es": "Murciélago de brasa",
+    "art": "pipistrello",
+    "taunts": [
+     {
+      "it": "Se non fosse così buio, ti vedrei meglio.",
+      "es": "Si no estuviera tan oscuro, te vería mejor."
+     },
+     {
+      "it": "Spero che tu abbia portato l'acqua.",
+      "es": "Espero que hayas traído agua."
+     }
+    ],
+    "talk": {
+     "half": {
+      "it": "Non pensavo che tu fossi così forte.",
+      "es": "No pensaba que fueras tan fuerte."
+     },
+     "streak": {
+      "it": "Se continui così, dovrò cambiare grotta.",
+      "es": "Si sigues así, tendré que cambiar de cueva."
+     },
+     "heal": {
+      "it": "Che peccato che tu abbia sbagliato… per te!",
+      "es": "Qué pena que te hayas equivocado… ¡por ti!"
+     },
+     "low": {
+      "it": "Ti consiglierei di scappare finché puoi.",
+      "es": "Yo que tú huiría mientras puedes."
+     },
+     "last": {
+      "it": "Va bene, ammetto che hai studiato.",
+      "es": "Vale, admito que has estudiado."
+     },
+     "ko": {
+      "it": "Se avessi saputo che parlavi così bene, non ti avrei attaccato…",
+      "es": "Si hubiera sabido que hablabas tan bien, no te habría atacado…"
+     }
+    }
+   },
+   "elite": {
+    "id": "scheletro",
+    "name": "Scheletro Chiacchierone",
+    "es": "Esqueleto parlanchín",
+    "art": "scheletro",
+    "taunts": [
+     {
+      "it": "Da vivo parlavo ancora di più!",
+      "es": "¡De vivo hablaba todavía más!"
+     },
+     {
+      "it": "Tutti pensano che io sia troppo magro.",
+      "es": "Todos piensan que estoy demasiado delgado."
+     }
+    ],
+    "talk": {
+     "half": {
+      "it": "Mi hai fatto saltare una costola! Chissà dove sarà finita.",
+      "es": "¡Me has hecho saltar una costilla! A saber dónde habrá ido a parar."
+     },
+     "streak": {
+      "it": "Sembra che tu abbia studiato più di me da vivo.",
+      "es": "Parece que has estudiado más que yo en vida."
+     },
+     "heal": {
+      "it": "Bene, bene! Credevo che non sbagliassi mai.",
+      "es": "¡Bien, bien! Creía que no te equivocabas nunca."
+     },
+     "low": {
+      "it": "Prima che tu te ne vada, lascia che ti racconti una storia lunghissima…",
+      "es": "Antes de que te vayas, deja que te cuente una historia larguísima…"
+     },
+     "last": {
+      "it": "Aspetta! Non ho ancora finito di parlare!",
+      "es": "¡Espera! ¡Todavía no he terminado de hablar!"
+     },
+     "ko": {
+      "it": "È stato un piacere… anche se avrei preferito parlare ancora un po'.",
+      "es": "Ha sido un placer… aunque habría preferido hablar un poco más."
+     }
+    }
+   },
+   "boss": {
+    "id": "drago",
+    "name": "Drago di Lava",
+    "es": "Dragón de lava",
+    "art": "drago",
+    "taunts": [
+     {
+      "it": "Se mi avessi rispettato, non saresti qui.",
+      "es": "Si me hubieras respetado, no estarías aquí."
+     },
+     {
+      "it": "Pensavi che fossi solo una lucertola?",
+      "es": "¿Pensabas que solo era una lagartija?"
+     }
+    ],
+    "talk": {
+     "half": {
+      "it": "Nessuno era mai arrivato così vicino al mio tesoro.",
+      "es": "Nadie había llegado nunca tan cerca de mi tesoro."
+     },
+     "streak": {
+      "it": "Possibile che tu non sbagli mai?",
+      "es": "¿Es posible que no te equivoques nunca?"
+     },
+     "heal": {
+      "it": "Sapevo che prima o poi avresti sbagliato!",
+      "es": "¡Sabía que tarde o temprano te equivocarías!"
+     },
+     "low": {
+      "it": "Se fossi in te, tornerei indietro.",
+      "es": "Yo que tú, me volvería."
+     },
+     "last": {
+      "it": "Impossibile! Il mio fuoco si sta spegnendo…",
+      "es": "¡Imposible! Mi fuego se está apagando…"
+     },
+     "ko": {
+      "it": "Hai vinto tu. Che il tuo italiano sia sempre così infuocato!",
+      "es": "Has ganado tú. ¡Que tu italiano sea siempre así de ardiente!"
+     }
+    }
+   }
+  }
+ },
+ "gear": [
+  {
+   "id": "a0-bastone",
+   "lv": "A0",
+   "slot": "arma",
+   "name": "Bastone di nocciolo",
+   "es": "Bastón de avellano",
+   "atk": 2,
+   "icon": "sword",
+   "pal": {
+    "b": "#c9915a",
+    "B": "#8a5a3b",
+    "G": "#6b4329",
+    "H": "#6b4329"
+   }
+  },
+  {
+   "id": "a0-cappello",
+   "lv": "A0",
+   "slot": "casco",
+   "name": "Cappello di paglia",
+   "es": "Sombrero de paja",
+   "hp": 2,
+   "icon": "hat",
+   "pal": {
+    "A": "#e8c35a",
+    "a": "#c84b3c"
+   }
+  },
+  {
+   "id": "a0-gilet",
+   "lv": "A0",
+   "slot": "armadura",
+   "name": "Gilet di lana",
+   "es": "Chaleco de lana",
+   "hp": 3,
+   "def": 1,
+   "icon": "plate",
+   "pal": {
+    "M": "#c84b3c",
+    "m": "#9e3a2f"
+   }
+  },
+  {
+   "id": "a0-spada",
+   "lv": "A0",
+   "slot": "arma",
+   "name": "Spada di legno",
+   "es": "Espada de madera",
+   "atk": 3,
+   "icon": "sword",
+   "pal": {
+    "b": "#e3c283",
+    "B": "#c9915a",
+    "G": "#7a4a2c",
+    "H": "#3a2a22"
+   }
+  },
+  {
+   "id": "a0-elmo",
+   "lv": "A0",
+   "slot": "casco",
+   "name": "Elmo di cuoio",
+   "es": "Casco de cuero",
+   "hp": 3,
+   "def": 1,
+   "icon": "helm",
+   "pal": {
+    "M": "#8a5a3b",
+    "m": "#c9915a"
+   }
+  },
+  {
+   "id": "a0-corazza",
+   "lv": "A0",
+   "slot": "armadura",
+   "name": "Corazza di cuoio",
+   "es": "Coraza de cuero",
+   "hp": 4,
+   "def": 1,
+   "icon": "plate",
+   "pal": {
+    "M": "#8a5a3b",
+    "m": "#6b4329"
+   }
+  },
+  {
+   "id": "a1-scimitarra",
+   "lv": "A1",
+   "slot": "arma",
+   "name": "Scimitarra di bronzo",
+   "es": "Cimitarra de bronce",
+   "atk": 6,
+   "icon": "sword",
+   "pal": {
+    "b": "#f3c98a",
+    "B": "#c9873a",
+    "G": "#8f4a1e",
+    "H": "#5a3216"
+   }
+  },
+  {
+   "id": "a1-turbante",
+   "lv": "A1",
+   "slot": "casco",
+   "name": "Turbante del deserto",
+   "es": "Turbante del desierto",
+   "hp": 4,
+   "def": 1,
+   "icon": "hat",
+   "pal": {
+    "A": "#f3e2c6",
+    "a": "#2f78ad"
+   }
+  },
+  {
+   "id": "a1-tunica",
+   "lv": "A1",
+   "slot": "armadura",
+   "name": "Tunica di lino",
+   "es": "Túnica de lino",
+   "hp": 5,
+   "def": 1,
+   "icon": "plate",
+   "pal": {
+    "M": "#efe0c0",
+    "m": "#c9b48a"
+   }
+  },
+  {
+   "id": "a1-lancia",
+   "lv": "A1",
+   "slot": "arma",
+   "name": "Lancia del sole",
+   "es": "Lanza del sol",
+   "atk": 8,
+   "icon": "sword",
+   "pal": {
+    "b": "#fff2b0",
+    "B": "#f2c94c",
+    "G": "#b8622a",
+    "H": "#6b3f22"
+   }
+  },
+  {
+   "id": "a1-elmo",
+   "lv": "A1",
+   "slot": "casco",
+   "name": "Elmo di bronzo",
+   "es": "Casco de bronce",
+   "hp": 5,
+   "def": 1,
+   "icon": "helm",
+   "pal": {
+    "M": "#c9873a",
+    "m": "#f3c98a"
+   }
+  },
+  {
+   "id": "a1-corazza",
+   "lv": "A1",
+   "slot": "armadura",
+   "name": "Corazza di bronzo",
+   "es": "Coraza de bronce",
+   "hp": 6,
+   "def": 2,
+   "icon": "plate",
+   "pal": {
+    "M": "#c9873a",
+    "m": "#8f4a1e"
+   }
+  },
+  {
+   "id": "a2-spada",
+   "lv": "A2",
+   "slot": "arma",
+   "name": "Spada di ghiaccio",
+   "es": "Espada de hielo",
+   "atk": 11,
+   "icon": "sword",
+   "pal": {
+    "b": "#ffffff",
+    "B": "#8fd3f7",
+    "G": "#2f78ad",
+    "H": "#1c3a57"
+   }
+  },
+  {
+   "id": "a2-berretto",
+   "lv": "A2",
+   "slot": "casco",
+   "name": "Berretto di pelliccia",
+   "es": "Gorro de piel",
+   "hp": 6,
+   "def": 1,
+   "icon": "hat",
+   "pal": {
+    "A": "#e9e4da",
+    "a": "#8a6a4a"
+   }
+  },
+  {
+   "id": "a2-mantello",
+   "lv": "A2",
+   "slot": "armadura",
+   "name": "Mantello di pelliccia",
+   "es": "Manto de piel",
+   "hp": 7,
+   "def": 2,
+   "icon": "plate",
+   "pal": {
+    "M": "#e9e4da",
+    "m": "#b9b2a6"
+   }
+  },
+  {
+   "id": "a2-martello",
+   "lv": "A2",
+   "slot": "arma",
+   "name": "Martello del nord",
+   "es": "Martillo del norte",
+   "atk": 13,
+   "icon": "hammer",
+   "pal": {
+    "M": "#9ab7cc",
+    "m": "#ffffff",
+    "T": "#5a3a22",
+    "H": "#2f78ad"
+   }
+  },
+  {
+   "id": "a2-elmo",
+   "lv": "A2",
+   "slot": "casco",
+   "name": "Elmo d'argento",
+   "es": "Casco de plata",
+   "hp": 7,
+   "def": 2,
+   "icon": "helm",
+   "pal": {
+    "M": "#c9d4de",
+    "m": "#ffffff"
+   }
+  },
+  {
+   "id": "a2-armatura",
+   "lv": "A2",
+   "slot": "armadura",
+   "name": "Armatura d'argento",
+   "es": "Armadura de plata",
+   "hp": 8,
+   "def": 2,
+   "icon": "plate",
+   "pal": {
+    "M": "#c9d4de",
+    "m": "#8a9aab"
+   }
+  },
+  {
+   "id": "b1-spada",
+   "lv": "B1",
+   "slot": "arma",
+   "name": "Spada di ossidiana",
+   "es": "Espada de obsidiana",
+   "atk": 15,
+   "icon": "sword",
+   "pal": {
+    "b": "#8a6a75",
+    "B": "#2a1a22",
+    "G": "#c83a2c",
+    "H": "#5a3a22"
+   }
+  },
+  {
+   "id": "b1-elmo",
+   "lv": "B1",
+   "slot": "casco",
+   "name": "Elmo di ossidiana",
+   "es": "Casco de obsidiana",
+   "hp": 8,
+   "def": 2,
+   "icon": "helm",
+   "pal": {
+    "M": "#3d2b31",
+    "m": "#8a6a75"
+   }
+  },
+  {
+   "id": "b1-cotta",
+   "lv": "B1",
+   "slot": "armadura",
+   "name": "Cotta di maglia",
+   "es": "Cota de malla",
+   "hp": 9,
+   "def": 2,
+   "icon": "plate",
+   "pal": {
+    "M": "#7a7a86",
+    "m": "#4a4a56"
+   }
+  },
+  {
+   "id": "b1-martello",
+   "lv": "B1",
+   "slot": "arma",
+   "name": "Martello di lava",
+   "es": "Martillo de lava",
+   "atk": 18,
+   "icon": "hammer",
+   "pal": {
+    "M": "#4a343b",
+    "m": "#ff7a1a",
+    "T": "#2a1a22",
+    "H": "#c83a2c"
+   }
+  },
+  {
+   "id": "b1-corona",
+   "lv": "B1",
+   "slot": "casco",
+   "name": "Corona di fiamme",
+   "es": "Corona de llamas",
+   "hp": 9,
+   "def": 2,
+   "icon": "crown",
+   "pal": {
+    "Y": "#ff9a2a",
+    "R": "#c83a2c"
+   }
+  },
+  {
+   "id": "b1-armatura",
+   "lv": "B1",
+   "slot": "armadura",
+   "name": "Armatura del drago",
+   "es": "Armadura del dragón",
+   "hp": 10,
+   "def": 3,
+   "icon": "plate",
+   "pal": {
+    "M": "#c83a2c",
+    "m": "#ffd447"
+   }
+  }
+ ],
+ "hero": {
+  "A0": {
+   "half": {
+    "it": "Ancora un po'!",
+    "es": "¡Un poco más!"
+   },
+   "streak": {
+    "it": "Perfetto! Avanti!",
+    "es": "¡Perfecto! ¡Adelante!"
+   },
+   "heal": {
+    "it": "Ops! Piano piano.",
+    "es": "¡Uy! Poco a poco."
+   },
+   "low": {
+    "it": "Non è finita!",
+    "es": "¡No se ha acabado!"
+   },
+   "last": {
+    "it": "Ciao ciao!",
+    "es": "¡Adiós, adiós!"
+   }
+  },
+  "A1": {
+   "half": {
+    "it": "Dai, ancora un po'!",
+    "es": "¡Venga, un poco más!"
+   },
+   "streak": {
+    "it": "Oggi sono in forma!",
+    "es": "¡Hoy estoy en forma!"
+   },
+   "heal": {
+    "it": "Devo fare più attenzione.",
+    "es": "Tengo que prestar más atención."
+   },
+   "low": {
+    "it": "Non mi arrendo!",
+    "es": "¡No me rindo!"
+   },
+   "last": {
+    "it": "Ultimo colpo!",
+    "es": "¡Último golpe!"
+   }
+  },
+  "A2": {
+   "half": {
+    "it": "Ce l'ho quasi fatta!",
+    "es": "¡Ya casi lo tengo!"
+   },
+   "streak": {
+    "it": "Ho studiato, si vede!",
+    "es": "He estudiado, ¡se nota!"
+   },
+   "heal": {
+    "it": "Ho sbagliato, ma ci riproverò.",
+    "es": "Me he equivocado, pero volveré a intentarlo."
+   },
+   "low": {
+    "it": "Non mi fermerò adesso!",
+    "es": "¡No me voy a parar ahora!"
+   },
+   "last": {
+    "it": "È l'ultimo, me lo sento!",
+    "es": "Es el último, ¡lo presiento!"
+   }
+  },
+  "B1": {
+   "half": {
+    "it": "Speravo che fosse più difficile.",
+    "es": "Esperaba que fuera más difícil."
+   },
+   "streak": {
+    "it": "Mi sembra che stia andando benissimo.",
+    "es": "Me parece que está yendo genial."
+   },
+   "heal": {
+    "it": "Avrei dovuto pensarci meglio. Pazienza!",
+    "es": "Tendría que haberlo pensado mejor. ¡Paciencia!"
+   },
+   "low": {
+    "it": "Non è detto che sia finita.",
+    "es": "Eso no significa que se haya acabado."
+   },
+   "last": {
+    "it": "Qualunque cosa succeda, questo è l'ultimo colpo.",
+    "es": "Pase lo que pase, este es el último golpe."
+   }
+  }
+ }
 }

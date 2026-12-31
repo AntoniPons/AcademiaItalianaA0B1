@@ -1,4 +1,4 @@
-// Pruebas del combate: el 80 % para derribar, daño creciente por nivel y tabla de duración de los combates.
+// Pruebas del combate: el 80 % para derribar sin «inmunidad», daño creciente por nivel y tabla de duración.
 import { readFileSync } from 'node:fs';
 import * as R from '../js/rpg.js';
 
@@ -33,15 +33,15 @@ for (const lv of LV) for (const rank of [...RK, 'review']) {
   const row = { lv, rank };
   for (const k of ['none', 'best']) {
     const ps = R.stats(kit(lv, k), gear, lv);
-    const perfect = R.simulate(rank, lv, ps, P('R'), R.TIMING.good);
+    const perfect = R.simulate(rank, lv, ps, P('R'));
     ok(perfect.result === 'win', `${lv} ${rank} ${k}: acertarlo todo gana`);
-    const p80 = R.simulate(rank, lv, ps, P('RRRRW'), R.TIMING.none);
+    const p80 = R.simulate(rank, lv, ps, P('RRRRW'));
     ok(p80.result === 'win', `${lv} ${rank} ${k}: un 80 % constante gana (${p80.result})`);
-    const p75 = R.simulate(rank, lv, ps, P('WRRR'), R.TIMING.perfect);
-    ok(p75.result === 'dead', `${lv} ${rank} ${k}: un 75 % constante no gana ni con golpes perfectos (${p75.result})`);
-    const crit = R.simulate(rank, lv, ps, P('R'), R.TIMING.perfect);
-    let misses = 0; while (misses < 40 && R.simulate(rank, lv, ps, [...Array(misses + 1).fill('wrong'), ...Array(400).fill('ok')], R.TIMING.good).result !== 'dead') misses++;
-    row[k] = `${perfect.turn + 1} turnos (${crit.turn + 1} con críticos) · cae al ${misses + 1}.º fallo`;
+    const p75 = R.simulate(rank, lv, ps, P('WRRR'));
+    ok(p75.result === 'dead', `${lv} ${rank} ${k}: un 75 % constante no gana (${p75.result})`);
+    const p80w = R.simulate(rank, lv, ps, P('RRRRW'));
+    let misses = 0; while (misses < 40 && R.simulate(rank, lv, ps, [...Array(misses + 1).fill('wrong'), ...Array(400).fill('ok')]).result !== 'dead') misses++;
+    row[k] = `${perfect.turn + 1} turnos sin fallos (${p80w.turn + 1} con un 80 %) · cae al ${misses + 1}.º fallo seguido`;
   }
   table.push(row);
 }
@@ -61,13 +61,27 @@ for (const lv of LV) for (const rank of RK) {
   const e1 = R.resolve(b, ps, 'near'); ok(e1.dmg === 5 && b.php === 30 && R.accuracy(b) === 1, '«casi» = medio golpe, sin daño recibido, cuenta como acierto');
   const e2 = R.resolve(b, ps, 'unknown'); ok(e2.hurt === 4, '«No lo sé» = medio daño');
   const e3 = R.resolve(b, ps, 'wrong'); const back = R.overturn(b, ps, e3); ok(back && b.wrong === 0 && b.hits === 1 && b.php === 26, 'la IA puede deshacer un fallo');
-  const held = R.newBattle({ rank: 'common', lv: 'A0', stats: ps });
-  R.resolve(held, ps, 'wrong'); R.resolve(held, ps, 'wrong'); for (let i = 0; i < 5; i++) R.resolve(held, ps, 'ok', R.TIMING.perfect);
-  ok(!held.over && R.enemyLeft(held) === 1, `sin el 80 % resiste con 1 PV (${R.accuracy(held).toFixed(2)})`);
-  for (let i = 0; i < 3; i++) R.resolve(held, ps, 'ok'); ok(held.over && held.result === 'win' && R.accuracy(held) >= 0.8, 'al llegar al 80 % cae');
-  const f = R.simulate('common', 'A0', ps, P('W'), R.TIMING.good, false); ok(f.result === 'faint' && !f.dead, 'en la palestra no se muere: se desmaya sin perder nada');
+  // Sin «inmunidad»: dos fallos al principio curan al enemigo (+30) y luego cada acierto le quita vida hasta caer.
+  const h = R.newBattle({ rank: 'common', lv: 'A0', stats: ps });
+  const m1 = R.resolve(h, ps, 'wrong'); ok(m1.heal === 0 && R.enemyLeft(h) === 50, `un fallo dentro del margen no cura (${m1.heal})`);
+  const m2 = R.resolve(h, ps, 'wrong'); ok(m2.heal === 30 && R.enemyLeft(h) === 80 && R.enemyMax(h) === 80, `bajar del 80 % cura al enemigo lo que tendrás que recuperar (+${m2.heal}, ${R.enemyLeft(h)}/${R.enemyMax(h)})`);
+  let last = R.enemyLeft(h), steady = true, n = 0;
+  while (!h.over && n < 20) { const e = R.resolve(h, ps, 'ok'); n++; const now = R.enemyLeft(h); if (!(now < last) || e.dmg !== last - now) steady = false; last = now; }
+  ok(steady && h.result === 'win' && n === 8 && R.accuracy(h) >= 0.8, `cada acierto le quita vida y cae justo al llegar al 80 % (${n} aciertos, ${R.accuracy(h).toFixed(2)})`);
+  // Nunca cae por debajo del 80 %, y ningún acierto deja la barra igual (secuencias al azar)
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let floorOk = true, noFreeze = true;
+  for (let t = 0; t < 3000; t++) {
+    const lv = LV[t % 4], rank = [...RK, 'review'][t % 4], kp = R.stats(kit(lv, ['none', 'mid', 'best'][t % 3]), gear, lv), b = R.newBattle({ rank, lv, stats: kp, lethal: t % 2 === 0 });
+    const pr = 0.55 + rnd() * 0.45;
+    for (let i = 0; i < 200 && !b.over; i++) { const k = rnd() < pr ? (rnd() < 0.1 ? 'near' : 'ok') : (rnd() < 0.2 ? 'unknown' : 'wrong'); const before = R.enemyLeft(b); R.resolve(b, kp, k); if ((k === 'ok' || k === 'near') && R.enemyLeft(b) >= before) noFreeze = false; R.next(b); }
+    if (b.result === 'win' && R.accuracy(b) < 0.8 - 1e-9) floorOk = false;
+  }
+  ok(floorOk, 'en 3000 combates al azar, nadie derriba al enemigo por debajo del 80 %');
+  ok(noFreeze, 'en 3000 combates al azar, todos los aciertos bajan la vida del enemigo');
+  const f = R.simulate('common', 'A0', ps, P('W'), false); ok(f.result === 'faint' && !f.dead, 'en la palestra no se muere: se desmaya sin perder nada');
   ok(R.resolve(f, ps, 'ok').dmg === 0, 'un combate terminado no cambia');
-  const w = R.simulate('common', 'A0', ps, P('R'), R.TIMING.good); ok(w.result === 'win' && w.turn + 1 === 5, `sin fallos, el común A0 cae en 5 turnos y el combate termina (${w.turn + 1})`);
+  const w = R.simulate('common', 'A0', ps, P('R')); ok(w.result === 'win' && w.turn + 1 === 5, `sin fallos, el común A0 cae en 5 turnos y el combate termina (${w.turn + 1})`);
 }
 // 5. Botín fijo, equipo y paleta del personaje
 {
@@ -80,9 +94,12 @@ for (const lv of LV) for (const rank of RK) {
   ok(R.heroPal(rpg, gear)?.H, 'el equipo cambia los colores del personaje');
   rpg.eq.arma = 'b1-martello'; ok(R.stats(rpg, gear, 'A0').atk === 10, 'no se puede usar lo que no tienes');
 }
-// 6. Barra
-ok(R.grade(R.barPos(R.BAR_PERIOD / 4)) === 'perfect', 'centro de la barra = perfecto');
-ok(R.grade(R.barPos(0)) === 'poor', 'extremo de la barra = flojo');
+// 6. Minidiálogos: cada enemigo tiene sus frases para cada momento del combate
+for (const lv of LV) for (const rank of RK) {
+  const t = data.enemies[lv][rank].talk || {};
+  for (const ev of ['half', 'streak', 'heal', 'low', 'last', 'ko']) ok(t[ev]?.it && t[ev]?.es, `${lv} ${rank}: frase «${ev}»`);
+}
+for (const lv of LV) for (const ev of ['half', 'streak', 'heal', 'low', 'last']) ok(data.hero?.[lv]?.[ev]?.it, `${lv}: respuesta del estudiante «${ev}»`);
 
 fails.forEach(f => console.log(' -', f));
 console.log(fails.length ? `${fails.length} FALLOS` : 'ALL RPG TESTS PASSED');

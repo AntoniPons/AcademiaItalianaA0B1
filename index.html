@@ -392,16 +392,55 @@ canvas.weapon{position:absolute;width:44px;height:44px;left:62px;top:16px;transf
 .pop.foe{right:20%;top:40px}.pop.me{left:30%;bottom:70px;color:#c8102e}
 @keyframes popup{0%{transform:translateY(8px);opacity:0}15%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
-@keyframes lunge{0%,100%{transform:translateX(0)}40%{transform:translateX(46px)}}
-@keyframes lungeL{0%,100%{transform:translateX(0)}40%{transform:translateX(-46px)}}
-@keyframes flash{0%,100%{filter:none}30%{filter:brightness(2.2)}}
-.arena.hit-foe .fighter.foe{animation:shake .4s .12s,flash .4s .12s}
-.arena.hit-foe .fighter.me{animation:lunge .35s}
-.arena.hit-me .fighter.me{animation:shake .4s .12s,flash .4s .12s}
-.arena.hit-me .fighter.foe{animation:lungeL .35s}
-.arena.ko .fighter.foe canvas.enemy{filter:grayscale(.8);transform:rotate(-14deg) translateY(10px);opacity:.75;transition:transform .4s}
-.arena.won .fighter.foe{opacity:0;transition:opacity .6s}
-.stars{position:absolute;left:30%;top:-6px;font-size:18px;color:#f2c94c;text-shadow:0 1px 0 var(--edge)}
+@keyframes flash{0%,100%{filter:none}30%{filter:brightness(2.4)}}
+/* Golpe del estudiante: carrera hacia el enemigo, tajo del arma, corte blanco, impacto y retroceso del enemigo */
+@keyframes heroStrike{0%{transform:translate(0,0)}35%{transform:translate(min(26vw,190px),-30px)}55%{transform:translate(min(24vw,176px),-26px)}100%{transform:translate(0,0)}}
+@keyframes swing{0%{transform:rotate(0)}30%{transform:rotate(-70deg)}55%{transform:rotate(95deg)}100%{transform:rotate(0)}}
+@keyframes slash{0%{transform:rotate(-35deg) scaleX(0);opacity:1}70%{transform:rotate(-35deg) scaleX(1);opacity:1}100%{transform:rotate(-35deg) scaleX(1.05);opacity:0}}
+@keyframes impact{0%{opacity:1;transform:scale(.3);box-shadow:0 0 0 0 rgba(255,250,220,.95)}100%{opacity:0;transform:scale(1.8);box-shadow:0 0 0 42px rgba(255,250,220,0)}}
+@keyframes knock{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(18px,-5px) rotate(7deg)}60%{transform:translate(-4px,0) rotate(-2deg)}}
+.arena.hit-foe .fighter.me{animation:heroStrike .5s cubic-bezier(.3,.7,.4,1)}
+.arena.hit-foe canvas.weapon{animation:swing .5s;transform-origin:25% 80%}
+.arena.hit-foe .fighter.foe canvas.enemy{animation:knock .45s .2s,flash .35s .2s}
+.fx-slash{position:absolute;inset:-12%;pointer-events:none;z-index:3}
+.fx-slash:before,.fx-slash:after{content:'';position:absolute;left:4%;top:50%;width:92%;height:6px;border-radius:6px;background:linear-gradient(90deg,transparent,#fff 30%,#fff3b0 62%,transparent);box-shadow:0 0 12px #fff;transform:rotate(-35deg) scaleX(0);opacity:0;animation:slash .32s .18s ease-out forwards}
+.fx-slash:after{top:40%;height:4px;animation-delay:.24s}
+.fx-impact{position:absolute;left:50%;top:46%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;opacity:0;pointer-events:none;z-index:3;animation:impact .45s .22s ease-out}
+/* Golpe recibido: el enemigo se lanza, tres zarpazos rojos, retroceso y destello rojo del estudiante */
+@keyframes foeStrike{0%{transform:translate(0,0)}40%{transform:translate(max(-26vw,-200px),36px)}60%{transform:translate(max(-24vw,-186px),32px)}100%{transform:translate(0,0)}}
+@keyframes hurt{0%,100%{transform:translate(0,0)}25%{transform:translate(-14px,4px)}50%{transform:translate(6px,0)}75%{transform:translate(-4px,0)}}
+@keyframes redflash{0%,100%{filter:none}20%,60%{filter:brightness(.75) sepia(1) hue-rotate(-50deg) saturate(6)}40%,80%{filter:none}}
+@keyframes claw{0%{transform:rotate(30deg) scaleY(0);opacity:1}60%{transform:rotate(30deg) scaleY(1);opacity:1}100%{transform:rotate(30deg) scaleY(1);opacity:0}}
+@keyframes quake{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,1px)}}
+.arena.hit-me .fighter.foe{animation:foeStrike .5s cubic-bezier(.3,.7,.4,1)}
+.arena.hit-me .fighter.me canvas.hero{animation:hurt .5s .24s,redflash .6s .24s}
+.arena.hit-me{animation:quake .3s .26s}
+.fx-claw{position:absolute;inset:0;pointer-events:none;z-index:3}
+.fx-claw b{position:absolute;top:8%;width:5px;height:80%;border-radius:4px;background:linear-gradient(#ff8a7a,#c8102e);box-shadow:0 0 8px rgba(200,16,46,.7);transform:rotate(30deg) scaleY(0);transform-origin:top;opacity:0;animation:claw .35s .24s ease-out forwards}
+.fx-claw b:nth-child(1){left:28%}.fx-claw b:nth-child(2){left:46%;animation-delay:.28s}.fx-claw b:nth-child(3){left:64%;animation-delay:.32s}
+/* El enemigo se cura (te has quedado por debajo del 80 %) */
+@keyframes healGlow{0%,100%{filter:none}40%{filter:drop-shadow(0 0 10px #6fdc6f) brightness(1.3)}}
+.arena.healed .fighter.foe canvas.enemy{animation:healGlow .9s .5s}
+.pop.heal{right:14%;top:24%;color:#2f9e44;animation-delay:.5s;opacity:0}
+/* Derrota del enemigo: parpadeo blanco, se deshace en píxeles de sus colores y deja un brillo dorado */
+@keyframes dieFlash{0%,30%,60%{filter:brightness(3.2)}15%,45%,75%{filter:none}100%{filter:brightness(2.2)}}
+@keyframes dieFade{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3) translateY(-8px);filter:brightness(3) blur(3px)}}
+@keyframes px{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.5)}}
+@keyframes koGlow{0%{opacity:0;transform:scale(.4)}40%{opacity:.9}100%{opacity:0;transform:scale(2.2)}}
+.arena.dying .fighter.foe canvas.enemy{animation:knock .45s .2s,dieFlash .7s .3s steps(1) forwards,dieFade .6s 1s ease-in forwards}
+.burst{position:absolute;left:50%;top:55%;width:0;height:0;pointer-events:none;z-index:3}
+.burst i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);background:var(--c);box-shadow:0 0 0 1px rgba(46,32,25,.35);opacity:0;animation:px 1s calc(1s + var(--t)) cubic-bezier(.2,.7,.3,1) forwards}
+.ko-glow{position:absolute;left:50%;top:55%;width:60px;height:60px;margin:-30px;border-radius:50%;background:radial-gradient(#fff6c8,rgba(242,201,76,.6) 40%,rgba(242,201,76,0) 70%);opacity:0;pointer-events:none;z-index:2;animation:koGlow 1s 1s ease-out forwards}
+.arena.won .fighter.foe canvas.enemy{opacity:0}
+/* Minidiálogos: bocadillo del enemigo y, poco después, la respuesta del estudiante */
+@keyframes sayIn{0%{opacity:0;transform:translateY(6px) scale(.9)}100%{opacity:1;transform:none}}
+.say{position:absolute;z-index:4;width:max-content;max-width:min(230px,44vw);padding:6px 10px;background:#fffaf0;color:#2e2019;border:3px solid #2e2019;border-radius:12px;font-size:13px;line-height:1.3;box-shadow:0 3px 0 rgba(46,32,25,.35);opacity:0;animation:sayIn .3s .45s ease-out forwards;pointer-events:none;font-style:italic}
+.say:after{content:'';position:absolute;width:10px;height:10px;background:#fffaf0;border:3px solid #2e2019;border-top:0;border-left:0}
+.fighter.foe .say{right:92%;top:4%}.fighter.foe .say:after{right:-8px;top:12px;transform:rotate(-45deg)}
+.fighter.me .say{left:62%;bottom:96%;animation-delay:1.6s}.fighter.me .say:after{left:12px;bottom:-8px;transform:rotate(45deg)}
+.arena.dying .fighter.foe .say{animation-delay:.2s}
+.btalk{margin:0 0 10px;padding:8px 12px;border:3px solid var(--edge);border-radius:12px;background:#fff6dd}
+.btalk p{margin:2px 0}
 .okc{color:#2c6b37}.noc{color:#b3261e}
 .bline{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:10px 0 4px;font-size:14px}
 .bctl{display:flex;gap:6px;flex-wrap:wrap}
@@ -414,10 +453,6 @@ canvas.weapon{position:absolute;width:44px;height:44px;left:62px;top:16px;transf
 .bintro,.bend,.dead{margin-top:10px}
 .dead{border-color:#8e2119;background:#fbe1dc}
 .bend.win{background:#eaf6e3}
-.tbar{position:relative;height:40px;border:3px solid var(--edge);border-radius:12px;background:#fff3d6;margin:10px 0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.tgood{position:absolute;left:28%;width:44%;top:0;bottom:0;background:#f2c94c99}
-.tperf{position:absolute;left:43%;width:14%;top:0;bottom:0;background:#2fa84f}
-.tcur{position:absolute;top:-7px;bottom:-7px;width:8px;margin-left:-4px;left:0;background:var(--edge);border-radius:4px;box-shadow:0 0 0 2px #fff}
 .loot{display:flex;gap:12px;align-items:center;background:#fffaf0;border:3px solid var(--edge);border-radius:12px;padding:8px 12px;margin:8px 0}
 .loot canvas.big,.gcard canvas.big{width:56px;height:56px;flex:none;background:var(--soft);border:2px solid var(--edge);border-radius:10px;padding:3px}
 .loot>div{flex:1}
@@ -434,7 +469,7 @@ canvas.weapon{position:absolute;width:44px;height:44px;left:62px;top:16px;transf
 .slot>div{flex:1}
 .empty-slot{width:40px;height:40px;border:2px dashed var(--edge);border-radius:8px;display:block;opacity:.5}
 @media(max-width:520px){.arena{height:178px}canvas.hero{width:64px;height:64px}canvas.enemy{width:72px;height:72px}.rank-elite canvas.enemy{width:82px;height:82px}.rank-boss canvas.enemy,.rank-review canvas.enemy{width:96px;height:96px}.fighter.foe{top:40px}.fighter.foe.rank-boss{top:30px}.hud{min-width:0;padding:3px 8px 4px}.hud b{font-size:13.5px}.hud small{font-size:11px}canvas.weapon{left:46px;top:12px;width:32px;height:32px}.bline{font-size:13px;margin:8px 0 2px}.bctl .btn{min-height:32px;font-size:12.5px;padding:3px 8px}.turn{margin:6px 0 2px}}
-@media(prefers-reduced-motion:reduce){.arena *,.pop{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.arena,.arena *,.pop{animation:none!important;transition:none!important}.say{opacity:1}.fx-slash,.fx-impact,.fx-claw,.burst,.ko-glow,.pop.heal{display:none}.arena.dying .fighter.foe canvas.enemy{opacity:.35}}
 /* ===== Iluminación cinematográfica (mundos y combates) ===== */
 .world.fx canvas{filter:saturate(1.1) contrast(1.06)}
 .fx-dof{position:absolute;left:0;right:0;pointer-events:none;-webkit-backdrop-filter:blur(2.4px);backdrop-filter:blur(2.4px)}

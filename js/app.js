@@ -5,7 +5,7 @@ import * as AI from './ai.js';
 import { encodeProgress, decodeProgress } from './code.js';
 import { mountWorld } from './world.js';
 import { mountScenes } from './scene.js';
-import { THEMES, LEVELS, heroFrame, npcFrame, enemySprite, iconSprite } from './pixel.js';
+import { THEMES, LEVELS, heroFrame, npcFrame, enemySprite, iconSprite, ENEMY_ART } from './pixel.js';
 import * as RPG from './rpg.js';
 
 const C = { modules: [], mod: {}, lessons: {}, tags: {}, levels: [], comp: {}, words: {}, cats: {}, diag: null, scenarios: [], byTag: {}, npcs: {}, teachers: {}, enemies: {}, gear: [] };
@@ -469,12 +469,12 @@ const lessonBattle = sp => ['g', 'a', 'c'].includes(sp.kind);
 function savedBattle(sp) {
   if (!lessonBattle(sp)) return null;
   const s = lst(sp.mid, sp.L.id)?.bt?.[sp.kind];
-  return s && s.v === 2 && (sp.kind !== 'c' || s.attempt === sp.att) ? s : null;
+  return s && s.v === 3 && (sp.kind !== 'c' || s.attempt === sp.att) ? s : null;
 }
 function persistBattle(B, resolved = false) {
   if (!lessonBattle(B.spec) || B.b.result === 'dead') return; // tras caer, la lección ya se ha reiniciado
   const ls = lst(B.spec.mid, B.spec.L.id, true); ls.bt = ls.bt || {};
-  ls.bt[B.spec.kind] = { v: 2, attempt: B.spec.att, b: { ...B.b }, seq: B.seq, wrongQ: B.wrongQ, started: B.phase !== 'intro', resolved, pend: B.phase === 'bar', loot: B.loot || null };
+  ls.bt[B.spec.kind] = { v: 3, attempt: B.spec.att, b: { ...B.b }, seq: B.seq, wrongQ: B.wrongQ, started: B.phase !== 'intro', resolved, loot: B.loot || null, said: B.said, streak: B.streak };
   saveP(B.spec.mid);
 }
 // Siguiente ejercicio: los de la fase sin usar → un fallo de este combate (no de los 2 últimos turnos) → el resto del grupo.
@@ -493,13 +493,12 @@ function battle(key) {
   if (ui.bt[key]) return ui.bt[key];
   const spec = battleSpec(key); if (!spec) return null;
   const ps = RPG.stats(rpgP(), C.gear, spec.lv);
-  const B = { key, spec, b: RPG.newBattle({ rank: spec.rank, lv: spec.lv, stats: ps, lethal: spec.lethal }), seq: [], wrongQ: [], phase: 'intro', k: null, ev: null, loot: null, anim: null };
+  const B = { key, spec, b: RPG.newBattle({ rank: spec.rank, lv: spec.lv, stats: ps, lethal: spec.lethal }), seq: [], wrongQ: [], phase: 'intro', k: null, ev: null, loot: null, anim: null, said: {}, streak: 0, talk: null };
   const sv = savedBattle(spec);
   if (sv) { // una recarga no cura ni repite turnos
-    Object.assign(B.b, sv.b); B.seq = (sv.seq || []).filter(id => spec.byId[id]); B.wrongQ = sv.wrongQ || []; B.loot = sv.loot;
+    Object.assign(B.b, sv.b); B.seq = (sv.seq || []).filter(id => spec.byId[id]); B.wrongQ = sv.wrongQ || []; B.loot = sv.loot; B.said = sv.said || {}; B.streak = sv.streak || 0;
     if (sv.resolved && !B.b.over) RPG.next(B.b);
-    B.phase = B.b.over ? 'end' : sv.pend ? 'bar' : sv.started ? 'ask' : 'intro';
-    if (sv.pend) B.k = curKey(B);
+    B.phase = B.b.over ? 'end' : sv.started ? 'ask' : 'intro';
   }
   return (ui.bt[key] = B);
 }
@@ -508,51 +507,45 @@ function battleAnswer(key, k, res, unknown) {
   const ps = RPG.stats(rpgP(), C.gear, B.spec.lv);
   const kind = unknown ? 'unknown' : res.ok ? 'ok' : res.near ? 'near' : 'wrong';
   B.k = k;
-  document.activeElement?.blur?.(); // en el móvil, cierra el teclado antes de la barra
-  if (kind === 'ok') {
-    if (rpgP().nobar) { B.ev = RPG.resolve(B.b, ps, 'ok', RPG.TIMING.good); B.ev.grade = 'auto'; B.phase = 'hit'; B.anim = 'foe'; persistBattle(B, true); }
-    else { B.phase = 'bar'; persistBattle(B); }
-  } else {
-    B.ev = RPG.resolve(B.b, ps, kind);
-    if (kind !== 'near') B.wrongQ.push(curItem(B).id); // volverá a salir más adelante
-    B.phase = kind === 'near' ? 'hit' : 'fb'; if (kind === 'near') B.anim = 'foe';
-    persistBattle(B, true);
-    if (B.b.result === 'dead') resetLesson(B.spec.mid, key); // la lección vuelve a 0 en cuanto caes (recargar no lo evita)
-  }
+  document.activeElement?.blur?.(); // en el móvil, cierra el teclado
+  B.ev = RPG.resolve(B.b, ps, kind);
+  if (kind === 'ok' || kind === 'near') { B.streak++; B.phase = 'hit'; B.anim = 'foe'; B.ev.grade = kind === 'ok' ? 'auto' : 'near'; }
+  else { B.streak = 0; B.wrongQ.push(curItem(B).id); B.phase = 'fb'; } // el ejercicio fallado volverá a salir
+  B.talk = battleTalk(B, B.ev);
+  persistBattle(B, true);
+  if (B.b.result === 'dead') resetLesson(B.spec.mid, key); // la lección vuelve a 0 en cuanto caes (recargar no lo evita)
   renderBattle(key);
 }
-function barHit(B, ts) {
-  if (B.phase !== 'bar') return;
-  const g = ts == null ? 'none' : RPG.grade(RPG.barPos(Math.max(0, ts - B.t0)));
-  const ps = RPG.stats(rpgP(), C.gear, B.spec.lv);
-  B.ev = RPG.resolve(B.b, ps, 'ok', RPG.TIMING[g]); B.ev.grade = ts != null && ts < B.t0 ? 'poor' : g;
-  B.phase = 'hit'; B.anim = 'foe'; persistBattle(B, true); renderBattle(B.key);
+// Minidiálogos: el enemigo (y a veces el estudiante) comentan los momentos clave del combate, en italiano de su nivel.
+function battleTalk(B, ev) {
+  const en = B.spec.enemy, t = en?.talk || {}, hero = C.rpgHero?.[B.spec.lv] || {}, b = B.b, said = B.said;
+  const once = k => (said[k] ? null : (said[k] = 1, k));
+  let k = null;
+  if (ev.win) k = 'ko';
+  else if (ev.heal > 0) k = 'heal';
+  else if (ev.kind === 'ok' || ev.kind === 'near') {
+    const left = RPG.enemyLeft(b), max = RPG.enemyMax(b);
+    if (left <= (b.unit || 10) && !RPG.hitsShort(b)) k = once('last');
+    if (!k && left <= max / 2) k = once('half');
+    if (!k && B.streak >= 3 && B.streak % 3 === 0) k = said.streak === B.b.turn ? null : (said.streak = B.b.turn, 'streak');
+  } else if (b.php > 0 && b.php <= b.phpMax * 0.35) k = once('low');
+  if (!k || !t[k]) return null;
+  return { k, foe: t[k], me: k === 'ko' ? null : hero[k] || null };
 }
-function startBar(B) {
-  const el = document.querySelector(`#${battleId(B.key)} .tbar`); if (!el) return;
-  const cur = el.querySelector('.tcur'); B.t0 = performance.now() + 300;
-  const loop = now => {
-    if (ui.bt[B.key] !== B || B.phase !== 'bar' || !cur.isConnected) return;
-    const ms = now - B.t0;
-    if (ms > 2 * RPG.BAR_PERIOD) { barHit(B, null); return; }
-    cur.style.left = (RPG.barPos(Math.max(0, ms)) * 100).toFixed(2) + '%';
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
-}
+const TALK_LABEL = { half: 'A mitad de combate', streak: 'Racha de aciertos', heal: 'El enemigo se cura', low: 'Te queda poca vida', last: 'A punto de caer', ko: 'Derrotado' };
 function battleNext(key) {
   const B = ui.bt[key]; if (!B || !['hit', 'hurt'].includes(B.phase)) return;
   if (B.b.over) { endBattle(B); return; }
   RPG.next(B.b); ensureItem(B);
-  B.phase = 'ask'; B.k = null; B.ev = null; persistBattle(B); renderBattle(key);
+  B.phase = 'ask'; B.k = null; B.ev = null; B.talk = null; B.taunt = null; persistBattle(B); renderBattle(key);
 }
 function battleOk(key) { // «Entendido» tras leer la explicación de un fallo
   const B = ui.bt[key]; if (!B || B.phase !== 'fb') return;
   if (ui.ex[B.k]?.ok && B.ev.kind === 'wrong') { // la IA ha validado la traducción: el fallo se convierte en acierto
     const ps = RPG.stats(rpgP(), C.gear, B.spec.lv);
-    B.ev = RPG.overturn(B.b, ps, B.ev, RPG.TIMING.good); B.ev.grade = 'ai'; B.phase = 'hit'; B.anim = 'foe';
-    B.wrongQ = B.wrongQ.filter(id => id !== curItem(B).id);
-  } else { B.phase = 'hurt'; B.anim = 'me'; const tt = B.spec.enemy?.taunts || []; B.taunt = tt.length ? tt[B.b.turn % tt.length] : null; }
+    B.ev = RPG.overturn(B.b, ps, B.ev); B.ev.grade = 'ai'; B.phase = 'hit'; B.anim = 'foe'; B.streak = 1;
+    B.wrongQ = B.wrongQ.filter(id => id !== curItem(B).id); B.talk = battleTalk(B, B.ev);
+  } else { B.phase = 'hurt'; B.anim = 'me'; const tt = B.spec.enemy?.taunts || []; B.taunt = B.talk ? null : tt.length ? tt[B.b.turn % tt.length] : null; }
   persistBattle(B, true); renderBattle(key);
 }
 function endBattle(B) {
@@ -620,7 +613,6 @@ function renderBattle(key) {
   paintSprites(nel); syncBattling();
   const B = ui.bt[key];
   if (B && B.lastPhase !== B.phase) { B.lastPhase = B.phase; const p = nel.querySelector('.bpanel'); if (p) p.scrollTop = 0; }
-  if (B?.phase === 'bar') startBar(B);
   if (!$('#layer .modal')) focusBattle(nel);
   if (B && rpgP().fast && !B.b.over && (B.phase === 'hit' || B.phase === 'hurt')) { const t = B.b.turn, ph = B.phase; setTimeout(() => { if (ui.bt[key] === B && B.b.turn === t && B.phase === ph) battleNext(key); }, ph === 'hit' ? 900 : 1100); }
   if (B?.spec.kind === 'g' || B?.spec.kind === 'a') { const lf = $('#lfoot'); if (lf) lf.outerHTML = lessonFoot(B.spec.mid); }
@@ -628,9 +620,23 @@ function renderBattle(key) {
 function rulesHTML(sp) {
   const win = sp.kind === 'c' ? 'superas la lección y te llevas botín' : sp.kind === 'r' ? 'superas el repaso y te llevas botín' : sp.kind === 'g' || sp.kind === 'a' ? 'te llevas botín y pasas al siguiente enemigo' : 'te llevas botín';
   const dead = sp.lethal ? 'vuelves al mundo y la lección empieza de cero (tus errores quedan apuntados para repasar)' : sp.kind === 'r' ? 'te desmayas: el repaso queda pendiente, pero no pierdes nada más' : 'te desmayas, pero en la palestra no se pierde nada';
-  return `<ul class="rules"><li><b>El combate dura hasta que cae uno de los dos.</b></li><li><b>Si aciertas</b>, atacas${rpgP().nobar ? '' : ': pulsa cuando el cursor pase por el centro para un golpe crítico'}.</li><li><b>Si fallas</b>, lees la explicación y te ataca. Ese ejercicio volverá a salir.</li><li><b>Para derribarlo necesitas al menos un 80 % de aciertos.</b> Si lo dejas sin vida antes, resiste con 1 PV.</li><li><b>Si lo derribas</b>, ${win}.</li><li><b>Si te quedas sin vida</b>, ${dead}.</li></ul>`;
+  return `<ul class="rules"><li><b>El combate dura hasta que cae uno de los dos.</b></li><li><b>Si aciertas</b>, atacas y le quitas vida.</li><li><b>Si fallas</b>, lees la explicación y te ataca. Ese ejercicio volverá a salir.</li><li><b>Para derribarlo necesitas al menos un 80 % de aciertos.</b> Si un fallo te deja por debajo, el enemigo se cura justo los golpes que tendrás que recuperar: su barra siempre dice la verdad.</li><li><b>Si lo derribas</b>, ${win}.</li><li><b>Si te quedas sin vida</b>, ${dead}.</li></ul>`;
 }
-const GRADE_TXT = { perfect: '¡Golpe crítico!', good: '¡Buen golpe!', poor: 'Golpe flojo.', none: 'No has pulsado: golpe normal.', auto: '¡Golpe!', ai: 'La IA da por buena tu traducción: ¡golpe!' };
+const HIT_TXT = ['¡Golpe!', '¡Buen golpe!', '¡Toma!', '¡Directo!', '¡Así se hace!'];
+function talkHTML(B) {
+  const t = (B.phase === 'hit' || B.phase === 'hurt') && B.talk; if (!t) return '';
+  return `<div class="btalk"><span class="tiny mut">${esc(TALK_LABEL[t.k] || '')}</span><p lang="it"><b>${esc(B.spec.enemy?.name || 'Enemigo')}:</b> «${esc(t.foe.it)}» <span class="mut">${esc(t.foe.es)}</span></p>${t.me ? `<p lang="it"><b>Tú:</b> «${esc(t.me.it)}» <span class="mut">${esc(t.me.es)}</span></p>` : ''}</div>`;
+}
+// Estallido de píxeles con los colores del enemigo al derrotarlo.
+function burstHTML(art) {
+  const pal = Object.values(ENEMY_ART[art]?.pal || {}).filter(c => c && c !== '#2e2019' && c !== '#120607'), cols = pal.length ? pal : ['#f2c94c'];
+  let h = '';
+  for (let i = 0; i < 22; i++) {
+    const a = (i / 22) * Math.PI * 2 + (i % 3) * 0.21, d = 46 + ((i * 37) % 54), sz = 5 + ((i * 7) % 6);
+    h += `<i style="--dx:${Math.round(Math.cos(a) * d)}px;--dy:${Math.round(Math.sin(a) * d - 14)}px;--r:${(i * 47) % 360}deg;--s:${sz}px;--c:${cols[i % cols.length]};--t:${(i % 5) * 0.03}s"></i>`;
+  }
+  return `<span class="burst" aria-hidden="true">${h}</span><span class="ko-glow" aria-hidden="true"></span>`;
+}
 // Botón de la barra de acciones. o: { pri, key (atajo), kbd (texto de la tecla), dis, href }
 function abtn(label, act, data = {}, o = {}) {
   const tag = o.href ? 'a' : 'button', attrs = Object.entries(data).map(([k, v]) => `data-${k}="${esc(String(v))}"`).join(' ');
@@ -650,7 +656,6 @@ function battleActs(B) {
     else if (ex.type === 'fill' || ex.type === 'translate') L('Comprobar', 'submit', { k }, { pri: 1, kbd: '⏎' });
     else hint = `Elige: teclas 1-${Math.min(9, (ex.type === 'mc' ? ex.options : ex.sentence.split(' ')).length)} o flechas`;
   }
-  else if (B.phase === 'bar') L('¡Golpea!', 'bhit', { b: K }, { pri: 1, kbd: 'Espacio' });
   else if (B.phase === 'hit') L(b.over ? 'Ver el resultado' : 'Siguiente', 'bnext', { b: K }, { pri: 1, kbd: '⏎' });
   else if (B.phase === 'fb') L('Entendido', 'bok', { b: K }, { pri: 1, kbd: '⏎' });
   else if (B.phase === 'hurt') b.result === 'dead' ? L('Volver al mundo', 'bdead', { b: K }, { pri: 1, kbd: '⏎' }) : L(b.over ? 'Ver el resultado' : 'Siguiente', 'bnext', { b: K }, { pri: 1, kbd: '⏎' });
@@ -685,32 +690,33 @@ function battleHTML(key, o = {}) {
   const { spec: sp, b } = B, en = sp.enemy || { name: 'Enemigo', es: '', art: 'bruco' }, ps = RPG.stats(rpgP(), C.gear, sp.lv);
   const left = RPG.enemyLeft(b), anim = B.anim, n = RPG.answered(b), acc = RPG.accuracy(b); B.anim = null;
   const w = ps.eq.find(g => g.slot === 'arma');
-  const pop = B.ev && ['hit', 'hurt'].includes(B.phase) ? (B.phase === 'hit' ? `<span class="pop foe">-${B.ev.dmg}</span>` : B.ev.hurt ? `<span class="pop me">-${B.ev.hurt}</span>` : '') : '';
-  const won = B.b.result === 'win' && (B.phase === 'end' || B.phase === 'hit');
+  const pop = B.ev && ['hit', 'hurt'].includes(B.phase) ? (B.phase === 'hit' ? `<span class="pop foe">-${B.ev.dmg}</span>` : `${B.ev.hurt ? `<span class="pop me">-${B.ev.hurt}</span>` : ''}${B.ev.heal ? `<span class="pop heal">+${B.ev.heal}</span>` : ''}`) : '';
+  const dying = B.phase === 'hit' && B.ev?.win, won = B.b.result === 'win' && B.phase === 'end', emax = RPG.enemyMax(b);
+  const talk = (B.phase === 'hit' || B.phase === 'hurt') && B.talk ? B.talk : null;
+  const bubble = (who, t) => (t ? `<div class="say ${who}" lang="it" aria-hidden="true">${esc(t.it)}</div>` : '');
   const K = esc(key);
   const title = `${esc(KIND_LABEL[sp.kind] || 'Combate')}${sp.L ? ` · ${esc(sp.L.title)}` : sp.tag ? ` · ${esc(C.tags[sp.tag]?.label || '')}` : ''}`;
   const score = B.phase === 'intro' ? 'Objetivo: 80 % de aciertos' : `Turno ${b.turn + 1}${b.turn >= sp.items.length ? ' (repaso)' : ''} · ${b.hits + b.near}/${n}${n ? ` · <b class="${acc >= RPG.FLOOR ? 'okc' : 'noc'}">${Math.round(acc * 100)} %</b>` : ''} <small>mín. 80 %</small>`;
   const top = `<div class="btop"><span class="bt-t">${title}</span><span class="bscore">${score}</span><button class="bmb" data-act="bmenu" data-b="${K}" aria-haspopup="menu">☰ Menú<kbd>Esc</kbd></button></div>`;
-  const arena = `<div class="arena ${anim ? 'hit-' + anim : ''} ${won ? 'ko' : ''} ${B.phase === 'end' && won ? 'won' : ''}">
-      <canvas class="scene" data-scene="battle" data-lv="${sp.lv}" data-key="${K}" data-art="${esc(en.art)}" data-anim="${anim || ''}" data-won="${B.phase === 'end' && won ? 1 : 0}" aria-hidden="true"></canvas><div class="hud foe"><b>${esc(en.name)}</b><small>${esc(en.es)} · ${esc(RPG.RANKS[sp.rank].label)}</small><div class="hpbar"><i style="width:${Math.round(left / b.ehp * 100)}%"></i></div><small>PV ${left}/${b.ehp} · quita ${b.atkE}</small></div>
-      <div class="fighter me">${spr('hero:right', 'hero')}${w ? spr('ic:' + w.id, 'weapon') : ''}</div>
-      <div class="fighter foe rank-${sp.rank}">${spr('en:' + en.art, 'enemy')}${won ? '<span class="stars" aria-hidden="true">✦ ✦</span>' : ''}</div>${pop}
+  const arena = `<div class="arena ${anim ? 'hit-' + anim : ''} ${dying ? 'dying' : ''} ${won ? 'won' : ''} ${B.phase === 'hurt' && B.ev?.heal ? 'healed' : ''}">
+      <canvas class="scene" data-scene="battle" data-lv="${sp.lv}" data-key="${K}" data-art="${esc(en.art)}" data-anim="${anim || ''}" data-won="${won ? 1 : 0}" aria-hidden="true"></canvas><div class="hud foe"><b>${esc(en.name)}</b><small>${esc(en.es)} · ${esc(RPG.RANKS[sp.rank].label)}</small><div class="hpbar"><i style="width:${Math.round(left / emax * 100)}%"></i></div><small>PV ${left}/${emax} · quita ${b.atkE}</small></div>
+      <div class="fighter me">${spr('hero:right', 'hero')}${w ? spr('ic:' + w.id, 'weapon') : ''}${anim === 'me' ? '<i class="fx-claw" aria-hidden="true"><b></b><b></b><b></b></i>' : ''}${bubble('me', talk?.me)}</div>
+      <div class="fighter foe rank-${sp.rank}">${spr('en:' + en.art, 'enemy')}${anim === 'foe' ? '<i class="fx-slash" aria-hidden="true"></i><i class="fx-impact" aria-hidden="true"></i>' : ''}${dying ? burstHTML(en.art) : ''}${bubble('foe', talk?.foe)}</div>${pop}
       <div class="hud me"><b>Tú</b><div class="hpbar me"><i style="width:${Math.round(b.php / b.phpMax * 100)}%"></i></div><small>PV ${b.php}/${b.phpMax} · ATQ ${ps.atk} · DEF ${ps.def}</small></div>
     </div>`;
   let panel = '';
   const inb = { noFb: true, rep: b.turn, inb: true };
   if (B.phase === 'intro') panel = `<p class="bsay"><b>¡${esc(en.name)} te corta el paso!</b> <span class="mut">(${esc(en.es)})</span></p>${rulesHTML(sp)}`;
   else if (B.phase === 'ask') panel = exHTML(curItem(B), key, { ...inb, hints: sp.hints, shuffle: sp.shuffle });
-  else if (B.phase === 'bar') panel = `<div class="fb ok"><b>¡Correcto!</b> Ahora, ¡ataca! Pulsa cuando el cursor pase por el centro.</div><div class="tbar" data-act="bhit" data-b="${K}" role="button" tabindex="0" aria-label="Barra de ataque: pulsa cuando el cursor pase por el centro"><span class="tgood"></span><span class="tperf"></span><i class="tcur"></i></div><p class="tiny mut">Toca la barra, pulsa Espacio o el botón «¡Golpea!». Si no pulsas, el golpe es normal.</p>`;
   else if (B.phase === 'hit') {
     const item = curItem(B), st = ui.ex[B.k] || {};
-    panel = `<p class="bmsg">${B.ev.kind === 'near' ? 'Casi: revisa tildes y apóstrofos. Medio golpe.' : esc(GRADE_TXT[B.ev.grade] || '¡Golpe!')} <b>${B.ev.dmg}</b> de daño.${B.ev.win ? ` <b>¡Has derribado a ${esc(en.name)}!</b>` : B.ev.held ? ` <b>Resiste con 1 PV:</b> llevas un ${Math.round(acc * 100)} % y hace falta un 80 %. Sigue acertando.` : ''}</p>${exHTML(item, key, inb)}${fbHTML(item, st, B.k)}`;
+    panel = `${talkHTML(B)}<p class="bmsg">${B.ev.kind === 'near' ? 'Casi: revisa tildes y apóstrofos. Medio golpe.' : B.ev.grade === 'ai' ? 'La IA da por buena tu traducción: ¡golpe!' : HIT_TXT[b.turn % HIT_TXT.length]} <b>${B.ev.dmg}</b> de daño.${B.ev.win ? ` <b>¡Has derribado a ${esc(en.name)}!</b>` : RPG.hitsShort(b) ? ` Para llegar al 80 % te faltan ${RPG.hitsShort(b)} aciertos.` : ''}</p>${exHTML(item, key, inb)}${fbHTML(item, st, B.k)}`;
   } else if (B.phase === 'fb') {
     const item = curItem(B), st = ui.ex[B.k] || {};
     panel = `${fbHTML(item, st, B.k)}${exHTML(item, key, inb)}`;
   } else if (B.phase === 'hurt') {
     const t = B.taunt;
-    panel = `${t ? `<p class="bsay" lang="it">«${esc(t.it)}» <span class="mut">${esc(t.es)}</span></p>` : ''}<p class="bmsg">${esc(en.name)} te hace <b>${B.ev.hurt}</b> de daño.</p>
+    panel = `${talkHTML(B)}${t ? `<p class="bsay" lang="it">«${esc(t.it)}» <span class="mut">${esc(t.es)}</span></p>` : ''}<p class="bmsg">${esc(en.name)} te hace <b>${B.ev.hurt}</b> de daño.${B.ev.heal ? ` Has bajado del 80 %: <b>se cura ${B.ev.heal} PV</b> (te faltan ${RPG.hitsShort(b)} aciertos).` : ''}</p>
       ${b.result === 'dead' ? `<div class="card dead"><h3>Te has quedado sin vida</h3><p>Vuelves al mundo y esta lección empieza de cero. Tus errores quedan apuntados en «Puntos débiles» y en los repasos, y ${esc(npcById(C.teachers[sp.lv])?.name || 'tu profesor')} te lo explicará otra vez.</p></div>` : ''}`;
   } else if (B.phase === 'end') panel = endHTML(B);
   return `<section class="battle bscreen" id="${battleId(key)}" data-world="${sp.lv}" data-b="${K}" role="dialog" aria-modal="true" aria-label="Combate contra ${esc(en.name)}"><div class="bframe">${top}${arena}<div class="bpanel bturn" aria-live="polite">${panel}</div><div class="bact">${battleActs(B)}</div></div></section>`;
@@ -750,7 +756,7 @@ function kmenuHTML(title, items, foot = '') {
   return `<div class="kmenu" role="menu" aria-label="${esc(title)}"><h3>${esc(title)}</h3>${list}${foot ? `<p class="kfoot">${foot}</p>` : ''}</div>`;
 }
 function showMenu(builder) { ui.menu = builder; modal(builder()); $('#layer .kmenu .mi:not([disabled])')?.focus(); }
-const KEYS_BATTLE = 'Teclado: <kbd>⏎</kbd> continuar o comprobar · <kbd>1</kbd>-<kbd>9</kbd> elegir · <kbd>←</kbd><kbd>→</kbd> moverse · <kbd>Espacio</kbd> golpear · <kbd>N</kbd> no lo sé · <kbd>P</kbd> pista · <kbd>R</kbd> regla · <kbd>E</kbd> equipar · <kbd>Esc</kbd> menú';
+const KEYS_BATTLE = 'Teclado: <kbd>⏎</kbd> continuar o comprobar · <kbd>1</kbd>-<kbd>9</kbd> elegir · <kbd>←</kbd><kbd>→</kbd> moverse · <kbd>N</kbd> no lo sé · <kbd>P</kbd> pista · <kbd>R</kbd> regla · <kbd>E</kbd> equipar · <kbd>Esc</kbd> menú';
 const KEYS_LESSON = 'Teclado: <kbd>→</kbd> o <kbd>⏎</kbd> siguiente · <kbd>←</kbd> anterior · <kbd>Tab</kbd> recorrer · <kbd>Esc</kbd> este menú · aquí, el número de cada opción';
 function battleMenu(key) {
   return () => {
@@ -758,7 +764,6 @@ function battleMenu(key) {
     const sp = B.spec, R = rpgP(), tg = { menu: 1, b: key }, items = [{ label: 'Seguir luchando', sub: 'También con Esc', act: 'closemodal' }];
     if (sp.L) items.push({ label: 'Ver la regla', sub: 'La teoría de la lección (tecla R en el combate)', act: 'bteach', data: { b: key } });
     if (sp.kind === 'l') { if (ui.ttsOK) { items.push({ label: 'Escuchar el audio', act: 'play', data: { m: sp.mid, r: 1 } }); items.push({ label: 'Escuchar más despacio', act: 'play', data: { m: sp.mid, r: 0.8 } }); } else items.push({ label: 'Leer el diálogo', act: 'bdialog', data: { m: sp.mid } }); }
-    items.push({ label: `Barra de tiempo: ${R.nobar ? 'no' : 'sí'}`, sub: 'Sin barra, cada acierto es un buen golpe', act: 'bbar', data: tg, keep: 1 });
     items.push({ label: `Rápido: ${R.fast ? 'sí' : 'no'}`, sub: 'El combate avanza solo tras cada golpe', act: 'bfast', data: tg, keep: 1 });
     items.push({ label: `Luces y desenfoque: ${R.fx !== false ? 'sí' : 'no'}`, sub: 'Quítalo si el móvil va lento', act: 'bfx', data: tg, keep: 1 });
     if (lessonBattle(sp)) { items.push({ label: 'Repasar la explicación', sub: 'El combate queda guardado', act: 'step', data: { m: sp.mid, s: 1 } }); items.push({ label: 'Volver al mundo', sub: 'El combate queda guardado', href: worldHref(sp.lv) }); }
@@ -784,7 +789,7 @@ function viewGear() {
   return `<section class="sec"><h1>Equipo</h1><p class="mut">Cada victoria en un mundo te da la siguiente pieza de ese mundo. La vida y la defensa ayudan siempre; el arma, solo en su mundo y en los anteriores (en mundos más difíciles cuenta tu ataque base).</p></section>
     <section class="sec card eqtop"><div class="heroview">${spr('hero:down', 'big')}${spr('hero:right', 'big')}</div><div><p style="margin:0 0 6px"><b>En el mundo ${lv}</b>: PV ${ps.hp} · ATQ ${ps.atk} · DEF ${ps.def}</p>${RPG.SLOTS.map(slot).join('')}</div></section>
     ${LEVELS.map(w => { const list = C.gear.filter(g => g.lv === w), n = R.wins[w] || 0; return `<section class="sec"><h2>${w} · ${esc(THEMES[w].name)} <span class="small mut">${n} victoria${n === 1 ? '' : 's'}</span></h2><div class="gearlist">${list.map((g, i) => have.has(g.id) ? `<div class="gcard">${spr('ic:' + g.id, 'big')}<div><b lang="it">${esc(g.name)}</b><br><span class="small mut">${esc(g.es)} · ${RPG.SLOT_LABEL[g.slot]}</span><br><span class="small">${gearStat(g)}</span></div>${R.eq[g.slot] === g.id ? '<span class="chip done">Equipado</span>' : `<button class="btn sm" data-act="equip" data-id="${g.id}">Equipar</button>`}</div>` : `<div class="gcard locked"><span class="qm">?</span><div><b>Pieza ${i + 1}</b><br><span class="small mut">${i === n ? 'La ganas con tu próxima victoria en este mundo.' : `Faltan ${i + 1 - n} victorias en este mundo.`}</span></div></div>`).join('')}</div></section>`; }).join('')}
-    <section class="sec card"><h3>Ajustes del combate</h3><div class="row"><button class="btn sm" data-act="bbar" aria-pressed="${!R.nobar}">Barra de tiempo: ${R.nobar ? 'no' : 'sí'}</button><button class="btn sm" data-act="bfast" aria-pressed="${!!R.fast}">Rápido: ${R.fast ? 'sí' : 'no'}</button><button class="btn sm" data-act="bfx" aria-pressed="${R.fx !== false}">Luces y desenfoque: ${R.fx !== false ? 'sí' : 'no'}</button></div><p class="small mut">Sin barra, cada acierto es un «buen golpe» (no hace falta pulsar a tiempo). Con «Rápido», el combate avanza solo tras cada acierto. «Luces y desenfoque» activa la iluminación de los mundos y los combates; quítalo si el móvil va lento.</p></section>`;
+    <section class="sec card"><h3>Ajustes del combate</h3><div class="row"><button class="btn sm" data-act="bfast" aria-pressed="${!!R.fast}">Rápido: ${R.fast ? 'sí' : 'no'}</button><button class="btn sm" data-act="bfx" aria-pressed="${R.fx !== false}">Luces y desenfoque: ${R.fx !== false ? 'sí' : 'no'}</button></div><p class="small mut">Con «Rápido», el combate avanza solo tras cada acierto. «Luces y desenfoque» activa la iluminación de los mundos y los combates; quítalo si el móvil va lento.</p></section>`;
 }
 
 /* ---------- Lección: TEORÍA → PRÁCTICA ---------- */
@@ -1367,7 +1372,6 @@ function render() {
   const wh = $('#where'); if (wh) wh.textContent = S.profile ? (inWorld ? '' : `Mundo ${ui.world || curLevelSafe()} · ${THEMES[ui.world || curLevelSafe()].name}`) : '';
   renderMenu();
   paintSprites(v); syncBattling();
-  for (const B of Object.values(ui.bt)) if (B.phase === 'bar' && document.getElementById(battleId(B.key))) startBar(B);
   if (!$('#layer .modal')) focusBattle(v);
   if (inWorld) mountWorldView(ui.world);
   setTrack(S.profile ? TRACK[r] || null : null);
@@ -1426,7 +1430,6 @@ const ACTS = {
   tpage: d => { ui.page[d.m] = +d.p; render(); window.scrollTo(0, 0); },
   bstart: d => { const B = ui.bt[d.b]; if (!B || B.phase !== 'intro') return; B.phase = 'ask'; persistBattle(B); renderBattle(d.b); },
   bunk: d => { const B = ui.bt[d.b]; if (!B || B.phase !== 'ask') return; const ex = curItem(B), k = curKey(B); ui.reg[k] = ui.reg[k] || { ex, ctx: d.b, o: {} }; ui.ex[k] = { ...(ui.ex[k] || {}), val: null, ok: false, near: false, unknown: true, done: true }; onResult(d.b, ex, null, { ok: false }); battleAnswer(d.b, k, { ok: false }, true); },
-  bhit: (d, el, e) => { const B = ui.bt[d.b]; if (B) barHit(B, e?.timeStamp || performance.now()); },
   bnext: d => battleNext(d.b),
   bok: d => battleOk(d.b),
   bdead: d => { const B = ui.bt[d.b]; if (!B) return; const lv = B.spec.lv; delete ui.bt[d.b]; ui.step[B.spec.mid] = 0; location.hash = worldHref(lv); },
@@ -1437,7 +1440,6 @@ const ACTS = {
   lmenu: d => showMenu(lessonMenu(d.m)),
   bdialog: d => { const LS = C.lessons[C.mod[d.m]?.lessons[0]]?.listening; if (!LS) return; modal(`<h3>${esc(LS.title)}</h3><p class="small mut">${esc(LS.context)}</p>${LS.lines.map(l => `<p><strong>${esc(l.who)}:</strong> <span lang="it">${esc(l.text)}</span></p>`).join('')}<div class="row"><button class="btn pri" data-act="closemodal">Volver al combate<kbd>Esc</kbd></button></div>`); $('#layer .modal .btn.pri')?.focus(); },
   bteach: d => { const B = ui.bt[d.b]; if (!B?.spec.L) return; modal(`${teacherHTML(B.spec.lv, { it: 'Certo! Ecco di nuovo la regola.', es: '¡Claro! Aquí tienes otra vez la regla.' })}${B.spec.L.theory.map(theoryHTML).join('')}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="closemodal">Volver al combate<kbd>Esc</kbd></button></div>`); $('#layer .modal .btn.pri')?.focus({ preventScroll: true }); },
-  bbar: () => { const R = rpgP(); R.nobar = !R.nobar; save('profile'); for (const B of Object.values(ui.bt)) if (B.phase === 'bar' && R.nobar) { const ps = RPG.stats(R, C.gear, B.spec.lv); B.ev = RPG.resolve(B.b, ps, 'ok', RPG.TIMING.good); B.ev.grade = 'auto'; B.phase = 'hit'; persistBattle(B, true); } render(); },
   bfast: () => { const R = rpgP(); R.fast = !R.fast; save('profile'); render(); },
   bfx: () => { const R = rpgP(); R.fx = R.fx === false; ui.fxSlow = false; save('profile'); if (WV) { WV.destroy(); WV = null; } render(); },
   equip: d => { const g = C.gear.find(x => x.id === d.id); if (!g) return; rpgP().eq[g.slot] = g.id; save('profile'); toast(`Equipado: ${g.name}`); if ($('#layer .modal')) closeModal(); render(); },
@@ -1480,7 +1482,6 @@ function arrowNav(e) {
 function battleKeys(bs, e, typing, onCtl) {
   const key = bs.dataset.b, B = ui.bt[key]; if (!B) return;
   if (e.key === 'Escape') { e.preventDefault(); showMenu(battleMenu(key)); return; }
-  if (B.phase === 'bar' && !typing && !e.repeat && (e.code === 'Space' || e.key === 'Enter' || e.code === 'KeyA')) { e.preventDefault(); barHit(B, e.timeStamp); return; }
   if (typing) { if (e.key === 'Enter' && !e.shiftKey && e.target.dataset.k) { e.preventDefault(); ACTS.submit({ k: e.target.dataset.k }); } return; }
   if (arrowNav(e)) return;
   const opts = [...bs.querySelectorAll('.bpanel .opts button, .bpanel .tok button, .bpanel .chips button')];
@@ -1541,7 +1542,7 @@ async function start(hot) {
   try {
     const get = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
     const [cur, voc, diag, sc, np, rp] = await Promise.all(['data/curriculum.json', 'data/vocab.json', 'data/diagnostic.json', 'data/scenarios.json', 'data/npcs.json', 'data/rpg.json'].map(get));
-    Object.assign(C, { modules: cur.modules, levels: cur.levels, tags: cur.tags, comp: cur.competences, cats: voc.categories, diag, scenarios: sc.scenarios, npcs: np.worlds, teachers: np.teachers, enemies: rp.enemies, gear: rp.gear });
+    Object.assign(C, { modules: cur.modules, levels: cur.levels, tags: cur.tags, comp: cur.competences, cats: voc.categories, diag, scenarios: sc.scenarios, npcs: np.worlds, teachers: np.teachers, enemies: rp.enemies, gear: rp.gear, rpgHero: rp.hero || {} });
     cur.modules.forEach(m => { C.mod[m.id] = m; });
     voc.words.forEach(w => { C.words[w.id] = w; });
     const ids = cur.modules.flatMap(m => m.lessons);
